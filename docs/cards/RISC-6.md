@@ -66,3 +66,56 @@ Written into `.prime/facts.md` ("Reference gates"): Karma + Jasmine on `src/**/*
 - Asked one criteria question on the card (2026-12-08): criteria AC1 to AC4 as default, baseline commit `cba2465` as default, consequence `contained` as default. The card waits on a person; the claim is released by the ask.
 - Reference gates: none carried over as criteria for this card, since it adds no code; listed in `.prime/facts.md` for the cards that build the new app.
 - Next step, once answered: copy the criteria onto the card's description word for word, write `Consequence:` here, then the slim design and roadmap (a check script in `docs/cards/` that re-runs the reference commands and compares counts and the e2e list against `RISC-6-e2e-baseline.txt`), have it read fresh, and move to Ready for test design.
+
+### Answer (RISC-Q5, sandeep.kumar, 2026-12-08, all defaults)
+
+Criteria, copied word for word onto the card's description:
+
+- AC1 Card file records risc-lab's unit, e2e, build and e2e typecheck commands and results at the baseline commit on Node 18.
+- AC2 The passing e2e test list is committed beside it.
+- AC3 risc-lab is unchanged.
+- AC4 Reference gates are listed in programme facts; none applies here (no code).
+
+Baseline commit: `cba2465` (risc-lab head). The stray `755d41a` line in `.prime/facts.md` stays as the person wrote it; the re-run line beside it records `cba2465`.
+
+Consequence: contained (documents only, no data, security or money, so one verifier)
+
+### Design
+
+The work product already exists from Assess (the baseline section above and `RISC-6-e2e-baseline.txt`). What is left is proof that it meets AC1 to AC4, in a form a reviewer and verifier can re-run. One POSIX shell script, `docs/cards/RISC-6-check.sh`, holds four acceptance tests, one function per criterion, named by number:
+
+- `AC1_card_file_records_baseline_results`: the card file names commit `cba2465`, Node 18, and each of the four commands (`npm run test:unit`, `npm run test:e2e`, `npm run build`, `npm run typecheck:e2e`) with its result (200 of 200, 252 passed, exit 0, exit 0). With `--rerun <risc-lab clone>` it also checks the clone is at `cba2465`, runs the four commands on Node 18 into the scratch folder, and compares the counts with the card file.
+- `AC2_e2e_list_committed_beside_card_file`: `docs/cards/RISC-6-e2e-baseline.txt` is tracked at HEAD, has 252 entries with no duplicates, and its per-file counts match the card file's table. With `--rerun` it rebuilds the list from Playwright's JSON report and diffs it with the committed one.
+- `AC3_risc_lab_unchanged`: the fresh clone is clean at `cba2465`, `origin`'s `main` still contains `cba2465`, the person's copy (read only) has `HEAD` at `cba2465`, and the card branch's diff from `main` touches only `docs/cards/` (detail in Fresh reader, finding 1).
+- `AC4_reference_gates_in_facts_none_applies`: `.prime/facts.md` in the programme folder has the "Reference gates" list (unit runner, e2e runner, type checking, bundle budgets, linting and coverage), and the card file says none applies to this card.
+
+The script takes the paths as arguments (no variables hidden in the environment), prints `PASS`/`FAIL` per test and exits non-zero on any failure. Default mode is fast (reads files and git only, seconds); `--rerun` is the slow side-by-side proof (about 4 minutes).
+
+Before the build the tests must fail where the product is not yet there. The documents already exist, so the tests would pass at once; to show each test can fail, Test design runs each against a deliberately broken copy in the scratch folder (a sensitivity check per `prime:evidence`: drop a count, delete a line from the list, dirty the clone, remove the gates heading) and records the failures.
+
+### Roadmap
+
+1. Test design: write `RISC-6-check.sh` with the four tests; run the sensitivity check on broken copies; commit the script before any other change; open the draft pull request.
+2. Build: fix whatever the fast run finds in the card file or list (if anything); run `--rerun` against the scratch clone; record the output in the card file.
+3. Build: link the draft pull request, mark it ready, move to Ready for review.
+
+### Decisions I took
+
+- Acceptance tests as a shell script, not a test framework: risc-lab-svelte has no package or test runner yet, and adding one for documents would be scope the later cards decide.
+- `--rerun` is optional in the script but run once in Build, since AC1's results must be reproducible, not only written down.
+- No pipeline: risc-lab-svelte has no CI configuration (only `README.md` and `docs/`). The pipeline criteria of Test design and Build cannot be met for a reason outside this card; the card's proof is the script's recorded output. Adding CI belongs to the card that scaffolds the SvelteKit app.
+- AC3 checks the person's copy only by reading it (`git -C ... rev-parse`, `status`). Its uncommitted changes are the person's and are reported as a note, not a failure.
+
+### Gaps and open items
+
+- `.prime/facts.md` holds the reference gates and the re-run line in the programme folder's working tree, not committed. AC4 reads that working tree. Committing the programme folder is the person's, not this card's.
+
+### Fresh reader
+
+No specialists are listed in my brief, so no fresh reader was available. I re-read the design against AC1 to AC4 in a later turn, checking it against the files and repositories it reads. Findings, each resolved:
+
+1. AC3 as first written would fail for a reason that is not the card's. The person's copy `/Users/sandeep.kumar/Prime/risc-lab` is at `cba2465` but has an uncommitted change to `angular.json` (`git diff --stat`: 1 file, 2 insertions, 1 deletion). This card only ever read that copy (`git log`, `status`, `rev-parse`, `diff --stat`), and all runs were in the fresh clone. Resolved: `AC3_risc_lab_unchanged` checks (a) the scratch clone is clean at `cba2465` after the runs, (b) `origin`'s `main` still contains `cba2465` (no push from this card), (c) the card branch's diff from `main` touches only `docs/cards/`, and (d) the person's copy's `HEAD` is `cba2465`; its uncommitted changes are printed as a note, not a failure. The sensitivity check dirties a copy of the clone, never the clone or the person's copy.
+2. AC1 `--rerun` needs Chrome for Karma and Playwright's Chromium. Resolved: the script takes the Chrome path as an argument and passes it as `CHROME_BIN` to that one command; it checks `node --version` starts with `v18` and fails with that reason otherwise.
+3. AC2 `--rerun` needs a machine-readable list of passing tests. Resolved: run `npm run test:e2e -- --reporter=list,json` with `PLAYWRIGHT_JSON_OUTPUT_NAME` set to a file in the scratch folder, so nothing lands in the clone, and rebuild the sorted list in the baseline file's format (project, file:line, title) from it.
+4. The baseline list has 252 lines today, matching the e2e count; no change needed.
+5. Test design's and Build's pipeline criteria: exempt, no CI on risc-lab-svelte (Decisions above); the done comments will say so.
