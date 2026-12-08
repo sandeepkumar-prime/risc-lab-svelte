@@ -143,3 +143,22 @@ The documents already exist (Assess), so the new tests pass before any build. To
 1. `sh docs/cards/RISC-6-check.sh --repo <worktree> --facts <programme>/.prime/facts.md --clone <programme>/.prime/tmp/RISC-6/risc-lab --person-copy /Users/sandeep.kumar/Prime/risc-lab --rerun --node-bin <Node 18 bin> --chrome "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --out <programme>/.prime/tmp/RISC-6/rerun`
 2. `sh docs/cards/RISC-6-sensitivity.sh <programme>/.prime/tmp/RISC-6/sens <worktree> <programme>/.prime/tmp/RISC-6/risc-lab <programme>/.prime/facts.md`
 3. Record both outputs here; the acceptance tests stay unchanged.
+
+## Build, the card lead, 2026-12-08
+
+### What I did
+
+- Roadmap step 2: the fast run found nothing to fix in the card file or the list. No change to the acceptance tests or the documents they check.
+- Full re-run on commit `71cfdd5` (`RISC-6-check.sh --rerun`, Node 18.16.1, Chrome Headless 158, scratch clone at `cba2465`): AC1 PASS (unit `TOTAL: 200 SUCCESS`, e2e `252 passed (2.2m)`, build and e2e typecheck exit 0), AC2 PASS (the re-run's 252 passing tests rebuilt from the log: no difference from `RISC-6-e2e-baseline.txt`), AC3 PASS (clone clean after the runs; note: the person's copy has its own uncommitted `angular.json` change), AC4 PASS. Logs: `<programme>/.prime/tmp/RISC-6/rerun/`.
+- Sensitivity check (`RISC-6-sensitivity.sh`) on throwaway copies: 14 of 14 breakages fail the right test (Test design section).
+
+### Run on the final commit
+
+This section's own commit is the final one. On it I run both scripts again: `RISC-6-check.sh --rerun` with output in `<programme>/.prime/tmp/RISC-6/final/` and `RISC-6-sensitivity.sh`; the Build done comment gives that commit and the result. A run on an earlier commit does not count.
+
+### Exit criteria
+
+- Pipeline on the latest commit passes, acceptance tests unchanged: no pipeline on risc-lab-svelte (no CI configuration; `gh pr checks 1` reports none). The scripts' run on the final commit stands in. `RISC-6-check.sh` is unchanged since `7f840ce`.
+- Pull request ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/1, marked ready.
+
+Consequence: contained (documents only, no data, security or money, so one verifier)
