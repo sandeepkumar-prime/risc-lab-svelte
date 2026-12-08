@@ -74,3 +74,43 @@ One slice (INVEST): independent of other slices, small (config plus a placeholde
 
 - No pipeline exists yet, so the baseline count is from no run at all (0 of 0). The pipeline arrives with this card.
 - `.prime/facts.md` "Build and test" holds the reference's commands; the target's line is added once the commands exist (Build).
+
+## Plan, the card lead, 2026-12-08
+
+### Proposed criteria (the person's to agree; the default of the Plan question)
+
+- AC1 The app is a SvelteKit 3 and Svelte 5 project at the repository root. `.nvmrc` names Node 24 and `package.json` `engines` requires Node 22.17 or later.
+- AC2 On Node 24, `npm ci` then `npm run build` succeed and produce a static build (adapter-static, single-page fallback), configured in `svelte.config.js`.
+- AC3 `npm run check` passes with no errors: svelte-check over the app with TypeScript `strict` plus noImplicitOverride, noPropertyAccessFromIndexSignature, noImplicitReturns and noFallthroughCasesInSwitch (`tsconfig.json`), and `npm run typecheck:e2e` passes over `e2e/` with `strict` (`e2e/tsconfig.json`), as in the reference.
+- AC4 `npm run test:unit` runs Vitest once (a Node project and a browser component project in Chromium, `vite.config.ts`) and the new unit tests pass.
+- AC5 `npm run test:e2e` runs Playwright (`playwright.config.ts`) against the app on port 4317, or `BASE_URL` when set, with the reference's desktop (1440x900) and mobile (Pixel 7) projects, locale en-US and timezone UTC, and the new e2e tests pass.
+- AC6 A GitHub Actions pipeline (`.github/workflows/ci.yml`) runs install, check, e2e typecheck, build, unit and e2e tests on every pull request and on pushes to main, on Node from `.nvmrc`, and passes on the card's last commit.
+- AC7 `README.md` lists the commands of AC2 to AC5 and the Node version.
+
+Reference gates (from `.prime/facts.md`): unit runner (Karma/Jasmine) is replaced by Vitest, AC4; e2e runner Playwright, AC5; type checking, AC3; Angular strictTemplates is replaced by svelte-check, AC3; bundle budgets (`angular.json`): **not carried over in this card** (a placeholder page has nothing to measure), proposed for the first card that ports pages; linting and coverage thresholds: none, as in the reference.
+
+### Design
+
+A new app made by the Svelte CLI's own generator, not by hand: `npx sv@1.7.1 create . --template minimal --types ts --add vitest="usages:unit,component" playwright="demo:no" sveltekit-adapter="adapter:static" --install npm --no-dir-check` (flags proven in the Assess trial). Then small edits: `fallback: 'index.html'` and a root `+layout.ts` with `ssr = false` (a single-page app like the Angular build, which also fixes the trial's prerender error); the reference's strict flags in `tsconfig.json`; the reference's Playwright shape (port 4317, `BASE_URL`, desktop and mobile projects, en-US, UTC) with `webServer` running `vite preview --port 4317`; an `e2e/tsconfig.json` and `typecheck:e2e` script; `test:unit` as `vitest --run`, and `test:e2e` as `playwright test` (browser install is a separate step, not inside the test script); `.nvmrc`, `engines`, `.npmrc` with `engine-strict=true`; a placeholder page titled RiskGuard. Pipeline: one GitHub Actions job on ubuntu-latest, `actions/setup-node` with `node-version-file: .nvmrc` and npm cache, then `npm ci`, `npx playwright install --with-deps chromium`, check, typecheck:e2e, build, unit, e2e; Playwright report uploaded on failure.
+
+### Roadmap
+
+1. Test design: write the acceptance tests first, named after their criteria (`AC4 ...` unit test of a small `src/lib` helper and a component test of the page heading; `AC5 ...` e2e test that the home page loads with title RiskGuard on desktop and mobile; AC1, AC2, AC3, AC6, AC7 are proven by the diff, the commands and the pipeline). Add the pipeline file in the same commit so the first run shows them failing. Open the draft pull request.
+2. Generate the app with the command above into the worktree.
+3. Apply the edits listed in the design.
+4. Run every command locally on Node 24, then push and read the pipeline.
+5. README commands, the target's line in `.prime/facts.md`, mark the pull request ready.
+
+### Decisions I took (SA-3)
+
+- npm, not pnpm: the reference uses npm and `package-lock.json`.
+- The generator, pinned to sv 1.7.1, over hand-written config: repeatable, and the versions it pins are the current majors.
+- `ssr = false` single-page app: the reference is a client-side Angular app; server rendering is a later choice, not this card's.
+
+### Fresh reader
+
+No Specialists line in the brief, so no fresh reader could be started. I read the design again against AC1 to AC7 in a later turn. Findings: (1) the trial's `test:e2e` ran `playwright install` inside the test script, which hides browser install time and fails offline: resolved, moved to its own pipeline step. (2) Vitest's default `test:unit` is watch mode, which would hang the pipeline: resolved, `--run`. (3) adapter-static without fallback failed the trial build: resolved by fallback plus `ssr = false`. (4) `.github/workflows/**` is in the default far-reaching paths: noted under the consequence item.
+
+### Consequence (proposed, to be confirmed)
+
+Proposed mark: contained (new files in an empty repository; no data, security, money or other teams' code). The pipeline file matches the default far-reaching path rule, which may raise it.
