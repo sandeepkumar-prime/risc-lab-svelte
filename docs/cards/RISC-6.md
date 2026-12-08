@@ -57,4 +57,12 @@ Written into `.prime/facts.md` ("Reference gates"): Karma + Jasmine on `src/**/*
 
 1. Criteria. Default: AC1 the card file records the unit and e2e counts at the reference's head commit on Node 18, with the commands to reproduce them; AC2 the list of passing e2e tests is committed as the baseline; AC3 nothing in risc-lab is changed.
 2. Which reference commit is the baseline. Default: `cba2465` (head today), with the stray `755d41a` in facts corrected by a person.
-3. Test design and build for a card that changes no code. Default: the acceptance tests are a small check script in `docs/cards/` that re-runs the reference commands and compares counts and the e2e list against the baseline; no pipeline exists on risc-lab-svelte yet, so the card file says so.
+3. Test design and build for a card that changes no code (my decision, SA-3, not asked). Default: the acceptance tests are a small check script in `docs/cards/` that re-runs the reference commands and compares counts and the e2e list against the baseline; no pipeline exists on risc-lab-svelte yet, so the card file says so.
+
+## Plan, the card lead, 2026-12-08
+
+### Checkpoint
+
+- Asked one criteria question on the card (2026-12-08): criteria AC1 to AC4 as default, baseline commit `cba2465` as default, consequence `contained` as default. The card waits on a person; the claim is released by the ask.
+- Reference gates: none carried over as criteria for this card, since it adds no code; listed in `.prime/facts.md` for the cards that build the new app.
+- Next step, once answered: copy the criteria onto the card's description word for word, write `Consequence:` here, then the slim design and roadmap (a check script in `docs/cards/` that re-runs the reference commands and compares counts and the e2e list against `RISC-6-e2e-baseline.txt`), have it read fresh, and move to Ready for test design.
