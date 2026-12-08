@@ -119,3 +119,27 @@ No specialists are listed in my brief, so no fresh reader was available. I re-re
 3. AC2 `--rerun` needs a machine-readable list of passing tests. Resolved: run `npm run test:e2e -- --reporter=list,json` with `PLAYWRIGHT_JSON_OUTPUT_NAME` set to a file in the scratch folder, so nothing lands in the clone, and rebuild the sorted list in the baseline file's format (project, file:line, title) from it.
 4. The baseline list has 252 lines today, matching the e2e count; no change needed.
 5. Test design's and Build's pipeline criteria: exempt, no CI on risc-lab-svelte (Decisions above); the done comments will say so.
+
+## Test design, the card lead, 2026-12-08
+
+### What I did
+
+- Wrote `docs/cards/RISC-6-check.sh`: four acceptance tests, `AC1_card_file_records_baseline_results`, `AC2_e2e_list_committed_beside_card_file`, `AC3_risc_lab_unchanged`, `AC4_reference_gates_in_facts_none_applies`, one per criterion, named by number. Committed on its own as `7f840ce`, before any build.
+- Change from the Plan design, finding 3: the re-run list is rebuilt from Playwright's `list` reporter output, not a JSON report. I checked that parser against the Assess e2e log: it reproduces `RISC-6-e2e-baseline.txt` with no difference. One reporter, no extra file.
+- Fast run on the real files (worktree, programme facts, scratch clone, person's copy read only): all four PASS; AC3 prints a note that the person's copy has its own uncommitted `angular.json` change.
+
+### Kept behaviour, so the tests pass at once: sensitivity check
+
+The documents already exist (Assess), so the new tests pass before any build. To show each can fail, `docs/cards/RISC-6-sensitivity.sh` breaks throwaway copies in `<programme>/.prime/tmp/RISC-6/sens` one thing at a time and expects the named test to fail. Result: all four pass unbroken; 14 of 14 breakages fail the right test (AC1: unit count, e2e count, commit, typecheck row; AC2: test dropped, per-file count, duplicate, untracked list; AC3: file added and changed in the clone, a file outside `docs/cards/` on the branch; AC4: gates heading, one gate, the card file's "none carried over" line). Build re-runs it on its final commit.
+
+### Exit criteria
+
+- Every criterion has an acceptance test whose name starts with its number: yes, above.
+- Tests committed before any build, draft pull request linked: `7f840ce`; draft pull request linked on the card.
+- Pipeline shows the new tests failing, or why exempt: exempt. risc-lab-svelte has no CI configuration; the card's proof is the scripts' recorded output. Also, the behaviour is kept, so the tests pass; the sensitivity check stands in for the failing run.
+
+### For Build
+
+1. `sh docs/cards/RISC-6-check.sh --repo <worktree> --facts <programme>/.prime/facts.md --clone <programme>/.prime/tmp/RISC-6/risc-lab --person-copy /Users/sandeep.kumar/Prime/risc-lab --rerun --node-bin <Node 18 bin> --chrome "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --out <programme>/.prime/tmp/RISC-6/rerun`
+2. `sh docs/cards/RISC-6-sensitivity.sh <programme>/.prime/tmp/RISC-6/sens <worktree> <programme>/.prime/tmp/RISC-6/risc-lab <programme>/.prime/facts.md`
+3. Record both outputs here; the acceptance tests stay unchanged.
