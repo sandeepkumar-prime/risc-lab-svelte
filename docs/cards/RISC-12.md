@@ -170,3 +170,43 @@ No specialist is listed in this run's brief, so no fresh reader was available: I
 ### Checkpoint
 
 - Done: Plan. Next step: Test design, roadmap step 1.
+
+## Test design, the card lead, 2026-12-09
+
+Roadmap step 1. Tests only; no service, component or layout code is committed.
+
+### Acceptance tests, one or more per criterion
+
+| Criterion | Test (name starts with the number) | Runs in |
+|---|---|---|
+| AC1 toast | `src/acceptance/risc-12/AC1-toast.spec.ts`: golden-file hashes, module exports, then one test per record, "AC1 toast.… gives the reference result" (347) | `npm run test:unit`, server project (Node) |
+| AC2 confirm | `AC2-confirm.spec.ts`: the two agreed differences are as recorded in the golden file, `ask` returns a promise and exposes `pending.options`, one test per record (28), the two differences applied | server project |
+| AC3 reference data | `AC3-reference-data.spec.ts`: `createReferenceData(get)` takes the request function and requests `/api/users` through it, shared `referenceData`, one test per record (17), 5 s on Vitest fake timers | server project |
+| AC4 overlay UI | `AC4-overlays.svelte.spec.ts` (17): toast list markup, icon per kind (compared with `Icon`'s own paths), newest five, dismiss; dialog markup, roles, default and given labels, danger class, required comment (" *", focus, disabled while blank, trimmed), optional comment, cancel clears, backdrop cancels and an inside click does not, a replacing question keeps the dialog and the typed comment; animations of 200/150 ms (toast) and 150/120 ms (backdrop) on the elements; `transitions.ts` durations and curves sampled against a reference cubic-bezier; layout mounts each once; `#lib` exports both | `npm run test:unit`, client project (Chromium) |
+| AC5 | `tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs` (3): every existing test file has its blob hash of `5ae4336` (38 files), the four card specs exist, no `@angular`/`rxjs` import under `src` nor dependency. The rest of AC5 is the pipeline on the last commit | "Acceptance checks" step |
+
+The AC1 to AC3 specs share `scenarios.ts` (the Assess driver as a function), `adapter.ts` (moved from `docs/cards/RISC-12-sbs/`), `adapter-new.ts` and `golden.ts`. `old.jsonl`, `countries.json` and `fx-latest-usd.json` are byte copies, checked in AC1 by git blob hash (`94237d6…`, `aba3c56…`, `0b1b56f…`).
+
+### Contract the tests set for Build (decisions, SA-3)
+
+- Module paths as the design: `src/lib/core/services/toast.svelte.ts` (`ToastService` with `toasts`, singleton `toast`), `confirm.svelte.ts` (`ConfirmService` with `pending: { options } | null`, `ask` returning a Promise, singleton `confirm`), `reference-data.ts` (`createReferenceData(get)`, singleton `referenceData`); `src/lib/shared/components/ToastContainer.svelte`, `ConfirmDialog.svelte`.
+- Transitions: `src/lib/shared/transitions.ts` exports four Svelte transition functions, `fadeIn`, `fadeOut`, `slideIn`, `slideOut` (the design named `fade`/`slideIn`; one function per direction lets each carry its own duration and curve). `css(t, u)` gives `opacity` and `translateX(<n>px)`.
+- The port's modules are loaded with `import.meta.glob`, so while one is missing each test fails on its own with "… does not exist yet", and `npm run check` stays green. Without this, the pipeline would stop at "Check" and never show the new tests failing.
+- Folder `src/acceptance/risc-12/`, not `src/testing/risc-12/` (Plan): the server project in `vite.config.ts` excludes `src/testing/**`, and changing the config was not needed.
+- Class names are compared without Svelte's `svelte-xxxx` scoping classes; an extra class of the port's own would fail.
+- Svelte drops leading whitespace in `<em> *</em>`; the reference renders "Reason *". The test asks for " *" (Build writes `<em>{' *'}</em>`).
+
+### Harness change is neutral (Plan's proof)
+
+The shared scenarios add a section filter, a microtask `flush()` before each confirm record and a `settle()` hook around each reference-data await. Old side re-run through them (`node --import sbs/register.mjs sbs/driver.ts risc-lab sbs/old-testdesign.jsonl`, risc-lab clean at `cba2465`): 392 records, `cmp` with `old.jsonl`: identical. Log `.prime/tmp/RISC-12/sbs/old-testdesign.log`.
+
+### The tests can pass, and fail now
+
+- Before commit, a throwaway spike of the three services and the two components (kept in `.prime/tmp/RISC-12/spike/`, never committed) passed all of them: AC1 to AC3 401 of 401, AC4 17 of 17 (logs `td-spike-services.log`, `td-spike-ui.log`). The spike found two test faults, fixed before commit: animations are polled (Svelte starts with a zero-length delay animation), and the " *" whitespace above.
+- Without the port (this commit), local: acceptance checks 38 of 38 pass (`td-acceptance.log`); `npm run check` 0 errors (`td-check.log`); `npm run test:unit` 415 failed, 377 passed: the 4 new files fail (AC1 349 of 350, AC2 30 of 31, AC3 19 of 20, AC4 17 of 17; the passing ones check the golden file), every existing file passes (24) (`td-unit.log`). Failure reason in each: "… does not exist yet".
+
+### Test design exit criteria
+
+- Every criterion has an acceptance test whose name starts with its number: held, table above.
+- Tests committed before any build, draft pull request linked: see the commit and pull request on the card.
+- Pipeline on that commit shows the new tests failing: see "Pipeline" below.

@@ -4,7 +4,7 @@ import { defer, NEVER, of, throwError } from 'rxjs';
 import { ToastService } from '../risc-lab/src/app/core/services/toast.service';
 import { ConfirmService } from '../risc-lab/src/app/core/services/confirm.service';
 import { ReferenceDataService } from '../risc-lab/src/app/core/services/reference-data.service';
-import type { Adapter, Outcome } from './adapter';
+import type { Adapter, Outcome } from '../work/src/acceptance/risc-12/adapter';
 
 function firstValue<T>(obs: { subscribe: (o: { next: (v: T) => void; error: (e: unknown) => void }) => unknown }): Promise<T> {
   return new Promise((resolve, reject) => {
