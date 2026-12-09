@@ -114,3 +114,11 @@ No Specialists line in the brief, so no fresh reader could be started. I read th
 ### Consequence (proposed, to be confirmed)
 
 Proposed mark: contained (new files in an empty repository; no data, security, money or other teams' code). The pipeline file matches the default far-reaching path rule, which may raise it.
+
+### Answer and close of Plan, the card lead, 2026-12-09
+
+- sandeep.kumar answered RISC-Q6 on 2026-12-09, taking all three defaults: AC1 to AC7 as written above; bundle size budget later, with the first card that ports pages; consequence contained.
+- AC1 to AC7 copied word for word into the card's description on Relay.
+- Exit criteria: criteria written (agreed) by a person are on the card (description and the answer comment); design and roadmap committed on `card/RISC-7` (this file); fresh reader: no Specialists line in the brief, so the writer re-read the design in a later turn, four findings, all resolved above. Gap: no separate fresh-context helper was available.
+
+Consequence: contained (new files in an empty repository; no data, security, money or other teams' code; confirmed by the person in RISC-Q6)
