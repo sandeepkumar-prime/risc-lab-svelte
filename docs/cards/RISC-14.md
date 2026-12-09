@@ -114,3 +114,57 @@ On "OK" the next card lead creates the four cards, linked to RISC-14 and RISC-1,
 - Learned: everything above.
 - Open: the split question.
 - Next step: on the answer, create the child cards as the answer says, link them, leave one comment on RISC-14 listing them, and (if item 3 is yes) leave RISC-14 for the person to close.
+
+## Split answered, 2026-12-09
+
+rajat.manik answered RISC-Q14 with all three defaults: split into four cards, a last card for the parts that need other cards, and RISC-14 replaced. Relay has no stage to close a card, so the person made **RISC-14 itself the first slice** (global stylesheet and icon set; description rewritten on the card) and RISC-19 the second (formatting functions and basic UI). The Assess section above covers the whole old folder; this card is now only the stylesheet and the icon.
+
+## Plan, the card lead, 2026-12-09
+
+### What this slice is
+
+Port the old app's global stylesheet and its icon component, so later cards can build pages that look the same as the old ones. No page changes appearance apart from the placeholder home page, which picks up the old app's fonts and colours.
+
+### What Plan found in the stylesheet
+
+- `src/styles.scss` (668 lines, blob `10681b61` at risc-lab `cba2465`) is **plain CSS**: no Sass variables, mixins, nesting or imports, and no web fonts (the font stack falls back to system fonts). It can be copied as it is.
+- It has a light theme on `:root` and a dark theme on `[data-theme='dark']`, switched by the shell (a later card) through `document.documentElement.dataset.theme`.
+- **9 rules style the `app-icon` element by its tag name** (for example `.toast--error > app-icon`, `.checklist li app-icon`). In Angular that tag is the icon's host element. If the Svelte icon drew a bare `<svg>`, those 9 rules would silently stop matching.
+- The old app's e2e specs do not select `app-icon` by name.
+
+### Proposed criteria (the person's to agree; the default of the Plan question)
+
+- AC1 `src/app.css` holds the old app's global stylesheet (`src/styles.scss` at risc-lab commit `cba2465`) unchanged: the same rules, selectors, at-rules and declarations in the same order, with nothing added or removed (comments and whitespace aside).
+- AC2 The root layout loads the stylesheet once for every page: in the built app the page body has the old light theme's background (#f4f6fb), text colour (#0f172a) and 14px font size, and setting `data-theme="dark"` on the html element switches the background and text to the dark theme's (#0a0f1e, #e6ebf5).
+- AC3 An `Icon` component, exported from `#lib`, takes `name` (default `info`), `size` (default 18) and `stroke` (default 2) and draws the same markup as the old `app-icon`: an `<app-icon>` element (displayed inline-flex, not shrinking, line height 0) holding an `<svg>` with width and height `size`, viewBox `0 0 24 24`, `stroke-width` `stroke`, `aria-hidden="true"`, and one path with the old icon's shape for each of the 50 names; an unknown name draws the `info` icon.
+- AC4 The existing tests are unchanged and pass, the new tests pass, and check, e2e type check and build pass, in the pipeline on the card's last commit.
+
+The old app's quality checks (from `.prime/facts.md` and RISC-7): type checking, svelte-check in place of Angular's strict templates, Vitest for unit tests and Playwright for e2e are all in AC4 through the existing pipeline. **Bundle size budgets** (`angular.json`: first load at most 1.5 MB, any one component's styles at most 4 kB): not carried over here, as agreed in RISC-Q6 (with the first card that ports pages); this card ports no page. Linting and coverage thresholds: none, as in the old app.
+
+### Design
+
+1. **Stylesheet.** Copy `src/styles.scss` byte for byte to `src/app.css` and import it once in `src/routes/+layout.svelte` (`import '../app.css';`). Vite bundles it into the app's one CSS file. No Sass dependency is needed, because the file uses no Sass.
+2. **Icon.** `src/lib/components/Icon.svelte`, with the 50 shapes copied from the old component. It renders an `<app-icon>` element (a valid custom-element name, which Svelte leaves alone) around the `<svg>`, so the old markup and the 9 tag rules carry over unchanged. Its own scoped style is the old host style: `display: inline-flex; flex-shrink: 0; line-height: 0`. Props through `$props()` with the old defaults. Exported from `src/lib/index.ts`.
+3. **Proof that does not trust the builder.** Two files of the old app are committed as test fixtures, byte for byte: `tests/acceptance/fixtures/risc-lab-styles.scss` and `tests/acceptance/fixtures/risc-lab-icon.component.ts`. Each test first checks its fixture's git blob hash against the old app's (`10681b61c5d2c105ca5b589d08a9987f0c594069` and `c24db7af151ca070ff72ddf7d5295a62322a3b4d`), so a fixture edited to match a wrong port fails.
+   - AC1, `tests/acceptance/AC1-global-stylesheet.test.mjs` (Node): strips comments and normalises whitespace in both files, then compares them rule by rule, naming the first rule that differs.
+   - AC2, `e2e/styles.spec.ts` (Playwright, desktop and mobile): reads the body's computed background, colour and font size on `/`, then sets `data-theme="dark"` and reads them again; also counts the `:root` rules that define `--bg` in `document.styleSheets` (exactly one, so the sheet is not loaded twice).
+   - AC3, `src/lib/components/Icon.svelte.spec.ts` (Vitest browser project): reads the 50 names and shapes from the fixture, renders `Icon` for each and checks the path, the svg attributes, the defaults, the custom size and stroke, the unknown-name fallback and the computed display of `app-icon`.
+   - AC4: the pipeline that is already there.
+
+### Roadmap
+
+1. Test design: commit the two fixtures and the AC1 to AC3 tests, open the draft pull request, and see them fail in the pipeline.
+2. Copy the stylesheet to `src/app.css` and import it in the root layout (AC1, AC2 go green).
+3. Write `Icon.svelte` and export it from `#lib` (AC3 goes green).
+4. Run every command locally (browser tests run in the pipeline only on this machine), push, and read the pipeline.
+5. Mark the pull request ready for review.
+
+### Decisions I took myself (SA-3)
+
+- `<app-icon>` as the icon's own element, rather than a `<span>` and rewriting 9 rules: it keeps AC1's "unchanged" true and the markup the same as the old app's, which later side-by-side checks of pages compare.
+- Plain `app.css`, not `app.scss` with a Sass dependency: the file uses no Sass.
+- Fixtures checked by git blob hash: the reviewer and verifiers can trust them without reading this file.
+
+### Consequence (proposed, to be confirmed)
+
+Proposed mark: contained. Styles and one display component in a new app; no data, security, money or other teams' code.
