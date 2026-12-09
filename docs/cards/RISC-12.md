@@ -219,3 +219,60 @@ The shared scenarios add a section filter, a microtask `flush()` before each con
 ### Checkpoint
 
 - Done: Test design. Next: Build, roadmap steps 2 to 5, against the contract above; the tests stay unchanged. The spike in `.prime/tmp/RISC-12/spike/` shows one shape that passes; Build writes its own, with the design's comments and types.
+
+## Build, the card lead, 2026-12-09
+
+Roadmap steps 2 to 5, against the Test design contract. Build commit `596db32`; no test file changed since the tests commit `4e8558d` (`git diff --name-only 4e8558d 596db32`: the nine source files below and this file only).
+
+### What was built
+
+- `src/lib/core/services/toast.svelte.ts`: `ToastService` (`toasts` as `$state`), singleton `toast`; types `Toast`, `ToastKind`.
+- `src/lib/core/services/confirm.svelte.ts`: `ConfirmService` (`pending` as `$state`, `ask` returns a Promise), singleton `confirm`; types `ConfirmOptions`, `ConfirmResult`.
+- `src/lib/core/services/reference-data.ts`: `createReferenceData(get)`, `fetchJson` (fails with `{ status, error: { message } }`), singleton `referenceData`; the three URLs exported as constants; the 5 s timer is cleared when the request settles.
+- `src/lib/shared/transitions.ts` (`cubicBezier`, `fadeIn`, `fadeOut`, `slideIn`, `slideOut`), `src/lib/shared/actions/autofocus.ts`, `src/lib/shared/components/ToastContainer.svelte`, `ConfirmDialog.svelte`; both exported from `#lib` and mounted once after the page in `src/routes/+layout.svelte`.
+- No `@angular` or `rxjs` import (AC5 check passes).
+
+The Test design spike was read for shape only; the committed code is typed against the models and carries the design's comments.
+
+### Evidence per criterion (commit `596db32`)
+
+| Criterion | Tests | Local | Pipeline run 48321703283 |
+|---|---|---|---|
+| AC1 toast | `AC1-toast.spec.ts` (350) | pass | pass |
+| AC2 confirm | `AC2-confirm.spec.ts` (31, the two agreed differences applied) | pass | pass |
+| AC3 reference data | `AC3-reference-data.spec.ts` (20) | pass | pass |
+| AC4 overlay UI | `AC4-overlays.svelte.spec.ts` (17, Chromium) | pass | pass |
+| AC5 | `RISC-12-AC5-tests-unchanged.test.mjs` (3) plus every pipeline step | acceptance 38/38, check 0 errors 0 warnings, e2e type check, build, build output 1/1, unit 792/792 in 28 files | all steps success: acceptance 38/38, check, type check e2e, build, build output 1/1, unit 792/792, e2e 15/15 |
+
+Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48321703283 (head `596db32`, success). Logs: `.prime/tmp/RISC-12/build-*.log`, `build-pipeline-48321703283.log`. Local e2e not run (as in Assess); the pipeline ran it. The final docs commit has its own run, linked in the done comment.
+
+Side-by-side: the AC1 to AC3 specs are the side-by-side, the new services against the old services' 392 recorded results: 390 identical, 2 the agreed differences (RISC-Q23).
+
+### Sensitivity check (`bin/prime-sensitivity`, copies under `.prime/tmp/RISC-12/sens/`)
+
+Records in `docs/cards/RISC-12-sensitivity/` (the test command links `node_modules` from an installed worktree, here `../../work/node_modules`; adjust the path to rerun).
+
+| Fault put in | Test that must fail | Verdict |
+|---|---|---|
+| keep six toasts, not five | AC1 toast.stack.6 | KILLED |
+| bundled country fallback not sorted | AC3 ref.countries.http-500 | KILLED |
+| no 5 s timeout | AC3 ref.countries.never | KILLED |
+| comment not trimmed on OK | AC4 a required comment | KILLED |
+| a new question does not answer the open one | AC2 confirm.second-ask-replaces-first | KILLED |
+
+5 of 5 caught; each baseline passed on the unmodified copy. No mutation-testing tool in this project.
+
+### Decisions I took (SA-3)
+
+- The 5 s timer is cleared once the request settles (the spike left it running); no record can see it, and it avoids a stray timer per list.
+- The dialog's inner `alertdialog` gets no `tabindex` (the spike added one); the reference has none, and Svelte's a11y warnings are silenced with `svelte-ignore` for the two click handlers the reference has.
+- `fetchJson` maps a network failure to `{ status: 0, ... }`, as Angular's HttpErrorResponse did.
+
+### Build exit criteria
+
+- Pipeline on the latest commit passes, acceptance tests unchanged: held on `596db32`; the docs-only commit after it is checked before the move.
+- Pull request ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/6, marked ready in this stage.
+
+### Checkpoint
+
+- Done: Build. Next: blind review, then Verify.
