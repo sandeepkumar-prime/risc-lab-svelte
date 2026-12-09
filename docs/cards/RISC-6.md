@@ -162,3 +162,35 @@ This section's own commit is the final one. On it I run both scripts again: `RIS
 - Pull request ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/1, marked ready.
 
 Consequence: contained (documents only, no data, security or money, so one verifier)
+
+## Verify, Verify (Tess), 2026-12-09
+
+Blind check: I read the card's description and the person's answered question, `.prime/facts.md`, the README, and the acceptance test script; not the sections above, the builder's comments or the pull request description. No `Note:` line was in my brief.
+
+PR head checked: `d3a8cca` (pull request #1). Reference: fresh clone of risc-lab at `cba2465`, Node 18.20.8, npm 10.9.11, macOS, Chrome headless 158.
+
+Pipeline: risc-lab-svelte has no pipeline (no workflow files, no checks on the pull request). Stand-in for the pipeline: I ran the reference's commands myself in a fresh clone and the acceptance script on the PR head, in my scratch folder. This exit criterion cannot be met for a reason outside the card.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 | `AC1_card_file_records_baseline_results` (RISC-6-check.sh) | my run on `d3a8cca`; my own reference re-run: build pass, unit 200/200, typecheck:e2e pass, e2e 252 passed 0 failed 0 skipped 0 flaky | PASS |
+| AC2 | `AC2_e2e_list_committed_beside_card_file` | my run on `d3a8cca`; my own 252 passing titles diffed against `RISC-6-e2e-baseline.txt`: identical, 252 unique | PASS |
+| AC3 | `AC3_risc_lab_unchanged` | my run on `d3a8cca`; risc-lab remote has one branch, main at `cba2465`; the person's copy is clean at `cba2465`; the PR changes only `docs/cards/` | PASS |
+| AC4 | `AC4_reference_gates_in_facts_none_applies` | my run on `d3a8cca`; facts.md lists runner, typecheck, budgets, lint and coverage gates | PASS |
+
+Red run: none. The acceptance script also passes at `7f840ce` (the commit that added it), because the baseline was recorded in Assess before the tests: a characterisation card records what is, so there is no failing step to show.
+
+Sensitivity check (my own mutants, in scratch copies; `mutants.sh`, `mutants.log`):
+- Drop one passing test from the committed list: AC2 FAILS.
+- Card file names another baseline commit: AC1 FAILS.
+- Card file says 251 e2e instead of 252: AC1 FAILS.
+- New local commit in the reference copy: AC3 FAILS.
+- Uncommitted edit in the reference clone: AC3 FAILS.
+- Uncommitted edit in the person's own reference copy: AC3 passes with a note, by design (it may be the person's own work); the clone check catches an agent's edit, and I saw the person's copy clean.
+- Reference gates removed from facts: AC4 FAILS.
+
+Side-by-side: not applicable; the change adds documents only and no behaviour.
+
+Evidence folder: `.prime/tmp/RISC-6/verifier-1/` in the programme folder (logs: `ci.log`, `build.log`, `unit.log`, `typecheck.log`, `e2e.log`, `my-list.txt`, `compare.sh`, `mutants.log`).
+
+Verdict: every criterion holds. Offered for accept.
