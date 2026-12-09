@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "vite.config.ts",
+    "search": "timezoneId: 'Pacific/Kiritimati', locale: 'ar-EG'",
+    "replace": "locale: 'en-US'",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "npm ci --no-audit --no-fund > npm-ci.log 2>&1 && npx vitest --run --project reference-utc14 src/testing/AC4-environment.spec.ts",
+  "test_name": "AC4 the time zone is Pacific/Kiritimati"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC4 the time zone is Pacific/Kiritimati'",
+  "         12|   expect((1234).toLocaleString()).not.toBe('1,234');\n         13|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af"
+ ]
+}

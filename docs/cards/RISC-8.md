@@ -195,3 +195,39 @@ Expected hashes come from `.prime/tmp/RISC-8/hashes.mjs`, which applies exactly 
 ### Sensitivity check Build must run
 
 The specs pass after the port, so Build proves they notice a break: in a scratch copy, remove the clamp in `risk-scoring.ts` (or another guard a spec names) and run the `reference` project; at least one spec in `risk-scoring.spec.ts` must fail. Also edit one byte of a spec file: AC2's hash check must fail. Use `bin/prime-sensitivity`; output beside the card file.
+
+## Build, the card lead, 2026-12-09
+
+Commits: `cedce6e` models and utils, unchanged; `6797df2` mock back end without the interceptor, with the two listed edits (made by `docs/cards/RISC-8/hashes.mjs`, which applies exactly the listed edits to risc-lab `cba2465`); `a9ddc1c` `verbatimModuleSyntax: false` in `tsconfig.json`. Acceptance tests and the 10 specs are unchanged since `c6025aa`, and RISC-7's tests unchanged since `main` (`git diff --stat` empty for both).
+
+### What the build found
+
+SvelteKit's generated tsconfig turns on `verbatimModuleSyntax`. The reference imports types without `import type` (Angular allowed it), in specs too, so the specs failed to load (`SyntaxError: ... does not provide an export named 'CustomerType'`) and `svelte-check` reported 96 errors. The specs cannot change (SA-2) and AC1 allows no other source edit, so I turned the option off in `tsconfig.json` (SA-3), with a comment. Cost: for `.svelte` files the checker no longer insists on `import type` (raised on the card as a risk).
+
+### Evidence per criterion (pipeline run 48276333560 on `a9ddc1c`, success)
+
+| Criterion | Result |
+|---|---|
+| AC1 | "Acceptance checks": 31 of 31 pass, the four AC1 checks included |
+| AC2 | AC2 checks pass; "Unit tests": 23 files, 368 of 368 pass: the 10 reference files in `reference` (182) and in `reference-utc14` (182), RISC-7's 2, the AC4 probe's 2. `expect.requireAssertions` holds for every reference spec |
+| AC3 | "Check": `svelte-check found 0 errors and 0 warnings`; AC3 checks pass |
+| AC4 | `reference-utc14 (chromium)` runs all 10 files and the probe, which asserts zone Pacific/Kiritimati, offset -840 min, `navigator.language` ar-EG |
+| AC5 | The `ci` check passes on the pull request (build, build-output test and 3 e2e tests too) |
+
+Local run on the same commit: `.prime/tmp/RISC-8/b-unit.json` (368/368), `b-check.log` (0 errors), `b-acceptance.log` (31/31).
+
+### Sensitivity (all KILLED; records in `docs/cards/RISC-8/`)
+
+- `sens-risk-scoring.json`: removing the sanctions floor in `risk-scoring.ts` fails "floors the score at 82 (critical) for a sanctions hit".
+- `sens-spec-hash.json`: one added space in `risk-scoring.spec.ts` fails AC2's byte-identity check.
+- `sens-env-probe.json`: dropping the time zone and locale from `reference-utc14` fails the AC4 probe.
+- Mutation testing: none in this project; not run.
+
+### Final commit
+
+The final commit is the one that adds this section (docs only). Its pipeline run and a local rerun of the acceptance checks on it are linked in the Build done comment; the pull request is marked ready after that run passes.
+
+### Gaps
+
+- No reader with fresh context at Plan (no specialist in the brief).
+- Bundle budgets not carried (agreed): checked when a page first imports this code (RISC-11).
