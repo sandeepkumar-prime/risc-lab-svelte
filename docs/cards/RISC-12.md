@@ -94,3 +94,69 @@ Judgement: **one slice**, the overlay UI included (a Plan item, because RISC-Q14
 - Decision: leave the card in Assess, release the claim, stop; working on Plan ahead of the move would bypass the stage limit.
 - Open: RISC-Q14 on RISC-14 bears on Plan item 2 (who ports the overlay UI).
 - Next step: when Ready to plan has room, a lead moves the card there (`prime-done RISC-12 --stage Assess --to "Ready to plan"` or `relay card move`), then starts Plan from "Decisions a person will need" above: design, roadmap, one question with the criteria, the scope item and the consequence mark.
+
+## Plan, the card lead, 2026-12-09
+
+Board since Assess: RISC-8 and RISC-14 are merged (main `9ac1056`), so `Country`, `User` and `COUNTRIES` (`src/lib/core/models`, `src/lib/core/mock/reference-data.ts`) and `Icon` (`#lib`) exist. `origin/main` is merged into `card/RISC-12` in this stage (docs only on the branch before, so no behaviour changes).
+
+### Scope: the overlay UI (new fact against an answered question)
+
+RISC-Q14 (answered by rajat.manik, defaults) put "the parts that need RISC-8, RISC-11 and RISC-12", the toast container and confirm dialog among them, in one last slice that starts after RISC-11 and RISC-12 are merged. That slice card does not exist yet. RISC-11's agreed plan needs both on screen: its AC4 shows the "Access restricted" toast and asks "Discard unsaved changes?". So RISC-11 waits on slice 4 and slice 4 waits on RISC-11: a loop. The two components need only this card's services and RISC-14's `Icon` (merged); the `appAutofocus` directive is a 5-line action. Adding them keeps the card at about 300 reference lines (limit 400). This is asked as item 2, default: **in this card**. If the person says no, AC4 below is dropped and the rest stands.
+
+### Design
+
+- **Toast** `src/lib/core/services/toast.svelte.ts`: `class ToastService` with `toasts = $state<Toast[]>([])` and `seq`, the same `show(kind, title, message?, timeoutMs = 4500)` (append, keep the newest five, `setTimeout(dismiss, timeoutMs)`), `success`, `error` (7000), `info`, `dismiss`; exported singleton `toast`. Types `Toast`, `ToastKind` kept.
+- **Confirm** `src/lib/core/services/confirm.svelte.ts`: `class ConfirmService` with `pending = $state<{ options; settle } | null>(null)`; `ask(options): Promise<ConfirmResult>` first settles an open question `{ confirmed: false, comment: '' }`, then opens the new one; `resolve(confirmed, comment = '')` does nothing when none is open, else clears `pending` and settles. Singleton `confirm`. Types `ConfirmOptions`, `ConfirmResult` kept. Callers in feature cards write `const r = await confirm.ask(...)` where the old code wrote `.ask(...).pipe/subscribe`.
+- **Reference data** `src/lib/core/services/reference-data.ts`: `createReferenceData(get: <T>(url: string) => Promise<T>)` returning `countries()`, `fx()`, `users()`, `countryName(code)`. Each list is a promise made on the first call (as rxjs only requested on first subscribe) and shared after (as `shareReplay(1)`); countries and FX race a 5 s timer, map inside the chain so a wrong shape or bad date falls back as `catchError` did; `users()` has no timeout or fallback and forgets a rejected promise so the next call requests again (rxjs 7 `shareReplay` resets on error). `FALLBACK_RATES` is a module constant (its `updatedAt` is load time). `countryName` reads the bundled `COUNTRIES` only. Exported singleton `referenceData = createReferenceData(fetchJson)`, where `fetchJson` throws the old error shape `{ status, error: { message } }` when the response is not ok; RISC-11 replaces `fetchJson` with its `api.get` in one line (its `/api/` mock back end and token). No `@angular` or `rxjs` import anywhere under `src/lib/core` (RISC-8's AC1 test checks this).
+- **Overlay UI** (item 2): `src/lib/shared/components/ToastContainer.svelte` and `ConfirmDialog.svelte`, same markup, classes, roles and aria attributes as `overlay.components.ts`; icons `check`/`alert`/`info`/`alert` by kind via `Icon`; the comment box is `bind:value`, trimmed on OK, cleared after OK or Cancel only (as the Angular component kept it across a superseding `ask`); confirm disabled while a required comment is blank; backdrop click cancels, a click inside stops there. `src/lib/shared/actions/autofocus.ts` focuses on the next tick (`setTimeout 0`, as the directive). Transitions (`src/lib/shared/transitions.ts`): `fade` 150 ms in (`ease-out`) / 120 ms out (`ease-in`); `slideIn`, 24 px from the right, 200 ms in on `cubic-bezier(.2,.8,.2,1)` and 150 ms out (`ease-in`); one small bezier easing function gives each curve (finding 1). Both mounted once in `src/routes/+layout.svelte` after `{@render children()}`, as `app.component.ts` does. Exported from `#lib`.
+
+### Proof design
+
+- **Side-by-side in the pipeline.** The Assess record `docs/cards/RISC-12-sbs/old.jsonl` (392 inputs) becomes a golden file: Test design copies it and the two reference fixtures (`e2e/fixtures/countries.json`, `fx-latest-usd.json`) byte-identical into `src/testing/risc-12/`, ports `driver.ts` to a Vitest spec (server project) with a new adapter over the Svelte services, and compares record by record. The confirm part of the driver awaits a microtask before each record (a promise settles asynchronously); re-running the old side with that change must still give `old.jsonl` byte for byte (`cmp`), recorded as proof the harness change is neutral. 5 s timeouts run on Vitest fake timers.
+- **Known differences** (item 3), both from `rxjs Subject` becoming a `Promise`, 2 of 392 records: `confirm.second-ask-replaces-first`, `aDone` false becomes true (the superseded question is settled, the old stream never completed); `confirm.resolve-before-subscribe`, `a` [] becomes `[{ confirmed: true, comment: '' }]` (a promise keeps its answer; the old Subject lost it). No caller in the reference listens late or waits for completion: all 11 `ask` callers subscribe at once and take the first value. Proposed: intended. Also intended, no record: rxjs streams become `$state` and promises (internal API); Angular animations become Svelte transitions with the same timings.
+- **Component tests** (client project, Chromium) for AC4; a layout test that each overlay is mounted once.
+- **Sensitivity**: in Build, break one rule per service (keep six toasts; no fallback sort; drop the 5 s timeout; no trim) and show the matching test fails.
+
+### Criteria proposed (for the person; not agreed)
+
+- AC1 Toast service: `toast` (`src/lib/core/services/toast.svelte.ts`) gives the reference's result on every toast input of the side-by-side record: ids from 1, the newest five kept, 4.5 s by default, 7 s for errors, a given timeout used as given, dismiss by id.
+- AC2 Confirm service: `confirm.ask(options)` returns a promise of `{ confirmed, comment }` and exposes the open question's options to the dialog; on every confirm input of the record it gives the reference's result, except the two known differences listed in this file.
+- AC3 Reference data: `referenceData.countries()`, `fx()`, `users()` and `countryName()` give the reference's result on every reference-data input of the record: sorted live lists, bundled fallbacks after an error, a wrong shape or 5 s, one shared request per list, `users` requested again after an error; the request function is a parameter.
+- AC4 The toast list and confirm dialog are mounted once in the root layout and keep the reference's markup, classes, roles, labels and default texts ("Cancel", "Confirm"), the icon per toast kind, the required comment (confirm disabled while blank, trimmed, box focused) and backdrop cancel, with the same transition timings.
+- AC5 The existing tests are unchanged and pass, the new tests pass, and check, e2e type check and build pass, in the pipeline on the card's last commit; no `@angular` or `rxjs` import is added.
+
+Reference gates (`.prime/facts.md`): type checking: `npm run check` (svelte-check with `tsconfig.json` strict, and `tsc -p src/lib/core/tsconfig.json`), in AC5; unit and e2e runners: Vitest and Playwright as RISC-7 set them (`vite.config.ts`, `playwright.config.ts`), in AC5; bundle budgets (`angular.json`): not here, RISC-11's AC7 carries them (first card that ports pages, RISC-Q6); linting and coverage thresholds: none in the reference, none here. E2E: none of the reference's specs can pass on this card alone (Assess); feature cards carry that proof.
+
+Consequence (proposed, item 4): contained. Toasts, a confirm dialog and public reference data in a new app; no data, security, money or other teams' code.
+
+### Roadmap
+
+1. Test design: golden file, fixtures and ported driver in `src/testing/risc-12/` (AC1 to AC3), component and layout specs (AC4), an acceptance check for AC5 (no `rxjs` or `@angular` import); draft pull request; pipeline red on the new tests.
+2. Toast and confirm services (AC1, AC2).
+3. Reference data with `fetchJson` (AC3).
+4. Autofocus action, `slideIn`, `ToastContainer`, `ConfirmDialog`, layout mount, `#lib` exports (AC4).
+5. Sensitivity checks, pipeline green on the last commit (AC5), card file.
+
+### Decisions I took (SA-3)
+
+- Promise rather than an rxjs-like stream for `confirm.ask`: idiomatic in Svelte 5, and the only differences are the two unobservable ones above.
+- Class plus singleton for each service: the side-by-side needs a fresh service per input (ids start at 1), the app needs one.
+- Golden file in the Vitest server project rather than the Node loader harness: the new `.svelte.ts` files need the Svelte compiler, which Vitest already runs, and the proof then runs in the pipeline.
+- Merged `origin/main` into the branch in Plan, so the design names files that exist.
+
+### Fresh reader
+
+No specialist is listed in this run's brief, so no fresh reader was available: I re-read the design against the criteria in a later turn. Findings and how each is resolved:
+
+1. Easing was missing: "same timings" alone would let Svelte's linear `fade` pass. Resolved: the one bezier easing function serves all four: fade in `ease-out` (0,0,.58,1) 150 ms, out `ease-in` (.42,0,1,1) 120 ms; slide in (.2,.8,.2,1) 200 ms, out `ease-in` 150 ms. AC4's "same transition timings" is read as duration and curve.
+2. "All callers listen at once" checked: 11 `ask` calls in the reference (pending-changes guard 1, customer detail 2, system settings 1, user management 1, case detail 2, SAR editor 3, rule list 1); each subscribes in the same statement and uses the first value. The two known differences cannot be seen by a user.
+3. Dialog switching from one question to another: Angular's `*ngIf ... as` keeps the view (no fade, no new autofocus, comment kept); Svelte `{#if}` truthy to truthy does the same. A component test pins it.
+4. A timed-out request is not cancelled (the request function has no abort signal), unlike rxjs `timeout`, which unsubscribed. The late answer is ignored, so results match; no change.
+5. Before RISC-11 wires `api.get`, `referenceData.users()` over plain `fetch` gets the static server's 404 and rejects. Nothing calls it before the feature cards, which come after RISC-11; noted for RISC-11.
+6. RISC-8's AC1 test lists files only under `models`, `utils` and `mock`, so new files in `src/lib/core/services` do not break it, and its "no rxjs" scan covers them (AC5).
+
+### Checkpoint
+
+- Done: design, proof design, roadmap, proposed criteria, self-review; `origin/main` merged.
+- Waiting on: the person's answer to the Plan question (criteria, overlay scope, known differences, consequence). Copy the criteria onto the card description word for word from the answer, write the `Consequence:` line, then Plan is done.
+- Next step: Test design, roadmap step 1.
