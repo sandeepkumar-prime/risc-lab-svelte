@@ -160,3 +160,30 @@ Every new test is of new behaviour, so the red run is the first proof. Once Buil
 5. `transitions.ts`: fade out over 150 ms -> "AC4 fades out over 120 ms, ease-in" and the modal's "AC4 fades in over 150 ms ... out over 120 ms".
 6. `Skeleton`: remove its grid style -> "AC3 its element is a grid with a 10px gap".
 7. `actions.ts`: drop the `contains` check -> "AC4 fires for a click outside the element, not for one on it or inside it".
+
+## Build, the card lead, 2026-12-09
+
+Built in the roadmap's steps, each its own commit: `f03ef1f` the six functions (step 2), `a64c80b` the eight static components (step 3), `b04b271` pagination, sort header, modal, `actions.ts`, `transitions.ts` and `Icon`'s new `class` prop (step 4). About 440 non-blank, non-comment lines of source, a little over the Assess estimate of 375 (the Svelte markup is written one attribute a line).
+
+- Acceptance tests unchanged: `git diff b09c242 HEAD -- '*.spec.ts' src/test-helpers tests e2e` is empty.
+- Existing tests unchanged (AC5): `git diff origin/main HEAD -- e2e src/routes src/lib/core src/testing src/lib/components/Icon.svelte.spec.ts 'tests/acceptance/*.mjs' tests/build` is empty; RISC-14's `Icon` tests pass with the new `class` prop.
+- Pipeline on `b04b271`, [run 48315453417](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48315453417): **passed**. Acceptance checks, check, e2e type check, build, build output, unit tests 40 files and 459 tests (all 17 RISC-19 spec files among them), e2e 15. This card-file commit changes no code; the run on it is linked in the Build done comment.
+- Choices (SA-3): the modal uses `in:fade out:fade`, because Svelte passes a transition its direction only then (with `transition:` both ways get `both`); the dialog has no `tabindex`, so it keeps exactly the old attributes; `cubicBezier` is exported for later cards (toasts use `slideIn`).
+
+### Sensitivity check
+
+Run on a scratch copy of `b04b271` (`git archive`), host Node for the server project, Playwright's image for the client project; script `sens.sh` in the lead's scratch folder. Each fault planted alone, then restored:
+
+| Fault | Failed, as it should |
+|---|---|
+| 1. `money` without `isNaN` | "AC2 renders a dash for missing values", "AC1 money gives the old pipe's output ..." |
+| 2. `StatCard` keeps `%2C` | "AC3 the link takes its query parameters, encoded as the old router encoded them" |
+| 3. `SortHeader` asks ascending first | "AC4 a click asks for descending first, then toggles" |
+| 4. `Modal` without `stopPropagation` | "AC4 a click on the backdrop asks to close; ...", and "AC4 the close button asks to close, once" |
+| 5. fade out over 150 ms | "AC4 fades out over 120 ms, ease-in"; the modal's "AC4 fades in over 150 ms when opened and out over 120 ms when closed" |
+| 6. `Skeleton` without its grid | "AC3 its element is a grid with a 10px gap" |
+| 7. `clickOutside` without `contains` | "AC4 fires for a click outside the element, not for one on it or inside it" |
+
+All seven caught. This closes the Test design gap: each AC1 to AC4 area was seen failing in the pipeline's own commands.
+
+Exit: pipeline green on the latest code commit with the acceptance tests unchanged; pull request #5 marked ready for review. Next stage: Ready for review.
