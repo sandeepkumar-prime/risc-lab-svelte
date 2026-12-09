@@ -155,8 +155,18 @@ No specialist is listed in this run's brief, so no fresh reader was available: I
 5. Before RISC-11 wires `api.get`, `referenceData.users()` over plain `fetch` gets the static server's 404 and rejects. Nothing calls it before the feature cards, which come after RISC-11; noted for RISC-11.
 6. RISC-8's AC1 test lists files only under `models`, `utils` and `mock`, so new files in `src/lib/core/services` do not break it, and its "no rxjs" scan covers them (AC5).
 
+### Answer (RISC-Q23, sandeep.kumar, 2026-12-09, all defaults)
+
+1. Criteria agreed as proposed, with the two confirm results above intended differences. Copied onto the card description: AC1 toast, AC2 confirm, AC3 reference data match the old services' recorded results; AC4 toast list and confirm dialog keep the old markup, texts and timings; AC5 existing tests unchanged, all tests, check and build pass in the pipeline. The fuller wording under "Criteria proposed" is how Test design reads each one.
+2. Toast list and confirm dialog are built here (AC4 stands).
+3. Consequence: contained; one verifier. Written on the card.
+
+### Plan exit criteria
+
+- Numbered criteria written by a person: held, RISC-Q23 answered by sandeep.kumar, on the card description.
+- Design and roadmap committed on `card/RISC-12`: held, commit `f4e6446` and this one.
+- A helper with fresh context read the design: **gap**. No specialist could be started in either Plan run (the brief lists none), so the six findings above come from my own re-read in a later turn, not a fresh reader. The person was told so in RISC-Q23 and agreed the plan; the blind review in Build is the first independent read.
+
 ### Checkpoint
 
-- Done: design, proof design, roadmap, proposed criteria, self-review; `origin/main` merged.
-- Waiting on: the person's answer to the Plan question (criteria, overlay scope, known differences, consequence). Copy the criteria onto the card description word for word from the answer, write the `Consequence:` line, then Plan is done.
-- Next step: Test design, roadmap step 1.
+- Done: Plan. Next step: Test design, roadmap step 1.
