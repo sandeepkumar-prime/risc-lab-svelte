@@ -1,6 +1,8 @@
 // Side-by-side harness for RISC-14's formatting functions.
 // Usage: node characterise.mjs ref   -> runs the reference pipes, writes golden-ref.json
 //        node characterise.mjs <module.mjs> -> runs the new app's functions (same names), writes golden-new.json, prints differences
+//          (only the functions the module exports are run and compared, so a module may port some of the pipes; RISC-19)
+// Arguments that JSON cannot hold are written as tokens: 'NaN', 'undefined', '-0' (RISC-19) and { date: <ISO string> }.
 // The clock is fixed so time-based pipes are repeatable.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -39,11 +41,12 @@ const inputs = {
 const results = {};
 let count = 0;
 for (const [name, cases] of Object.entries(inputs)) {
+  if (typeof fns[name] !== 'function') continue;
   results[name] = cases.map(args => {
     count++;
     let out;
     try { out = fns[name](...args); } catch (e) { out = `THROWS ${e?.constructor?.name}`; }
-    return { args: args.map(a => (a instanceof Date ? { date: a.toISOString() } : Number.isNaN(a) ? 'NaN' : a === undefined ? 'undefined' : a)), out };
+    return { args: args.map(a => (a instanceof Date ? { date: a.toISOString() } : Number.isNaN(a) ? 'NaN' : Object.is(a, -0) ? '-0' : a === undefined ? 'undefined' : a)), out };
   });
 }
 const file = join(root, which === 'ref' ? 'golden-ref.json' : 'golden-new.json');
@@ -52,7 +55,7 @@ console.log(`inputs: ${count}, written ${file}`);
 if (which !== 'ref') {
   const ref = JSON.parse(readFileSync(join(root, 'golden-ref.json'), 'utf8'));
   let diffs = 0;
-  for (const name of Object.keys(ref)) ref[name].forEach((r, i) => {
+  for (const name of Object.keys(ref)) if (results[name]) ref[name].forEach((r, i) => {
     const n = results[name][i];
     if (JSON.stringify(r.out) !== JSON.stringify(n.out)) { diffs++; if (diffs <= 20) console.log(`DIFF ${name}(${JSON.stringify(r.args)}): ref=${JSON.stringify(r.out)} new=${JSON.stringify(n.out)}`); }
   });
