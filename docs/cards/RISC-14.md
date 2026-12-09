@@ -220,3 +220,39 @@ All the new tests test new behaviour, so the red run is the first proof. After t
 Pipeline on `dceb6ff`, [run 48277204789](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48277204789): **failed, as it should**. Acceptance checks 18 of 19: "AC1 src/app.css holds the old global stylesheet unchanged, rule by rule" fails (`src/app.css` does not exist); the fixture check and RISC-7's 17 checks pass.
 
 Gap: the pipeline is one job that stops at the first failing step, so the AC2 (e2e) and AC3 (unit) steps were skipped in this run, not seen failing. Locally on that commit, `npm run check` fails because `Icon` is not exported from `#lib` (the AC3 test file cannot even compile), and the e2e type check passes. Build closes the gap: it runs the five planted faults above in the pipeline's own commands, so each AC2 and AC3 test is seen failing before the card leaves Build.
+
+## Build, the card lead, 2026-12-09
+
+RISC-7 (the scaffold) was merged to main before Build started (pull request 2, merged).
+
+Commits, one per roadmap step:
+
+- `d644932` step 2: `src/app.css` is a byte copy of the old `src/styles.scss`; `src/routes/+layout.svelte` imports it; `src/app.html` carries the old one-line theme script before `%sveltekit.head%`.
+- `99268c1` step 3: `src/lib/components/Icon.svelte` (the 50 old shapes, unchanged, inside an `<app-icon>` element with the old host style) and its export from `src/lib/index.ts`.
+
+No acceptance test and no existing test was changed: `git diff dceb6ff -- e2e tests src/lib/components/Icon.svelte.spec.ts playwright.config.ts` is empty.
+
+### Pipeline
+
+- `99268c1`, [run 48277883254](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48277883254): **passed**, every step. Acceptance checks 19 of 19, build output 1 of 1, unit 8 of 8 (RISC-7's 2 and the 6 AC3 tests), e2e 15 of 15 (RISC-7's 3 and the 6 AC2 tests on desktop and on mobile).
+- The failed run on `87997f4` (run 48277393972), which a person asked about: that commit came before the build (Test design's notes only), so `src/app.css` did not exist and "AC1 ... rule by rule" failed, as planned. Its annotations add only two warnings outside this card: GitHub is forcing `actions/checkout@v4` and `actions/upload-artifact@v4` from Node 20 onto Node 24, and there was no Playwright report to upload because the e2e step was skipped. Nothing to fix on this card; the next run passed.
+- The final commit's run is linked under "Final commit" below.
+
+### Sensitivity check
+
+Each fault planted in a scratch copy with `prime-sensitivity` (the repository untouched); the browser tests ran in Playwright's own image, `mcr.microsoft.com/playwright:v1.65.2-noble`, through `docs/cards/RISC-14-in-playwright-image.sh`, because this machine lacks Chromium's system libraries. Each copy passed before the fault (faults 3 and 5 reuse the passing baselines of 2 and 4, run in the same image on the same commit). Records: `.prime/tmp/RISC-14/sens-1.json` to `sens-5.json` in the programme folder.
+
+| Fault | Test that must fail | Verdict |
+|---|---|---|
+| 1 Delete `.badge--warning` from `src/app.css` | AC1 src/app.css holds the old global stylesheet unchanged, rule by rule | KILLED |
+| 2 Remove `import '../app.css'` from the root layout | AC2 the body has the old light theme (desktop) | KILLED |
+| 3 Remove the theme line from `src/app.html` | AC2 a saved dark theme is applied before the app starts (mobile) | KILLED |
+| 4 Change one character of the `bell` shape | AC3 draws the old shape for each of the 50 names | KILLED |
+| 5 Drop `fill="none"` from the svg | AC3 defaults: name info, size 18, stroke 2, with the old svg attributes | KILLED |
+
+This also closes Test design's gap: every AC2 and AC3 test file has now been seen failing.
+
+### Decisions I took (SA-3)
+
+- Ran browser tests in Playwright's container image rather than installing system libraries on the person's machine.
+- `Icon.svelte` keeps `ICONS` in a module script, so the table is built once, not per icon drawn.
