@@ -261,3 +261,28 @@ This also closes Test design's gap: every AC2 and AC3 test file has now been see
 
 - `adee43f`, [run 48278890294](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48278890294): **passed**. Acceptance 19 of 19, build output 1 of 1, unit 8 of 8, e2e 15 of 15, with no retries. This commit only adds these notes; the run on the commit that adds them is linked on the card and on the pull request, because a file cannot link the run of its own commit.
 - AC4 (observed): the run above, and `git diff main -- e2e/home.spec.ts e2e/mobile.spec.ts src/routes/layout.spec.ts src/routes/page.svelte.spec.ts tests/build tests/acceptance/AC*.mjs tests/acceptance/files.mjs` is empty.
+
+## Build again after the blind review, Engie (card lead), 2026-12-09
+
+The blind review sent the card back with one finding: "AC1 src/app.css holds the old global stylesheet unchanged, rule by rule" strips the space before `:`, so `a :hover` (a hovered descendant of a link) passes as `a:hover` (a hovered link). AC1 asks for the same selectors, so the finding stands.
+
+What I did: commit `1eb6039` adds `tests/acceptance/RISC-14-AC1-selectors.test.mjs` beside the AC1 test, which stays unchanged (SA-2; Build's exit says the acceptance tests stay unchanged). It normalises selectors, at-rule preludes and declarations separately: in a selector the space before `:`, `.`, `#` or `[` is a descendant combinator and counts; whitespace that means nothing in CSS (around `,` `>` `{` `}` `;`, inside parentheses, around a declaration's `:`) is still set aside, as AC1 allows. Two tests: "AC1 the normaliser tells a descendant pseudo-class from a compound one" (the normaliser itself, on small examples) and "AC1 src/app.css has the old selectors, at-rules and declarations, descendant spaces kept". It runs in the pipeline's "Acceptance checks" step. `src/app.css` is unchanged: it is still a byte copy of the old stylesheet.
+
+### Sensitivity check for the new test
+
+Faults planted in scratch copies (`/tmp/claude-0/s/063988685333/scratchpad/sens-ac1.sh`, log beside it); the repository untouched. The unplanted copy passes all four AC1 tests.
+
+| Fault in `src/app.css` | Old rule-by-rule test | New selector test |
+|---|---|---|
+| line 80 `a:hover` to `a :hover` (the reviewer's) | passes (the gap) | KILLED |
+| line 114 `.btn--primary:hover` to `.btn--primary :hover` | passes | KILLED |
+| line 114 `:hover:not(` to `:hover :not(` | passes | KILLED |
+| line 112 `.btn:focus-visible` to `.btn :focus-visible` | passes | KILLED |
+
+### Decision I took (SA-3)
+
+- Added a test rather than editing the AC1 test, so the test the person's criteria were checked against at Test design stays as it was, and the gap is closed beside it. A reviewer or verifier who prefers the gap fixed in the original file can say so; the criterion itself is unchanged.
+
+### Final commit
+
+The pipeline run on the commit that adds this section is linked on the card and on the pull request (a file cannot link the run of its own commit).
