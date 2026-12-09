@@ -5,7 +5,11 @@
 		"noImplicitOverride": true,
 		"noPropertyAccessFromIndexSignature": true,
 		"noImplicitReturns": true,
-		"noFallthroughCasesInSwitch": true
+		"noFallthroughCasesInSwitch": true,
+		// The reference app's code and specs (RISC-8) import types without `import type`, as
+		// Angular's compiler allowed; SvelteKit's default would keep those imports at run time.
+		// In .svelte files, still write `import type` for types.
+		"verbatimModuleSyntax": false
 	},
 	"include": [
 		"src",
