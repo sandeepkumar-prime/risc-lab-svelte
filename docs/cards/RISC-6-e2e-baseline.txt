@@ -1,0 +1,252 @@
+[desktop] › admin.spec.ts:102:7 › Audit trail › audit records link back to the affected entity
+[desktop] › admin.spec.ts:111:7 › System & mock API › shows dataset counts from the deterministic seed
+[desktop] › admin.spec.ts:119:7 › System & mock API › public data sources report live data when the APIs respond
+[desktop] › admin.spec.ts:125:7 › System & mock API › presets fill the latency and failure fields
+[desktop] › admin.spec.ts:136:7 › System & mock API › rejects max latency below min latency
+[desktop] › admin.spec.ts:144:7 › System & mock API › applied settings are saved for the next session
+[desktop] › admin.spec.ts:154:7 › System & mock API › reset discards all changes and reseeds
+[desktop] › admin.spec.ts:170:7 › System & mock API when public APIs are unreachable › falls back to bundled countries and FX rates
+[desktop] › admin.spec.ts:19:7 › Users & roles › compliance officers get a read-only view
+[desktop] › admin.spec.ts:26:7 › Users & roles › promoting a user changes what they can access
+[desktop] › admin.spec.ts:36:7 › Users & roles › deactivating a user needs confirmation and blocks their sign-in
+[desktop] › admin.spec.ts:55:7 › Users & roles › reactivating a user restores access
+[desktop] › admin.spec.ts:5:7 › Users & roles › admins see every user with editable roles, except their own
+[desktop] › admin.spec.ts:66:7 › Audit trail › records sign-ins and business actions, newest first
+[desktop] › admin.spec.ts:76:7 › Audit trail › filters by user, record type and free text
+[desktop] › admin.spec.ts:94:7 › Audit trail › exports the current page as CSV
+[desktop] › alerts.spec.ts:109:7 › Alert queue › select-all selects only open alerts on the current page
+[desktop] › alerts.spec.ts:116:7 › Alert queue › clicking an alert ID opens its detail page
+[desktop] › alerts.spec.ts:124:7 › Alert investigation › shows why the alert fired, the customer and the triggering activity
+[desktop] › alerts.spec.ts:137:7 › Alert investigation › breadcrumb returns to the queue
+[desktop] › alerts.spec.ts:143:7 › Alert investigation › "Assign to me" takes ownership
+[desktop] › alerts.spec.ts:151:7 › Alert investigation › reassigns through the assignment panel
+[desktop] › alerts.spec.ts:159:7 › Alert investigation › closing as false positive requires a reason and locks the alert
+[desktop] › alerts.spec.ts:16:7 › Alert queue › filters by priority and reflects the filter in the URL
+[desktop] › alerts.spec.ts:174:7 › Alert investigation › closing as true positive uses its own reason list
+[desktop] › alerts.spec.ts:184:7 › Alert investigation › cancelling the close dialog leaves the alert open
+[desktop] › alerts.spec.ts:192:7 › Alert investigation › escalating to a new case creates it and navigates there
+[desktop] › alerts.spec.ts:208:7 › Alert investigation › the escalate button is disabled until a case title is entered
+[desktop] › alerts.spec.ts:216:7 › Alert investigation › analyst notes are saved and listed
+[desktop] › alerts.spec.ts:229:7 › Alert investigation › an escalated alert links to its case and offers no triage actions
+[desktop] › alerts.spec.ts:237:7 › Alert investigation › an unknown alert shows a recoverable error state
+[desktop] › alerts.spec.ts:24:7 › Alert queue › filters by scenario
+[desktop] › alerts.spec.ts:29:7 › Alert queue › filters by assignee: me and unassigned
+[desktop] › alerts.spec.ts:36:7 › Alert queue › status "All statuses" includes closed and escalated alerts
+[desktop] › alerts.spec.ts:45:7 › Alert queue › free-text search narrows results and can be cleared
+[desktop] › alerts.spec.ts:55:7 › Alert queue › shows an empty state when nothing matches
+[desktop] › alerts.spec.ts:64:7 › Alert queue › sorting by a column header updates order and URL
+[desktop] › alerts.spec.ts:76:7 › Alert queue › paginates forwards and backwards and changes page size
+[desktop] › alerts.spec.ts:87:7 › Alert queue › filters survive a reload because they live in the URL
+[desktop] › alerts.spec.ts:95:7 › Alert queue › bulk-assigns selected alerts to an analyst
+[desktop] › alerts.spec.ts:9:7 › Alert queue › defaults to open alerts, 20 per page, newest first
+[desktop] › auth.spec.ts:109:7 › Authentication › signing out clears the session and protects the app again
+[desktop] › auth.spec.ts:117:7 › Authentication › an already signed-in user visiting /login is sent onwards
+[desktop] › auth.spec.ts:11:7 › Authentication › offers one-click personas for each role
+[desktop] › auth.spec.ts:18:7 › Authentication › signs in with e-mail and password and lands on the dashboard
+[desktop] › auth.spec.ts:25:7 › Authentication › a persona button signs in with one click
+[desktop] › auth.spec.ts:32:7 › Authentication › returns to the originally requested page after sign-in
+[desktop] › auth.spec.ts:38:7 › Authentication › rejects a wrong password with an inline error
+[desktop] › auth.spec.ts:47:7 › Authentication › rejects an unknown user with the same generic error
+[desktop] › auth.spec.ts:4:7 › Authentication › unauthenticated visitors are sent to the sign-in page with a return URL
+[desktop] › auth.spec.ts:55:7 › Authentication › blocks a deactivated account
+[desktop] › auth.spec.ts:64:7 › Authentication › validates the form before calling the API
+[desktop] › auth.spec.ts:75:7 › Authentication › the session survives a full page reload
+[desktop] › auth.spec.ts:86:7 › Authentication › an expired session forces sign-in again
+[desktop] › auth.spec.ts:97:7 › Authentication › a token the API rejects ends the session and explains why
+[desktop] › cases.spec.ts:10:7 › Case list › status filter covers every workflow state
+[desktop] › cases.spec.ts:110:7 › Case investigation workflow › investigator submits for QA review; officer escalates; status and timeline update
+[desktop] › cases.spec.ts:128:7 › Case investigation workflow › closing requires a comment
+[desktop] › cases.spec.ts:141:7 › Case investigation workflow › cancelling a transition changes nothing
+[desktop] › cases.spec.ts:148:7 › Case investigation workflow › QA decisions are locked for investigators (four-eyes)
+[desktop] › cases.spec.ts:158:7 › Case investigation workflow › officer returns a case to the investigator with a mandatory comment
+[desktop] › cases.spec.ts:167:7 › Case investigation workflow › notes are added to the case
+[desktop] › cases.spec.ts:175:7 › Case investigation workflow › evidence can be uploaded and removed
+[desktop] › cases.spec.ts:187:7 › Case investigation workflow › rejects evidence over 10 MB
+[desktop] › cases.spec.ts:194:7 › Case investigation workflow › reassigns the investigator and changes priority
+[desktop] › cases.spec.ts:204:7 › Case investigation workflow › drafting a SAR from a case opens the new draft
+[desktop] › cases.spec.ts:20:7 › Case list › search by case ID finds a single case
+[desktop] › cases.spec.ts:211:7 › Case investigation workflow › a case with a SAR links to the filing
+[desktop] › cases.spec.ts:217:7 › Case investigation workflow › analysts see the SAR ID but cannot open it
+[desktop] › cases.spec.ts:223:7 › Case investigation workflow › an unknown case shows an error state
+[desktop] › cases.spec.ts:30:7 › Case list › board view groups cases into workflow columns
+[desktop] › cases.spec.ts:42:7 › Case list › analysts cannot open new cases from the list
+[desktop] › cases.spec.ts:4:7 › Case list › defaults to active cases in a table
+[desktop] › cases.spec.ts:50:7 › Opening a case › validates required fields before creating
+[desktop] › cases.spec.ts:62:7 › Opening a case › creates a case for a customer with linked open alerts
+[desktop] › cases.spec.ts:83:7 › Opening a case › warns before discarding a half-filled form
+[desktop] › cases.spec.ts:99:7 › Case investigation workflow › shows the case header, stepper, tabs and subject
+[desktop] › customers.spec.ts:110:7 › Customer 360 › header shortcuts open screening and transactions for this customer
+[desktop] › customers.spec.ts:120:7 › Customer 360 › completing a KYC review moves the next review date
+[desktop] › customers.spec.ts:128:7 › Customer 360 › analysts cannot override ratings, freeze accounts or open cases
+[desktop] › customers.spec.ts:137:7 › Customer 360 › investigators can freeze and unfreeze an account
+[desktop] › customers.spec.ts:155:7 › Customer 360 › compliance officers can override the risk rating with a justification
+[desktop] › customers.spec.ts:15:7 › Customer list › risk chips combine and are announced as toggles
+[desktop] › customers.spec.ts:168:7 › Customer 360 › investigators can open a case directly from the profile
+[desktop] › customers.spec.ts:175:7 › Customer 360 › an unknown customer returns to the list with an explanation
+[desktop] › customers.spec.ts:25:7 › Customer list › flag chips filter PEP, sanctions, adverse media and review due
+[desktop] › customers.spec.ts:36:7 › Customer list › KYC, type and segment selects filter the book
+[desktop] › customers.spec.ts:49:7 › Customer list › search matches names
+[desktop] › customers.spec.ts:58:7 › Customer list › impossible filter combinations show an empty state
+[desktop] › customers.spec.ts:67:7 › Customer 360 › profile header, KPIs and tabs
+[desktop] › customers.spec.ts:79:7 › Customer 360 › a sanctioned customer shows the compliance banner
+[desktop] › customers.spec.ts:85:7 › Customer 360 › risk assessment explains the weighted factors
+[desktop] › customers.spec.ts:92:7 › Customer 360 › accounts are converted with live FX rates from the public API
+[desktop] › customers.spec.ts:99:7 › Customer 360 › alerts and cases tabs link through
+[desktop] › customers.spec.ts:9:7 › Customer list › lists all 140 customers, riskiest first
+[desktop] › dashboard.spec.ts:12:7 › Dashboard › shows the headline KPIs from the seeded dataset
+[desktop] › dashboard.spec.ts:20:7 › Dashboard › renders every analytics panel
+[desktop] › dashboard.spec.ts:26:7 › Dashboard › customer risk distribution matches the seed
+[desktop] › dashboard.spec.ts:35:7 › Dashboard › case pipeline counts each workflow stage
+[desktop] › dashboard.spec.ts:43:7 › Dashboard › the open-alerts KPI drills into the filtered alert queue
+[desktop] › dashboard.spec.ts:49:7 › Dashboard › the high-risk KPI drills into customers filtered to high and critical
+[desktop] › dashboard.spec.ts:55:7 › Dashboard › "My queue" opens my open alerts
+[desktop] › dashboard.spec.ts:61:7 › Dashboard › SLA panel links to the alert queue sorted by due date
+[desktop] › dashboard.spec.ts:67:7 › Dashboard › refresh reloads without losing data
+[desktop] › dashboard.spec.ts:72:7 › Dashboard › analysts see rule codes as plain text, officers as links to the rule editor
+[desktop] › dashboard.spec.ts:8:7 › Dashboard › greets the signed-in user by first name
+[desktop] › onboarding.spec.ts:108:7 › Customer onboarding wizard › documents step lists what is still missing and requires consent
+[desktop] › onboarding.spec.ts:119:7 › Customer onboarding wizard › declaring PEP status raises the preliminary risk to EDD
+[desktop] › onboarding.spec.ts:127:7 › Customer onboarding wizard › back keeps entered data; review summarises everything
+[desktop] › onboarding.spec.ts:146:7 › Customer onboarding wizard › a clean applicant is approved and becomes customer C10141
+[desktop] › onboarding.spec.ts:163:7 › Customer onboarding wizard › a PEP applicant is opened with enhanced due diligence pending
+[desktop] › onboarding.spec.ts:175:7 › Customer onboarding wizard › a strong sanctions match blocks onboarding
+[desktop] › onboarding.spec.ts:189:7 › Customer onboarding wizard › "Onboard another" starts a fresh wizard
+[desktop] › onboarding.spec.ts:201:7 › Customer onboarding wizard › leaving a dirty wizard asks for confirmation
+[desktop] › onboarding.spec.ts:210:7 › Customer onboarding wizard › a pristine wizard can be left without a prompt
+[desktop] › onboarding.spec.ts:45:7 › Customer onboarding wizard › shows four steps and a live preliminary risk panel
+[desktop] › onboarding.spec.ts:53:7 › Customer onboarding wizard › identity step validates every field
+[desktop] › onboarding.spec.ts:64:7 › Customer onboarding wizard › rejects minors and future dates of birth
+[desktop] › onboarding.spec.ts:72:7 › Customer onboarding wizard › detects an e-mail that already belongs to a customer
+[desktop] › onboarding.spec.ts:80:7 › Customer onboarding wizard › country list is loaded from the public countries API
+[desktop] › onboarding.spec.ts:86:7 › Customer onboarding wizard › switching to a business changes labels, fields and required documents
+[desktop] › resilience.spec.ts:111:7 › Persistence › turning persistence off keeps changes in memory only
+[desktop] › resilience.spec.ts:122:7 › Persistence › every browser context starts from the same pristine dataset
+[desktop] › resilience.spec.ts:130:7 › Keyboard and accessibility basics › sign-in works with the keyboard alone
+[desktop] › resilience.spec.ts:140:7 › Keyboard and accessibility basics › table rows open with Enter and dialogs close with Escape
+[desktop] › resilience.spec.ts:149:7 › Keyboard and accessibility basics › confirmation dialogs focus their comment box
+[desktop] › resilience.spec.ts:155:7 › Keyboard and accessibility basics › pages expose a single main landmark and a level-one heading
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /admin
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /admin/audit
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /admin/system
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /alerts
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /alerts/AL-00051
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /cases
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /cases/CS-02051
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /cases/new
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /customers
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /customers/C10001
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /customers/onboard
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /dashboard
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /rules
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /rules/R001
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /sar
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /sar/SAR-00501
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /screening
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /screening/history
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /screening/watchlists
+[desktop] › resilience.spec.ts:28:9 › Smoke: every route renders without errors › /transactions
+[desktop] › resilience.spec.ts:40:7 › Fault tolerance › API outages show a recoverable error state, and the admin can restore service
+[desktop] › resilience.spec.ts:60:7 › Fault tolerance › a failed detail request can be retried once the backend recovers
+[desktop] › resilience.spec.ts:70:7 › Fault tolerance › a slow backend shows loading placeholders before data arrives
+[desktop] › resilience.spec.ts:79:7 › Fault tolerance › corrupt stored data is ignored and the seed is rebuilt
+[desktop] › resilience.spec.ts:87:7 › Fault tolerance › stored data from an older seed version is replaced
+[desktop] › resilience.spec.ts:97:7 › Persistence › work survives a reload and a new sign-in in the same browser
+[desktop] › rules.spec.ts:106:7 › Rule editor › "View alerts" opens the queue filtered by rule code
+[desktop] › rules.spec.ts:112:7 › Rule editor › multi-parameter rules render every threshold
+[desktop] › rules.spec.ts:17:7 › Detection rule library › enabling a rule versions it
+[desktop] › rules.spec.ts:25:7 › Detection rule library › disabling a rule needs explicit confirmation; cancelling keeps it on
+[desktop] › rules.spec.ts:42:7 › Rule editor › shows thresholds, definition and an empty backtest
+[desktop] › rules.spec.ts:4:7 › Detection rule library › lists all ten rules with summary KPIs
+[desktop] › rules.spec.ts:52:7 › Rule editor › out-of-range thresholds are rejected and block publishing
+[desktop] › rules.spec.ts:60:7 › Rule editor › backtesting compares current and proposed thresholds without changing the rule
+[desktop] › rules.spec.ts:74:7 › Rule editor › publishing creates a new version
+[desktop] › rules.spec.ts:91:7 › Rule editor › discard reverts unsaved threshold changes
+[desktop] › rules.spec.ts:98:7 › Rule editor › navigating away with unsaved changes asks first
+[desktop] › sar.spec.ts:106:7 › SAR four-eyes review and filing › full lifecycle: investigator submits, officer approves and files
+[desktop] › sar.spec.ts:12:7 › SAR register › status strip counts every SAR by workflow state
+[desktop] › sar.spec.ts:139:7 › SAR four-eyes review and filing › an officer cannot approve a SAR they prepared
+[desktop] › sar.spec.ts:148:7 › SAR four-eyes review and filing › returning a SAR requires a reason and re-opens it for the preparer
+[desktop] › sar.spec.ts:165:7 › SAR four-eyes review and filing › an approved SAR can be filed straight away and links to its case
+[desktop] › sar.spec.ts:172:7 › SAR four-eyes review and filing › an unknown SAR shows an error state
+[desktop] › sar.spec.ts:19:7 › SAR register › clicking a status filters; clicking again clears
+[desktop] › sar.spec.ts:26:7 › SAR register › filters by jurisdiction and search
+[desktop] › sar.spec.ts:37:7 › SAR register › links to cases awaiting a SAR decision
+[desktop] › sar.spec.ts:44:7 › SAR drafting › a draft shows the editor, stepper, checklist and narrative counter
+[desktop] › sar.spec.ts:55:7 › SAR drafting › submitting an incomplete SAR is refused with guidance
+[desktop] › sar.spec.ts:63:7 › SAR drafting › validates the activity date range and narrative length
+[desktop] › sar.spec.ts:74:7 › SAR drafting › saves a draft and keeps it after reload
+[desktop] › sar.spec.ts:84:7 › SAR drafting › subjects can be added and removed
+[desktop] › sar.spec.ts:94:7 › SAR drafting › leaving with unsaved edits asks for confirmation
+[desktop] › screening.spec.ts:106:7 › Name screening › deep link with ?name= screens immediately
+[desktop] › screening.spec.ts:112:7 › Name screening › reset clears the form and results
+[desktop] › screening.spec.ts:119:7 › Name screening › country list comes from the public countries API
+[desktop] › screening.spec.ts:11:7 › Name screening › starts with an explanatory empty state and section tabs
+[desktop] › screening.spec.ts:125:7 › Screening history › lists seeded runs and filters by decision
+[desktop] › screening.spec.ts:135:7 › Screening history › a new screening appears at the top of history
+[desktop] › screening.spec.ts:145:7 › Screening history › opening a pending run lets you record a decision
+[desktop] › screening.spec.ts:159:7 › Screening history › search finds runs by screened name
+[desktop] › screening.spec.ts:169:7 › Watchlists › browses all 180 list entries and filters by source
+[desktop] › screening.spec.ts:181:7 › Watchlists › filters by party type and searches aliases
+[desktop] › screening.spec.ts:18:7 › Name screening › requires at least two characters
+[desktop] › screening.spec.ts:191:7 › Watchlists › "Test" screens a listed name
+[desktop] › screening.spec.ts:24:7 › Name screening › an exact listed name is a strong match ranked first
+[desktop] › screening.spec.ts:36:7 › Name screening › word order does not matter
+[desktop] › screening.spec.ts:42:7 › Name screening › expanding a hit shows the list record
+[desktop] › screening.spec.ts:54:7 › Name screening › an unlisted name is cleared automatically
+[desktop] › screening.spec.ts:62:7 › Name screening › restricting to OFAC excludes PEP matches
+[desktop] › screening.spec.ts:73:7 › Name screening › deselecting every list is flagged
+[desktop] › screening.spec.ts:78:7 › Name screening › confirming a true match requires a rationale and records the decision
+[desktop] › screening.spec.ts:91:7 › Name screening › escalating does not require a rationale
+[desktop] › screening.spec.ts:99:7 › Name screening › example chips run a screening
+[desktop] › shell-navigation.spec.ts:101:7 › Top bar › global search reports when nothing matches
+[desktop] › shell-navigation.spec.ts:107:7 › Top bar › notifications show unread items, open their target and can be marked read
+[desktop] › shell-navigation.spec.ts:121:7 › Top bar › theme toggle switches to dark mode and is remembered
+[desktop] › shell-navigation.spec.ts:132:7 › Top bar › account menu shows identity and shortcuts to my work
+[desktop] › shell-navigation.spec.ts:141:7 › Top bar › sidebar can be collapsed and expanded
+[desktop] › shell-navigation.spec.ts:14:9 › Role-based navigation › admin sees exactly the permitted sidebar links
+[desktop] › shell-navigation.spec.ts:14:9 › Role-based navigation › analyst sees exactly the permitted sidebar links
+[desktop] › shell-navigation.spec.ts:14:9 › Role-based navigation › investigator sees exactly the permitted sidebar links
+[desktop] › shell-navigation.spec.ts:14:9 › Role-based navigation › officer sees exactly the permitted sidebar links
+[desktop] › shell-navigation.spec.ts:33:9 › Role-based navigation › analyst deep-linking to /admin/audit is redirected with an explanation
+[desktop] › shell-navigation.spec.ts:33:9 › Role-based navigation › analyst deep-linking to /rules is redirected with an explanation
+[desktop] › shell-navigation.spec.ts:33:9 › Role-based navigation › analyst deep-linking to /sar is redirected with an explanation
+[desktop] › shell-navigation.spec.ts:33:9 › Role-based navigation › investigator deep-linking to /admin is redirected with an explanation
+[desktop] › shell-navigation.spec.ts:33:9 › Role-based navigation › investigator deep-linking to /rules/R001 is redirected with an explanation
+[desktop] › shell-navigation.spec.ts:40:7 › Role-based navigation › every sidebar link opens its page with the right heading and document title
+[desktop] › shell-navigation.spec.ts:61:7 › Role-based navigation › the active sidebar link is highlighted
+[desktop] › shell-navigation.spec.ts:68:7 › Role-based navigation › unknown routes show a friendly not-found page
+[desktop] › shell-navigation.spec.ts:76:7 › Role-based navigation › the root URL redirects to the dashboard
+[desktop] › shell-navigation.spec.ts:84:7 › Top bar › global search finds customers, alerts and cases and navigates to them
+[desktop] › shell-navigation.spec.ts:94:7 › Top bar › global search by ID jumps straight to a case
+[desktop] › transactions.spec.ts:103:7 › Transaction explorer › customer deep link scopes the ledger and can be cleared
+[desktop] › transactions.spec.ts:10:7 › Transaction explorer › shows totals for the full ledger and 25 rows per page
+[desktop] › transactions.spec.ts:111:7 › Transaction explorer › searching for nonsense shows an empty state with a reset
+[desktop] › transactions.spec.ts:121:7 › Transaction explorer › exports the current view as CSV
+[desktop] › transactions.spec.ts:21:7 › Transaction explorer › channel chips filter and combine
+[desktop] › transactions.spec.ts:32:7 › Transaction explorer › direction and monitoring-flag selects filter the ledger
+[desktop] › transactions.spec.ts:42:7 › Transaction explorer › the flagged KPI card toggles a flagged-only view
+[desktop] › transactions.spec.ts:52:7 › Transaction explorer › advanced filters: amount range and counterparty country
+[desktop] › transactions.spec.ts:66:7 › Transaction explorer › quick date ranges narrow the period
+[desktop] › transactions.spec.ts:75:7 › Transaction explorer › sorting by amount puts the largest transaction first
+[desktop] › transactions.spec.ts:82:7 › Transaction explorer › clicking a row opens the transaction details
+[desktop] › transactions.spec.ts:93:7 › Transaction explorer › details link to screening the counterparty
+[mobile] › mobile.spec.ts:10:7 › Mobile layout › sign-in page fits the screen and works
+[mobile] › mobile.spec.ts:16:7 › Mobile layout › sidebar is hidden behind a menu button
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /admin has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /admin/audit has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /admin/system has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /alerts has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /alerts/AL-00051 has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /cases has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /cases/CS-02051 has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /customers has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /customers/C10001 has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /customers/onboard has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /dashboard has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /rules has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /rules/R001 has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /sar has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /sar/SAR-00501 has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /screening has no horizontal page scroll
+[mobile] › mobile.spec.ts:28:9 › Mobile layout › /transactions has no horizontal page scroll
+[mobile] › mobile.spec.ts:35:7 › Mobile layout › alert triage is possible on a phone
