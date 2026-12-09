@@ -12,16 +12,30 @@ Migrate RiskGuard to SvelteKit with Svelte 5, keeping all functionality, user fl
 
 ## Status
 
-Work in progress. The repository holds this README only until the first migration slice lands.
+Work in progress. The SvelteKit 3 app is set up (a placeholder page); pages arrive with the cards that port them.
 
-## Planned checks
+## Commands
 
-These are the checks the migrated code must pass, as set in the programme's facts. The commands for the new code will be documented here once it exists.
+Node 24 (`.nvmrc`; `package.json` accepts Node 22.17 or later). Run from the repository root.
 
-- Production build
-- Unit tests (the existing 200 specs)
-- E2E tests (the existing 252 specs, run against the new build with `BASE_URL`)
-- E2E typecheck
+| Step | Command |
+|---|---|
+| Install | `npm ci` |
+| Browser for unit and e2e tests (once) | `npx playwright install chromium` |
+| Develop | `npm run dev` |
+| Type check the app (svelte-check, TypeScript strict) | `npm run check` |
+| Type check the e2e tests | `npm run typecheck:e2e` |
+| Production build (static, into `build/`) | `npm run build` |
+| Unit and component tests (Vitest, once) | `npm run test:unit` |
+| E2E tests (Playwright, desktop and mobile) | `npm run test:e2e` |
+
+`npm run test:e2e` builds the app and serves it on port 4317. If something else already holds that port (for example the reference app), it stops; run the app elsewhere and point the tests at it with `BASE_URL=http://localhost:<port> npm run test:e2e`.
+
+The pipeline (`.github/workflows/ci.yml`) runs all of these on every pull request and on pushes to `main`.
+
+## Checks still to come
+
+As pages are ported: the reference's unit specs (200, Karma/Jasmine, ported to Vitest), its e2e specs (252, Playwright, run against this build with `BASE_URL`) and its bundle size budgets.
 
 ## How this repository is run
 
