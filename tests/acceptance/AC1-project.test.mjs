@@ -4,7 +4,8 @@ import { exists, major, packageJson, text } from './files.mjs';
 
 test('AC1 the app is a SvelteKit project at the repository root', () => {
 	assert.ok(exists('package.json'), 'package.json at the repository root');
-	assert.ok(exists('svelte.config.js'), 'svelte.config.js at the repository root');
+	assert.ok(exists('vite.config.ts'), 'vite.config.ts at the repository root');
+	assert.ok(!exists('svelte.config.js'), 'no svelte.config.js: SvelteKit 3 takes its config in vite.config.ts');
 	assert.ok(exists('src/routes'), 'src/routes at the repository root');
 });
 

@@ -185,3 +185,30 @@ Local runs are on Node 24.22.3 and are not proof of the final commit; the pipeli
 ### Checkpoint
 
 Next, after the answer: apply it (the default touches `tests/acceptance/AC1-project.test.mjs` and `AC2-static-build.test.mjs` and the AC2 wording on the card, both only on the person's word), push, read the pipeline on the last commit, rerun every acceptance test on it, mark pull request 2 ready, move to Ready for review with release.
+
+## Build, resumed by the card lead (Ripley), 2026-12-09
+
+### The answer applied
+
+sandeep.kumar answered RISC-Q8 on 2026-12-09: "(a) SvelteKit 3 only. AC2 says the build is configured in vite.config.ts, and the AC1 and AC2 tests are updated to match, so they no longer look for svelte.config.js." So AC2 now reads: "... produce a static build (adapter-static, single-page fallback), configured in `vite.config.ts`." The Plan text above is kept as history; the card's description carries the current wording.
+
+Test changes, on the person's word and nothing else:
+
+- `AC1 the app is a SvelteKit project at the repository root`: checks `vite.config.ts` exists and no `svelte.config.js` exists (was: `svelte.config.js` exists).
+- `AC2 svelte.config.js uses adapter-static ...` renamed `AC2 vite.config.ts uses adapter-static with a single-page fallback`: reads `vite.config.ts` for the adapter-static import and `fallback: 'index.html'`, and checks no `svelte.config.js`.
+
+The person also committed `1cb7d28` (pipeline job named `ci` to match the required check on main).
+
+### Runs (local, Node 24.22.3, real-cased path)
+
+| Check | Result | Log in `.prime/tmp/RISC-7/` |
+|---|---|---|
+| Acceptance checks (node:test) | 17 of 17 pass | `build2-acceptance.log` |
+| Sensitivity: an empty `svelte.config.js` at the root | KILLED: the AC1 and AC2 tests above fail, 15 of 17 pass | `sens-svelteconfig.log` |
+| `npm run check` | 0 errors, 0 warnings | `build2-check.log` |
+| `npm run typecheck:e2e` | passes | `build2-typecheck-e2e.log` |
+| `npm run build` and the AC2 build-output test | site written to `build/`; 1 of 1 pass | `build2-build.log`, `build2-build-output.log` |
+| `npm run test:unit` | 2 of 2 pass | `build2-unit.log` |
+| `npm run test:e2e` | not rerun locally (the host asked for approval to set `BASE_URL`, and port 4317 is held by the reference); the pipeline runs it on 4317 | pipeline |
+
+Proof of the final commit is the pipeline on pull request 2; its run is named in the Build done comment.
