@@ -122,3 +122,31 @@ Proposed mark: contained (new files in an empty repository; no data, security, m
 - Exit criteria: criteria written (agreed) by a person are on the card (description and the answer comment); design and roadmap committed on `card/RISC-7` (this file); fresh reader: no Specialists line in the brief, so the writer re-read the design in a later turn, four findings, all resolved above. Gap: no separate fresh-context helper was available.
 
 Consequence: contained (new files in an empty repository; no data, security, money or other teams' code; confirmed by the person in RISC-Q6)
+
+## Test design, the card lead, 2026-12-09
+
+Tests committed on their own at `f04b1c5`, before any build. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/2
+
+### Tests per criterion
+
+| Criterion | Tests (name starts with the number) | Runs |
+|---|---|---|
+| AC1 | `tests/acceptance/AC1-project.test.mjs` (root layout, kit 3 and svelte 5, `.nvmrc` 24, engines >=22.17) | pipeline step "Acceptance checks" (`node --test`, no install) |
+| AC2 | `tests/acceptance/AC2-static-build.test.mjs` (adapter-static, fallback in `svelte.config.js`); `tests/build/AC2-build-output.test.mjs` (`build/index.html`, client bundle, no server output) | "Acceptance checks"; "Build output" after `npm run build` |
+| AC3 | `tests/acceptance/AC3-type-checks.test.mjs` (strict plus four flags, `e2e/tsconfig.json` strict, scripts) | "Acceptance checks"; the pipeline's check and typecheck:e2e steps passing is observed |
+| AC4 | `tests/acceptance/AC4-unit-config.test.mjs`; `src/routes/layout.spec.ts` (Node project: `ssr` is false); `src/routes/page.svelte.spec.ts` (Chromium project: heading RiskGuard) | "Acceptance checks"; "Unit tests" |
+| AC5 | `tests/acceptance/AC5-e2e-config.test.mjs`; `e2e/home.spec.ts` (title and heading; desktop 1440x900, en-US, UTC, port 4317 or `BASE_URL`); `e2e/mobile.spec.ts` (Pixel 7 viewport, touch, en-US, UTC) | "Acceptance checks"; "E2E tests" |
+| AC6 | `tests/acceptance/AC6-pipeline.test.mjs` (triggers, `.nvmrc`, step order) | "Acceptance checks"; "passes on the card's last commit" is observed from the pipeline run on the last commit |
+| AC7 | `tests/acceptance/AC7-readme.test.mjs` (every command and Node 24) | "Acceptance checks" |
+
+Decisions (SA-3): dependency-free `node:test` checks for the file-shaped criteria, so they run first in the pipeline with the runner's own Node, before `.nvmrc` and `package.json` exist; e2e files follow the reference's `e2e/*.spec.ts` with the mobile project taking `mobile.spec.ts` only, as the reference does; the Node-project unit test proves the single-page choice (`ssr = false`) rather than a made-up helper whose format later cards would be bound to by SA-2.
+
+### Red run
+
+- Pipeline on `f04b1c5`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48233653846 , failure at "Acceptance checks": 17 tests, 3 pass, 14 fail. The 3 passing are AC6's, because the pipeline file is in the test commit (it has to be, for the run to exist); AC6 is only met when the pipeline passes on the last commit.
+- Local run on Node 24 matches (log `.prime/tmp/RISC-7/td-acceptance-red.log`).
+- Gap: the Vitest (AC4) and Playwright (AC5) tests could not run on this commit, as there is no `package.json` to install them from; they cannot pass before the build because `+layout.ts` and `+page.svelte` do not exist. Build shows them green.
+
+### Sensitivity check for Build
+
+New behaviour, so not required; Build still runs two cheap ones: drop `fallback` from `svelte.config.js` and the AC2 config test must fail; set `ssr = true` in `+layout.ts` and the AC4 layout test must fail.
