@@ -256,3 +256,8 @@ This also closes Test design's gap: every AC2 and AC3 test file has now been see
 
 - Ran browser tests in Playwright's container image rather than installing system libraries on the person's machine.
 - `Icon.svelte` keeps `ICONS` in a module script, so the table is built once, not per icon drawn.
+
+### Final commit
+
+- `adee43f`, [run 48278890294](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48278890294): **passed**. Acceptance 19 of 19, build output 1 of 1, unit 8 of 8, e2e 15 of 15, with no retries. This commit only adds these notes; the run on the commit that adds them is linked on the card and on the pull request, because a file cannot link the run of its own commit.
+- AC4 (observed): the run above, and `git diff main -- e2e/home.spec.ts e2e/mobile.spec.ts src/routes/layout.spec.ts src/routes/page.svelte.spec.ts tests/build tests/acceptance/AC*.mjs tests/acceptance/files.mjs` is empty.
