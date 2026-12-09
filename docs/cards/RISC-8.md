@@ -85,3 +85,16 @@ Known-differences draft (for Plan):
 
 - No target test command or pipeline on `main` yet: the baseline is 0 of 0 and the pipeline arrives with RISC-7. Test design cannot run until RISC-7 is merged.
 - The reference's 182 specs were not re-run by this card on Node 18; the count rests on RISC-6's re-run log at the same commit `cba2465`.
+
+## Checkpoint, the card lead, 2026-12-09
+
+- Where: Assess done; the card waits in Ready to plan because Plan is full (limit 1, held by RISC-7). The relay refused the move into Plan.
+- Next step: when Plan has room, claim, move to Plan, write the design and ask one question (the three items under "Decisions a person will need").
+- Draft criteria for that question (a person's to agree; not criteria until then):
+  - AC1 `src/lib/core/models`, `src/lib/core/utils` and `src/lib/core/mock` hold the reference's files from `cba2465`; `git diff --no-index` against the reference shows only the framework edits (no `@angular` or `rxjs` import remains), and `fake-backend.interceptor.ts` is left to the guards and interceptors card.
+  - AC2 The reference's 10 spec files for these folders are in the app unchanged (byte-identical), and `npm run test:unit` passes them with the existing tests unchanged.
+  - AC3 `npm run check` passes with the strict flags agreed in RISC-7.
+  - AC4 The same specs pass with the time zone and locale changed (a second run under a UTC+14 zone and a non-Latin-digit locale), in the pipeline.
+- Draft design: copy the folders, apply the three edits, port `api-harness.ts`; run DOM specs in a browser-like environment (choose between RISC-7's Chromium project and jsdom at Plan, by which RISC-7 ships). Roadmap: 1 tests (copy specs, harness, pipeline env run) and draft pull request; 2 copy sources; 3 edits; 4 run all commands and the pipeline; 5 ready.
+- Proposed consequence: contained (code that only the app's own mock back end uses; no data, security, money or other teams' code).
+- Trial and logs: `.prime/tmp/RISC-8/trial*`.
