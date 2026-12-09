@@ -60,3 +60,37 @@ Verdict: **proceed with review** (new files only; no codebase assessment of the 
 ### Decisions I took myself (SA-3)
 
 - The components keep their old element names as wrappers (`<app-stat-card>` and so on), as RISC-14 did for `<app-icon>`: the old page layouts place these elements in grids and flex rows, and dropping them could shift layouts the later page cards must match. The skeleton's old host style (`display: grid; gap: 10px`) moves onto its wrapper.
+
+## Plan, the card lead, 2026-12-09
+
+### Proposed criteria (the person's to agree; the default of the Plan question)
+
+- AC1 `src/lib/format.ts` exports `relativeTime`, `money`, `initials`, `fileSize`, `flag` and `isPast`, and each gives the old pipe's output for every input RISC-14's side-by-side harness recorded for it (`docs/cards/RISC-14-sbs/golden-ref.json`, 241 inputs), with no difference, the old app's odd cases included.
+- AC2 The old app's 13 tests of these six pipes (`src/app/shared/pipes/pipes.spec.ts` at risc-lab `cba2465`) are ported to Vitest with the same inputs and expected results, and pass.
+- AC3 The 11 components (page header, stat card, risk score, avatar, pagination, sort header, empty state, error state, skeleton, tabs, modal), exported from `#lib`, take the old components' inputs with the same defaults and draw the old templates' markup: the same elements, class names, roles, `aria-*` attributes and text.
+- AC4 They behave as before: pagination's page and page size changes and its summary; the sort header's sort change (descending first, then toggling) and its `aria-sort`; the error state's retry; the tabs' active change; the modal closing from its close button, a backdrop click (not a click inside it) and Escape, fading in over 150 ms and out over 120 ms; click-outside firing only for clicks outside the element; autofocus focusing the element once it is on the page; the slide-in transition's timings and offset.
+- AC5 The existing tests are unchanged and pass, the new tests pass, and check, e2e type check and build pass, in the pipeline on the card's last commit.
+
+The old app's quality checks: type checking, svelte-check, Vitest and Playwright are in AC5 through the existing pipeline. Bundle budgets (`angular.json`, any one component's styles at most 4 kB): not carried over here, with the first page card, as agreed in RISC-Q6; these components carry almost no styles of their own. Linting and coverage thresholds: none, as in the old app.
+
+### Design
+
+- **Functions.** `src/lib/format.ts`: one exported function per pipe, the old `transform` bodies unchanged apart from the class wrapper, the same parameter defaults (`money(value, currency = 'USD', compact = false)`). Pure, so they run in the Node unit project.
+- **Components.** One file each in `src/lib/components/`, written from the old template line by line. Inputs become `$props()` with the old defaults; outputs become callback props (`onpagechange`, `onpagesizechange`, `onsortchange`, `onretry`, `onactivechange`, `onclose`); projected content becomes snippets (`children`, and `badge` for the page header, `footer` for the modal). Each keeps its old element name as a wrapper (`<app-page-header>`, `<app-stat-card>` and so on), as RISC-14 did for `<app-icon>`, so page layouts and the old markup carry over; the skeleton's old host style moves onto its wrapper. Exception: the sort header draws `<th aria-sort=...>` itself, because a component cannot sit on a `<th>` in Svelte. Router links become `href` (the stat card's link list joined with `/`, with its query parameters as a query string). The pagination's `number` pipe becomes `toLocaleString('en-US')`.
+- **Actions and transitions.** `src/lib/actions.ts`: `clickOutside(node, callback)` listening on `document` for clicks whose target is outside the node, and `autofocus(node)` focusing it on the next tick, as the old directives do. `src/lib/transitions.ts`: `fade` (in 150 ms ease-out, out 120 ms ease-in) and `slideIn` (24 px from the right, in 200 ms on the old cubic-bezier, out 150 ms ease-in), from the old `animations.ts`.
+- **Proof.**
+  - AC1: `src/lib/format.side-by-side.spec.ts` (Node project) reads `golden-ref.json`, fixes the clock at the harness's instant (`vi.setSystemTime`), calls each new function with each recorded input and compares. A test, so it runs in the pipeline; the harness's own command remains for people.
+  - AC2: `src/lib/format.spec.ts`, the 13 old tests with `new XPipe().transform(...)` swapped for the function, as the old spec's own header asks.
+  - AC3 and AC4: one `*.svelte.spec.ts` per component in the browser project, asserting the old template's elements, classes, attributes, defaults and events, written from a byte copy of `ui.components.ts` committed as a fixture (blob `ad4ec5c`, checked by hash as in RISC-14), so a reviewer can compare each test with the old line.
+
+### Roadmap
+
+1. Test design, once RISC-14 is merged: merge main into `card/RISC-19` (no rebase), then commit the AC1 to AC4 tests and the fixture, open the draft pull request, and see the tests fail.
+2. `format.ts` (AC1, AC2 green).
+3. Static components: page header, stat card, risk score, avatar, empty state, error state, skeleton, tabs.
+4. Interactive ones: pagination, sort header, modal, with the actions and transitions (AC3, AC4 green).
+5. Pipeline on the last commit, sensitivity check, pull request ready.
+
+### Consequence (proposed, to be confirmed)
+
+Proposed mark: contained. Display code in a new app; no data, security, money or other teams' code.
