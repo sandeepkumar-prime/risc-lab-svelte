@@ -180,3 +180,9 @@ Archie read the design with fresh context (2026-12-09). Five findings, all resol
 5. The old app's theme-before-first-paint script in `index.html` had no owner. Resolved: this card ports it (one line in `src/app.html`) and AC2 checks it.
 
 Also taken: the new acceptance test file is named `RISC-14-AC1-...` to avoid a clash with RISC-7's `AC1-` file. Archie confirmed in a scratch build that the copied stylesheet builds cleanly, svelte-check accepts `<app-icon>`, minification does not affect AC1 or AC2, and the icon's scoped style does not override the old `.checklist li app-icon` rule.
+
+### Answer and close of Plan, the card lead, 2026-12-09
+
+rajat.manik answered RISC-Q17 on 2026-12-09, taking both defaults: AC1 to AC4 as written above, copied word for word onto the card's description.
+
+Consequence: contained (styles and one display component in a new app; no data, security, money or other teams' code)
