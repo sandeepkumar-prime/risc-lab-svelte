@@ -321,3 +321,5 @@ All 14 killed: background colour `#f4f6fb` changed and one declaration dropped i
 Names that are properties of every JavaScript object (`toString`, `constructor`, `__proto__`) draw a broken path rather than the `info` icon. The old `app-icon` does exactly the same, so the new one keeps old behaviour; literally read, AC3's "an unknown name draws the info icon" would not cover these. No page passes such a name. A person may want it noted for the card that ports pages.
 
 Note line: my brief carried none.
+
+Unusual: pull request #4 was merged to main by sandeepkumar-prime at 11:28 UTC, while this check ran, as merge commit `9ac1056`; the merged head is `51f87b7`, the commit verified here. The pipeline on main after the merge passed ([48291738521](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48291738521)). This section is on the card branch only (commit after the merge); no pipeline ran on it, and it changes no code.
