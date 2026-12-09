@@ -156,3 +156,11 @@ Proposed criteria (a person's to agree; copied to the card's description from th
 Known differences, proposed intended: (1) the query object is `URLSearchParams`, not `HttpParams`; (2) `MockDbService` is a plain class, one instance arranged by its caller.
 Slice: keep one slice (over the line limit by copied volume only; the hand-written change is about 15 lines).
 Consequence (proposed): contained (only the app's own mock back end and domain helpers; no real data, security, money or other teams' code).
+
+### Answer and close of Plan, the card lead, 2026-12-09
+
+- RISC-Q16 answered by sandeep.kumar (defaults accepted, 09:48): criteria AC1 to AC5 above, one slice, the two intended differences. Criteria copied onto the card's description word for word.
+- "The framework edits listed in this file" (AC1) are Design step 2: `@Injectable` and its import removed from `mock-db.service.ts`; `HttpParams` to `URLSearchParams` in `mock-api.ts` and `src/testing/api-harness.ts`; the harness's import paths `../app/core/...` to `../lib/core/...`.
+- Fresh reader: no specialist was listed in this run's brief either, so the design's check is the writer's own re-read in a later turn ("Fresh reader" above); its four findings are resolved. Gap recorded: no reader with fresh context.
+
+Consequence: contained (only the app's own mock back end and domain helpers; no real data, security, money or other teams' code)
