@@ -1,0 +1,2 @@
+# Byte-for-byte copies of the old app's files: tests check their git blob hash, so line endings must never be converted.
+tests/acceptance/fixtures/** -text
