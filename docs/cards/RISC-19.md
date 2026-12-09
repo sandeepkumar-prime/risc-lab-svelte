@@ -67,7 +67,7 @@ Verdict: **proceed with review** (new files only; no codebase assessment of the 
 
 - AC1 `src/lib/format.ts` exports `relativeTime`, `money`, `initials`, `fileSize`, `flag` and `isPast`, and each gives the old pipe's output for every input RISC-14's side-by-side harness recorded for it (`docs/cards/RISC-14-sbs/golden-ref.json`, 241 inputs), with no difference, the old app's odd cases included.
 - AC2 The old app's 13 tests of these six pipes (`src/app/shared/pipes/pipes.spec.ts` at risc-lab `cba2465`) are ported to Vitest with the same inputs and expected results, and pass.
-- AC3 The 11 components (page header, stat card, risk score, avatar, pagination, sort header, empty state, error state, skeleton, tabs, modal), exported from `#lib`, take the old components' inputs with the same defaults and draw the old templates' markup: the same elements, class names, roles, `aria-*` attributes and text.
+- AC3 The 11 components (page header, stat card, risk score, avatar, pagination, sort header, empty state, error state, skeleton, tabs, modal), exported from `#lib`, take the old components' inputs with the same defaults and draw the old templates' markup: the same elements, class names, attributes (roles and `aria-*` included), inline styles and text, and keep a `class` given by the page that uses them.
 - AC4 They behave as before: pagination's page and page size changes and its summary; the sort header's sort change (descending first, then toggling) and its `aria-sort`; the error state's retry; the tabs' active change; the modal closing from its close button, a backdrop click (not a click inside it) and Escape, fading in over 150 ms and out over 120 ms; click-outside firing only for clicks outside the element; autofocus focusing the element once it is on the page; the slide-in transition's timings and offset.
 - AC5 The existing tests are unchanged and pass, the new tests pass, and check, e2e type check and build pass, in the pipeline on the card's last commit.
 
@@ -77,19 +77,34 @@ The old app's quality checks: type checking, svelte-check, Vitest and Playwright
 
 - **Functions.** `src/lib/format.ts`: one exported function per pipe, the old `transform` bodies unchanged apart from the class wrapper, the same parameter defaults (`money(value, currency = 'USD', compact = false)`). Pure, so they run in the Node unit project.
 - **Components.** One file each in `src/lib/components/`, written from the old template line by line. Inputs become `$props()` with the old defaults; outputs become callback props (`onpagechange`, `onpagesizechange`, `onsortchange`, `onretry`, `onactivechange`, `onclose`); projected content becomes snippets (`children`, and `badge` for the page header, `footer` for the modal). Each keeps its old element name as a wrapper (`<app-page-header>`, `<app-stat-card>` and so on), as RISC-14 did for `<app-icon>`, so page layouts and the old markup carry over; the skeleton's old host style moves onto its wrapper. Exception: the sort header draws `<th aria-sort=...>` itself, because a component cannot sit on a `<th>` in Svelte. Router links become `href` (the stat card's link list joined with `/`, with its query parameters as a query string). The pagination's `number` pipe becomes `toLocaleString('en-US')`.
-- **Actions and transitions.** `src/lib/actions.ts`: `clickOutside(node, callback)` listening on `document` for clicks whose target is outside the node, and `autofocus(node)` focusing it on the next tick, as the old directives do. `src/lib/transitions.ts`: `fade` (in 150 ms ease-out, out 120 ms ease-in) and `slideIn` (24 px from the right, in 200 ms on the old cubic-bezier, out 150 ms ease-in), from the old `animations.ts`.
+- **Classes from the page.** Old pages put classes on the component's own element: 24 `<th appSort class="num | hide-sm | hide-md">` and 11 `<app-skeleton class="pad | mt">`. Every wrapper (and the sort header's `<th>`) takes a `class` prop and keeps it beside its own. The sort header adds `sort-header__icon--idle` to its icon when the column is not sorted (`styles.scss:306` dims it), so `Icon` gains a `class` prop on this card, put on its `<app-icon>` element: RISC-14's tests of `Icon` stay as they are and must still pass.
+- **Stat card link.** With `link` null the old `<a>` has no `href`, so none is drawn (not `href=""`). Query parameters are written with `encodeURIComponent`, then `,` `:` `@` `$` restored, as Angular's router does: the dashboard's `{ riskLevel: 'high,critical' }` stays `?riskLevel=high,critical`.
+- **Skeleton rows.** The old skeleton builds its rows only when an input is bound, so a bare `<app-skeleton>` drew none; every old use binds `rows`. Decision: the default of 5 applies, which no old page can tell apart.
+- **Error state.** Its "Try again" button is drawn even with no `onretry` (the rule editor uses it so).
+- **Actions and transitions.** `src/lib/actions.ts`: `clickOutside(node, callback)` listening on `document` for clicks whose target is outside the node, and `autofocus(node)` focusing it in a `setTimeout(..., 0)`, as the old directives do. `src/lib/transitions.ts`: `fade` (in 150 ms ease-out, out 120 ms ease-in) and `slideIn` (24 px from the right, in 200 ms on the old cubic-bezier, out 150 ms ease-in), from the old `animations.ts`. The CSS curves (`ease-out` is `cubic-bezier(0, 0, .58, 1)`, `ease-in` `cubic-bezier(.42, 0, 1, 1)`, and the old `cubic-bezier(.2, .8, .2, 1)`) are not in `svelte/easing`, so a small `cubicBezier(x1, y1, x2, y2)` easing helper gives the exact curves, not an approximation.
 - **Proof.**
-  - AC1: `src/lib/format.side-by-side.spec.ts` (Node project) reads `golden-ref.json`, fixes the clock at the harness's instant (`vi.setSystemTime`), calls each new function with each recorded input and compares. A test, so it runs in the pipeline; the harness's own command remains for people.
+  - AC1: `src/lib/format.side-by-side.spec.ts` (Node project) reads `golden-ref.json`, fixes the clock at the harness's instant (`vi.setSystemTime`), calls each new function with each recorded input and compares. The golden file stores NaN, undefined and Dates as the tokens `'NaN'`, `'undefined'` and `{ date }`, which the spec decodes; and JSON writes `-0` as `0`, which would hide the old `money(-0)` = `-$0` oddity. So, before the tests, the harness learns to write `-0` as the token `'-0'` and to compare only the functions a module exports (`characterise.mjs`), and `golden-ref.json` is recorded again from the old pipes; its other 436 entries must come out unchanged. The golden file depends on Node's built-in number formatting (ICU): it was made on Node 24.22.1, and the pipeline runs Node 24 from `.nvmrc`. A test, so it runs in the pipeline; the harness's own command remains for people.
   - AC2: `src/lib/format.spec.ts`, the 13 old tests with `new XPipe().transform(...)` swapped for the function, as the old spec's own header asks.
   - AC3 and AC4: one `*.svelte.spec.ts` per component in the browser project, asserting the old template's elements, classes, attributes, defaults and events, written from a byte copy of `ui.components.ts` committed as a fixture (blob `ad4ec5c`, checked by hash as in RISC-14), so a reviewer can compare each test with the old line.
 
 ### Roadmap
 
-1. Test design, once RISC-14 is merged: merge main into `card/RISC-19` (no rebase), then commit the AC1 to AC4 tests and the fixture, open the draft pull request, and see the tests fail.
+1. Test design, once RISC-14 is merged: merge main into `card/RISC-19` (no rebase); extend the harness (the `-0` token, exported functions only) and record `golden-ref.json` again; then commit the AC1 to AC4 tests and the fixture, open the draft pull request, and see the tests fail.
 2. `format.ts` (AC1, AC2 green).
 3. Static components: page header, stat card, risk score, avatar, empty state, error state, skeleton, tabs.
-4. Interactive ones: pagination, sort header, modal, with the actions and transitions (AC3, AC4 green).
+4. Interactive ones: pagination, sort header (with `Icon`'s new `class` prop), modal, with the actions and transitions (AC3, AC4 green).
 5. Pipeline on the last commit, sensitivity check, pull request ready.
+
+### Fresh reader
+
+Archie read the design with fresh context (2026-12-09). Six findings, all resolved above:
+
+1. The golden file writes `-0` as `0` and stores NaN, undefined and Dates as tokens, so a spec that replayed it raw would be wrong. Resolved: the harness writes `-0` as a token and gains its "exported functions only" option, both on the roadmap; the spec decodes the tokens.
+2. Classes the old pages put on the components' own elements (24 table headers, 11 skeletons, and the sort header's idle icon) would be lost. Resolved: every component takes `class`, and `Icon` gains one.
+3. AC3's wording missed attributes such as `href` and `disabled`, and inline styles (avatar colour and size, risk score gauge). Resolved: the proposed AC3 now names attributes and inline styles.
+4. The stat card's link must keep commas in query values and draw no `href` when it has no link. Resolved in the design.
+5. The old easing curves are not in Svelte's library. Resolved: an exact cubic-bezier helper.
+6. Smaller: the skeleton's rows with nothing bound (decided: the default of 5), autofocus by `setTimeout(0)`, the Node version behind the golden file, the error state's button without a retry handler. All written into the design.
 
 ### Consequence (proposed, to be confirmed)
 
