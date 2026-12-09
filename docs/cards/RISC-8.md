@@ -164,3 +164,34 @@ Consequence (proposed): contained (only the app's own mock back end and domain h
 - Fresh reader: no specialist was listed in this run's brief either, so the design's check is the writer's own re-read in a later turn ("Fresh reader" above); its four findings are resolved. Gap recorded: no reader with fresh context.
 
 Consequence: contained (only the app's own mock back end and domain helpers; no real data, security, money or other teams' code)
+
+## Test design, the card lead, 2026-12-09
+
+Tests committed on their own in `c6025aa`, before any source is ported. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/3 (linked on the card).
+
+### Test per criterion
+
+| Criterion | Acceptance test | Also observed |
+|---|---|---|
+| AC1 | `tests/acceptance/AC1-core-files.test.mjs`: the core folders hold exactly the 20 expected files; each ported source's SHA-256 equals the reference plus the listed edits; interceptor absent; no `@angular`/`rxjs` import under `src/lib/core` or `src/testing` | |
+| AC2 | `tests/acceptance/AC2-reference-specs.test.mjs`: the 10 spec files' SHA-256 equal the reference's; `test:unit` runs every project; a `reference` project (Chromium, globals, `src/lib/core/**/*.spec.ts`); not shuffled; the Node project excludes the core specs | the pipeline's "Unit tests" step passes the 10 files |
+| AC3 | `tests/acceptance/AC3-core-type-check.test.mjs`: strict flags, `src` included, no `types` list; `src/testing/vitest-globals.d.ts` | the pipeline's "Check" step |
+| AC4 | `tests/acceptance/AC4-time-zone-locale.test.mjs` (a `reference-utc14` project with `timezoneId: 'Pacific/Kiritimati'`, `locale: 'ar-EG'`, the same specs) and the browser probe `src/testing/AC4-environment.spec.ts` (zone, UTC offset -840 min, `navigator.language`, non-Latin digits) | the pipeline's "Unit tests" step |
+| AC5 | `tests/acceptance/AC5-core-pipeline.test.mjs`: the pipeline runs on pull requests with acceptance checks, check and unit tests | the pull request's `ci` check on the last commit |
+
+Expected hashes come from `.prime/tmp/RISC-8/hashes.mjs`, which applies exactly the listed edits to risc-lab `cba2465` and refuses an edit that does not apply; its output equals the Assess trial's port byte for byte (`git diff --no-index` empty).
+
+### Red on the test commit
+
+- Pipeline on `c6025aa`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48275838644, failure at "Acceptance checks": 29 of 31 pass, the two AC1 checks fail (sources not ported). The pipeline stops at the first failing step, so the later steps did not run there.
+- Local `npm run test:unit` on `c6025aa` (`.prime/tmp/RISC-8/td-unit.log`): all 20 core spec files (10 per project) fail to load, since `../models` and `../lib/core/mock/mock-api` do not exist yet; 4 tests in 3 other files pass.
+
+### Decisions I took (SA-3)
+
+- AC4 by Playwright context options (`timezoneId`, `locale`) in a second browser project, not `TZ`/`LANG` in CI: the specs run in the browser, where the Node process's `TZ` does not reach, and `@vitest/browser-playwright` takes `contextOptions` (its `index.d.ts`). A probe spec proves the context really has them.
+- The Node `server` project now also excludes `src/lib/core/**` and `src/testing/**`; RISC-7's tests and their config checks are unchanged.
+- `api-harness.ts` is a test helper, so it is committed with the tests, its three edits included.
+
+### Sensitivity check Build must run
+
+The specs pass after the port, so Build proves they notice a break: in a scratch copy, remove the clamp in `risk-scoring.ts` (or another guard a spec names) and run the `reference` project; at least one spec in `risk-scoring.spec.ts` must fail. Also edit one byte of a spec file: AC2's hash check must fail. Use `bin/prime-sensitivity`; output beside the card file.
