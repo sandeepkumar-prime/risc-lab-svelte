@@ -150,3 +150,38 @@ Decisions (SA-3): dependency-free `node:test` checks for the file-shaped criteri
 ### Sensitivity check for Build
 
 New behaviour, so not required; Build still runs two cheap ones: drop `fallback` from `svelte.config.js` and the AC2 config test must fail; set `ssr = true` in `+layout.ts` and the AC4 layout test must fail.
+
+## Build, the card lead, 2026-12-09 (parked on a question)
+
+### What was built (commit `c16818e`)
+
+Generated with `sv@1.7.1 create` (minimal, TypeScript, Vitest unit and component, Playwright, adapter-static) in `.prime/tmp/RISC-7/gen`, copied in without its README, demo tests and `.vscode`. Then: `adapter({ fallback: 'index.html' })` and `+layout.ts` `ssr = false`; the reference's four strict flags in `tsconfig.json`; `e2e/tsconfig.json` (strict) and `typecheck:e2e`; Playwright on port 4317 or `BASE_URL`, desktop 1440x900 and mobile Pixel 7 (mobile takes `mobile.spec.ts` only), en-US, UTC; `test:unit` = `vitest --run`, `test:e2e` = `playwright test`; `engines` `>=22.17`, `.nvmrc` 24; `@types/node` 24 for the e2e type check; README commands.
+
+### Finding that stops the build
+
+SvelteKit 3 refuses a `svelte.config.js` file: `node_modules/@sveltejs/kit/src/exports/vite/index.js` lines 164 to 165 and 278 to 281 ("Prior to SvelteKit 3, config lived in a `svelte.config.js` file, which is no longer supported"; the plugin raises `config_file_unsupported` if the file exists). Config, the adapter included, now lives in `vite.config.ts`. So AC2's "configured in `svelte.config.js`" cannot hold together with AC1's SvelteKit 3, and two tests that check for that file cannot pass: `AC1 the app is a SvelteKit project at the repository root` and `AC2 svelte.config.js uses adapter-static with a single-page fallback`. The Plan missed it: the Assess trial already put the adapter in `vite.config.ts`. Criteria and tests are the person's, so the card is parked with one question (default: AC2 reads "configured in `vite.config.ts`", and the two tests check `vite.config.ts` and that no `svelte.config.js` exists).
+
+### Runs on `c16818e`
+
+| Check | Result | Where |
+|---|---|---|
+| Acceptance checks (node:test) | 15 of 17 pass; the 2 above fail | pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48235751739 (stops there) and local `.prime/tmp/RISC-7/build-acceptance.log` |
+| `npm run check` | 0 errors, 0 warnings | local `build-check.log` |
+| `npm run typecheck:e2e` | passes | local `build-typecheck-e2e.log` |
+| `npm run build` | static site written to `build/`; AC2 build-output test passes | local `build-build.log`, `build-acceptance.log` |
+| `npm run test:unit` | 2 of 2 pass (Node and Chromium projects) | local `build-unit.log` |
+| `npm run test:e2e` | 3 of 3 pass, desktop and mobile, against a preview on port 4391 via `BASE_URL` | local `build-e2e.log` |
+| Sensitivity: `ssr = true` | KILLED: `AC4 turns server rendering off` fails | `.prime/tmp/RISC-7/sens-ssr.json` |
+
+Local runs are on Node 24.22.3 and are not proof of the final commit; the pipeline is, once the question is settled.
+
+### Decisions (SA-3)
+
+- Port 4317 is held on this machine by the reference app, and the generator's `reuseExistingServer` made the e2e run test the reference silently (it showed the Angular sign-in page). Set `reuseExistingServer: false`: a busy port now fails loudly; README says to use `BASE_URL`.
+- `.npmrc` (`engine-strict=true`) was not written: the host refuses an agent's write to `.npmrc`. No criterion names it; `engines` is still declared. A person may add it.
+- The fallback sensitivity check was not run: removing `fallback` makes the build itself fail (adapter-static needs it with `ssr = false`), so it proves nothing beyond the build step.
+- Commands were run with the real-cased path `/Users/sandeep.kumar/Prime/...`: on this case-insensitive disk the lower-case path loaded `@playwright/test` twice and Playwright refused to run.
+
+### Checkpoint
+
+Next, after the answer: apply it (the default touches `tests/acceptance/AC1-project.test.mjs` and `AC2-static-build.test.mjs` and the AC2 wording on the card, both only on the person's word), push, read the pipeline on the last commit, rerun every acceptance test on it, mark pull request 2 ready, move to Ready for review with release.
