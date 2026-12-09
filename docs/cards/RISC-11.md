@@ -90,3 +90,39 @@ Gap: no card owns the global stylesheet `src/styles.scss` (668 lines; it holds t
 - No test command or pipeline on `main`: the target baseline is 0 of 0 until RISC-7 merges, and Test design cannot run its pipeline until then.
 - The 14/14 auth count rests on RISC-6's run at `cba2465`; this card did not re-run it.
 - Build waits on RISC-7, RISC-8, RISC-12 and RISC-14.
+
+## Plan, the card lead, 2026-12-09
+
+### Design
+
+- **Request layer** `src/lib/core/http/api.ts`: one `api.get/post/put/patch/delete` over `fetch`, doing in order what the four interceptors did: (1) add `Authorization: Bearer <token>` to `/api/` requests when signed in; (2) count requests in flight in a loading store (`src/lib/core/services/loading.svelte.ts`); (3) on an error from `/api/`: a 401 (not `/api/auth/login`) expires the session with the current address, a failed write (not sign-in) toasts "Not permitted" (403) or "Action failed" with `errorMessage()`; reads only throw; (4) answer same-origin `/api/*` from RISC-8's `MockApi` with the stored latency and failure-injection settings, JSON deep copies and the same error shape `{ status, error: { message } }`. Other origins go to the network. `errorMessage()` keeps its three texts. `ApiError`-shaped errors replace `HttpErrorResponse`.
+- **Session** `src/lib/core/services/auth.svelte.ts`: a `$state` session restored from `localStorage['riskguard.session']` only while `expiresAt` is in the future; `token`, `user`, `isAuthenticated`, `hasRole()`, `login()`, `logout(redirect)`, `expire(returnUrl)` (to `/login?returnUrl=…&expired=1`), `refreshProfile()`. Same storage format, because the e2e specs read and write it.
+- **Guards**: `src/routes/(app)/+layout.ts` (`ssr = false`) redirects a signed-out visit to `/login?returnUrl=<path and query>`; `requireRole(roles)` for the SAR, rules and admin route groups toasts "Access restricted" and redirects to `/dashboard`; `confirmLeave(hasUnsavedChanges)` wraps `beforeNavigate` with RISC-12's confirm dialog ("Discard unsaved changes?", "Discard changes", danger). The feature cards call the last two.
+- **Pages**: `src/routes/login/+page.svelte` (same markup, classes, texts, personas, validation on submit, return address, already-signed-in redirect) and `src/routes/(app)/[...rest]/+page.svelte` (not found); titles "Sign in · RiskGuard" and "Not found · RiskGuard". `(app)/+layout.svelte` is a bare slot until the shell card (RISC-15) fills it.
+- **E2E**: copy `e2e/auth.spec.ts`, `e2e/support/fixtures.ts` and `e2e/fixtures/*` from the reference byte-identical. The pipeline runs the six specs this card can pass by title (`--grep`), so the file stays unchanged and the other eight join the pipeline with the shell, dashboard, alerts and cases cards.
+
+### Roadmap
+
+1. Test design: acceptance tests named by criterion (unit tests for the session, request layer and guards; the copied e2e files; a budget check), pipeline grep; draft pull request; pipeline red.
+2. Request layer and loading store, with the mock back end wired.
+3. Session and guards.
+4. Login and not-found pages.
+5. All commands and the pipeline green on the last commit; ready for review.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1 The reference's `e2e/auth.spec.ts`, `e2e/support/fixtures.ts` and `e2e/fixtures/` are in the app unchanged, and in the pipeline these six of its specs pass: return address on redirect, personas for each role, wrong password, unknown user, deactivated account, form validation. The other eight are named in the card file as proof for the shell, dashboard, alerts and cases cards.
+- AC2 The session uses the reference's storage key and format (`riskguard.session`: token, user, expiresAt), is dropped once `expiresAt` has passed, and survives a reload.
+- AC3 The request layer, in the reference's order, sends the token on `/api/` requests only; counts requests in flight; on a 401 from `/api/` (not sign-in) ends the session and opens `/login?returnUrl=…&expired=1`; toasts failed writes ("Not permitted" for 403, else "Action failed") and not failed reads; answers `/api/` from the mock back end with its latency and failure settings.
+- AC4 A user without a route's role is sent to `/dashboard` with the "Access restricted" toast; leaving a page with unsaved edits asks "Discard unsaved changes?" first.
+- AC5 The login and not-found pages keep the reference's texts, field labels, persona buttons and page titles.
+- AC6 `npm run check`, `npm run typecheck:e2e` and `npm run build` pass, the existing tests are unchanged and pass, the new tests pass, and the pipeline passes on the last commit.
+- AC7 Bundle budgets from the reference's `angular.json` (RISC-7 left them to the first card that ports pages): the built app's initial JavaScript and CSS stay under 1.5 MB and no component's styles exceed 4 kB, checked in the pipeline.
+
+Reference gates (`.prime/facts.md`): type checking in AC6; bundle budgets in AC7; unit and e2e runners as set by RISC-7; linting and coverage thresholds: none in the reference, none here.
+
+Proposed consequence: contained (the demo's mock sign-in: no real credentials, data, money or other teams' code), with the blind review asked to look hard at redirect and expiry.
+
+### Fresh reader
+
+No specialist is available to this run, so I re-read the design against the criteria myself: every criterion maps to a roadmap step and a test; AC1 relies on `--grep` so the reference file stays unchanged (SA-2); AC5 is checked by the six specs plus title assertions, not by pixels (the screenshot comparison of RISC-4 is not decided). Finding: Build cannot start until RISC-7, RISC-8, RISC-12 and RISC-14 are on `main`; recorded under Gaps in Assess and in the question.
