@@ -63,7 +63,7 @@ Verdict: **proceed with review** (new files only; no codebase assessment of the 
 
 ## Plan, the card lead, 2026-12-09
 
-### Proposed criteria (the person's to agree; the default of the Plan question)
+### Criteria (agreed: all defaults taken in the answer to RISC-Q18, comment 01a25afb on RISC-19)
 
 - AC1 `src/lib/format.ts` exports `relativeTime`, `money`, `initials`, `fileSize`, `flag` and `isPast`, and each gives the old pipe's output for every input RISC-14's side-by-side harness recorded for it (`docs/cards/RISC-14-sbs/golden-ref.json`, 241 inputs), with no difference, the old app's odd cases included.
 - AC2 The old app's 13 tests of these six pipes (`src/app/shared/pipes/pipes.spec.ts` at risc-lab `cba2465`) are ported to Vitest with the same inputs and expected results, and pass.
@@ -106,6 +106,12 @@ Archie read the design with fresh context (2026-12-09). Six findings, all resolv
 5. The old easing curves are not in Svelte's library. Resolved: an exact cubic-bezier helper.
 6. Smaller: the skeleton's rows with nothing bound (decided: the default of 5), autofocus by `setTimeout(0)`, the Node version behind the golden file, the error state's button without a retry handler. All written into the design.
 
-### Consequence (proposed, to be confirmed)
+### Consequence
 
-Proposed mark: contained. Display code in a new app; no data, security, money or other teams' code.
+Consequence: contained (confirmed in the answer to RISC-Q18). Display code in a new app; no data, security, money or other teams' code. One verifier.
+
+### Answer and exit
+
+- RISC-Q18, all three defaults taken: keep one card; Test design starts only once RISC-14 is merged; criteria AC1 to AC5 as written above; consequence contained.
+- RISC-14 is merged to main (merge commit 9ac1056, main pipeline run 48291738521 green), so Test design can start: step 1 of the roadmap merges main into this branch (no rebase).
+- Exit: criteria agreed and on the card file, design and roadmap of five steps written, a fresh reader's findings resolved, consequence recorded. Next stage: Ready for test design.
