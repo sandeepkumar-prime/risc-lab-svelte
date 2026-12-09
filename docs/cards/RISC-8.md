@@ -98,3 +98,61 @@ Known-differences draft (for Plan):
 - Draft design: copy the folders, apply the three edits, port `api-harness.ts`; run DOM specs in a browser-like environment (choose between RISC-7's Chromium project and jsdom at Plan, by which RISC-7 ships). Roadmap: 1 tests (copy specs, harness, pipeline env run) and draft pull request; 2 copy sources; 3 edits; 4 run all commands and the pipeline; 5 ready.
 - Proposed consequence: contained (code that only the app's own mock back end uses; no data, security, money or other teams' code).
 - Trial and logs: `.prime/tmp/RISC-8/trial*`.
+
+## Plan, the card lead, 2026-12-09
+
+Branch `card/RISC-8` now has `main` merged in (RISC-7's scaffold, Vitest with `client` Chromium and `server` Node projects, `tsconfig.json` strict flags, `.github/workflows/ci.yml`). `fake-backend.interceptor.ts` is already settled: a person merged RISC-10 into the Auth card, and RISC-11's design takes it (row "core/mock/fake-backend.interceptor.ts", and it uses this card's `MockApi`). So it is not asked again.
+
+### What RISC-11 needs from this card (interface)
+
+`src/lib/core/models` (types, `ROLE_LABEL`), `src/lib/core/mock/mock-api.ts` (`MockApi.handle()` with a `URLSearchParams` query), `MockDbService` (plain class), `DEMO_PASSWORD` from `seed.ts`. Paths and names as in the reference, under `$lib/core/`.
+
+### Design
+
+1. Copy `core/models`, `core/utils`, `core/mock` (without the interceptor) from risc-lab `cba2465` to `src/lib/core/`, and `src/testing/api-harness.ts` to `src/testing/`. Same relative layout, so every spec's relative import is unchanged.
+2. Framework edits only (about 15 lines): remove `@Injectable` and its import from `mock-db.service.ts`; `HttpParams` to `URLSearchParams` in `mock-api.ts` and `api-harness.ts` (same `.get()`: first value or null); the harness's imports from `../app/core/...` to `../lib/core/...`.
+3. Test runner: one new Vitest project `reference` in `vite.config.ts`, Chromium (as the reference's Karma ran in Chrome), `globals: true` (the specs use Jasmine-style globals with no imports), include `src/lib/core/**/*.spec.ts`; the `server` project excludes that path. Chromium, not jsdom: no new dependency, real `localStorage` and `pagehide` for `mock-db.service.spec.ts`, and `api-harness` uses `MockDbService` too. Not shuffled (Vitest default, as `karma.conf.js` random order off).
+4. Types: `src/testing/vitest-globals.d.ts` with `/// <reference types="vitest/globals" />`, so `npm run check` knows the globals without a `types` list in `tsconfig.json` (a `types` list would drop `@types/node`).
+5. Environment run (AC4): a second Chromium instance of the `reference` project with `timezoneId: 'Pacific/Kiritimati'` and `locale: 'ar-EG'`; if the provider does not pass those context options, a CI step runs the `reference` project with `TZ=Pacific/Kiritimati` and `LANG=ar_EG.UTF-8`. Test design picks one and records why (SA-3).
+
+### Roadmap
+
+1. Test design: merge `main`; copy the 10 spec files byte-identical and the harness; add the `reference` project, the globals types and the environment run; acceptance tests `tests/acceptance/AC1-core-files.test.mjs` and on (one per criterion) (byte-identical check against a pinned hash list, no `@angular`/`rxjs` import, interceptor absent); draft pull request; pipeline red.
+2. Copy models and utils (no edits).
+3. Copy mock (without the interceptor) and apply the two edits.
+4. Run `npm run check`, `npm run test:unit`, the acceptance tests and the pipeline; fix only source, never a spec (SA-2).
+5. Ready for review.
+
+### Decisions I took (SA-3)
+
+- Chromium project rather than jsdom (reason above). Spec file names keep `.spec.ts`, so the `server` project would also match them: excluded there by path.
+- Byte-identity is proven by SHA-256 of each spec against the reference at `cba2465`, recorded in the acceptance test, not by reading.
+- Reference gates (`.prime/facts.md`): unit runner and order, AC2; type checking with the strict flags (`tsconfig.json`), AC3; e2e, not applicable (no page in this card); bundle budgets (`angular.json`), not carried by this card since no page imports the code yet, left to the cards that do; lint and coverage, none in the reference.
+
+### Risks for Build
+
+- `expect.requireAssertions: true` (RISC-7's config) fails any reference spec with no assertion. The trial ran without it. If one fails, the `reference` project sets `requireAssertions: false` for itself only, recorded; the specs stay unchanged.
+- Bundle size: `seed.ts` and `mock-api.ts` (about 1,500 lines) reach the bundle once RISC-11 imports them; the budget is checked there.
+
+### Fresh reader
+
+No specialist is listed in this run's brief, so no fresh reader was available; I re-read the design against the criteria in a later turn. Findings and how each is resolved:
+
+1. AC1 allows "only the framework edits listed in this file", but `api-harness.ts` also needs its imports changed from `../app/core/...` to `../lib/core/...`. Resolved: those import-path lines are part of edit 2's list; the AC1 test allows exactly them.
+2. The acceptance test names must start with their number, and RISC-7's `AC1-project.test.mjs` etc. already sit in `tests/acceptance/` (CI's glob does not recurse). Resolved: name them `AC1-core-files.test.mjs` ... `AC5-...`, distinct from RISC-7's names, each opening with a comment naming RISC-8.
+3. Every criterion maps to a roadmap step and a check: AC1 diff and import scan (acceptance test), AC2 hash list plus `npm run test:unit`, AC3 `npm run check`, AC4 the environment run, AC5 the pipeline. No criterion depends on an open answer, and none counts tests.
+4. Build cannot be proved until Test design has the pipeline red on the new specs; RISC-7 is merged, so nothing outside the card blocks it.
+
+### Question asked (criteria, slice, consequence)
+
+Proposed criteria (a person's to agree; copied to the card's description from the answer):
+- AC1 `src/lib/core/models`, `src/lib/core/utils` and `src/lib/core/mock` hold the reference's files from risc-lab `cba2465`, except `fake-backend.interceptor.ts` (with the Auth card); a diff against the reference shows only the framework edits listed in this file, and no `@angular` or `rxjs` import remains under `src/lib/core` or `src/testing`.
+- AC2 The reference's 10 spec files for these folders are in the app byte-identical, `npm run test:unit` runs them in file order and they pass, and the existing tests are unchanged and pass.
+- AC3 `npm run check` passes with the strict flags in `tsconfig.json`, covering the ported code and specs.
+- AC4 The same specs also pass with the time zone Pacific/Kiritimati (UTC+14) and the locale ar-EG, in the pipeline.
+- AC5 The pipeline passes on the pull request.
+- Not carried: bundle budgets (no page imports the code yet); lint and coverage (none in the reference).
+
+Known differences, proposed intended: (1) the query object is `URLSearchParams`, not `HttpParams`; (2) `MockDbService` is a plain class, one instance arranged by its caller.
+Slice: keep one slice (over the line limit by copied volume only; the hand-written change is about 15 lines).
+Consequence (proposed): contained (only the app's own mock back end and domain helpers; no real data, security, money or other teams' code).
