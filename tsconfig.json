@@ -5,15 +5,18 @@
 		"noImplicitOverride": true,
 		"noPropertyAccessFromIndexSignature": true,
 		"noImplicitReturns": true,
-		"noFallthroughCasesInSwitch": true,
-		// The reference app's code and specs (RISC-8) import types without `import type`, as
-		// Angular's compiler allowed; SvelteKit's default would keep those imports at run time.
-		// In .svelte files, still write `import type` for types.
-		"verbatimModuleSyntax": false
+		"noFallthroughCasesInSwitch": true
 	},
 	"include": [
 		"src",
 		"vite.config.ts",
 		"playwright.config.ts"
+	],
+	// The reference app's code and specs (RISC-8) import types without `import type`, which
+	// SvelteKit's verbatimModuleSyntax refuses. They have their own tsconfig.json, which turns
+	// it off for those two folders only; `npm run check` checks them with it.
+	"exclude": [
+		"src/lib/core",
+		"src/testing"
 	]
 }

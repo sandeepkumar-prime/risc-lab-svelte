@@ -231,3 +231,17 @@ The final commit is the one that adds this section (docs only). Its pipeline run
 
 - No reader with fresh context at Plan (no specialist in the brief).
 - Bundle budgets not carried (agreed): checked when a page first imports this code (RISC-11).
+
+## Build again, after the review, the card lead, 2026-12-09
+
+Finding 1 (blind reviewer, send-back): `verbatimModuleSyntax: false` in the root `tsconfig.json` loosened SvelteKit's guard for the whole app and made `svelte-kit sync` print `tsconfig_invalid`. Fixed as the reviewer proposed, scoped to the reference code:
+
+- Root `tsconfig.json`: the override is gone, so SvelteKit's `verbatimModuleSyntax: true` holds for every other file; it excludes `src/lib/core` and `src/testing`.
+- `src/lib/core/tsconfig.json` (extends the root, so the same strict flags) turns the option off and includes `src/lib/core` and `src/testing`; `src/testing/tsconfig.json` extends it. Vite's transform reads the nearest `tsconfig.json`, so only those two folders compile without it. The file sits beside the three folders, not in them, so AC1's file list is unchanged.
+- `npm run check` = `svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p src/lib/core/tsconfig.json --noEmit`: the second step checks the 22 core and testing files (`.prime/tmp/RISC-8/r-tsc-files.log`).
+
+Acceptance tests and the 10 specs unchanged (`git diff c6025aa -- tests src/lib/core/**/*.spec.ts` empty).
+
+Local evidence on the fix: `npm run check` 0 errors and no `tsconfig_invalid` (`r-check.log`); `test:unit` 368 of 368 in 23 files (`r-unit.json`); acceptance 33 of 33 (`r-acceptance.log`). Sensitivity: `docs/cards/RISC-8/sens-core-type-check.json`, KILLED: a type error put into `risk-scoring.ts` fails `npm run check` at the `tsc` step, so the core code is still type-checked though the root excludes it.
+
+Left for RISC-11 (not tested here, since no page imports core yet): when a `.svelte` file imports core code, `svelte-check` on the root config may also see the core files it pulls in, under `verbatimModuleSyntax: true`; if it reports them, that card decides how.
