@@ -1,0 +1,92 @@
+# RISC-11: Auth feature
+
+Port the reference's auth feature (login and session flow) to the new app, keeping every user flow and UI, with the parts merged from RISC-9 and RISC-10: the auth service, the guards (`core/guards`) and the interceptors (`core/interceptors`). Slice of RISC-1. Branch `card/RISC-11`.
+
+## Assess, the card lead, 2026-12-09
+
+### Where the application sits
+
+- Application folder: the repository root of `risc-lab-svelte`. On `main` (`1f38791`) it holds only `README.md`. The SvelteKit app, its test runners and its pipeline come with RISC-7 (in Build, not merged).
+- The application's own commands, once RISC-7 lands (RISC-7's agreed criteria AC2 to AC5): `npm ci`, `npm run build`, `npm run check`, `npm run typecheck:e2e`, `npm run test:unit` (Vitest, once), `npm run test:e2e` (Playwright, port 4317 or `BASE_URL`, desktop and mobile projects).
+- Reference (read only): `risc-lab` at `cba2465`, cloned to `.prime/tmp/RISC-11/risc-lab`. Its gates are in `.prime/facts.md` (written by RISC-6); nothing new to add.
+
+### Baseline (before the change)
+
+- Target: **0 of 0** tests pass. No test command exists on `main` at `1f38791`.
+- Reference: the auth flow has **no unit specs** of its own (the auth service, guards and interceptors are untested at unit level; `mock-api.auth-dashboard.spec.ts` tests the mock back end and belongs to RISC-8). Its behaviour record is the black-box e2e spec `e2e/auth.spec.ts`: **14 of 14 pass** at `cba2465` on Node 18 (RISC-6's re-run, `.prime/tmp/RISC-6/final/rerun-e2e.log` lines 48 to 63; whole suite 252 passed). Also: `shell-navigation.spec.ts:36` (role guard toast "Access restricted"), and four "Discard unsaved changes?" specs in cases, onboarding, rules and sar (pending-changes guard).
+
+### Change map
+
+| Reference file | Lines | Angular ties | Target (proposed) |
+|---|---|---|---|
+| core/services/auth.service.ts | 72 | HttpClient, Router, rxjs BehaviorSubject | `src/lib/core/services/auth.svelte.ts`: a session store (`$state`), same `riskguard.session` key, same expiry rule |
+| core/guards/auth.guard.ts (AuthGuard, RoleGuard) | 31 | Angular router guards | `src/routes/(app)/+layout.ts` load: redirect to `/login?returnUrl=`; role check per route group with toast and redirect to `/dashboard` |
+| core/guards/pending-changes.guard.ts | 21 | CanDeactivate, ConfirmService | `beforeNavigate` helper in `src/lib/core/guards/`; needs RISC-12's confirm service |
+| core/interceptors/auth.interceptor.ts | 15 | HttpInterceptor | one `api` fetch wrapper in `src/lib/core/http/`: adds `Authorization: Bearer` on `/api/` |
+| core/interceptors/loading.interceptor.ts + services/loading.service.ts | 15 + 22 | HttpInterceptor, rxjs | same wrapper: start and stop a loading counter store |
+| core/interceptors/error.interceptor.ts (`errorMessage`) | 36 | HttpInterceptor, HttpErrorResponse | same wrapper: 401 on `/api/` (not login) expires the session; failed writes toast "Action failed" / "Not permitted"; `errorMessage()` kept with the same texts |
+| core/mock/fake-backend.interceptor.ts | 48 | HttpInterceptor, rxjs timer | same wrapper, last step: answers `/api/*` from RISC-8's `MockApi` with latency and failure injection (left to this card by RISC-8's Assess) |
+| core/core.module.ts | 22 | NgModule | interceptor order kept: auth, loading, error, fake back end |
+| features/auth/login.component.{ts,html} | 69 + 54 | reactive forms, router | `src/routes/login/+page.svelte`, same markup, classes and texts |
+| features/auth/not-found.component.ts | 11 | template | `src/routes/(app)/[...rest]/+page.svelte` |
+| app-routing.module.ts (guards and titles only) | about 15 of 53 | router | route groups and `<svelte:head>` titles for login and not found; the other routes belong to the shell card (RISC-15) |
+
+About 440 reference lines in scope; the port should be about the same size. Entry points: `/login`, any guarded route, the `api` wrapper every core service will call. Test commands: `npm run test:unit`, `npm run test:e2e` with `BASE_URL`.
+
+### Which other features need the interceptors (asked by the card)
+
+All of them. Every core service (alert, case, customer, compliance, reference data) and the shell reach the mock back end only through the HTTP layer, so the fake back end, the auth header and the 401 expiry must exist before any feature page can load data. `errorMessage` is used by 18 feature components and `shared/load-state.ts`. The role guard is used by the SAR, rules and admin routes; the pending-changes guard by the cases, customers, rules and SAR modules. So this card's HTTP layer comes before every feature card, and its `api` wrapper is the interface they call (the Angular `HttpClient` calls become `api.get/post/...`).
+
+### Change readiness
+
+`change.py --intent` (output `.prime/tmp/RISC-11/readiness/changes/`): **proceed with review**. The tool had nothing to measure: the target holds only a README, so it classed the change as docs. My judgement agrees with the verdict on other grounds: the reference's 14 auth e2e specs are black-box and run against the new build with `BASE_URL`, so they will notice a broken flow; a person should review because this is the access gate for every page.
+
+### Side-by-side
+
+Not runnable in Assess: there is no new code to run beside the old. The plan for Verify: run `auth.spec.ts`, `shell-navigation.spec.ts` and the four discard-changes specs against both builds with `BASE_URL`, desktop and mobile, plus a probe of the stored session (`riskguard.session`) and the request headers on both. Known-differences draft (for Plan):
+1. Guards run in SvelteKit `load` and `beforeNavigate`, not Angular's router. Proposed category: intended, no visible change.
+2. Angular's `HttpErrorResponse` becomes the wrapper's own error type with the same `status` and `error.message`. Proposed category: intended, API only.
+
+### Which of the 14 auth specs this card can pass alone
+
+The e2e helper `app.login()` waits for the shell's "Account menu" button, so most specs need the shell.
+
+| Spec (auth.spec.ts) | Also needs |
+|---|---|
+| 4 return URL on redirect; 11 personas; 38 wrong password; 47 unknown user; 55 deactivated; 64 form validation | nothing beyond this card's dependencies (6 specs) |
+| 86 expired session; 109 sign out; 117 signed-in user leaves /login | the shell (RISC-15) |
+| 18 lands on dashboard; 25 persona click | the shell and the dashboard (no card yet) |
+| 32 return to /alerts/AL-00051; 97 rejected token | the shell and alerts (RISC-16) |
+| 75 session survives a reload on /cases | the shell and cases (no card yet) |
+
+### Dependencies
+
+Before Build: RISC-7 (scaffold, test runners, pipeline), RISC-8 (models, `MockApi`, `DEMO_PASSWORD`, `ROLE_LABEL`), RISC-12 (toast for the role guard and failed writes; confirm for the pending-changes guard), RISC-14 (icon, avatar and empty-state used by the login and not-found pages). The shell (RISC-15) needs this card's session store (user, sign out), so this card comes before it.
+
+Gap: no card owns the global stylesheet `src/styles.scss` (668 lines; it holds the `.login`, `.persona`, `.banner`, `.btn`, `.field` classes the login page uses, and those of every other page). Raised as a risk on the card.
+
+### Slice (INVEST)
+
+- Independent: no, by nature: it needs four cards first and is needed by every feature. That is the order, not a reason to split.
+- Valuable and something a person can try: open the app signed out, be sent to sign in with the return address, see the four personas, get the wrong-password, unknown-user, deactivated and validation messages, sign in and land on `/dashboard`, see "Page not found" on an unknown address.
+- Small: about 440 lines, around the 400-line limit; the logic is short and the login page is markup. A split (HTTP layer, then login) would leave a first slice nobody can try. Proposed: one slice.
+- Testable: 6 of the reference's 14 auth specs, unchanged, plus new unit tests for the session store, guards and `api` wrapper (the reference has none). The other 8 auth specs become proof on the shell, dashboard, alerts and cases cards.
+
+### Decisions I took (SA-3)
+
+- One `fetch` wrapper instead of four interceptors, keeping their order and behaviour; it replaces Angular's `HttpClient` for every later card.
+- Session state in a Svelte 5 `$state` module (no rxjs), same storage key and format, because the e2e specs read and write `riskguard.session`.
+- Wait for RISC-7 to merge and base on `main`, not stack on `card/RISC-7`.
+
+### Decisions a person will need (Plan)
+
+1. Criteria. Default: the 6 standalone auth specs pass unchanged on the new app; the session, guards and `api` wrapper have unit tests; the other 8 auth specs are named as proof on the shell, dashboard, alerts and cases cards.
+2. Keep as one slice, with the pending-changes guard here. Default: yes.
+3. Who ports the global stylesheet. Default: the shared components card (RISC-14), before this card's Build.
+4. Consequence mark. Default: contained (the demo's own mock sign-in, no real credentials, data or money), but it guards every page, so the blind review should look hard at the redirect and expiry paths.
+
+### Gaps
+
+- No test command or pipeline on `main`: the target baseline is 0 of 0 until RISC-7 merges, and Test design cannot run its pipeline until then.
+- The 14/14 auth count rests on RISC-6's run at `cba2465`; this card did not re-run it.
+- Build waits on RISC-7, RISC-8, RISC-12 and RISC-14.
