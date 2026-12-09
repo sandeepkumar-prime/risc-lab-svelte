@@ -126,3 +126,29 @@ Proposed consequence: contained (the demo's mock sign-in: no real credentials, d
 ### Fresh reader
 
 No specialist is available to this run, so I re-read the design against the criteria myself: every criterion maps to a roadmap step and a test; AC1 relies on `--grep` so the reference file stays unchanged (SA-2); AC5 is checked by the six specs plus title assertions, not by pixels (the screenshot comparison of RISC-4 is not decided). Finding: Build cannot start until RISC-7, RISC-8, RISC-12 and RISC-14 are on `main`; recorded under Gaps in Assess and in the question.
+
+## Plan, second run, the card lead, 2026-12-09
+
+### Agreed criteria
+
+Agreed by sandeep.kumar in RISC-Q9 (2026-12-09 08:57 UTC, all three defaults taken). The criteria are AC1 to AC7 exactly as written under "Proposed criteria" above; they are now the card's criteria, unchanged. Also agreed:
+
+- Slice and order: one slice, built after the scaffold (RISC-7), core models (RISC-8), shared services (RISC-12) and shared components (RISC-14) cards are merged; RISC-14 also ports the global stylesheet (risk RISC-17).
+- Consequence: contained (mock sign-in, no real credentials, data or money); the blind review checks redirects and expiry closely. One verifier.
+
+### What changed since the first Plan run
+
+- RISC-7 is merged to `main` (`fb4415d`, with RISC-6 at `6589134`). I merged `origin/main` into `card/RISC-11`, so the branch carries the scaffold, `npm` commands and the `ci` pipeline. The design's "base on `main`" decision holds.
+- RISC-7's acceptance tests sit in `tests/acceptance/AC1-…` to `AC7-…`. To keep the two cards' AC numbers apart, this card's acceptance tests go in `tests/acceptance/RISC-11/` and unit tests beside the code, each test name starting with its criterion (`AC1 …`). Design addition, my decision (SA-3).
+- Board state of the dependencies today: RISC-8 in Ready to plan, RISC-12 in Next, RISC-14 waiting on a person (RISC-Q14). None is merged.
+
+### Fresh reader (exit criterion)
+
+Not met by a helper with fresh context: this run's brief names no specialists, and only the run script may start agents. Gap, recorded here and in the done comment. The self-review above stands; its one finding (dependencies) is answered by the agreed order.
+
+### Checkpoint
+
+- Learned: Test design needs the interfaces of RISC-8 (`MockApi`, models), RISC-12 (toast, confirm) and RISC-14 (icon, avatar, empty state); none is planned yet, so tests written now would guess their names and paths.
+- Decision: finish Plan, move to Ready for test design, block the card on RISC-8, RISC-12 and RISC-14 (the person's own hold of 08:57 named the same cards), release the claim.
+- Open: the fresh-reader gap; RISC-17 (global stylesheet).
+- Next step: once RISC-8, RISC-12 and RISC-14 have merged (or at least agreed their interfaces in Plan), a lead unblocks and starts Test design from the roadmap above: merge `main`, copy the reference e2e files byte-identical, write AC1 to AC7 tests, open the draft pull request, show the pipeline red.
