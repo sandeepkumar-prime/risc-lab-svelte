@@ -186,3 +186,37 @@ Also taken: the new acceptance test file is named `RISC-14-AC1-...` to avoid a c
 rajat.manik answered RISC-Q17 on 2026-12-09, taking both defaults: AC1 to AC4 as written above, copied word for word onto the card's description.
 
 Consequence: contained (styles and one display component in a new app; no data, security, money or other teams' code)
+
+## Test design, the card lead, 2026-12-09
+
+Tests committed on their own at `dceb6ff`, before any build. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/4 (linked on the card).
+
+| Criterion | Test | Where it runs |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-14-AC1-global-stylesheet.test.mjs`: "AC1 the fixture is the old stylesheet, byte for byte", "AC1 src/app.css holds the old global stylesheet unchanged, rule by rule" | pipeline step "Acceptance checks" (Node) |
+| AC2 | `e2e/styles.spec.ts`: six tests named "AC2 ...": light theme, switch to dark, loaded once, saved dark theme set before the app's scripts run (all JavaScript blocked), saved dark theme looks dark, no saved theme gives light | pipeline step "E2E tests", desktop and mobile projects |
+| AC3 | `src/lib/components/Icon.svelte.spec.ts`: six tests named "AC3 ...": fixture hash and 50 names, each name's shape, unknown name, defaults and every svg attribute, size and stroke, the host element's display | pipeline step "Unit tests" (Vitest browser project) |
+| AC4 | observed, not a test: the pipeline on the last commit, and `git diff main -- e2e/home.spec.ts e2e/mobile.spec.ts src/routes/*.spec.ts tests/acceptance/AC*.mjs tests/build` empty (existing tests unchanged) | the pipeline, the diff |
+
+Supporting changes in the same commit: the two fixtures (byte copies of the old files), `.gitattributes` (fixtures never get line-ending conversion), and the mobile project's `testMatch` in `playwright.config.ts` widened to run `styles.spec.ts` too. No existing test file is changed (SA-2).
+
+Decisions I took (SA-3):
+
+- "Before the first paint" is tested by blocking every JavaScript file: the theme must then come from the page's own HTML, as in the old `index.html`. The look of the dark theme is tested separately with scripts on, because a single-page SvelteKit app only adds its CSS once its scripts run.
+- AC1 compares after removing comments and collapsing whitespace, as the criterion allows, and names the first rule that differs.
+
+### Sensitivity check Build must run
+
+All the new tests test new behaviour, so the red run is the first proof. After the build is green, Build plants each fault on a scratch copy, and the named test must then fail:
+
+1. Delete one rule from `src/app.css` (for example `.badge--warning`): "AC1 ... rule by rule" fails.
+2. Remove `import '../app.css'` from `src/routes/+layout.svelte`: "AC2 the body has the old light theme" fails.
+3. Remove the theme script from `src/app.html`: "AC2 a saved dark theme is applied before the app starts" fails.
+4. Change one character of one icon's shape in `Icon.svelte`: "AC3 draws the old shape for each of the 50 names" fails.
+5. Drop `fill="none"` from the svg: "AC3 defaults ..." fails.
+
+### Red run
+
+Pipeline on `dceb6ff`, [run 48277204789](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48277204789): **failed, as it should**. Acceptance checks 18 of 19: "AC1 src/app.css holds the old global stylesheet unchanged, rule by rule" fails (`src/app.css` does not exist); the fixture check and RISC-7's 17 checks pass.
+
+Gap: the pipeline is one job that stops at the first failing step, so the AC2 (e2e) and AC3 (unit) steps were skipped in this run, not seen failing. Locally on that commit, `npm run check` fails because `Icon` is not exported from `#lib` (the AC3 test file cannot even compile), and the e2e type check passes. Build closes the gap: it runs the five planted faults above in the pipeline's own commands, so each AC2 and AC3 test is seen failing before the card leaves Build.
