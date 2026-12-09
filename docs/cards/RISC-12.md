@@ -210,3 +210,12 @@ The shared scenarios add a section filter, a microtask `flush()` before each con
 - Every criterion has an acceptance test whose name starts with its number: held, table above.
 - Tests committed before any build, draft pull request linked: see the commit and pull request on the card.
 - Pipeline on that commit shows the new tests failing: see "Pipeline" below.
+
+### Pipeline
+
+- Tests commit `4e8558d`, draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/6, run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48319723572 (head `4e8558d`): failure, as expected. Acceptance checks 38 of 38, Check, Type check e2e, Build and Build output pass; Unit tests: 4 files failed (the four RISC-12 specs), 24 passed; 415 tests failed, 377 passed, the same as local. E2E skipped because the step before failed. Log `.prime/tmp/RISC-12/td-pipeline-48319723572.log`.
+- Exit criteria: all three held. This docs-only commit follows; its run will show the same.
+
+### Checkpoint
+
+- Done: Test design. Next: Build, roadmap steps 2 to 5, against the contract above; the tests stay unchanged. The spike in `.prime/tmp/RISC-12/spike/` shows one shape that passes; Build writes its own, with the design's comments and types.
