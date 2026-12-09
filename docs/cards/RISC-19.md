@@ -115,3 +115,48 @@ Consequence: contained (confirmed in the answer to RISC-Q18). Display code in a 
 - RISC-Q18, all three defaults taken: keep one card; Test design starts only once RISC-14 is merged; criteria AC1 to AC5 as written above; consequence contained.
 - RISC-14 is merged to main (merge commit 9ac1056, main pipeline run 48291738521 green), so Test design can start: step 1 of the roadmap merges main into this branch (no rebase).
 - Exit: criteria agreed and on the card file, design and roadmap of five steps written, a fresh reader's findings resolved, consequence recorded. Next stage: Ready for test design.
+
+## Test design, the card lead, 2026-12-09
+
+Main merged into the branch first (`f7ef8d5`, no rebase), bringing RISC-14's `Icon` and stylesheet. Then, per the roadmap:
+
+- Harness (`025e552`): `characterise.mjs` writes a `-0` argument as the token `'-0'` and, given a module, runs and compares only the functions it exports. `golden-ref.json` recorded again from the old pipes (risc-lab `cba2465`, Node 24.22.1): exactly one entry changed, the `money(-0)` argument (`0` became `'-0'`, output `-$0` unchanged); the other 436 are byte-identical.
+- Tests committed on their own at `b09c242`, before any build. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/5 (linked on the card).
+
+| Criterion | Test | Where it runs |
+|---|---|---|
+| AC1 | `src/lib/format.side-by-side.spec.ts`: "AC1 the recording holds 241 inputs ...", and one "AC1 <name> gives the old pipe's output for each of its N recorded inputs" per function (6) | "Unit tests", server (Node) project |
+| AC2 | `src/lib/format.spec.ts`: the 13 old tests, each named "AC2 <old test name>" | "Unit tests", server project |
+| AC3 | `src/lib/components/old-ui.svelte.spec.ts` (fixture hash; the 33 old input defaults read from it), and the "AC3 ..." tests in one `<Component>.svelte.spec.ts` per component (11): elements, classes, attributes, inline styles, text, defaults, a page's `class` kept | "Unit tests", client (Chromium) project |
+| AC4 | the "AC4 ..." tests in `Pagination`, `SortHeader`, `ErrorState`, `Tabs` and `Modal` specs; `src/lib/actions.svelte.spec.ts`; `src/lib/transitions.svelte.spec.ts` | "Unit tests", client project |
+| AC5 | observed, not a test: the pipeline on the last commit (check, e2e type check, build, unit, e2e), and `git diff main -- e2e src/routes src/lib/core src/testing src/lib/components/Icon.svelte.spec.ts tests/acceptance/*.mjs tests/build` empty | the pipeline, the diff |
+
+The interface the tests fix (from the Plan's design): components exported from `#lib` as `PageHeader`, `StatCard`, `RiskScore`, `Avatar`, `Pagination`, `SortHeader`, `EmptyState`, `ErrorState`, `Skeleton`, `Tabs`, `Modal`, each with the old input names as props plus `class`; callbacks `onpagechange`, `onpagesizechange`, `onsortchange`, `onretry`, `onactivechange`, `onclose`; snippets `children`, `badge` (page header), `footer` (modal); the sort header's old `appSort` input is the prop `key`. `src/lib/format.ts` exports the six functions; `src/lib/actions.ts` `clickOutside(node, callback)` and `autofocus(node)`, each returning `{ destroy }`; `src/lib/transitions.ts` `fade` and `slideIn` as Svelte transition functions that read `options.direction` (`in` or `out`).
+
+Decisions I took (SA-3):
+
+- Text is compared with whitespace collapsed (the old app compiled with `preserveWhitespaces` off); the pagination summary is compared exactly.
+- Inline styles are compared as the browser stores them (`cssValue` in `src/test-helpers/ui.ts`), so `28 * 0.4` gives `11.2px` either way; Svelte's own `svelte-<hash>` scoping classes are ignored, since no stylesheet rule can name them.
+- The stat card's query string follows Angular's `encodeUriQuery`, which keeps `;` as well as `@ : $ ,` (the Plan named four of the five); the test includes all five.
+- The modal's fade is measured on the running Web Animations (duration, first and last opacity), not on the code; the transition functions' curves are compared with an independent cubic-bezier within 0.001.
+- Before committing, the tests were dry-run against a draft build to make sure each one tests what it says and is not flaky (72 client and 20 server tests passed). The draft was held back from the test commit and comes in at Build, roadmap steps 2 to 4.
+
+### Red run
+
+Locally on `b09c242` (draft build held back): server project, `format.spec.ts` and `format.side-by-side.spec.ts` fail (no `./format`), the root layout test passes; client project (in Playwright's image), 13 of 16 files fail (no exports in `#lib`, no `./actions`, no `./transitions`), the 3 others (RISC-14's `Icon`, the home page, the new fixture check) pass, 9 tests; `npm run check` fails with 15 errors, all missing exports or modules.
+
+Pipeline on `b09c242`, [run 48315139347](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48315139347): **failed, as it should**. Acceptance checks pass (none are new); "Check" fails, because the new test files import components and modules that do not exist yet.
+
+Gap (as on RISC-14): the pipeline is one job that stops at its first failing step, so "Unit tests" was skipped and the AC1 to AC4 tests were not seen failing in the pipeline itself; they were seen failing locally on the same commit (above). Build closes the gap with the sensitivity check below, run in the pipeline's own commands.
+
+### Sensitivity check Build must run
+
+Every new test is of new behaviour, so the red run is the first proof. Once Build is green, plant each fault on a scratch copy; the named test must fail:
+
+1. `format.ts`: drop `isNaN(value)` from `money` -> "AC1 money ..." and "AC2 renders a dash for missing values".
+2. `StatCard`: stop restoring `,` in the query -> "AC3 the link takes its query parameters ...".
+3. `SortHeader`: ask for ascending first -> "AC4 a click asks for descending first, then toggles".
+4. `Modal`: drop the dialog's `stopPropagation` -> "AC4 a click on the backdrop asks to close; a click inside the dialog does not".
+5. `transitions.ts`: fade out over 150 ms -> "AC4 fades out over 120 ms, ease-in" and the modal's "AC4 fades in over 150 ms ... out over 120 ms".
+6. `Skeleton`: remove its grid style -> "AC3 its element is a grid with a 10px gap".
+7. `actions.ts`: drop the `contains` check -> "AC4 fires for a click outside the element, not for one on it or inside it".
