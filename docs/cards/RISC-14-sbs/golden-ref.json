@@ -1,0 +1,3046 @@
+{
+ "relativeTime": [
+  {
+   "args": [
+    null
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    0
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "not a date"
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817600000
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817600000
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    "2026-12-09T12:00:00.000Z"
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:00:00.000Z"
+    }
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817599999
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817600001
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    "2026-12-09T11:59:59.999Z"
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:00:00.001Z"
+    }
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817541000
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817659000
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    "2026-12-09T11:59:01.000Z"
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:00:59.000Z"
+    }
+   ],
+   "out": "just now"
+  },
+  {
+   "args": [
+    1796817540000
+   ],
+   "out": "1m ago"
+  },
+  {
+   "args": [
+    1796817660000
+   ],
+   "out": "in 1m"
+  },
+  {
+   "args": [
+    "2026-12-09T11:59:00.000Z"
+   ],
+   "out": "1m ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:01:00.000Z"
+    }
+   ],
+   "out": "in 1m"
+  },
+  {
+   "args": [
+    1796817539000
+   ],
+   "out": "1m ago"
+  },
+  {
+   "args": [
+    1796817661000
+   ],
+   "out": "in 1m"
+  },
+  {
+   "args": [
+    "2026-12-09T11:58:59.000Z"
+   ],
+   "out": "1m ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:01:01.000Z"
+    }
+   ],
+   "out": "in 1m"
+  },
+  {
+   "args": [
+    1796814000001
+   ],
+   "out": "59m ago"
+  },
+  {
+   "args": [
+    1796821199999
+   ],
+   "out": "in 59m"
+  },
+  {
+   "args": [
+    "2026-12-09T11:00:00.001Z"
+   ],
+   "out": "59m ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T12:59:59.999Z"
+    }
+   ],
+   "out": "in 59m"
+  },
+  {
+   "args": [
+    1796814000000
+   ],
+   "out": "1h ago"
+  },
+  {
+   "args": [
+    1796821200000
+   ],
+   "out": "in 1h"
+  },
+  {
+   "args": [
+    "2026-12-09T11:00:00.000Z"
+   ],
+   "out": "1h ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-09T13:00:00.000Z"
+    }
+   ],
+   "out": "in 1h"
+  },
+  {
+   "args": [
+    1796731200001
+   ],
+   "out": "23h ago"
+  },
+  {
+   "args": [
+    1796903999999
+   ],
+   "out": "in 23h"
+  },
+  {
+   "args": [
+    "2026-12-08T12:00:00.001Z"
+   ],
+   "out": "23h ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-10T11:59:59.999Z"
+    }
+   ],
+   "out": "in 23h"
+  },
+  {
+   "args": [
+    1796731200000
+   ],
+   "out": "1d ago"
+  },
+  {
+   "args": [
+    1796904000000
+   ],
+   "out": "in 1d"
+  },
+  {
+   "args": [
+    "2026-12-08T12:00:00.000Z"
+   ],
+   "out": "1d ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2026-12-10T12:00:00.000Z"
+    }
+   ],
+   "out": "in 1d"
+  },
+  {
+   "args": [
+    1794312000000
+   ],
+   "out": "29d ago"
+  },
+  {
+   "args": [
+    1799323200000
+   ],
+   "out": "in 29d"
+  },
+  {
+   "args": [
+    "2026-11-10T12:00:00.000Z"
+   ],
+   "out": "29d ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2027-01-07T12:00:00.000Z"
+    }
+   ],
+   "out": "in 29d"
+  },
+  {
+   "args": [
+    1794225600000
+   ],
+   "out": "1mo ago"
+  },
+  {
+   "args": [
+    1799409600000
+   ],
+   "out": "in 1mo"
+  },
+  {
+   "args": [
+    "2026-11-09T12:00:00.000Z"
+   ],
+   "out": "1mo ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2027-01-08T12:00:00.000Z"
+    }
+   ],
+   "out": "in 1mo"
+  },
+  {
+   "args": [
+    1765368000000
+   ],
+   "out": "12mo ago"
+  },
+  {
+   "args": [
+    1828267200000
+   ],
+   "out": "in 12mo"
+  },
+  {
+   "args": [
+    "2025-12-10T12:00:00.000Z"
+   ],
+   "out": "12mo ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2027-12-08T12:00:00.000Z"
+    }
+   ],
+   "out": "in 12mo"
+  },
+  {
+   "args": [
+    1765281600000
+   ],
+   "out": "1y ago"
+  },
+  {
+   "args": [
+    1828353600000
+   ],
+   "out": "in 1y"
+  },
+  {
+   "args": [
+    "2025-12-09T12:00:00.000Z"
+   ],
+   "out": "1y ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2027-12-09T12:00:00.000Z"
+    }
+   ],
+   "out": "in 1y"
+  },
+  {
+   "args": [
+    1702209600000
+   ],
+   "out": "3y ago"
+  },
+  {
+   "args": [
+    1891425600000
+   ],
+   "out": "in 3y"
+  },
+  {
+   "args": [
+    "2023-12-10T12:00:00.000Z"
+   ],
+   "out": "3y ago"
+  },
+  {
+   "args": [
+    {
+     "date": "2029-12-08T12:00:00.000Z"
+    }
+   ],
+   "out": "in 3y"
+  }
+ ],
+ "money": [
+  {
+   "args": [
+    null
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "NaN"
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    0
+   ],
+   "out": "$0"
+  },
+  {
+   "args": [
+    0
+   ],
+   "out": "-$0"
+  },
+  {
+   "args": [
+    -250
+   ],
+   "out": "-$250"
+  },
+  {
+   "args": [
+    0.5
+   ],
+   "out": "$1"
+  },
+  {
+   "args": [
+    1.5
+   ],
+   "out": "$2"
+  },
+  {
+   "args": [
+    2.5
+   ],
+   "out": "$3"
+  },
+  {
+   "args": [
+    999.99
+   ],
+   "out": "$1,000"
+  },
+  {
+   "args": [
+    1234567.89
+   ],
+   "out": "$1,234,568"
+  },
+  {
+   "args": [
+    1000000000000
+   ],
+   "out": "$1,000,000,000,000"
+  },
+  {
+   "args": [
+    -1000000
+   ],
+   "out": "-$1,000,000"
+  },
+  {
+   "args": [
+    1500,
+    "USD"
+   ],
+   "out": "$1,500"
+  },
+  {
+   "args": [
+    1500,
+    "USD",
+    true
+   ],
+   "out": "$1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "USD",
+    true
+   ],
+   "out": "-$1.5K"
+  },
+  {
+   "args": [
+    1500,
+    "EUR"
+   ],
+   "out": "€1,500"
+  },
+  {
+   "args": [
+    1500,
+    "EUR",
+    true
+   ],
+   "out": "€1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "EUR",
+    true
+   ],
+   "out": "-€1.5K"
+  },
+  {
+   "args": [
+    1500,
+    "GBP"
+   ],
+   "out": "£1,500"
+  },
+  {
+   "args": [
+    1500,
+    "GBP",
+    true
+   ],
+   "out": "£1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "GBP",
+    true
+   ],
+   "out": "-£1.5K"
+  },
+  {
+   "args": [
+    1500,
+    "JPY"
+   ],
+   "out": "¥1,500"
+  },
+  {
+   "args": [
+    1500,
+    "JPY",
+    true
+   ],
+   "out": "¥1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "JPY",
+    true
+   ],
+   "out": "-¥1.5K"
+  },
+  {
+   "args": [
+    1500,
+    "INR"
+   ],
+   "out": "₹1,500"
+  },
+  {
+   "args": [
+    1500,
+    "INR",
+    true
+   ],
+   "out": "₹1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "INR",
+    true
+   ],
+   "out": "-₹1.5K"
+  },
+  {
+   "args": [
+    1500,
+    "CHF"
+   ],
+   "out": "CHF 1,500"
+  },
+  {
+   "args": [
+    1500,
+    "CHF",
+    true
+   ],
+   "out": "CHF 1.5K"
+  },
+  {
+   "args": [
+    -1500,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 1.5K"
+  },
+  {
+   "args": [
+    255200,
+    "USD"
+   ],
+   "out": "$255,200"
+  },
+  {
+   "args": [
+    255200,
+    "USD",
+    true
+   ],
+   "out": "$255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "USD",
+    true
+   ],
+   "out": "-$255.2K"
+  },
+  {
+   "args": [
+    255200,
+    "EUR"
+   ],
+   "out": "€255,200"
+  },
+  {
+   "args": [
+    255200,
+    "EUR",
+    true
+   ],
+   "out": "€255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "EUR",
+    true
+   ],
+   "out": "-€255.2K"
+  },
+  {
+   "args": [
+    255200,
+    "GBP"
+   ],
+   "out": "£255,200"
+  },
+  {
+   "args": [
+    255200,
+    "GBP",
+    true
+   ],
+   "out": "£255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "GBP",
+    true
+   ],
+   "out": "-£255.2K"
+  },
+  {
+   "args": [
+    255200,
+    "JPY"
+   ],
+   "out": "¥255,200"
+  },
+  {
+   "args": [
+    255200,
+    "JPY",
+    true
+   ],
+   "out": "¥255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "JPY",
+    true
+   ],
+   "out": "-¥255.2K"
+  },
+  {
+   "args": [
+    255200,
+    "INR"
+   ],
+   "out": "₹255,200"
+  },
+  {
+   "args": [
+    255200,
+    "INR",
+    true
+   ],
+   "out": "₹255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "INR",
+    true
+   ],
+   "out": "-₹255.2K"
+  },
+  {
+   "args": [
+    255200,
+    "CHF"
+   ],
+   "out": "CHF 255,200"
+  },
+  {
+   "args": [
+    255200,
+    "CHF",
+    true
+   ],
+   "out": "CHF 255.2K"
+  },
+  {
+   "args": [
+    -255200,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 255.2K"
+  },
+  {
+   "args": [
+    3400000,
+    "USD"
+   ],
+   "out": "$3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "USD",
+    true
+   ],
+   "out": "$3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "USD",
+    true
+   ],
+   "out": "-$3.4M"
+  },
+  {
+   "args": [
+    3400000,
+    "EUR"
+   ],
+   "out": "€3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "EUR",
+    true
+   ],
+   "out": "€3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "EUR",
+    true
+   ],
+   "out": "-€3.4M"
+  },
+  {
+   "args": [
+    3400000,
+    "GBP"
+   ],
+   "out": "£3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "GBP",
+    true
+   ],
+   "out": "£3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "GBP",
+    true
+   ],
+   "out": "-£3.4M"
+  },
+  {
+   "args": [
+    3400000,
+    "JPY"
+   ],
+   "out": "¥3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "JPY",
+    true
+   ],
+   "out": "¥3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "JPY",
+    true
+   ],
+   "out": "-¥3.4M"
+  },
+  {
+   "args": [
+    3400000,
+    "INR"
+   ],
+   "out": "₹3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "INR",
+    true
+   ],
+   "out": "₹3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "INR",
+    true
+   ],
+   "out": "-₹3.4M"
+  },
+  {
+   "args": [
+    3400000,
+    "CHF"
+   ],
+   "out": "CHF 3,400,000"
+  },
+  {
+   "args": [
+    3400000,
+    "CHF",
+    true
+   ],
+   "out": "CHF 3.4M"
+  },
+  {
+   "args": [
+    -3400000,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 3.4M"
+  },
+  {
+   "args": [
+    999,
+    "USD"
+   ],
+   "out": "$999"
+  },
+  {
+   "args": [
+    999,
+    "USD",
+    true
+   ],
+   "out": "$999"
+  },
+  {
+   "args": [
+    -999,
+    "USD",
+    true
+   ],
+   "out": "-$999"
+  },
+  {
+   "args": [
+    999,
+    "EUR"
+   ],
+   "out": "€999"
+  },
+  {
+   "args": [
+    999,
+    "EUR",
+    true
+   ],
+   "out": "€999"
+  },
+  {
+   "args": [
+    -999,
+    "EUR",
+    true
+   ],
+   "out": "-€999"
+  },
+  {
+   "args": [
+    999,
+    "GBP"
+   ],
+   "out": "£999"
+  },
+  {
+   "args": [
+    999,
+    "GBP",
+    true
+   ],
+   "out": "£999"
+  },
+  {
+   "args": [
+    -999,
+    "GBP",
+    true
+   ],
+   "out": "-£999"
+  },
+  {
+   "args": [
+    999,
+    "JPY"
+   ],
+   "out": "¥999"
+  },
+  {
+   "args": [
+    999,
+    "JPY",
+    true
+   ],
+   "out": "¥999"
+  },
+  {
+   "args": [
+    -999,
+    "JPY",
+    true
+   ],
+   "out": "-¥999"
+  },
+  {
+   "args": [
+    999,
+    "INR"
+   ],
+   "out": "₹999"
+  },
+  {
+   "args": [
+    999,
+    "INR",
+    true
+   ],
+   "out": "₹999"
+  },
+  {
+   "args": [
+    -999,
+    "INR",
+    true
+   ],
+   "out": "-₹999"
+  },
+  {
+   "args": [
+    999,
+    "CHF"
+   ],
+   "out": "CHF 999"
+  },
+  {
+   "args": [
+    999,
+    "CHF",
+    true
+   ],
+   "out": "CHF 999"
+  },
+  {
+   "args": [
+    -999,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 999"
+  },
+  {
+   "args": [
+    1000,
+    "USD"
+   ],
+   "out": "$1,000"
+  },
+  {
+   "args": [
+    1000,
+    "USD",
+    true
+   ],
+   "out": "$1K"
+  },
+  {
+   "args": [
+    -1000,
+    "USD",
+    true
+   ],
+   "out": "-$1K"
+  },
+  {
+   "args": [
+    1000,
+    "EUR"
+   ],
+   "out": "€1,000"
+  },
+  {
+   "args": [
+    1000,
+    "EUR",
+    true
+   ],
+   "out": "€1K"
+  },
+  {
+   "args": [
+    -1000,
+    "EUR",
+    true
+   ],
+   "out": "-€1K"
+  },
+  {
+   "args": [
+    1000,
+    "GBP"
+   ],
+   "out": "£1,000"
+  },
+  {
+   "args": [
+    1000,
+    "GBP",
+    true
+   ],
+   "out": "£1K"
+  },
+  {
+   "args": [
+    -1000,
+    "GBP",
+    true
+   ],
+   "out": "-£1K"
+  },
+  {
+   "args": [
+    1000,
+    "JPY"
+   ],
+   "out": "¥1,000"
+  },
+  {
+   "args": [
+    1000,
+    "JPY",
+    true
+   ],
+   "out": "¥1K"
+  },
+  {
+   "args": [
+    -1000,
+    "JPY",
+    true
+   ],
+   "out": "-¥1K"
+  },
+  {
+   "args": [
+    1000,
+    "INR"
+   ],
+   "out": "₹1,000"
+  },
+  {
+   "args": [
+    1000,
+    "INR",
+    true
+   ],
+   "out": "₹1K"
+  },
+  {
+   "args": [
+    -1000,
+    "INR",
+    true
+   ],
+   "out": "-₹1K"
+  },
+  {
+   "args": [
+    1000,
+    "CHF"
+   ],
+   "out": "CHF 1,000"
+  },
+  {
+   "args": [
+    1000,
+    "CHF",
+    true
+   ],
+   "out": "CHF 1K"
+  },
+  {
+   "args": [
+    -1000,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 1K"
+  },
+  {
+   "args": [
+    999950,
+    "USD"
+   ],
+   "out": "$999,950"
+  },
+  {
+   "args": [
+    999950,
+    "USD",
+    true
+   ],
+   "out": "$1M"
+  },
+  {
+   "args": [
+    -999950,
+    "USD",
+    true
+   ],
+   "out": "-$1M"
+  },
+  {
+   "args": [
+    999950,
+    "EUR"
+   ],
+   "out": "€999,950"
+  },
+  {
+   "args": [
+    999950,
+    "EUR",
+    true
+   ],
+   "out": "€1M"
+  },
+  {
+   "args": [
+    -999950,
+    "EUR",
+    true
+   ],
+   "out": "-€1M"
+  },
+  {
+   "args": [
+    999950,
+    "GBP"
+   ],
+   "out": "£999,950"
+  },
+  {
+   "args": [
+    999950,
+    "GBP",
+    true
+   ],
+   "out": "£1M"
+  },
+  {
+   "args": [
+    -999950,
+    "GBP",
+    true
+   ],
+   "out": "-£1M"
+  },
+  {
+   "args": [
+    999950,
+    "JPY"
+   ],
+   "out": "¥999,950"
+  },
+  {
+   "args": [
+    999950,
+    "JPY",
+    true
+   ],
+   "out": "¥1M"
+  },
+  {
+   "args": [
+    -999950,
+    "JPY",
+    true
+   ],
+   "out": "-¥1M"
+  },
+  {
+   "args": [
+    999950,
+    "INR"
+   ],
+   "out": "₹999,950"
+  },
+  {
+   "args": [
+    999950,
+    "INR",
+    true
+   ],
+   "out": "₹1M"
+  },
+  {
+   "args": [
+    -999950,
+    "INR",
+    true
+   ],
+   "out": "-₹1M"
+  },
+  {
+   "args": [
+    999950,
+    "CHF"
+   ],
+   "out": "CHF 999,950"
+  },
+  {
+   "args": [
+    999950,
+    "CHF",
+    true
+   ],
+   "out": "CHF 1M"
+  },
+  {
+   "args": [
+    -999950,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 1M"
+  },
+  {
+   "args": [
+    12.34,
+    "USD"
+   ],
+   "out": "$12"
+  },
+  {
+   "args": [
+    12.34,
+    "USD",
+    true
+   ],
+   "out": "$12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "USD",
+    true
+   ],
+   "out": "-$12.3"
+  },
+  {
+   "args": [
+    12.34,
+    "EUR"
+   ],
+   "out": "€12"
+  },
+  {
+   "args": [
+    12.34,
+    "EUR",
+    true
+   ],
+   "out": "€12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "EUR",
+    true
+   ],
+   "out": "-€12.3"
+  },
+  {
+   "args": [
+    12.34,
+    "GBP"
+   ],
+   "out": "£12"
+  },
+  {
+   "args": [
+    12.34,
+    "GBP",
+    true
+   ],
+   "out": "£12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "GBP",
+    true
+   ],
+   "out": "-£12.3"
+  },
+  {
+   "args": [
+    12.34,
+    "JPY"
+   ],
+   "out": "¥12"
+  },
+  {
+   "args": [
+    12.34,
+    "JPY",
+    true
+   ],
+   "out": "¥12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "JPY",
+    true
+   ],
+   "out": "-¥12.3"
+  },
+  {
+   "args": [
+    12.34,
+    "INR"
+   ],
+   "out": "₹12"
+  },
+  {
+   "args": [
+    12.34,
+    "INR",
+    true
+   ],
+   "out": "₹12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "INR",
+    true
+   ],
+   "out": "-₹12.3"
+  },
+  {
+   "args": [
+    12.34,
+    "CHF"
+   ],
+   "out": "CHF 12"
+  },
+  {
+   "args": [
+    12.34,
+    "CHF",
+    true
+   ],
+   "out": "CHF 12.3"
+  },
+  {
+   "args": [
+    -12.34,
+    "CHF",
+    true
+   ],
+   "out": "-CHF 12.3"
+  }
+ ],
+ "statusLabel": [
+  {
+   "args": [
+    null
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "open"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "in_review"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "escalated"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "closed_false_positive"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "sar"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "KYC"
+   ],
+   "out": "KYC"
+  },
+  {
+   "args": [
+    "pep"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "edd"
+   ],
+   "out": "EDD"
+  },
+  {
+   "args": [
+    "ach"
+   ],
+   "out": "ACH"
+  },
+  {
+   "args": [
+    "ubo"
+   ],
+   "out": "UBO"
+  },
+  {
+   "args": [
+    "some_snake_case"
+   ],
+   "out": "Some snake case"
+  },
+  {
+   "args": [
+    "x"
+   ],
+   "out": "X"
+  },
+  {
+   "args": [
+    "__"
+   ],
+   "out": "  "
+  },
+  {
+   "args": [
+    "new",
+    "alert"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "case"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "sar"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "role"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "scenario"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "plain"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "open",
+    "alert"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "case"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "sar"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "role"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "scenario"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "plain"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "in_review",
+    "alert"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "case"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "sar"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "role"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "scenario"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "plain"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "escalated",
+    "alert"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "case"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "sar"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "role"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "scenario"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "plain"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "closed",
+    "alert"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "case"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "sar"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "role"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "scenario"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "plain"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "alert"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "case"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "sar"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "role"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "scenario"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_false_positive",
+    "plain"
+   ],
+   "out": "Closed false positive"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "alert"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "case"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "sar"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "role"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "scenario"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "closed_sar_filed",
+    "plain"
+   ],
+   "out": "Closed sar filed"
+  },
+  {
+   "args": [
+    "investigating",
+    "alert"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "case"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "sar"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "role"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "scenario"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "plain"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "alert"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "case"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "sar"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "role"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "scenario"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "pending_approval",
+    "plain"
+   ],
+   "out": "Pending approval"
+  },
+  {
+   "args": [
+    "draft",
+    "alert"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "case"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "sar"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "role"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "scenario"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "plain"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "submitted",
+    "alert"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "submitted",
+    "case"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "submitted",
+    "sar"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "submitted",
+    "role"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "submitted",
+    "scenario"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "submitted",
+    "plain"
+   ],
+   "out": "Submitted"
+  },
+  {
+   "args": [
+    "filed",
+    "alert"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "case"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "sar"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "role"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "scenario"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "plain"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "rejected",
+    "alert"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "case"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "sar"
+   ],
+   "out": "Returned"
+  },
+  {
+   "args": [
+    "rejected",
+    "role"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "scenario"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "plain"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "approved",
+    "alert"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "case"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "sar"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "role"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "scenario"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "plain"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "admin",
+    "alert"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "case"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "sar"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "role"
+   ],
+   "out": "Administrator"
+  },
+  {
+   "args": [
+    "admin",
+    "scenario"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "plain"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "analyst",
+    "alert"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "case"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "sar"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "role"
+   ],
+   "out": "L1 Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "scenario"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "plain"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "investigator",
+    "alert"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "case"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "sar"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "role"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "scenario"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "plain"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "alert"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "case"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "sar"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "role"
+   ],
+   "out": "Compliance Officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "scenario"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "plain"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "auditor",
+    "alert"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "auditor",
+    "case"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "auditor",
+    "sar"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "auditor",
+    "role"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "auditor",
+    "scenario"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "auditor",
+    "plain"
+   ],
+   "out": "Auditor"
+  },
+  {
+   "args": [
+    "structuring",
+    "alert"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "case"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "sar"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "role"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "scenario"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "plain"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "velocity",
+    "alert"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "case"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "sar"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "role"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "scenario"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "plain"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "alert"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "case"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "sar"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "role"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "scenario"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "high_risk_country",
+    "plain"
+   ],
+   "out": "High risk country"
+  },
+  {
+   "args": [
+    "large_cash",
+    "alert"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "case"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "sar"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "role"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "scenario"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "plain"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "round_amount",
+    "alert"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "case"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "sar"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "role"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "scenario"
+   ],
+   "out": "Round amounts"
+  },
+  {
+   "args": [
+    "round_amount",
+    "plain"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "alert"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "case"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "sar"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "role"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "scenario"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "sanctions_hit",
+    "plain"
+   ],
+   "out": "Sanctions hit"
+  },
+  {
+   "args": [
+    "pep",
+    "alert"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "pep",
+    "case"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "pep",
+    "sar"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "pep",
+    "role"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "pep",
+    "scenario"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "pep",
+    "plain"
+   ],
+   "out": "PEP"
+  },
+  {
+   "args": [
+    "sar",
+    "alert"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "sar",
+    "case"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "sar",
+    "sar"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "sar",
+    "role"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "sar",
+    "scenario"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "sar",
+    "plain"
+   ],
+   "out": "SAR"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "alert"
+   ],
+   "out": "Unknown value"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "case"
+   ],
+   "out": "Unknown value"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "sar"
+   ],
+   "out": "Unknown value"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "role"
+   ],
+   "out": "Unknown value"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "scenario"
+   ],
+   "out": "Unknown value"
+  },
+  {
+   "args": [
+    "unknown_value",
+    "plain"
+   ],
+   "out": "Unknown value"
+  }
+ ],
+ "initials": [
+  {
+   "args": [
+    null
+   ],
+   "out": "?"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "?"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": "?"
+  },
+  {
+   "args": [
+    "   "
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    "ada"
+   ],
+   "out": "A"
+  },
+  {
+   "args": [
+    "Ada Lovelace"
+   ],
+   "out": "AL"
+  },
+  {
+   "args": [
+    "ada  byron   lovelace"
+   ],
+   "out": "AL"
+  },
+  {
+   "args": [
+    " Grace Hopper "
+   ],
+   "out": "GH"
+  },
+  {
+   "args": [
+    "élodie durand"
+   ],
+   "out": "ÉD"
+  },
+  {
+   "args": [
+    "o'brien smith"
+   ],
+   "out": "OS"
+  },
+  {
+   "args": [
+    "李 小龍"
+   ],
+   "out": "李小"
+  }
+ ],
+ "countryName": [
+  {
+   "args": [
+    null
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": "—"
+  },
+  {
+   "args": [
+    "US"
+   ],
+   "out": "United States"
+  },
+  {
+   "args": [
+    "GB"
+   ],
+   "out": "United Kingdom"
+  },
+  {
+   "args": [
+    "IR"
+   ],
+   "out": "Iran"
+  },
+  {
+   "args": [
+    "KP"
+   ],
+   "out": "North Korea"
+  },
+  {
+   "args": [
+    "ZZ"
+   ],
+   "out": "ZZ"
+  },
+  {
+   "args": [
+    "us"
+   ],
+   "out": "us"
+  },
+  {
+   "args": [
+    "DE"
+   ],
+   "out": "Germany"
+  },
+  {
+   "args": [
+    "AE"
+   ],
+   "out": "United Arab Emirates"
+  },
+  {
+   "args": [
+    "XX"
+   ],
+   "out": "XX"
+  }
+ ],
+ "fileSize": [
+  {
+   "args": [
+    null
+   ],
+   "out": "0 B"
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": "0 B"
+  },
+  {
+   "args": [
+    0
+   ],
+   "out": "0 B"
+  },
+  {
+   "args": [
+    1
+   ],
+   "out": "1 B"
+  },
+  {
+   "args": [
+    512
+   ],
+   "out": "512 B"
+  },
+  {
+   "args": [
+    1023
+   ],
+   "out": "1023 B"
+  },
+  {
+   "args": [
+    1024
+   ],
+   "out": "1.0 KB"
+  },
+  {
+   "args": [
+    1536
+   ],
+   "out": "1.5 KB"
+  },
+  {
+   "args": [
+    1048575
+   ],
+   "out": "1024.0 KB"
+  },
+  {
+   "args": [
+    1048576
+   ],
+   "out": "1.0 MB"
+  },
+  {
+   "args": [
+    5500000
+   ],
+   "out": "5.2 MB"
+  },
+  {
+   "args": [
+    1073741824
+   ],
+   "out": "1.0 GB"
+  },
+  {
+   "args": [
+    5000000000000
+   ],
+   "out": "4656.6 GB"
+  },
+  {
+   "args": [
+    -5
+   ],
+   "out": "NaN undefined"
+  }
+ ],
+ "flag": [
+  {
+   "args": [
+    null
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    "us"
+   ],
+   "out": "🇺🇸"
+  },
+  {
+   "args": [
+    "GB"
+   ],
+   "out": "🇬🇧"
+  },
+  {
+   "args": [
+    "ZZ"
+   ],
+   "out": "🇿🇿"
+  },
+  {
+   "args": [
+    "USA"
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    "u"
+   ],
+   "out": ""
+  }
+ ],
+ "isPast": [
+  {
+   "args": [
+    null
+   ],
+   "out": false
+  },
+  {
+   "args": [
+    "undefined"
+   ],
+   "out": false
+  },
+  {
+   "args": [
+    ""
+   ],
+   "out": false
+  },
+  {
+   "args": [
+    "garbage"
+   ],
+   "out": false
+  },
+  {
+   "args": [
+    "2026-12-09T11:59:59.000Z"
+   ],
+   "out": true
+  },
+  {
+   "args": [
+    "2026-12-09T12:00:01.000Z"
+   ],
+   "out": false
+  },
+  {
+   "args": [
+    "2020-01-01"
+   ],
+   "out": true
+  },
+  {
+   "args": [
+    "2099-01-01"
+   ],
+   "out": false
+  }
+ ]
+}
