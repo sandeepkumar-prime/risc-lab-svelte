@@ -187,3 +187,11 @@ Run on a scratch copy of `b04b271` (`git archive`), host Node for the server pro
 All seven caught. This closes the Test design gap: each AC1 to AC4 area was seen failing in the pipeline's own commands.
 
 Exit: pipeline green on the latest code commit with the acceptance tests unchanged; pull request #5 marked ready for review. Next stage: Ready for review.
+
+## Build again after the blind review, the card lead, 2026-12-09
+
+The blind review of `0b24978` found one gap: "AC4 a click asks for descending first, then toggles" has no case where another column is sorted descending, so dropping the `active &&` guard in `SortHeader.svelte`'s `toggle()` passed every test. The code was right (it matches the old `toggle()` at risc-lab `cba2465`); the test was too weak.
+
+- Fix: a new test beside it, "AC4 a click on a column while another is sorted descending asks for descending" (state `{sort:'date',dir:'desc'}` must ask `{sort:'amount',dir:'desc'}`). The existing acceptance tests are unchanged (SA-2: new tests are added beside them); the agreed criteria are unchanged, the test only holds AC4 more tightly.
+- Sensitivity: the reviewer's fault (`dir: state.dir === 'desc' ? ...`, guard dropped) planted alone and restored: the new test fails, the other six pass. Without it, 7 of 7 pass.
+- Pipeline on the fix commit: linked in the Build done comment.

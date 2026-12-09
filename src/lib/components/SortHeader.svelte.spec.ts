@@ -61,6 +61,17 @@ describe('SortHeader', () => {
 		}
 	});
 
+	it('AC4 a click on a column while another is sorted descending asks for descending', async () => {
+		// Added after the blind review of 0b24978: the test above has no other column sorted 'desc', so a toggle
+		// that ignored whether its own column is the sorted one passed it. The old toggle() asks 'desc' for any
+		// column that is not the sorted one, whatever the other column's direction.
+		const onsortchange = vi.fn();
+		const { button } = await draw({ key: 'amount', state: { sort: 'date', dir: 'desc' }, onsortchange });
+		button?.click();
+		expect(onsortchange).toHaveBeenCalledTimes(1);
+		expect(onsortchange).toHaveBeenCalledWith({ sort: 'amount', dir: 'desc' });
+	});
+
 	it('AC3 keeps a class given by the page on the header cell', async () => {
 		const { th } = await draw({ key: 'amount', class: 'num hide-sm' });
 		expect(classes(th)).toEqual(['hide-sm', 'num']);
