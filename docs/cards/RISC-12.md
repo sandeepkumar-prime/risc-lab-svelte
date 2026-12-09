@@ -87,3 +87,10 @@ Judgement: **one slice**, the overlay UI included (a Plan item, because RISC-Q14
 ### Gaps
 
 - Local e2e not run (port 4317 busy, `BASE_URL` could not be set here); the pipeline's 3 of 3 on `6589134` stands as the baseline.
+
+### Checkpoint
+
+- Learned: Assess's exit criteria hold (branch linked, folder and commands above, baseline counted, one slice). The move to Ready to plan was refused: that stage is full (2 of 2: RISC-8, RISC-14). The "Assess done" comment was posted before the refusal.
+- Decision: leave the card in Assess, release the claim, stop; working on Plan ahead of the move would bypass the stage limit.
+- Open: RISC-Q14 on RISC-14 bears on Plan item 2 (who ports the overlay UI).
+- Next step: when Ready to plan has room, a lead moves the card there (`prime-done RISC-12 --stage Assess --to "Ready to plan"` or `relay card move`), then starts Plan from "Decisions a person will need" above: design, roadmap, one question with the criteria, the scope item and the consequence mark.
