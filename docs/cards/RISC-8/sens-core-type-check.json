@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/utils/risk-scoring.ts",
+    "search": "\\A",
+    "replace": "export const sensitivityProbe: number = \"not a number\";\\n",
+    "regex": true,
+    "all": false
+   }
+  ],
+  "test": "cp -Rc /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-8/work/node_modules node_modules 2>/dev/null || true; npm run check",
+  "test_name": "src/lib/core/utils/risk-scoring.ts"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 2) and names 'src/lib/core/utils/risk-scoring.ts'",
+  "    \n    1796811397651 START \"/Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-8/sens-check/copy-v314scrf/repo\"\n    1796811397654 COMPLETED 344 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS\n    src/lib/core/utils/risk-scoring.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'."
+ ]
+}

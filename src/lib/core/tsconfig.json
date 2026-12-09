@@ -1,0 +1,15 @@
+{
+	// The reference app's core code and specs (RISC-8), ported unchanged: they import types
+	// without `import type`, as Angular allowed. Vite's transform reads the nearest tsconfig.json,
+	// so this turns verbatimModuleSyntax off here only; everything else keeps SvelteKit's setting.
+	// Checked by `npm run check`, with the root's strict flags.
+	"extends": "../../../tsconfig.json",
+	"compilerOptions": {
+		"verbatimModuleSyntax": false
+	},
+	"include": [
+		".",
+		"../../testing"
+	],
+	"exclude": []
+}

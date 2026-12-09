@@ -11,5 +11,12 @@
 		"src",
 		"vite.config.ts",
 		"playwright.config.ts"
+	],
+	// The reference app's code and specs (RISC-8) import types without `import type`, which
+	// SvelteKit's verbatimModuleSyntax refuses. They have their own tsconfig.json, which turns
+	// it off for those two folders only; `npm run check` checks them with it.
+	"exclude": [
+		"src/lib/core",
+		"src/testing"
 	]
 }
