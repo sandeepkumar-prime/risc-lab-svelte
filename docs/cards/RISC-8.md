@@ -245,3 +245,29 @@ Acceptance tests and the 10 specs unchanged (`git diff c6025aa -- tests src/lib/
 Local evidence on the fix: `npm run check` 0 errors and no `tsconfig_invalid` (`r-check.log`); `test:unit` 368 of 368 in 23 files (`r-unit.json`); acceptance 33 of 33 (`r-acceptance.log`). Sensitivity: `docs/cards/RISC-8/sens-core-type-check.json`, KILLED: a type error put into `risk-scoring.ts` fails `npm run check` at the `tsc` step, so the core code is still type-checked though the root excludes it.
 
 Left for RISC-11 (not tested here, since no page imports core yet): when a `.svelte` file imports core code, `svelte-check` on the root config may also see the core files it pulls in, under `verbatimModuleSyntax: true`; if it reports them, that card decides how.
+
+## Verify, two verifiers, Verify, 2026-12-09
+
+Combined verdict: ACCEPT. Both verdict files are copied below. Source: `.prime/tmp/RISC-8/verifier-1/verdict.md` and `verifier-2/verdict.md` (programme folder).
+
+### Tess (opus): ACCEPT
+Every criterion holds. CI passes on head 2a98856, and red run 48275838644 failed. The ten specs pass under UTC and UTC+14/ar-EG. Diffs against the reference show only the two accepted differences. The side-by-side sweep found 0 mismatches over 52,174 calls in each of three zones. Six mutants were all killed. No Note line was in the brief.
+
+| AC | Test | Run | Result |
+|---|---|---|---|
+| AC1 | tests/acceptance/AC1-core-files.test.mjs (4); diff -rq vs reference: only mock-api.ts and mock-db.service.ts differ | 48279574711 on 2a98856 | pass |
+| AC2 | AC2-reference-specs.test.mjs; 10 specs, 182 pass; no existing test modified | same | pass |
+| AC3 | AC3-core-type-check.test.mjs; npm run check 0 errors | same | pass |
+| AC4 | Vitest project reference-utc14 plus AC4-environment.spec.ts | same | pass |
+| AC5 | gh pr checks 3 | 48279574711 | pass |
+
+Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48275838644 (c6025aa, AC1 failed; 2 of 31 acceptance tests). Run 48275975674 on a5c0808 also failed.
+Side-by-side: 52,174 calls, 0 mismatches in each of UTC, Pacific/Kiritimati, America/Los_Angeles. Mutants killed: undo the change (red run), re-add Angular import (2 failures), drop timezone/locale (2), scoreToLevel boundary (96), pageSize clamp (1; sweep found 240 mismatches), strict-index error (npm run check fails).
+Minor gap: acceptance test names carry criterion numbers but not the card key, so RISC-12 and RISC-8 share names in one runner.
+
+### Scully (sonnet): ACCEPT
+Pipeline green on head 2a98856 (red runs earlier on a5c0808 and c6025aa). Fresh clone: 31 acceptance and 368 unit tests pass, also under Pacific/Kiritimati and ar-EG. npm run check clean. Only the two accepted mock files differ from the reference. A PRNG mutant failed 106 tests.
+Limits: source-blind, so the two differing mock files were not read; the Angular reference unit suite was not rerun.
+
+### Outcome
+Both accept: every criterion holds. Card moved to Offered, accept question asked.
