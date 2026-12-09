@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/utils/risk-scoring.ts",
+    "search": "if (input.sanctionsHit) score = Math.max(score, 82);",
+    "replace": "",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "npm ci --no-audit --no-fund > npm-ci.log 2>&1 && npx vitest --run --project reference src/lib/core/utils/risk-scoring.spec.ts",
+  "test_name": "floors the score at 82"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'floors the score at 82'",
+  "         69|       expect(r.level).toBe('critical');\n         70|     });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

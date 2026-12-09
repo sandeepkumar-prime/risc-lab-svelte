@@ -39,7 +39,42 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+					// The reference's core specs and the AC4 probe run in the two projects below.
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'src/lib/core/**', 'src/testing/**']
+				}
+			},
+
+			// The reference app's specs for core models, utils and mock (risc-lab cba2465), byte-identical
+			// (RISC-8). In Chromium, as the reference's Karma ran in Chrome, with Jasmine-style globals.
+			{
+				extends: './vite.config.ts',
+				test: {
+					name: 'reference',
+					globals: true,
+					browser: {
+						enabled: true,
+						provider: playwright(),
+						instances: [{ browser: 'chromium', headless: true }]
+					},
+					include: ['src/lib/core/**/*.spec.ts']
+				}
+			},
+
+			// The same specs under time zone UTC+14 and locale ar-EG (RISC-8, AC4), with a probe that
+			// proves the browser has them.
+			{
+				extends: './vite.config.ts',
+				test: {
+					name: 'reference-utc14',
+					globals: true,
+					browser: {
+						enabled: true,
+						provider: playwright({
+							contextOptions: { timezoneId: 'Pacific/Kiritimati', locale: 'ar-EG' }
+						}),
+						instances: [{ browser: 'chromium', headless: true }]
+					},
+					include: ['src/lib/core/**/*.spec.ts', 'src/testing/AC4-environment.spec.ts']
 				}
 			}
 		]
