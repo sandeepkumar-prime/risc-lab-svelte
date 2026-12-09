@@ -286,3 +286,38 @@ Faults planted in scratch copies (`/tmp/claude-0/s/063988685333/scratchpad/sens-
 ### Final commit
 
 The pipeline run on the commit that adds this section is linked on the card and on the pull request (a file cannot link the run of its own commit).
+
+## Verify, Verify, 2026-12-09
+
+Source-blind check of pull request #4 at `51f87b7` (main `a2a0995` merged in). Briefed only from the card's criteria, the person's answers (RISC-Q14, RISC-Q17), `.prime/facts.md`, the build files, README and the pipeline. I did not read the change, this file's other sections, the builder's comments or scratch. My scratch: the programme's `.prime/tmp/RISC-14-tess/`. One verifier (consequence "contained", RISC-Q17).
+
+Verdict: every criterion holds. Offered for acceptance.
+
+### Criteria
+
+| AC | Tests (pipeline names) | Pipeline run on `51f87b7` | Own check | Result |
+|---|---|---|---|---|
+| AC1 | `AC1 the fixture is the old stylesheet, byte for byte`, `AC1 src/app.css holds the old global stylesheet unchanged, rule by rule`, `AC1 src/app.css has the old selectors, at-rules and declarations, descendant spaces kept` | [48290357844](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48290357844), Acceptance checks green | `src/app.css` against risc-lab `cba2465` `src/styles.scss`, parsed with postcss: 2,314 at-rules, rules and declarations each side, same order, 0 differences | holds |
+| AC2 | `e2e/styles.spec.ts`: 6 `AC2 ...` tests, desktop and mobile (12 runs) | same run, E2E tests 15 passed | Side-by-side on the built apps (below) | holds |
+| AC3 | `Icon.svelte.spec.ts`: 6 `AC3 ...` tests | same run, Unit tests 374 passed | My own 59-case browser spec over the 50 names from the old `icon.component.ts`, 5 unknown names, defaults, size/stroke, host styles, re-render: 59 passed | holds |
+| AC4 | the whole pipeline | same run: Check, Type check e2e, Build, Unit (374), E2E (15) all green | No existing test file changed between main and head; `playwright.config.ts` only adds `styles.spec.ts` to the mobile project | holds |
+
+Red run: [48277204789](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48277204789) on `dceb6ff` (and 48277393972 on `87997f4`): `AC1 src/app.css holds the old global stylesheet unchanged, rule by rule` failed ("src/app.css exists"). That run stops at the acceptance step, so the AC2 and AC3 tests were never shown red in the pipeline; my mutants below show each of them failing.
+
+### Side by side (old build of risc-lab `cba2465`, Node 18, against this build), Chromium in `playwright:v1.65.2-noble`
+
+- Body and theme, 2 environments (desktop 1280x800, Pixel 7) x 6 saved values (none, `dark`, `light`, empty, `garbage`, `DARK`) x 3 routes (`/`, `/alerts`, `/cases/123?x=1`): `data-theme`, body background, colour, font size (14px), font family, line height, margin, and setting `data-theme="dark"` (#0a0f1e, #e6ebf5) identical in all 36 pairs. Odd saved values behave as before (`garbage` and `DARK` are copied to `data-theme` and show the light theme).
+- Differences found, neither needing a category:
+  - The old build inlines part of the stylesheet into `index.html` and loads the full file late (2 stylesheets with the theme variables); the new loads it once (1), as AC2 asks.
+  - With `dark` saved, the old app's first frame still paints the light background (its inlined part lacks the dark rule), then switches; the new paints dark from the first frame. AC2 asks for this ("applied before the page first paints").
+- The built stylesheet: Vite's minifier rewrites spellings that the old Angular build kept (`#ffffff` to `#fff`, `rgba(...)` to 8-digit hex, `transparent` to `#0000`, `(max-width: N)` to `(width <= N)`, two identical neighbouring rules merged, declarations reordered within a rule, `--lightningcss-light/dark` helper variables added beside `color-scheme`). Compared rule by rule after the browser parses both: same 521 rules, same longhand values except these equivalent spellings (alpha rounded to the same 8 bits). The source file itself is unchanged (AC1).
+
+### Sensitivity (my own mutants, `bin/prime-sensitivity` on fresh copies; records in `sens/`)
+
+All 14 killed: background colour `#f4f6fb` changed and one declaration dropped in `app.css` (AC1 tests); root layout import undone, `app.html` theme script undone, dark background changed (AC2 e2e tests, desktop and mobile); moon path changed, default size 18 to 16, default stroke 2 to 1, unknown-name fallback broken, `line-height: 0`, `flex-shrink: 0` and `inline-flex` changed, `aria-hidden` renamed, `#lib` export undone (AC3 tests).
+
+### Observation (not a finding)
+
+Names that are properties of every JavaScript object (`toString`, `constructor`, `__proto__`) draw a broken path rather than the `info` icon. The old `app-icon` does exactly the same, so the new one keeps old behaviour; literally read, AC3's "an unknown name draws the info icon" would not cover these. No page passes such a name. A person may want it noted for the card that ports pages.
+
+Note line: my brief carried none.
