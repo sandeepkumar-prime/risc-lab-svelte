@@ -8,12 +8,13 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test } from 'node:test';
 import { compile } from 'svelte/compiler';
-import { exists, path, root } from '../acceptance/files.mjs';
+import { path, root } from '../acceptance/files.mjs';
 
 const BUDGET_BYTES = 4 * 1024; // Angular's "kb" is 1024 bytes
 
-// This card's pages must be among the components measured.
-const CARD_PAGES = ['src/routes/login/+page.svelte', 'src/routes/(app)/[...rest]/+page.svelte'];
+// Every .svelte file under src/ is measured, so this card's pages are once they exist (AC5's e2e
+// tests require them). No "pages exist" check here: it would stop the pipeline before the unit
+// and e2e steps (docs/cards/RISC-11.md, Test design).
 
 function walk(dir, out = []) {
 	for (const name of readdirSync(dir)) {
@@ -23,10 +24,6 @@ function walk(dir, out = []) {
 	}
 	return out;
 }
-
-test('AC7 the sign-in and not-found pages exist to be measured', () => {
-	for (const file of CARD_PAGES) assert.ok(exists(file), `${file} is missing`);
-});
 
 test('AC7 no component has more than 4 kB of its own styles', () => {
 	const sizes = walk(path('src')).map((file) => {
