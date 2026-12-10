@@ -205,3 +205,55 @@ Pipeline: run 48527418438 on `fc6dad8` failed at Build output (the dropped pages
 - Decisions: as above.
 - Open: the pipeline result on the last test commit (in the done comment); the RISC-24 overlap.
 - Next step (Build, from the roadmap): request layer and loading store with the mock back end; session and guards; login and not-found pages; sensitivity checks above; pipeline green on the last commit; ready for review. Use `BASE_URL` with a free port for local e2e if 4317 is busy.
+
+## Build, the card lead, 2026-12-10
+
+Build commit `b148f08` (13 files, 604 lines, comments included); no test file changed since the test commits (`git diff --stat cfc7a9b b148f08 -- e2e tests src/acceptance playwright.config.ts` is empty).
+
+### What was built
+
+- `src/lib/core/http/api.ts`: `api.get/post/put/patch/delete`, `HttpError`, `errorMessage`, `mockDb`. One `request` does the four interceptors' steps in their order: token on `/api/`, loading count, error handling (401 expires the session with path, query and fragment; failed writes toast), then the mock back end (latency, failure injection, JSON copies) or `fetch` for other origins.
+- `src/lib/core/services/auth.svelte.ts` (session, `riskguard.session`), `loading.svelte.ts` (`loading.active`).
+- `src/lib/core/guards/guards.ts` (`requireRole`, `canLeave`), `confirm-leave.ts` (`confirmLeave(dirty)` wires `canLeave` to `beforeNavigate`; closing the tab is not asked about, as in the reference), `return-url.ts`.
+- Routes: `(app)/+layout.ts` (sign-in guard), `(app)/+layout.svelte` (bare until RISC-15), `(app)/[...rest]` (not found), `login/` (page and a load that sends a signed-in user on), `(app)/dashboard` (placeholder, below).
+
+### Decisions I took (SA-3)
+
+- **Door to the reference code** (`src/lib/core/reference.ts`). A page that imports the ported reference files (`mock-api`, `mock-db.service`, `seed`, `workflow`) makes `svelte-check` on the root config report them: 63 errors, all "type must be imported using a type-only import" (`.prime/tmp/RISC-11/b-check.log` history). RISC-8 left this to this card (RISC-8.md, line 247). The files are pinned by hash (RISC-8 AC1), and turning `verbatimModuleSyntax` off at the root was sent back in RISC-8's review. So app code reaches them through one file that loads them with Vite's eager `import.meta.glob` (plain static imports in the build; the type checker does not follow a glob) and declares the shapes the app uses. They stay type-checked by `tsc -p src/lib/core/tsconfig.json`. Later cards add what they need there. Raised as a risk on the card.
+- `$lib` does not resolve in this SvelteKit 3 setup and `#lib/...` subpaths need extensions, so routes import core modules by relative path, as `ToastContainer.svelte` does.
+- Zero mock latency answers without a timer. The test "AC3 the loading count rises…" expects 0 requests in flight at its start, while `beforeEach` signs out and the old service posts `/api/auth/logout`; with `setTimeout(0)` that request was still counted (1 of 33 failed). Only the zero-latency case changed; any latency above 0 waits as before.
+- Return address: the reference's `navigateByUrl` only navigates inside the app; SvelteKit's `goto`/`redirect` could leave it. `safeReturnUrl` keeps paths starting with one `/` and sends anything else to `/dashboard`.
+- Placeholder `(app)/dashboard/+page.svelte` (title, "Signed in as …", Sign out) so a person can try sign-in and sign-out before the dashboard card; that card replaces the file.
+
+### Proof, on `b148f08`
+
+| Criterion | Result |
+|---|---|
+| AC1 | E2E: the six reference specs pass, eight left out by title; acceptance checks 42 of 42 (`b-acceptance.log`) |
+| AC2 | 8 of 8 (`b-unit-card.log`) |
+| AC3 | 15 of 15 |
+| AC4 | 10 of 10 |
+| AC5 | 7 of 7 e2e (`b-e2e.log`: 29 of 29 e2e, desktop and mobile) |
+| AC6 | `npm run check` 0 errors (svelte-check 413 files, then tsc on core), `typecheck:e2e`, build; unit suite 912 of 912 in 48 files (`b-unit.log`); existing tests pinned unchanged (AC6 acceptance test) |
+| AC7 | Build output 2 of 2 (component styles); e2e budget test passes |
+
+Logs are in `.prime/tmp/RISC-11/` (local run; e2e against `vite preview` on port 4391 with `BASE_URL`, because 4317 is held by another app here). The pipeline on the last commit is the proof: see Pipeline below.
+
+### Sensitivity checks (`prime-sensitivity`, records in `.prime/tmp/RISC-11/sens/`)
+
+5 of 5 KILLED: one byte of `e2e/support/fixtures.ts` (AC1 hash test); one `deferredSpecs` line removed (AC1 "leaves out"); no token header (AC3 "carry the token"); a 401 no longer ends the session (AC3 "a 401 from /api/"); the sign-in guard lets everyone in (AC4 "signed-out visit"). Not run, for the context budget: the AC6 `home.spec.ts` byte change and the two AC7 budget mutations; a verifier can run them from the Test design list.
+
+### Gaps
+
+- `confirmLeave` (the `beforeNavigate` wiring) has no test here; the feature cards' "Discard unsaved changes?" specs are its proof (as in Test design).
+- No fresh reader or specialist in this run's brief.
+
+### Pipeline
+
+Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48531856366 on `b148f08`: every step passes. Acceptance checks 42 of 42, build output 2 of 2, unit 48 of 48 files, e2e 29 of 29 (`.prime/tmp/RISC-11/b-run-full.log`). The commit that adds this file changes only `docs/`; its own run is linked in the done comment.
+
+### Checkpoint
+
+- Learned: core reference files must be reached through `src/lib/core/reference.ts`; routes import core by relative path; port 4317 is busy on this machine, use `.prime/tmp/RISC-11/run-e2e.mjs <baseURL>` against `vite preview --port 4391`.
+- Open: risk on the reference door (a card comment); the three sensitivity checks not run.
+- Next step: Review (blind reviewer), then Verify with the side-by-side plan in Assess.
