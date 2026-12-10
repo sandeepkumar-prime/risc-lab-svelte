@@ -25,3 +25,39 @@ One slice: a few lines in one component and one new test file, provable alone, l
 - The criteria (proposed below in the Plan question).
 - Whether `Esc` (the old key value some browsers sent) also counts as Escape, as in the old app. Default: yes, it costs one comparison and matches the old app exactly.
 - Consequence: contained (one UI component, no data, security or money).
+
+## Plan, the card lead, 2026-12-10
+
+### Criteria (a person's, RISC-Q33, answered by rajat.manik, all defaults; copied to the card's description)
+- AC1. With the modal open, Escape pressed while Alt, Ctrl, Meta or Shift is held does not close it, as the old app-modal (Angular 15 key matching) did not.
+- AC2. Escape with no modifier held still closes the open modal and does nothing while it is closed; the key value Esc counts as Escape, as in the old app.
+- AC3. The existing tests are unchanged and pass, the new tests pass, and check, e2e type check and build pass, in the pipeline on the card's last commit.
+
+Consequence: contained (one UI component; no data, security, money or other teams' code)
+
+Reference gates: `.prime/facts.md` lists none yet ("TO BE WRITTEN BY ASSESS"); AC3 carries the new app's own gates (`npm run check`, `npm run typecheck:e2e`, `npm run build`, the `ci` workflow in `.github/workflows/ci.yml`).
+
+### Design
+Mirror the old match exactly in `Modal.svelte`'s `onkeydown`. Angular 15.2.10 (`@angular/platform-browser`, `fesm2020/platform-browser.mjs`, `KeyEventsPlugin.matchEventFullKeyCode`, lines 884-911, read from the published 15.2.10 package) does:
+1. `keycode = _keyMap[event.key] || event.key`, where `_keyMap` maps `'Esc'` and `'\x1B'` to `'Escape'` (case-sensitive lookup);
+2. returns false when the key is empty or missing;
+3. lowercases it;
+4. prefixes `alt.`, `control.`, `meta.`, `shift.` for each of `altKey`, `ctrlKey`, `metaKey`, `shiftKey` held;
+5. fires only when the result equals `escape`.
+So the new handler closes when `open` and no one of the four modifiers is held and the mapped, lowercased key is `escape`. A small module-level function in the component's script, `isPlainEscape(event)`, holds it; no new file, no export (nothing else listens for Escape). Other modifier states (CapsLock, AltGraph) do not count, as in the old app.
+
+### Roadmap
+1. Test design: a new spec `src/lib/components/Modal.escape.svelte.spec.ts` (client project, Vitest browser mode), the existing `Modal.svelte.spec.ts` untouched (SA-2). Tests named by criterion:
+   - `AC1` one test per modifier (`altKey`, `ctrlKey`, `metaKey`, `shiftKey`), and all four together: with the modal open, a keydown `Escape` on `document.body` does not call `onclose`.
+   - `AC2` plain `Escape` calls `onclose` once while open; no call while closed; key `Esc` calls `onclose` while open; key `\x1B` calls it too (part of the same old key map).
+   - AC3 is proved by the pipeline, not a unit test.
+   Commit, push, open the draft pull request, link it; the pipeline on that commit must show the AC1 tests and the `Esc` tests failing (plain-Escape tests pass already: they guard against a regression).
+2. Build: change `onkeydown` in `Modal.svelte` to the design above. About ten lines.
+3. Run locally `npm run test:unit`, `npm run check`, `npm run typecheck:e2e`, `npm run build`, `npm run test:e2e`; push; the `ci` pipeline green on the last commit with the acceptance tests unchanged.
+4. Sensitivity check (`prime-sensitivity`): revert the handler change and see the AC1 and AC2 `Esc` tests fail.
+5. Pull request ready for review; card to Ready for review.
+
+### Decisions taken
+- Match Angular's lookup exactly (case-sensitive `Esc` map, then lowercase), not a looser rule: the criteria ask for the old behaviour, and the exact rule is no longer than a loose one.
+- `\x1B` counted too: the same old key map as `Esc`, which AC2's "as in the old app" covers; one extra test.
+- New spec file beside the old one, per SA-2.
