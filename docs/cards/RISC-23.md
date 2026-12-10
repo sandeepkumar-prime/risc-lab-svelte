@@ -71,3 +71,8 @@ So the new handler closes when `open` and no one of the four modifiers is held a
 5. Note: shared spy across renders. Resolved: one render per test.
 6. Note: AltGr sets Ctrl and Alt, so AltGr+Escape does not close, as in the old app. No change.
 Archie confirmed the Angular 15.2.10 rule as quoted, the old fixture (`tests/acceptance/fixtures/risc-lab-ui.components.ts:383-386`), and that no existing test or e2e spec is affected.
+
+## Test design, the card lead, 2026-12-10
+- Spec: `src/lib/components/Modal.escape.svelte.spec.ts` (client project), 11 tests named by criterion; `Modal.svelte.spec.ts` untouched (SA-2). AC3 is proved by the pipeline.
+- Local run on the unchanged modal (`npx vitest --run --project client src/lib/components/Modal.escape.svelte.spec.ts`): 7 fail (the five AC1 modifier tests, AC2 `Esc`, AC2 `\x1B`), 4 pass. The four that pass are guards that hold today: plain Escape closes once, nothing while closed, `Esc`+Shift does not close, Enter does not close.
+- Written by the card lead, not Tess: the tests follow the design the fresh reader checked, and the card is small.
