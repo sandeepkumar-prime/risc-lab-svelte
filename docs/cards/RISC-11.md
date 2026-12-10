@@ -257,3 +257,22 @@ Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/485318563
 - Learned: core reference files must be reached through `src/lib/core/reference.ts`; routes import core by relative path; port 4317 is busy on this machine, use `.prime/tmp/RISC-11/run-e2e.mjs <baseURL>` against `vite preview --port 4391`.
 - Open: risk on the reference door (a card comment); the three sensitivity checks not run.
 - Next step: Review (blind reviewer), then Verify with the side-by-side plan in Assess.
+
+## Build after the blind review, the card lead, 2026-12-10
+
+The blind reviewer sent the card back with two findings (two guards with no test that fails when they are removed). No production code changed; two test files were added beside the existing AC4 tests, which are unchanged byte for byte (`git diff 3140751 -- src/acceptance e2e tests` shows only the two new files).
+
+### Findings and what was done
+
+1. `return-url.ts:8`, `safeReturnUrl` untested. Added `src/acceptance/risc-11/AC4-return-url.svelte.spec.ts` (4 tests): own-site paths kept; 13 hostile return addresses (`//evil.example`, backslash forms, tab, newline, NUL, DEL, full `https:` URL, `javascript:`, bare host, relative path, empty) fall back to `/dashboard`, both from `safeReturnUrl` and through the sign-in page's load, signed out (the form's target) and signed in (the redirect).
+2. `confirm-leave.ts:8`, `confirmLeave` untested and with no caller. Added `src/acceptance/risc-11/AC4-confirm-leave.svelte.spec.ts` (6 tests) with `beforeNavigate` captured: a link away with unsaved edits is cancelled and asks "Discard unsaved changes?"; cancel stays; discard goes to the same URL and is not asked again; back/forward resumes with `history.go(delta)`; nothing unsaved asks nothing; tab close (`leave`) and no-target navigations are not asked; the unsaved state is read at navigation time. No caller yet is by design: the pages with forms (later feature cards) call it; their "Discard unsaved changes?" e2e specs remain the end-to-end proof.
+
+The new files' names start with AC4 so they sit under the criterion they prove; they are not in AC6's list of card tests, which stays unchanged.
+
+### Sensitivity checks (script `.prime/tmp/RISC-11/mutants.sh`, log `mutants.log`)
+
+10 of 10 caught, each fault alone: no `//` check; no backslash check; no control-character check; no leading-`/` check; sign-in page skips `safeReturnUrl`; no `cancel()`; popstate delta ignored; discard flag never set; `leave` asked about; navigation resumed after cancel. (The `leave` fault first survived, because the test's tab-close navigation had no target; the test now gives it one.)
+
+### Proof, local, on the fix commit
+
+`npm run check` 0 errors (415 files); unit 922 of 922 in 50 files (`unit.log`); acceptance checks 42 of 42 (`node-acc.log`). Build output and e2e: the pipeline run on the commit, linked in the done comment.
