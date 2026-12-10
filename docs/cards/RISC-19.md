@@ -195,3 +195,28 @@ The blind review of `0b24978` found one gap: "AC4 a click asks for descending fi
 - Fix: a new test beside it, "AC4 a click on a column while another is sorted descending asks for descending" (state `{sort:'date',dir:'desc'}` must ask `{sort:'amount',dir:'desc'}`). The existing acceptance tests are unchanged (SA-2: new tests are added beside them); the agreed criteria are unchanged, the test only holds AC4 more tightly.
 - Sensitivity: the reviewer's fault (`dir: state.dir === 'desc' ? ...`, guard dropped) planted alone and restored: the new test fails, the other six pass. Without it, 7 of 7 pass.
 - Pipeline on the fix commit: linked in the Build done comment.
+
+## Verify, Verify (Tess), 2026-12-10
+
+Verdict: **send back to Ready to build.** Every criterion holds on the pull request's head `3f1d9f1`, but the pull request no longer merges: `main` took RISC-12 (#6) on 2026-12-10 and both add lines to `src/lib/index.ts`, so GitHub reports #5 as CONFLICTING. The fix is a new last commit, which needs its own pipeline run and a fresh Verify; offering "accept and merge" on a pull request that cannot merge would ask the person for something they cannot do.
+
+Checked blind: criteria from the card and the answer to RISC-Q18; how to build from the README, `package.json`, `vite.config.ts` and `.github/workflows/ci.yml`. Not read: the change's source, this file's other sections, the builder's comments, commit bodies, the pull request description. The brief carried no `Note:` line. My scripts and outputs: programme folder `.prime/tmp/RISC-19-tess/work/`.
+
+| Criterion | Evidence | Result |
+|---|---|---|
+| AC1 | Own harness (`work/ac1.mjs`): the six old pipes copied from risc-lab `cba2465` against `src/lib/format.ts` at a frozen clock, over the 241 inputs of RISC-14's `golden-ref.json` as it is on `main`, plus 57 inputs of my own (edges: exactly now, ±59,999 ms, -0, ±Infinity, JPY, INR, compact, 1024^4 and up, `ß`, `A1`). Also under TZ Pacific/Kiritimati and America/St_Johns with locale ar_EG. Pipeline: `AC1 ...` side-by-side tests green in run 48325687991 | 298 of 298 the same in each run; holds |
+| AC2 | `src/lib/format.spec.ts` set beside the old `pipes.spec.ts`: 13 tests (money 5, relativeTime 4, initials, flag, fileSize, isPast), same inputs and expected strings; green in the pipeline | holds |
+| AC3 | Own reference port of the old templates (`head/src/tess/probe.svelte.spec.ts`, in my clone only, not pushed): 51 renders of the 11 components through `#lib`, defaults and given props, with a page `class`, canonical markup compared (elements, classes, attributes incl. role/aria, inline styles, text, icons); skeleton host grid with 10px gap | 51 of 51 the same; holds |
+| AC4 | Same probe: pagination page and size events (numbers) and disabled edges; sort header from idle, desc, asc and another column; retry; tabs; modal close button, backdrop, a click inside (no close), Escape open and closed, Enter ignored, fade 150 ms in and 120 ms out in the browser; click-outside incl. on the element itself and after destroy; autofocus; fade and slide-in durations, curves at 0.25/0.5/0.75 against independent cubic-beziers, 24px offset | holds |
+| AC5 | Run [48325687991](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48325687991) on `3f1d9f1`: acceptance checks, check (0 errors), e2e type check, build, build output, 460 unit tests, 15 e2e, all green. No existing test file modified (`git diff --name-status 9ac1056 3f1d9f1`: only additions besides `Icon.svelte`, `index.ts` and RISC-14's harness and golden file) | holds on `3f1d9f1` |
+
+Sensitivity check (own mutants in my clone, restored after each; `work/mutants.txt`): undoing the change fails 15 test files; 18 targeted mutants (relative time and file size thresholds, money fraction digits, initials, sort direction, modal backdrop and Escape, click-outside, autofocus, fade in and out durations, slide offset, avatar font size, pagination end and sizes, tabs aria-selected, risk score font size, stat card default tone, retry) are all killed but one:
+- **Survived:** `isPast` with `<` loosened to `<=` (a date exactly equal to now). The code is right (my harness checks that input), but no test of the card's sees it; RISC-14's recorded inputs have no "exactly now". A gap, not a failure of AC1 as written. The builder may add the case.
+- One mutant hit a comment (equivalent); rerun on the code lines it killed.
+
+Side-by-side note: `golden-ref.json` changed in this pull request (one entry, `money(-0)`). I compared against `main`'s copy and my own `-0` input, so the result does not rest on the changed file.
+
+Finding for the builder (the reason for the send-back):
+1. `src/lib/index.ts` conflicts with `main` (RISC-12 exports `ToastContainer` and `ConfirmDialog`). Merge `main` into `card/RISC-19`, keep both sets of exports, and let the pipeline run on the merge commit.
+
+Unusual, for the builder to weigh while merging: `main` now also has `src/lib/shared/transitions.ts` (`cubicBezier`, `fadeIn`/`fadeOut`, `slideIn`/`slideOut`) and `src/lib/shared/actions/autofocus.ts` from RISC-12, beside this card's `src/lib/transitions.ts` (`cubicBezier`, `fade`, `slideIn`) and `src/lib/actions.ts` (`autofocus`). After the merge there are two `slideIn` and two `autofocus` with different signatures.
