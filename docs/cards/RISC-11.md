@@ -276,3 +276,17 @@ The new files' names start with AC4 so they sit under the criterion they prove; 
 ### Proof, local, on the fix commit
 
 `npm run check` 0 errors (415 files); unit 922 of 922 in 50 files (`unit.log`); acceptance checks 42 of 42 (`node-acc.log`). Build output and e2e: the pipeline run on the commit, linked in the done comment.
+
+## Verify, two verifiers, 2026-12-10
+
+Head dfa5ede, pipeline run 48541636846 (green). Combined verdict: SEND_BACK.
+
+Tess (opus): SEND_BACK. Pipeline green on dfa5ede, red run kept, 10/10 own mutants killed. But on head the signed-out redirect only lands after page load (5/5 tries; the reference lands before it). So the deferred reference spec "returns to the originally requested page" loses returnUrl, which is not about a missing page: AC1's premise fails. The hostile-returnUrl fallback to /dashboard needs a category.
+
+Scully (sonnet): ACCEPT, CI on head dfa5ede is green. A fresh clone matched it: acceptance 42, unit 922, check, build and 29 e2e on a spare port. Two mutants (return-url check, role guard) were each killed by an AC4 test. I did not confirm the red run. I opened two source files to pick mutants, so the check was not fully source-blind.
+
+Acting on Tess's findings (the one that sent it back). Full verdicts: .prime/tmp/RISC-11/verifier-1/verdict.md and verifier-2/verdict.md in the programme folder.
+
+F1 (AC1): the unchanged reference spec "returns to the originally requested page after sign-in" fails on head (URL goes /login to /dashboard, expected /alerts/AL-00051). The signed-out redirect finishes after the load event; the reference fixture reads page.url() once and opens a bare /login, losing returnUrl. Fix belongs in this card's guard. Clear it by finishing the redirect before load, then show the spec passing with a stand-in /alerts/[id] page in a scratch copy.
+
+Other criteria AC2 to AC7 hold (see Tess's table). Open for a person: category of difference group 1 (odd or hostile returnUrl falls back to /dashboard, proposed intended) and group 2 (/..//evil.example passes the check, proposed fix with F1 or intended).
