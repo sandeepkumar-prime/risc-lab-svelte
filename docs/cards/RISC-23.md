@@ -85,3 +85,33 @@ Archie confirmed the Angular 15.2.10 rule as quoted, the old fixture (`tests/acc
 - Pipeline on the fix commit `5712196`: [48533347470](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48533347470) green: check, e2e type check, build, unit 46 files and 890 passed (890), e2e 15 passed. Before the change, main had 879 unit and 15 e2e (Assess): the 11 new tests make 890, none dropped.
 - Sensitivity (`prime-sensitivity`, scratch copy): removing the line `if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;` makes `AC1 Escape with shiftKey held does not close the open modal` fail: KILLED (baseline green). Without the key map, the AC2 `Esc` and `\x1B` tests fail, shown by the red run 48532353303. Rerun: `prime-sensitivity --repo <worktree> --scratch <programme>/.prime/tmp/RISC-23/sens --file src/lib/components/Modal.svelte --search '		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;' --replace '' --test 'ln -s <worktree>/node_modules node_modules && npx vitest --run --project client src/lib/components/Modal.escape.svelte.spec.ts' --test-name 'AC1 Escape with shiftKey held does not close the open modal'`.
 - Every acceptance test runs in the pipeline; none runs only outside it.
+
+## Verify, from Tess (source-blind)
+
+Briefed only from the card's criteria (RISC-Q33, accepted defaults), `.prime/facts.md`, the README, build files and the pipeline. I did not read the change, this file's other sections, the builder's comments, commit bodies or the pull request description. The brief carried no `Note:` line.
+
+Pipeline on the pull request's head `1349771` (PR #8): run [48533801531](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48533801531), success; every step green (acceptance checks, check, e2e type check, build, build output, unit 890/890 in 46 files, e2e 15). Red run on the tests-first commit `9e30f07`: [48532353303](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48532353303), 7 of 11 tests in `Modal.escape.svelte.spec.ts` failing (the five AC1 modifier tests and the AC2 `Esc` and `\x1B` tests).
+
+| Criterion | Tests | Run | Result |
+|---|---|---|---|
+| AC1 modifier held: modal stays open | `AC1 Escape with altKey / ctrlKey / metaKey / shiftKey held ...`, `AC1 ... all held ...`, `AC1 Esc with Shift held ...` | 48533801531 on 1349771 | pass (red at 9e30f07) |
+| AC2 plain Escape closes, nothing while closed, Esc counts | `AC2 the key value Esc counts ...`, `AC2 the key value \x1B counts ...`, `AC2 Escape and Esc do nothing while the modal is closed`, existing `AC4 Escape asks to close while open, and not while closed` | 48533801531 on 1349771 | pass |
+| AC3 existing tests unchanged and green; check, e2e type check, build | the whole pipeline; `git diff --name-status main...1349771` adds one spec and changes only `Modal.svelte` (and this file): no existing test touched | 48533801531 on 1349771 | pass |
+
+**Side-by-side.** Old = the reference app (risc-lab `cba2465`, Angular 15.2.10) built and served from a fresh clone, driven with Playwright on its real `app-modal` (alert AL-00051, "Close as false positive"). New = `Modal` from fresh clones of main `d7796f0` and head `1349771`, rendered in Vitest browser mode (Chromium); the modal is not yet on any SvelteKit route. Inputs: 200 synthetic events (12 key values: `Escape`, `Esc`, `\x1B`, `escape`, `ESCAPE`, `esc`, `Esc `, empty, `Enter`, `Unidentified`, `Shift`, `Alt`, each with all 16 Alt/Ctrl/Meta/Shift combinations; plus CapsLock, AltGraph, NumLock, repeat, isComposing, code-only, keyup, keypress) and 16 trusted Playwright key presses (Escape with each modifier combination). Result: head agrees with old on 216 of 216; main differed on 34 (the 30 modifier cases and `Esc`, `\x1B`, `escape`, `ESCAPE`), all removed by the change, in the direction AC1 and AC2 ask. With the modal closed, neither main nor head ever asks to close (200 of 200). Environment axis not run: the change matches key values, which do not depend on locale, charset or time zone.
+
+**Sensitivity.** My own reference handler (old Angular matching, written from the reference) in place of `Modal.svelte`, then single-fault mutants of it, against head's Modal specs (19 tests):
+
+| Mutant | Verdict | Test that fails |
+|---|---|---|
+| undo the change (main's `Modal.svelte`) | KILLED | 7: AC1 x5, AC2 Esc, AC2 \x1B |
+| drop the Alt / Ctrl / Meta / Shift check (one each) | KILLED x4 | the matching AC1 test |
+| close only when all four are held | KILLED | AC1 x5 |
+| drop `Esc` / drop `\x1B` | KILLED x2 | AC2 Esc / AC2 \x1B |
+| drop the open check | KILLED | AC2 closed, AC4 closed |
+| match `Escape` case-sensitively (old lowercases) | SURVIVED | none |
+| reference handler unmutated | passes 19/19 | |
+
+Survivor: no test guards that `escape` and `ESCAPE` key values close the modal, as they did in the old app and do on head. Browsers send `Escape`, so users cannot reach it and no criterion names it; recorded here, not a send-back.
+
+Verdict: every criterion holds; offered for acceptance. Scripts and output: `.prime/tmp/RISC-23/tess/` in the programme folder.
