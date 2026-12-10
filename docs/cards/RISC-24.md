@@ -106,3 +106,69 @@ The old services have no page of their own, so the side-by-side is of the loadin
 
 - Learned: everything above.
 - Next step: Plan. Write the design and roadmap, propose criteria, ask the one question above with the criteria, and wait for RISC-11.
+
+## Plan, the card lead, 2026-12-10
+
+### What Plan found beyond Assess
+
+- RISC-11 is in Build and has not pushed its code yet. Its committed tests fix the interfaces this card builds on: `api.get(url)` / `api.post(url, body?)` returning promises from `src/lib/core/http/api.ts`, and `loading.active` (requests in flight) from `src/lib/core/services/loading.svelte.ts`. `api` takes no options, so there is no way to cancel a request yet.
+- The old mock back end waits 150 to 550 ms per request by default (`MockDbService.settings`), so with the defaults the bar shows on every request; the 120 ms wait only hides it for requests answered faster (a low latency setting on the admin page).
+- The old bar's wait starts **when the shell subscribes**: a shell that appears while a request is in flight shows the bar 120 ms after it appears, not 120 ms after the request started (recorded pattern "shell subscribes while a request is in flight": on at 170 ms, not 120). A single shared timer would differ there, so the design gives each reader its own timer, as the old `loading$` did.
+
+### Design
+
+- **Loading indicator**, in RISC-11's `src/lib/core/services/loading.svelte.ts`: add `createLoadingIndicator()`, returning an object whose `visible` is `false` at first and follows `loading.active > 0` with the old rule: each change of busy/idle restarts a 120 ms timer, and only when it fires does `visible` take the current value; a change back before then cancels it. Built with `$effect` (the caller is a component, or `$effect.root` in a test), cleared on destroy. The shell (RISC-15) calls it once and shows the bar while `visible` is true.
+- **Query helper** `src/lib/core/services/http-params.ts`: `toQuery(query)` returns `''` or `?k=v&…`, skipping `undefined`, `null` and `''`, joining arrays with `,`, `String()` for the rest (the old `toParams`), encoded with `URLSearchParams`. Later list services reuse it.
+- **Dashboard service** `src/lib/core/services/dashboard.ts`: `dashboard.summary()`, `dashboard.search(q, signal?)`, `dashboard.notifications()`, `dashboard.markAllRead()`, each one `api` call with the old method, path, query and body (`{}` for mark all read), returning its promise. Types from `src/lib/core/models`.
+- **Cancelling a search** (old shell's `switchMap`): `api.get(url, { signal })`, an optional second argument added to RISC-11's `api` without changing its other behaviour. When the signal aborts, the request stops counting at once, the mock back end's wait is cleared so it never answers, the promise rejects with an `AbortError`, and nothing is toasted.
+
+### Known differences (each with a proposed category)
+
+1. The URL's bytes: `URLSearchParams` writes a space as `+` and encodes `@ : $ , ; = ? /`, which Angular left as they were. The mock back end decodes both to the same value, and no request leaves the browser. Proposed: **intended**, invisible.
+2. Errors are RISC-11's error object (same `status`, `statusText`, `url`, `error.message`) and a rejected promise, not Angular's `HttpErrorResponse` in an observable. Proposed: **intended**, internal.
+3. A bar change at exactly 120 ms: in the old record, a request of exactly 120 ms shows the bar, decided by rxjs's scheduling order. Proposed: **outside the agreed inputs**; times compared at 119 and 121 ms instead.
+4. If cancelling is not kept (item 3 below, otherwise): while typing a search, the bar can stay on up to one mock wait longer (550 ms by default) than in the old app. Proposed: **keep today's behaviour** (that is AC4).
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1 Over the 16 recorded request patterns (`docs/cards/RISC-24-sbs/scenarios.mjs`), the new loading indicator turns on and off at the same times as the old bar in `docs/cards/RISC-24-sbs/golden-ref.json`, counting from when the indicator is created. The one pattern that ends at exactly 120 ms is left out; patterns at 119 and 121 ms are compared.
+- AC2 The indicator follows the request layer's count of requests in flight: a request made through `api`, answered or failed, turns it on and off by the same rule.
+- AC3 The dashboard service makes the old app's four requests and returns their answers: GET `/api/dashboard/summary`; GET `/api/search` with `q` (no `q` when it is empty); GET `/api/notifications`; POST `/api/notifications/read-all` with the body `{}`.
+- AC4 A search can be cancelled: once cancelled it stops counting as in flight at once, never answers, rejects as aborted, and shows no message.
+- AC5 The query helper keeps the old rules: it leaves out empty, `null` and missing values, joins lists with commas, and writes other values as text.
+- AC6 `npm run check`, `npm run typecheck:e2e` and `npm run build` pass; the existing tests are unchanged and pass; the new tests pass; the pipeline passes on the last commit.
+
+Reference gates (`.prime/facts.md`, as decided by RISC-6 and RISC-7): type checking, `svelte-check` with `tsconfig.json` and `tsc -p src/lib/core/tsconfig.json` in `npm run check`, in AC6; unit and e2e runners as RISC-7 set them; linting and coverage thresholds: none in the reference, none here; bundle budgets: RISC-11's AC7, unchanged by this card.
+
+End-to-end proof outside this card: the reference's `shell-navigation.spec.ts` search (lines 84, 94, 101) and notifications (line 107) specs, and the dashboard spec, are proof for this service on RISC-15 and the dashboard card, unchanged.
+
+Proposed consequence: contained (a progress bar and read calls on the in-browser mock back end; mark all read changes only demo data in the browser).
+
+### Roadmap
+
+1. Test design (once RISC-11 has merged): AC1 replays `scenarios.mjs` with Vitest fake timers and compares with `golden-ref.json`; AC2 to AC5 unit tests; AC6 pins the existing tests by hash; draft pull request; pipeline red.
+2. Query helper and dashboard service.
+3. Loading indicator.
+4. Optional abort signal through `api` for search.
+5. Sensitivity checks (the 150 ms and no-wait faults of Assess against AC1; a dropped `q` rule against AC5; an abort that still counts against AC4), pipeline green on the last commit, ready for review.
+
+### Decisions I took myself (SA-3)
+
+- A per-reader indicator (`createLoadingIndicator()`) rather than one shared flag, because it is the only way to match the old timing when the shell appears mid-request (above).
+- `toQuery` returns a string, not a `URLSearchParams`, because RISC-11's `api` takes a URL string.
+- Builds on RISC-11's files rather than a copy of them, so there is one request layer and one count.
+
+### Fresh reader
+
+No specialist is in this run's brief, so I re-read the design against the criteria myself in a later turn (below). No fresh reader was available: gap.
+
+Self re-read against the criteria (later turn), findings and answers:
+1. AC1 needs a way to move the count at set times. RISC-11's contract shows only `loading.active` (read only). Answer: if RISC-11's store has no `start`/`stop`, the AC1 test drives the count through `api` with the mock wait fixed (`mockDb.settings.minLatency = maxLatency =` the request's length) under fake timers; the pattern "a stop with nothing in flight" then reduces to its slow request, and the never-below-zero rule stays RISC-11's (its AC3). Test design decides once RISC-11's code is on main.
+2. AC2 overlaps AC1. Answer: kept apart on purpose: AC1 is the timing, AC2 is that real requests (answered and failed) drive it, which AC1 alone would not show if the test moved the count directly.
+3. AC4 holds only if the person keeps cancelling (item 3). Answer: the default set includes it; "otherwise" drops AC4 and keeps known difference 4 as the category.
+4. Every criterion maps to a roadmap step and a test; AC6 holds the reference gates. No other finding.
+
+### Checkpoint
+
+- Open: the Plan question (criteria, order after RISC-11, cancelling, consequence). Build also waits for RISC-11 to merge.
+- Next step: on the answer, write the `Consequence:` line, cite the answer here, move to Ready for test design; Test design starts once RISC-11 is on main (roadmap step 1).
