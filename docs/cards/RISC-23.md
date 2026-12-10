@@ -44,12 +44,13 @@ Mirror the old match exactly in `Modal.svelte`'s `onkeydown`. Angular 15.2.10 (`
 3. lowercases it;
 4. prefixes `alt.`, `control.`, `meta.`, `shift.` for each of `altKey`, `ctrlKey`, `metaKey`, `shiftKey` held;
 5. fires only when the result equals `escape`.
-So the new handler closes when `open` and no one of the four modifiers is held and the mapped, lowercased key is `escape`. A small module-level function in the component's script, `isPlainEscape(event)`, holds it; no new file, no export (nothing else listens for Escape). Other modifier states (CapsLock, AltGraph) do not count, as in the old app.
+So the new handler closes when `open` and no one of the four modifiers is held and the mapped, lowercased key is `escape`. A small function `isPlainEscape(event)` in the component's `<script module>` holds it (a comment there notes that `ESCAPE` or `escape` as key values would also match, as in the old app; browsers do not send them); no new file, no export (nothing else listens for Escape). Other modifier states (CapsLock, AltGraph) do not count, as in the old app.
 
 ### Roadmap
 1. Test design: a new spec `src/lib/components/Modal.escape.svelte.spec.ts` (client project, Vitest browser mode), the existing `Modal.svelte.spec.ts` untouched (SA-2). Tests named by criterion:
-   - `AC1` one test per modifier (`altKey`, `ctrlKey`, `metaKey`, `shiftKey`), and all four together: with the modal open, a keydown `Escape` on `document.body` does not call `onclose`.
-   - `AC2` plain `Escape` calls `onclose` once while open; no call while closed; key `Esc` calls `onclose` while open; key `\x1B` calls it too (part of the same old key map).
+   - `AC1` one test per modifier (`altKey`, `ctrlKey`, `metaKey`, `shiftKey`), all four together, and `Esc` with Shift: with the modal open, the keydown on `document.body` does not call `onclose`; each test then sends a plain `Escape` and expects exactly one call, so it proves the listener was live.
+   - `AC2` plain `Escape` calls `onclose` once while open; no call while closed (then reopened, a plain Escape calls it once); key `Esc` calls `onclose` while open; key `\x1B` calls it too (part of the same old key map); `Enter` does not close it (guards against a too-loose handler).
+   - One render per test, so no earlier modal listens on the document.
    - AC3 is proved by the pipeline, not a unit test.
    Commit, push, open the draft pull request, link it; the pipeline on that commit must show the AC1 tests and the `Esc` tests failing (plain-Escape tests pass already: they guard against a regression).
 2. Build: change `onkeydown` in `Modal.svelte` to the design above. About ten lines.
@@ -61,3 +62,12 @@ So the new handler closes when `open` and no one of the four modifiers is held a
 - Match Angular's lookup exactly (case-sensitive `Esc` map, then lowercase), not a looser rule: the criteria ask for the old behaviour, and the exact rule is no longer than a loose one.
 - `\x1B` counted too: the same old key map as `Esc`, which AC2's "as in the old app" covers; one extra test.
 - New spec file beside the old one, per SA-2.
+
+### Fresh reader (Archie, 2026-12-10) and how each finding was resolved
+1. Should fix: "not called" tests would pass with a dead listener. Resolved: each ends with a plain Escape and expects one call; the closed case reopens first.
+2. Should fix: no test combines the key map with modifiers, nor guards a too-loose handler. Resolved: added `Esc`+Shift (AC1) and `Enter` (AC2).
+3. Note: lowercasing also matches `ESCAPE`. Resolved: comment in `isPlainEscape`; no test (browsers never send it).
+4. Note: "module-level" wording. Resolved: the function goes in `<script module>`.
+5. Note: shared spy across renders. Resolved: one render per test.
+6. Note: AltGr sets Ctrl and Alt, so AltGr+Escape does not close, as in the old app. No change.
+Archie confirmed the Angular 15.2.10 rule as quoted, the old fixture (`tests/acceptance/fixtures/risc-lab-ui.components.ts:383-386`), and that no existing test or e2e spec is affected.
