@@ -14,3 +14,5 @@ export { default as Modal } from './components/Modal.svelte';
 export { fileSize, flag, initials, isPast, money, relativeTime } from './format';
 export { autofocus, clickOutside } from './actions';
 export { cubicBezier, fade, slideIn } from './transitions';
+export { default as ToastContainer } from './shared/components/ToastContainer.svelte';
+export { default as ConfirmDialog } from './shared/components/ConfirmDialog.svelte';

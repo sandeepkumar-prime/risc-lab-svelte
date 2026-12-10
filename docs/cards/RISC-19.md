@@ -220,3 +220,17 @@ Finding for the builder (the reason for the send-back):
 1. `src/lib/index.ts` conflicts with `main` (RISC-12 exports `ToastContainer` and `ConfirmDialog`). Merge `main` into `card/RISC-19`, keep both sets of exports, and let the pipeline run on the merge commit.
 
 Unusual, for the builder to weigh while merging: `main` now also has `src/lib/shared/transitions.ts` (`cubicBezier`, `fadeIn`/`fadeOut`, `slideIn`/`slideOut`) and `src/lib/shared/actions/autofocus.ts` from RISC-12, beside this card's `src/lib/transitions.ts` (`cubicBezier`, `fade`, `slideIn`) and `src/lib/actions.ts` (`autofocus`). After the merge there are two `slideIn` and two `autofocus` with different signatures.
+
+## Build again after Verify's send-back, the card lead, 2026-12-10
+
+Verify sent the card back because pull request #5 conflicted with `main` after RISC-12 (#6) merged. The operator's note: merge `main` into `card/RISC-19` (no rebase), resolve `src/lib/index.ts`, and keep one copy of `autofocus`, `slideIn` and `cubicBezier`, using RISC-12's versions unless they change behaviour.
+
+What I did, in one merge commit (no rebase, no rewritten commit):
+- `src/lib/index.ts`: both sets of exports kept (this card's 11 components, functions, actions and transitions; RISC-12's `ToastContainer` and `ConfirmDialog`).
+- `cubicBezier`: one copy, RISC-12's in `src/lib/shared/transitions.ts` (the same curve, solved the same way). `src/lib/transitions.ts` re-exports it.
+- `autofocus`: one copy, RISC-12's in `src/lib/shared/actions/autofocus.ts`. It is exactly the old directive (focus in a `setTimeout(0)`). This card's copy also cancelled the timer on destroy; the old app did not, so dropping it moves closer to the old behaviour. `src/lib/actions.ts` re-exports it.
+- `slideIn`: one copy, in RISC-12's file. RISC-12's version alone ignores Svelte's direction argument, so `out:slideIn` would slide out over 200 ms on the in-curve: this card's AC4 test "slides out ... over 150 ms, ease-in" would fail. That is a change of behaviour, so the one copy takes the direction: with none (as RISC-12 calls it) it is the in-transition, unchanged; with `out` it is 150 ms ease-in. RISC-12's `slideOut` now calls it.
+- `fade`: not a duplicate name, but its timings were; it now returns RISC-12's `fadeIn` or `fadeOut` by direction.
+- No test changed (SA-2). One test added beside the others, `src/lib/format.edges.spec.ts`, for the edge Verify found uncovered: `isPast` of a date exactly equal to now is false, as the old pipe's strict `<` gives.
+
+Checks on the merge, locally: acceptance file checks, check (0 errors), e2e type check, build, build output, unit 45 files and 879 tests, all pass. Sensitivity: `isPast` with `<=` fails the new test; the shared `slideIn` out duration set to 160 ms fails this card's slide-out test and two of RISC-12's tests, so both cards' tests guard the one copy. Pipeline run on the pushed commit: see the Build done comment.

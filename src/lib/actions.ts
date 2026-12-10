@@ -19,12 +19,5 @@ export function clickOutside(node: HTMLElement, callback: () => void) {
 	};
 }
 
-/** Focuses the element once it is on the page, as the old directive did after its view was drawn. */
-export function autofocus(node: HTMLElement) {
-	const timer = setTimeout(() => node.focus(), 0);
-	return {
-		destroy() {
-			clearTimeout(timer);
-		}
-	};
-}
+// autofocus has one copy, RISC-12's, which does what the old directive did: focus in a setTimeout(0).
+export { autofocus } from './shared/actions/autofocus';

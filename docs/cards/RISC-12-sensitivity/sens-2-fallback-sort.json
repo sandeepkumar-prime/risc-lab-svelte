@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/reference-data.ts",
+    "search": ".catch(() => [...COUNTRIES].sort(byName));",
+    "replace": ".catch(() => [...COUNTRIES]);",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn ../../work/node_modules node_modules && npx vitest run --project server src/acceptance/risc-12/AC3-reference-data.spec.ts",
+  "test_name": "AC3 ref.countries.http-500"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 ref.countries.http-500'",
+  "         39|  });\n         40| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/4]\u23af"
+ ]
+}
