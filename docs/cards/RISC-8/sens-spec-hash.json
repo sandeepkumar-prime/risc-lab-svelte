@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/utils/risk-scoring.spec.ts",
+    "search": "floors the score at 82 (critical)",
+    "replace": "floors the score at 82 (critical) ",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "node --test tests/acceptance/AC2-reference-specs.test.mjs",
+  "test_name": "AC2 the ten reference spec files are present and byte-identical"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC2 the ten reference spec files are present and byte-identical'",
+  "        expected: '0243518521592658d4519bf82780da8307aa50db672b9d2d6c260915eed0a513',\n        operator: 'strictEqual',\n        diff: 'simple'\n      }"
+ ]
+}

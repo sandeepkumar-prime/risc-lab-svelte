@@ -1,0 +1,5 @@
+{
+	// Test helpers for the reference's specs (RISC-8): same setting as src/lib/core/tsconfig.json,
+	// which also type-checks this folder.
+	"extends": "../lib/core/tsconfig.json"
+}

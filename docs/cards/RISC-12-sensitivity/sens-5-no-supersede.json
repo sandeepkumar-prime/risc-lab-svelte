@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/confirm.svelte.ts",
+    "search": "this.pending?.settle({ confirmed: false, comment: '' });",
+    "replace": "",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn ../../work/node_modules node_modules && npx vitest run --project server src/acceptance/risc-12/AC2-confirm.spec.ts",
+  "test_name": "AC2 confirm.second-ask-replaces-first"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC2 confirm.second-ask-replaces-first'",
+  "         57|  });\n         58| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

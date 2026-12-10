@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/toast.svelte.ts",
+    "search": "const MAX_TOASTS = 5;",
+    "replace": "const MAX_TOASTS = 6;",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn ../../work/node_modules node_modules && npx vitest run --project server src/acceptance/risc-12/AC1-toast.spec.ts",
+  "test_name": "AC1 toast.stack.6"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC1 toast.stack.6'",
+  "         31|  });\n         32| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af"
+ ]
+}
