@@ -185,7 +185,7 @@ Other decisions: tests sit in `src/acceptance/risc-11/` and `tests/acceptance/RI
 
 Local, on the test commit (logs in `.prime/tmp/RISC-11/`): acceptance checks 42 of 42 pass (`td-acceptance.log`; AC1 and AC6 hold for kept files); `npm run check` 0 errors (`td-check.log`); `typecheck:e2e` passes; the card's unit tests **33 of 33 fail**, each with "… is missing (the RISC-11 port is not built yet)" (`td-unit.log`); `playwright --list` runs exactly the six AC1 specs plus the card's e2e (`pw-list.log`). The e2e suite could not run locally: port 4317 is held by another server and this run could not set `BASE_URL`. The pipeline on the last test commit is the proof (see Done note below).
 
-Pipeline: see the stage's done comment for the run on the last test commit. Because steps run in order, a failing unit step stops the e2e step; the e2e tests' red then rests on the missing `/login` route (the app has no such page; `/login` falls to SvelteKit's 404) and is first seen in Build.
+Pipeline: run 48527418438 on `fc6dad8` failed at Build output (the dropped pages-exist check). Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48527662277 on `ca6e17f` (tests as at `43a75b7` plus this file): acceptance checks, check, e2e type check, build and build output pass; Unit tests fail, 3 test files (the card's 33 tests, each "… is missing") failed and 45 existing files passed (`.prime/tmp/RISC-11/td-run2-failed.log`). Because steps run in order, a failing unit step stops the e2e step; the e2e tests' red then rests on the missing `/login` route (the app has no such page; `/login` falls to SvelteKit's 404) and is first seen in Build.
 
 ### Sensitivity checks Build must run (kept behaviour)
 
