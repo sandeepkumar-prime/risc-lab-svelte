@@ -152,3 +152,56 @@ Not met by a helper with fresh context: this run's brief names no specialists, a
 - Decision: finish Plan, move to Ready for test design, block the card on RISC-8, RISC-12 and RISC-14 (the person's own hold of 08:57 named the same cards), release the claim.
 - Open: the fresh-reader gap; RISC-17 (global stylesheet).
 - Next step: once RISC-8, RISC-12 and RISC-14 have merged (or at least agreed their interfaces in Plan), a lead unblocks and starts Test design from the roadmap above: merge `main`, copy the reference e2e files byte-identical, write AC1 to AC7 tests, open the draft pull request, show the pipeline red.
+
+## Test design, the card lead, 2026-12-10
+
+The person unblocked the card (2026-12-10 10:27); RISC-8, RISC-12, RISC-14 and RISC-19 are Done and merged. I merged `origin/main` (`d7796f0`) into `card/RISC-11` and wrote the tests before any build. Tests commit `fc6dad8`, then one more test-only commit (below); draft pull request #7.
+
+### Tests per criterion
+
+| Criterion | Test (name starts with its number) | Runs in |
+|---|---|---|
+| AC1 | `e2e/auth.spec.ts`, `e2e/support/fixtures.ts`, `e2e/fixtures/*` copied byte-identical from risc-lab `cba2465`; the six specs this card passes run in `npm run test:e2e`; the eight that need later pages are left out by title in `playwright.config.ts` (`deferredSpecs`, each tagged with its card). `tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs` checks the blob hashes and that exactly those six run | pipeline: Acceptance checks, E2E tests |
+| AC2 | `src/acceptance/risc-11/AC2-session.svelte.spec.ts` (8): restore, expired not restored, unreadable ignored, sign-in writes token/user/expiresAt and a new service restores it, expiry while running, failed sign-in stores nothing, sign-out with and without redirect | Unit tests, client project (Chromium) |
+| AC3 | `AC3-request-layer.svelte.spec.ts` (15): token on `/api/` only, mock answers never hit `fetch`, query string, loading count up and down, 401 expiry with `returnUrl` and `expired=1`, sign-in 401/403 neither expire nor toast, 403 write "Not permitted", other write "Action failed", read no toast, latency, failure injection spares `/api/auth`, answers copied, `errorMessage` texts (network 0, statusText, Error, other) | Unit tests, client project |
+| AC4 | `AC4-guards.svelte.spec.ts` (10): `hasRole`, `requireRole` redirects to `/dashboard` with the toast or lets through, `canLeave` asks the reference's confirm and follows the answer, `(app)/+layout.ts` load redirects a signed-out or expired visit to `/login?returnUrl=` | Unit tests, client project |
+| AC5 | `e2e/risc-11-auth-pages.spec.ts` (7): title, hero and card texts, labels and attributes, four personas (name, role, blurb), expired banner, "Signing in…" lock, return address after sign-in, signed-in `/login` goes on, not-found page and title | E2E tests, desktop |
+| AC6 | `tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs`: 71 existing test files pinned by blob hash at `d7796f0`; the card's test files present and every test named `ACn …`. The rest of AC6 is observed: the pipeline green on the last commit | Acceptance checks; the pipeline |
+| AC7 | `e2e/risc-11-budget.spec.ts`: a first visit to `/login` loads under 1.5 MB of JS and CSS (decoded bytes, 1 MB = 1024 kB as Angular). `tests/build/RISC-11-AC7-component-styles.test.mjs`: every `.svelte` file's own compiled CSS at most 4 kB (unminified, so stricter than Angular's) | E2E tests; Build output |
+
+### Interfaces the tests fix (Build must provide; my decisions, SA-3)
+
+Found by path through `import.meta.glob` (`src/acceptance/risc-11/modules.ts`), as RISC-12 did, so the type check passes while modules are missing:
+- `src/lib/core/http/api.ts`: `api.get/post/put/patch/delete(url, body?)` returning promises; errors with `status`, `statusText`, `url`, `error` (`{ message }` from the mock); `errorMessage(err)`; `mockDb`, the `MockDbService` behind the mock back end.
+- `src/lib/core/services/auth.svelte.ts`: class `AuthService` (constructor reads `riskguard.session`) and singleton `auth`: `token`, `user`, `isAuthenticated`, `hasRole(...roles)`, `login()` (promise), `logout(redirect = true)`, `expire(returnUrl)`. Navigation through `goto` from `$app/navigation` (tests mock it); the 401 `returnUrl` is the current `location` path and query.
+- `src/lib/core/services/loading.svelte.ts`: `loading.active`, requests in flight.
+- `src/lib/core/guards/guards.ts`: `requireRole(roles)` (throws SvelteKit `redirect`), `canLeave(hasUnsavedChanges)`; the `beforeNavigate` wrapper is Build's to add.
+- `src/routes/(app)/+layout.ts`: `load({ url })` throws `redirect` to `/login?returnUrl=…`.
+- Pages: `src/routes/login/+page.svelte`, `src/routes/(app)/[...rest]/+page.svelte`. `/` stays as it is: RISC-7's `e2e/home.spec.ts` and `src/routes/page.svelte.spec.ts` test it and must stay unchanged.
+
+Other decisions: tests sit in `src/acceptance/risc-11/` and `tests/acceptance/RISC-11-*` (RISC-12's layout), not `tests/acceptance/RISC-11/` as Plan said, because node's `--test` glob in the pipeline reads only the top folder. `e2e/package.json` (`"type": "commonjs"`) is added because the reference's `fixtures.ts` uses `__dirname`, which Playwright refused under the app's ES modules ("__dirname is not defined", `.prime/tmp/RISC-11/pw-list.log`); the copied files stay byte-identical. `.gitattributes` keeps their line endings. I dropped a "pages exist" check from the build-output test in a second test commit, because the pipeline stops at its first failing step and that check would have hidden the unit tests.
+
+### Red run
+
+Local, on the test commit (logs in `.prime/tmp/RISC-11/`): acceptance checks 42 of 42 pass (`td-acceptance.log`; AC1 and AC6 hold for kept files); `npm run check` 0 errors (`td-check.log`); `typecheck:e2e` passes; the card's unit tests **33 of 33 fail**, each with "… is missing (the RISC-11 port is not built yet)" (`td-unit.log`); `playwright --list` runs exactly the six AC1 specs plus the card's e2e (`pw-list.log`). The e2e suite could not run locally: port 4317 is held by another server and this run could not set `BASE_URL`. The pipeline on the last test commit is the proof (see Done note below).
+
+Pipeline: see the stage's done comment for the run on the last test commit. Because steps run in order, a failing unit step stops the e2e step; the e2e tests' red then rests on the missing `/login` route (the app has no such page; `/login` falls to SvelteKit's 404) and is first seen in Build.
+
+### Sensitivity checks Build must run (kept behaviour)
+
+- AC1/AC6 file checks: change one byte of `e2e/support/fixtures.ts` and of `e2e/home.spec.ts` in a copy; `AC1 the reference auth spec…` and `AC6 the existing tests are unchanged…` must fail. Remove one line from `deferredSpecs`; `AC1 the e2e run leaves out…` must fail.
+- AC7: give one component a style block over 4 kB in a copy; `AC7 no component has more than 4 kB…` must fail. Lower `BUDGET_BYTES` in the e2e budget to 10 kB; `AC7 a first visit to /login…` must fail.
+- AC3 order: in a copy, add the token after the mock back end answers; `AC3 signed in, /api/ requests carry the token` must fail.
+
+### Gaps
+
+- The `beforeNavigate` wiring of "Discard unsaved changes?" cannot be shown without a page that has unsaved edits; the feature cards' reference specs (cases, onboarding, rules, SAR) are its proof. `canLeave` is tested here.
+- Overlap: RISC-24 (in Ready) ports the loading service with its 120 ms debounce. This card's tests ask only for the count in flight (`loading.active`), so RISC-24 can add the debounced flag on the same store. Raised as a risk on the card.
+- No fresh reader for the tests (no specialist in the brief).
+
+### Checkpoint
+
+- Learned: the reference e2e helpers need CommonJS; svelte-check rejects imports from `src/lib/core` outside its own tsconfig (use local types or the glob loader); `vi.mock('$app/navigation')` and `history.replaceState` work in the Vitest browser project (probes, removed).
+- Decisions: as above.
+- Open: the pipeline result on the last test commit (in the done comment); the RISC-24 overlap.
+- Next step (Build, from the roadmap): request layer and loading store with the mock back end; session and guards; login and not-found pages; sensitivity checks above; pipeline green on the last commit; ready for review. Use `BASE_URL` with a free port for local e2e if 4317 is busy.
