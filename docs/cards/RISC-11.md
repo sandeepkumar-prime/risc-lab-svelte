@@ -290,3 +290,33 @@ Acting on Tess's findings (the one that sent it back). Full verdicts: .prime/tmp
 F1 (AC1): the unchanged reference spec "returns to the originally requested page after sign-in" fails on head (URL goes /login to /dashboard, expected /alerts/AL-00051). The signed-out redirect finishes after the load event; the reference fixture reads page.url() once and opens a bare /login, losing returnUrl. Fix belongs in this card's guard. Clear it by finishing the redirect before load, then show the spec passing with a stand-in /alerts/[id] page in a scratch copy.
 
 Other criteria AC2 to AC7 hold (see Tess's table). Open for a person: category of difference group 1 (odd or hostile returnUrl falls back to /dashboard, proposed intended) and group 2 (/..//evil.example passes the check, proposed fix with F1 or intended).
+
+## Build after Verify, the card lead, 2026-12-10
+
+Verify sent the card back (Tess: the signed-out redirect landed after the page load, so the deferred reference spec "returns to the originally requested page after sign-in" lost its return address). The person answered RISC-Q35: (1) an odd or hostile return address falling back silently to /dashboard is a defect, to be raised as one; (2) `/..//evil.example` must be rejected. Tests commit `14251f8` (pipeline red), fix commit `f96b904`.
+
+### What changed
+
+- `src/app.html`: a small inline script, beside the existing theme script, runs before SvelteKit starts. A visit to any page but `/` and `/login` without a live `riskguard.session` (same rule as `auth.svelte.ts`: `expiresAt` in the future) has its address replaced with `/login?returnUrl=<path and query>` (`history.replaceState`, no reload). So the address is `/login?…` by the load event, as in the reference. `src/routes/(app)/+layout.ts` is unchanged and stays the guard for every navigation inside the app.
+- `src/lib/core/guards/return-url.ts`: `safeReturnUrl` no longer falls back to `/dashboard` for odd addresses. As the reference's `navigateByUrl` did, it turns the address into a path on this site: spaces, control characters and backslashes are percent-encoded, a missing leading `/` is added, runs of `/` become one, dot segments are resolved and `/` runs collapsed again. Only an empty or missing address means `/dashboard` (the reference's own result). Nonsense opens the not-found page, so the user sees where they are instead of a silent switch. `/..//evil.example` opens `/evil.example` (the reference opened `/`), never `//evil.example`.
+
+### Decisions I took (SA-3)
+
+- Read the person's "should not fall back silently to /dashboard" as "behave as the reference": an in-site path, matched to the reference wherever its result was an in-site path (side-by-side P4: `//evil.example`, backslash forms, ` /cases`, `cases`, `/login`, `/%2F%2Fevil.example`, empty). Where they differ, the reference's result was a router error (`javascript:` threw NG04002) or a truncated path (`https://evil.example/x` → `/https:`, here `/https:/evil.example/x`); both are in-site not-found pages.
+- The AC4 return-address tests I added after the blind review asserted the old fallback, which the person ruled a defect, so their expectations changed (same file, same four tests' purpose, one test added for `/..//`). They were never in AC6's pinned list; the Test-design acceptance tests and every reference spec are unchanged (`git diff --stat dfa5ede f96b904` over `e2e/auth.spec.ts`, `e2e/support`, `e2e/fixtures`, `tests`, `playwright.config.ts`, the AC2, AC3, AC4-guards and AC4-confirm-leave specs and the two earlier card e2e specs is empty).
+- New `e2e/risc-11-signed-out-redirect.spec.ts` (AC1 x3, AC4 x1): reads `page.url()` straight after `page.goto`, as the reference fixture does.
+- Raised the defect as an issue note on the card (Pim makes the record).
+
+### Proof
+
+| What | Result |
+|---|---|
+| Red, tests before fix | Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48551258171 on `14251f8`: Unit tests fail, the 4 AC4 return-address tests (`.prime/tmp/RISC-11/r2-red-run.log`). Locally on `14251f8` + stand-in: the AC1 redirect tests, the AC4 e2e and the reference "returns to the originally requested page" fail (`r2-old-e2e.log`, 5 failed) |
+| F1 cleared | Scratch copy of `f96b904` with a stand-in `/alerts/[id]` page (h1 = id, an "Account menu" button) and that spec's `deferredSpecs` line removed: `e2e/auth.spec.ts` (7 specs incl. "returns to the originally requested page after sign-in") and the new spec, desktop, `--repeat-each=5`: 55 of 55 pass (`r2-standin-e2e.log`) |
+| Local, `f96b904` | `npm run check` 0 errors (`r2-check.log`); `typecheck:e2e` passes; unit 923 of 923 in 50 files (`r2-unit.log`); acceptance 42 of 42, build output 2 of 2 (`r2-node.log`); e2e 33 of 33, desktop and mobile, against `vite preview` on 4391 (`r2-e2e.log`) |
+| Pipeline, `f96b904` | see the done comment |
+
+### Gaps
+
+- The early guard duplicates the guarded-route rule and expiry rule of the app in plain JavaScript in `app.html`; a later card that adds a page outside `(app)` must add it to the script's list.
+- Verify's other difference groups (missing token page-bound, `/` scaffold) are unchanged and belong to later cards.
