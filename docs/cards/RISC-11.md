@@ -320,3 +320,14 @@ Verify sent the card back (Tess: the signed-out redirect landed after the page l
 
 - The early guard duplicates the guarded-route rule and expiry rule of the app in plain JavaScript in `app.html`; a later card that adds a page outside `(app)` must add it to the script's list.
 - Verify's other difference groups (missing token page-bound, `/` scaffold) are unchanged and belong to later cards.
+
+## Verify, two verifiers, Recorder, 2026-12-10
+
+Head 8cbd319, pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/7. Combined verdict: ACCEPT. Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48551258171. Green run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48551997058.
+
+Tess (opus): ACCEPT, Pipeline green on head 8cbd319 (42/2/923/33), red run 48551258171 kept. The signed-out redirect now lands before page load. Hostile return addresses stay on this site and never fall back to /dashboard, as the person ruled. 30 of 101 reference-vs-head differences, all accepted or out of scope. Six own mutants killed. Builder seems to have read verifier scratch.
+
+Scully (sonnet): ACCEPT, Head 8cbd319: pipeline green, red run 48551258171 found. Fresh clone: acceptance 42, unit 923, e2e 33, check, build pass. Both fix mutants (return-url.ts, app.html) were killed. 23 hostile return addresses stayed on site. No side-by-side against the Angular reference.
+
+Full verdicts: .prime/tmp/RISC-11/verifier-1/verdict.md and verifier-2/verdict.md in the programme folder.
+Notes: Tess found a test file citing a previous verifier's scratch path (separation leak, for a person's look). Scully made no side-by-side run; Tess's covers it.
