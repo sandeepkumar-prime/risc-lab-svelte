@@ -76,3 +76,5 @@ Archie confirmed the Angular 15.2.10 rule as quoted, the old fixture (`tests/acc
 - Spec: `src/lib/components/Modal.escape.svelte.spec.ts` (client project), 11 tests named by criterion; `Modal.svelte.spec.ts` untouched (SA-2). AC3 is proved by the pipeline.
 - Local run on the unchanged modal (`npx vitest --run --project client src/lib/components/Modal.escape.svelte.spec.ts`): 7 fail (the five AC1 modifier tests, AC2 `Esc`, AC2 `\x1B`), 4 pass. The four that pass are guards that hold today: plain Escape closes once, nothing while closed, `Esc`+Shift does not close, Enter does not close.
 - Written by the card lead, not Tess: the tests follow the design the fresh reader checked, and the card is small.
+- Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/8 (linked on the card).
+- Red run on the tests' commit: [48532353303](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48532353303), Unit tests: 7 failed (the same seven as locally), 883 passed (890); e2e skipped after the unit failure.
