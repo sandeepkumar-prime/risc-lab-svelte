@@ -32,5 +32,14 @@ const slideCss = (t: number, u: number) => `opacity: ${t}; transform: translateX
 
 export const fadeIn = (_node: Element): TransitionConfig => ({ duration: 150, easing: easeOut, css: fadeCss });
 export const fadeOut = (_node: Element): TransitionConfig => ({ duration: 120, easing: easeIn, css: fadeCss });
-export const slideIn = (_node: Element): TransitionConfig => ({ duration: 200, easing: slideCurve, css: slideCss });
-export const slideOut = (_node: Element): TransitionConfig => ({ duration: 150, easing: easeIn, css: slideCss });
+// slideIn also works as out:slideIn, since Svelte passes the direction as the third argument (RISC-19).
+// With no direction it is the in-transition, as before.
+export const slideIn = (
+	_node: Element,
+	_params?: unknown,
+	options: { direction?: 'in' | 'out' | 'both' } = {}
+): TransitionConfig =>
+	options.direction === 'out'
+		? { duration: 150, easing: easeIn, css: slideCss }
+		: { duration: 200, easing: slideCurve, css: slideCss };
+export const slideOut = (node: Element): TransitionConfig => slideIn(node, undefined, { direction: 'out' });
