@@ -1,0 +1,4 @@
+{
+	"//": "The reference's e2e helpers (support/fixtures.ts, copied unchanged) use __dirname, which only CommonJS has. RISC-11.",
+	"type": "commonjs"
+}

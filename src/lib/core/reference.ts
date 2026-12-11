@@ -1,0 +1,72 @@
+// The app's door into the reference code that RISC-8 ported unchanged (src/lib/core/mock and utils).
+// Those files import types without `import type`, as Angular allowed. `npm run check` checks them
+// with their own tsconfig (verbatimModuleSyntax off), but svelte-check on the root config reports
+// every file a page pulls in, under SvelteKit's verbatimModuleSyntax, and the files cannot change
+// (their hashes are pinned by RISC-8's acceptance tests). So pages and app modules reach them through
+// this file: Vite's eager glob imports them as plain static imports, the type checker does not
+// follow a glob, and the shapes below say what the app uses. The reference files' own types are
+// checked by `tsc -p src/lib/core/tsconfig.json`. (RISC-11; docs/cards/RISC-11.md, Build.)
+import type { Role, User } from './models';
+
+/** The mock back end's error: an HTTP status and a message. */
+export interface ApiErrorLike extends Error {
+	status: number;
+}
+
+export interface MockSettings {
+	minLatency: number;
+	maxLatency: number;
+	failureRate: number;
+	persist: boolean;
+}
+
+/** The in-browser database behind the mock back end. */
+export interface MockDb {
+	settings: MockSettings;
+	state: { users: User[] } & Record<string, unknown>;
+	reset(): void;
+	updateSettings(patch: Partial<MockSettings>): void;
+	flush(): void;
+}
+
+export interface MockApiLike {
+	handle(
+		method: string,
+		path: string,
+		query: URLSearchParams,
+		body: unknown,
+		token: string | null
+	): { status: number; body: unknown };
+}
+
+interface MockApiModule {
+	ApiError: abstract new (status: number, message: string) => ApiErrorLike;
+	MockApi: new (db: MockDb) => MockApiLike;
+}
+interface MockDbModule {
+	MockDbService: new () => MockDb;
+}
+interface SeedModule {
+	DEMO_PASSWORD: string;
+}
+interface WorkflowModule {
+	ROLE_LABEL: Record<Role, string>;
+}
+
+const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './utils/workflow.ts'], {
+	eager: true
+});
+
+function get<T>(path: string): T {
+	const m = modules[path];
+	if (!m) throw new Error(`${path} is missing`);
+	return m as T;
+}
+
+const mockApi = get<MockApiModule>('./mock/mock-api.ts');
+
+export const ApiError = mockApi.ApiError;
+export const MockApi = mockApi.MockApi;
+export const MockDbService = get<MockDbModule>('./mock/mock-db.service.ts').MockDbService;
+export const DEMO_PASSWORD = get<SeedModule>('./mock/seed.ts').DEMO_PASSWORD;
+export const ROLE_LABEL = get<WorkflowModule>('./utils/workflow.ts').ROLE_LABEL;

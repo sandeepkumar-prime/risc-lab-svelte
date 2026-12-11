@@ -8,6 +8,25 @@
 			// As the old app's index.html: apply the saved theme before the first paint.
 			document.documentElement.dataset.theme = localStorage.getItem('riskguard.theme') || 'light';
 		</script>
+		<script>
+			// The sign-in guard's first look (RISC-11). The reference's AuthGuard sent a signed-out visit
+			// to /login before the page finished loading; SvelteKit's router starts later, so this moves
+			// the address to /login?returnUrl=… before it starts. It mirrors src/routes/(app)/+layout.ts
+			// (every page but / and /login is guarded) and the expiry rule in auth.svelte.ts; that load
+			// stays the guard for every navigation inside the app.
+			(function () {
+				var path = location.pathname;
+				if (path === '/' || path === '/login' || path === '/login/') return;
+				try {
+					var s = JSON.parse(localStorage.getItem('riskguard.session') || 'null');
+					if (s && Date.parse(s.expiresAt) > Date.now()) return;
+				} catch (e) {
+					/* an unreadable session is no session */
+				}
+				var query = new URLSearchParams({ returnUrl: path + location.search });
+				history.replaceState(history.state, '', '/login?' + query);
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
