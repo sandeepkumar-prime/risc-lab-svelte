@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/loading.svelte.ts",
+    "search": "const busy = isBusy;",
+    "replace": "const busy = source.active > 0;"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC1-loading-timings.svelte.spec.ts src/acceptance/risc-24/AC2-indicator-follows-requests.svelte.spec.ts",
+  "test_name": "overlapping"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'overlapping'",
+  "        101|    [120, true],\n        102|    [620, false]\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af"
+ ]
+}
