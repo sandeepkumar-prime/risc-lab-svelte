@@ -156,6 +156,14 @@ Not met by a helper with fresh context: this run's brief names no specialists, a
 
 One question, three items plus the consequence mark: the criteria AC1 to AC6, Known differences 1 (retire the scaffold's three heading checks), Known differences 2 (placeholders), consequence contained.
 
+### Answer (RISC-Q42, hardayal, 2026-12-11 08:15, defaults taken)
+
+1. **Criteria**: AC1 to AC6 under "Proposed criteria" are now the card's criteria, as written. Consequence: **contained**, one verifier; the blind review checks the role redirects per role.
+2. **Known differences 1**: intended. The three scaffold heading checks named there are retired; the environment checks stay unchanged.
+3. **Known differences 2**: placeholders with the reference's titles; specs needing page content stay deferred, each naming its card.
+
+The criteria live in the person's answer on the card (question RISC-Q42), not in the card's description, which only a person edits.
+
 ### Gaps
 
 - Not pushed: this machine's `git push` over SSH fails ("Host key verification failed"), and the guard refuses a credential helper. The Plan commits are on the local `card/RISC-15` in `/mnt/d/Projects/risc-lab-svelte`; the next run, or a person, pushes them before Test design opens the draft pull request.
