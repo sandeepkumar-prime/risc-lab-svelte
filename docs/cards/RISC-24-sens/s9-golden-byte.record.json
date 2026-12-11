@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "docs/cards/RISC-24-sbs/golden-ref.json",
+    "search": "\"rxjs\": \"7.8.2\"",
+    "replace": "\"rxjs\": \"7.8.3\""
+   }
+  ],
+  "test": "node --test --test-name-pattern 'recorded timings' tests/acceptance/RISC-24-AC6-tests-unchanged.test.mjs",
+  "test_name": "AC6 the recorded timings of the old bar"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC6 the recorded timings of the old bar'",
+  "        expected: '6baa21b3dbe5124526c92763861bca46376675d9',\n        operator: 'strictEqual',\n        diff: 'simple'\n      }"
+ ]
+}

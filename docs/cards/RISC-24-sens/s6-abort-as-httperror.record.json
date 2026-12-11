@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/http/api.ts",
+    "search": "return new DOMException('The request was cancelled.', 'AbortError');",
+    "replace": "return new HttpError(0, 'Unknown Error', '', null) as unknown as DOMException;"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC4-cancel-search.svelte.spec.ts",
+  "test_name": "rejects as aborted"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'rejects as aborted'",
+  "        122|   expect(Date.now()).toBe(0);\n        123|   expect(l.loading.active).toBe(0);\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/4]\u23af"
+ ]
+}

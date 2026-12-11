@@ -268,3 +268,50 @@ So that a failing test means a missing build and not a wrong test, I wrote a tri
 - Open: no fresh reader of design or tests (gap). Sensitivity checks 1 to 9 to run in Build.
 - Next step: Build. Apply `.prime/tmp/RISC-24/trial-build/` (or write afresh) on `card/RISC-24`, run `npm run check`, unit, acceptance and e2e, run the sensitivity checks on the last commit, pipeline green, mark pull request 9 ready, move to Ready for review with `--release`.
 
+## Build, the card lead, 2026-12-11
+
+Build commit `4b9712f` (code only; no test file touched since the tests commit `aa88879`). A fresh lead read the trial build against the design and the criteria before taking it, and took it as it was:
+
+- `src/lib/core/services/loading.svelte.ts`: `createLoadingIndicator()` and `LOADING_DELAY_MS = 120`. A `$derived` busy flag (the old `distinctUntilChanged`) and an `$effect` that restarts a 120 ms timer on every busy/idle change and on the reader's own start.
+- `src/lib/core/http/api.ts`: `api.get(url, { signal })`. The mock back end's wait is cleared when the signal aborts. The network path passes the signal to `fetch` and turns its failure back into an `AbortError`. A signal that is already aborted rejects before the mock is called. An `AbortError` is not an `HttpError`, so it never shows a message. `start`/`stop` still pair through RISC-11's `.finally`.
+- `src/lib/core/services/dashboard.ts`: the four calls (`markAllRead` sends `{}`).
+- `src/lib/core/services/http-params.ts`: `toQuery`.
+
+### Each criterion on the last code commit
+
+| Criterion | Proof |
+|---|---|
+| AC1 | `AC1-loading-timings.svelte.spec.ts`, 16 of 16 pass locally and in [run 48722263301](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48722263301). Sensitivity checks 1 to 4 below show these tests catch each fault. |
+| AC2 | `AC2-indicator-follows-requests.svelte.spec.ts`, 4 of 4. Check 3. |
+| AC3 | `AC3-dashboard-requests.svelte.spec.ts`, 6 of 6. Checks 7b and 8. |
+| AC4 | `AC4-cancel-search.svelte.spec.ts`, 5 of 5. Checks 5 and 6. |
+| AC5 | `AC5-query-helper.spec.ts`, 5 of 5. Checks 7a and 7c. |
+| AC6 | Run 48722263301 on `4b9712f` is green: acceptance checks, check, e2e type check, build, build output, unit, E2E. On this machine: `npm run check` 0 errors; `npm run typecheck:e2e` and `npm run build` pass; unit **970 of 970** in 56 files; acceptance and build-output checks **47 of 47** (AC6 pins included). Logs: `.prime/tmp/RISC-24/build-*.log` in the programme folder. |
+
+The card file commit that follows changes only `docs/`. Its pipeline run is the last commit's proof, linked in the done comment.
+
+### Sensitivity checks (prime-sensitivity, on `4b9712f`, each in a copy)
+
+Recipes and records are in `docs/cards/RISC-24-sens/`, with `run.sh`, which borrows the worktree's `node_modules` in the copy. Every check is **KILLED**: the named test passes on the unmodified copy and fails with the fault in place.
+
+1. Wait 150 ms: AC1 fails.
+2. No wait: AC1 fails.
+3. Wait restarted when the count goes from 1 to 2 (no `distinctUntilChanged`): AC1/AC2 "overlapping" fail.
+4. The reader's own start not counted: AC1 "shell subscribes while a request is in flight" fails.
+5. An abort that leaves the mock wait running: AC4 "cancelled after 50 ms" fails.
+6. An abort turned into an `HttpError`: AC4 "rejects as aborted" fails.
+7. a) `''` kept: AC5 "empty, null and missing" fails. b) the same fault: AC3 "empty q sends no q" fails. c) `0` and `false` dropped: AC5 "zero and false" fails.
+8. Mark all read sent with body `null`: AC3 "markAllRead() is POST" fails.
+9. One byte changed in `golden-ref.json`: AC6 "recorded timings" fails. The first try was INCONCLUSIVE (the first `summary.txt` line for s9). The copy has no `tests/build/` folder, so AC6 "byte for byte" is already red there. It was rerun filtered to the target test, and that run is KILLED. That copy cannot hold a fault in a pinned test file, so I did not run that check. The byte-for-byte pin compares git blob hashes and passes on the real tree.
+
+### Gaps
+
+- E2E did not run on this machine. Port 4317 was held by another process, and the config refuses to reuse a server. The `BASE_URL` override was refused by the host's command checker. The pipeline's E2E step is green on `4b9712f`. At Test design it had not been reached.
+- No fresh helper read the code. This run could start no specialist. A lead session that did not write the trial build read it.
+- No mutation-testing tool is in the project, so there is no mutation score. The hand-made faults above stand in for one.
+
+### Checkpoint
+
+- Done: build, checks, pipeline green, pull request 9 marked ready for review.
+- Next: blind review.
+
