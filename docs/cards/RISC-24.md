@@ -214,3 +214,57 @@ RISC-11 has merged, so Test design can start at once (roadmap step 1 above). AC1
 - Decisions: merge main into the card branch now, so Test design writes against the real request layer.
 - Open: no fresh helper was available (gap, recorded).
 - Next step: Test design, roadmap step 1.
+
+## Test design, the card lead, 2026-12-11
+
+Tests commit `aa88879` (tests only, no app code), on base `40e15b8` merged. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/9.
+
+| Criterion | Test | How |
+|---|---|---|
+| AC1 | `src/acceptance/risc-24/AC1-loading-timings.svelte.spec.ts` (16 tests) | One test that the record has 16 patterns and only the exact-120 ms tie is left out; then one test per compared pattern (15). Each schedules the pattern's `loading.start/stop` on Vitest's fake clock (events first, as the recording did), creates the indicator in `$effect.root` at the pattern's `subscribe` time (else 0), steps the clock 1 ms at a time to 1500 ms, and compares every change of `visible` with `golden-ref.json`'s `visible`, time for time. Helper: `indicator.svelte.ts`. |
+| AC2 | `AC2-indicator-follows-requests.svelte.spec.ts` (4) | Real `api.get` calls with the mock back end's wait fixed: answered 300 ms (on 120, off 420), failed 300 ms (503, same times), answered 50 ms (never), two overlapping (on 120, off 620). |
+| AC3 | `AC3-dashboard-requests.svelte.spec.ts` (6) | Spies on `api.get/post`: path, query keys and values, body `{}` (not `null`) for mark all read; answers equal the mock back end's. Empty `q` sends no `q`. Search term `C10020` (a seeded customer). |
+| AC4 | `AC4-cancel-search.svelte.spec.ts` (5) | Mock wait 300 ms: abort at 50 ms rejects with `AbortError` at 50 ms with the count at 0; never answers and no toast after 2 s; a newer search still answers; an already-aborted signal rejects at once, count unchanged; a search not cancelled still answers. |
+| AC5 | `AC5-query-helper.spec.ts` (5, Node project) | `toQuery`: `''` for nothing; `''`, `null`, `undefined` left out; lists joined by `,`; `0`, `false`, numbers as text; order kept; signs round-trip. |
+| AC6 | `tests/acceptance/RISC-24-AC6-tests-unchanged.test.mjs` (3) and the pipeline | Blob hashes of the 89 existing test files and helpers on the base, and of `golden-ref.json` and `scenarios.mjs` (Assess's record); card tests present and named `AC<n> `. The rest of AC6 (check, e2e type check, build, all tests, pipeline) is observed on the pipeline of the last commit. |
+
+The test modules are found by path (`import.meta.glob`, as RISC-11's are), so before the build each fails with "… is missing (the RISC-24 port is not built yet)" or "createLoadingIndicator is not exported yet", not a type error. The contract they assume is in `src/acceptance/risc-24/modules.ts`: `createLoadingIndicator()` and `loading.start/stop` in `loading.svelte.ts`; `api.get(url, { signal })`; `dashboard.{summary, search(q, signal?), notifications, markAllRead}` in `services/dashboard.ts`; `toQuery` in `services/http-params.ts`.
+
+### Before the build, on this machine (macOS, Chromium from Playwright; logs in the programme folder's `.prime/tmp/RISC-24/`)
+
+- `npm run check`: pass (0 errors), so the pipeline fails on the tests, not the type check.
+- `node --test tests/acceptance/*.test.mjs`: 45 of 45 pass (AC6 is kept behaviour: a file pin, see sensitivity below).
+- `npm run test:unit -- src/acceptance/risc-24`: the new tests fail, each for a missing module or export (`unit-red.log`).
+
+### The tests themselves were checked against a trial build
+
+So that a failing test means a missing build and not a wrong test, I wrote a trial implementation in the worktree, ran the tests, then took it out before the tests commit. It is kept for Build in `.prime/tmp/RISC-24/trial-build/` (programme folder): `dashboard.ts`, `http-params.ts`, and `existing-files.patch` (the indicator in `loading.svelte.ts` and the signal in `api.ts`). With it: RISC-24 and RISC-11 acceptance tests 80 of 80 pass (`unit-trial.log`). Two test fixes came from this: search term `C10020` (no customer matches "priya"), and one microtask flush after an abort before reading the result. One fault was tried: dropping `distinctUntilChanged` (the effect reading the count, not the derived busy flag) failed AC1 "two overlapping requests" and AC2 "two overlapping requests" (`mutant-distinct.log`). Build may use the trial build or write its own; it is not reviewed code.
+
+### Sensitivity checks Build must run (on its last commit)
+
+1. Wait 150 ms instead of 120: AC1 fails (Assess's record: 11 of 16 patterns differ).
+2. No wait (visible = busy at once): AC1 fails.
+3. Drop `distinctUntilChanged` (restart the wait when the count goes 1 to 2): AC1 and AC2 "two overlapping" fail (tried on the trial build, above).
+4. Reader's own start not counted (a shared timer): AC1 "shell subscribes while a request is in flight" fails.
+5. Abort that does not clear the mock wait (the request keeps counting until it ends): AC4 fails.
+6. AbortError turned into an HttpError or a toast: AC4 fails.
+7. `toQuery` keeping `''` or dropping `0`/`false`: AC5 fails. Empty `q` sent as `q=`: AC3 fails.
+8. Mark all read sent with body `null`: AC3 fails.
+9. AC6: a one-byte change to any pinned test file, or to `golden-ref.json`, fails AC6.
+
+### Pipeline on the tests commit (red, as it should be)
+
+[Run 48720957519](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/48720957519) on `aa88879` (pull request 9): acceptance checks, check, e2e type check, build and build output pass; unit tests fail: 30 failed, 935 passed, 5 skipped of 970, 5 files failed, all of them `src/acceptance/risc-24/` (no other file fails; log in `.prime/tmp/RISC-24/run-red-failed.log`). E2E is not reached while the unit step fails, so its result is first seen in Build. AC6's file pins pass already (kept behaviour; sensitivity check 9 above).
+
+### Gaps
+
+- No fresh helper read the tests (no specialist in this run).
+- The pipeline does not run on a push to a card branch, only on the pull request (`ci.yml`: `pull_request`, and `push` to main); the red run is the pull request's.
+
+### Checkpoint (context past half its budget; a fresh lead builds)
+
+- Learned: RISC-11's `loading` has public `start/stop`; `$derived` busy flag + `$effect` timer matches all 15 compared patterns; the mock back end's wait is the only place an abort must clear; fake timers step 1 ms, with events scheduled before the indicator's own timers (this order decides the 120 ms gap pattern, as rxjs did).
+- Decisions: tests in `src/acceptance/risc-24/` found by path; AC6 pins 89 files and the recorded timings; pipeline red on `aa88879`.
+- Open: no fresh reader of design or tests (gap). Sensitivity checks 1 to 9 to run in Build.
+- Next step: Build. Apply `.prime/tmp/RISC-24/trial-build/` (or write afresh) on `card/RISC-24`, run `npm run check`, unit, acceptance and e2e, run the sensitivity checks on the last commit, pipeline green, mark pull request 9 ready, move to Ready for review with `--release`.
+
