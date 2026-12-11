@@ -315,3 +315,22 @@ Recipes and records are in `docs/cards/RISC-24-sens/`, with `run.sh`, which borr
 - Done: build, checks, pipeline green, pull request 9 marked ready for review.
 - Next: blind review.
 
+
+## Verify, two verifiers, Recorder, 2026-12-11
+
+Combined verdict: NEEDS_PERSON. Pull request 9, head 33f3fc2. Green run 48724627691; red run 48720957519 (tests first, before the port), second red 48721257702.
+
+### Tess (opus): NEEDS_PERSON
+
+AC1-AC6 hold: pipeline green on 33f3fc2 (red run 48720957519). 152/152 loading patterns and 88/88 query inputs match the reference; all 11 mutants killed. Tess found two API-only differences no answer accepts:
+- D1: `loading.start()` and `loading.stop()` in one synchronous task while the bar waits to turn off: old restarts the 120 ms wait (off at 470 ms), new does not (off at 420 ms). Cause: Svelte batches synchronous state writes. No caller does this. Proposed category: outside agreed inputs.
+- D2: `toQuery(undefined)` throws TypeError; old gave no parameters. Type refuses `undefined`; every old caller passes a required query. Proposed category: outside agreed inputs.
+Tess disclosed she accidentally saw the source diff before designing mutants. Full verdict: `.prime/tmp/RISC-24/verifier-1/verdict.md`.
+
+### Scully (sonnet): ACCEPT
+
+PR 9 head 33f3fc2 passed the pipeline. In a fresh clone the 36 RISC-24 acceptance tests, check, build and tests/acceptance passed. Mutants (delay 150, empty values kept, null body, signal dropped) each failed a test. She did not re-record the old app's golden timings or rerun e2e locally. Full verdict: `.prime/tmp/RISC-24/verifier-2/verdict.md`.
+
+### Recorder decision
+
+Tess's finding needs a category from a person; the card stays in Verify with a question. The builder's Unusual line (end-to-end tests ran only in the pipeline; no fresh helper read the code) is passed to the person.
