@@ -46,7 +46,12 @@ const OUTAGE_MESSAGE = 'Simulated outage (failure injection is enabled in Admini
 
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-function request<T>(method: Method, url: string, body?: unknown): Promise<T> {
+/** Options a caller may add to a request (RISC-24): a signal that cancels it, as unsubscribing did. */
+export interface RequestOptions {
+	signal?: AbortSignal;
+}
+
+function request<T>(method: Method, url: string, body?: unknown, options: RequestOptions = {}): Promise<T> {
 	// 1. auth. Read now, as the reference's interceptor read the token when the request was made.
 	const headers = new Headers();
 	const token = auth.token;
@@ -54,7 +59,7 @@ function request<T>(method: Method, url: string, body?: unknown): Promise<T> {
 
 	// 2. loading.
 	loading.start();
-	return send<T>(method, url, headers, body)
+	return send<T>(method, url, headers, body, options.signal)
 		.catch((err: unknown) => {
 			// 3. error.
 			if (err instanceof HttpError && url.startsWith('/api/')) {
@@ -76,20 +81,41 @@ function currentUrl(): string {
 }
 
 // 4. back end.
-async function send<T>(method: Method, url: string, headers: Headers, body: unknown): Promise<T> {
-	const target = new URL(url, location.origin);
-	if (target.origin === location.origin && target.pathname.startsWith('/api/')) {
-		return mock<T>(method, url, target, headers, body);
-	}
-	return network<T>(method, url, headers, body);
+/** The error a cancelled request rejects with, as `fetch` does. Not an HttpError, so it is never toasted. */
+function abortError(): DOMException {
+	return new DOMException('The request was cancelled.', 'AbortError');
 }
 
-async function mock<T>(method: Method, url: string, target: URL, headers: Headers, body: unknown): Promise<T> {
+/** Waits `ms`, or rejects at once with an AbortError when `signal` aborts (the timer is cleared). */
+function wait(ms: number, signal?: AbortSignal): Promise<void> {
+	return new Promise((resolve, reject) => {
+		const timer = setTimeout(() => {
+			signal?.removeEventListener('abort', onAbort);
+			resolve();
+		}, ms);
+		function onAbort(): void {
+			clearTimeout(timer);
+			reject(abortError());
+		}
+		signal?.addEventListener('abort', onAbort, { once: true });
+	});
+}
+
+async function send<T>(method: Method, url: string, headers: Headers, body: unknown, signal?: AbortSignal): Promise<T> {
+	if (signal?.aborted) throw abortError();
+	const target = new URL(url, location.origin);
+	if (target.origin === location.origin && target.pathname.startsWith('/api/')) {
+		return mock<T>(method, url, target, headers, body, signal);
+	}
+	return network<T>(method, url, headers, body, signal);
+}
+
+async function mock<T>(method: Method, url: string, target: URL, headers: Headers, body: unknown, signal?: AbortSignal): Promise<T> {
 	const { minLatency, maxLatency, failureRate } = mockDb.settings;
 	const latency = minLatency + Math.random() * Math.max(0, maxLatency - minLatency);
 	const token = headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? null;
 	// No timer at zero latency (the e2e and unit tests' setting), so such answers settle at once.
-	if (latency > 0) await new Promise((resolve) => setTimeout(resolve, latency));
+	if (latency > 0) await wait(latency, signal);
 
 	if (failureRate > 0 && Math.random() < failureRate && !target.pathname.startsWith('/api/auth')) {
 		throw new HttpError(503, 'Service Unavailable', url, { message: OUTAGE_MESSAGE });
@@ -107,8 +133,9 @@ async function mock<T>(method: Method, url: string, target: URL, headers: Header
 	}
 }
 
-async function network<T>(method: Method, url: string, headers: Headers, body: unknown): Promise<T> {
+async function network<T>(method: Method, url: string, headers: Headers, body: unknown, signal?: AbortSignal): Promise<T> {
 	const init: RequestInit = { method, headers };
+	if (signal) init.signal = signal;
 	if (body !== undefined && body !== null) {
 		headers.set('Content-Type', 'application/json');
 		init.body = JSON.stringify(body);
@@ -117,6 +144,7 @@ async function network<T>(method: Method, url: string, headers: Headers, body: u
 	try {
 		response = await fetch(url, init);
 	} catch {
+		if (signal?.aborted) throw abortError();
 		// Offline, refused or blocked: Angular reported these as status 0.
 		throw new HttpError(0, 'Unknown Error', url, null);
 	}
@@ -137,7 +165,7 @@ async function readBody(response: Response): Promise<unknown> {
 }
 
 export const api = {
-	get: <T = unknown>(url: string) => request<T>('GET', url),
+	get: <T = unknown>(url: string, options?: RequestOptions) => request<T>('GET', url, undefined, options),
 	post: <T = unknown>(url: string, body?: unknown) => request<T>('POST', url, body ?? null),
 	put: <T = unknown>(url: string, body?: unknown) => request<T>('PUT', url, body ?? null),
 	patch: <T = unknown>(url: string, body?: unknown) => request<T>('PATCH', url, body ?? null),
