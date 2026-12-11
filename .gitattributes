@@ -1,2 +1,6 @@
 # Byte-for-byte copies of the old app's files: tests check their git blob hash, so line endings must never be converted.
 tests/acceptance/fixtures/** -text
+# RISC-11: the old app's auth e2e spec, its helpers and recorded fixtures, byte-identical (blob hashes checked).
+e2e/auth.spec.ts -text
+e2e/support/** -text
+e2e/fixtures/** -text
