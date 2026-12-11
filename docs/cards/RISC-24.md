@@ -172,3 +172,45 @@ Self re-read against the criteria (later turn), findings and answers:
 
 - Open: the Plan question (criteria, order after RISC-11, cancelling, consequence). Build also waits for RISC-11 to merge.
 - Next step: on the answer, write the `Consequence:` line, cite the answer here, move to Ready for test design; Test design starts once RISC-11 is on main (roadmap step 1).
+
+## Plan, after the answer, the card lead, 2026-12-11
+
+### The person's answer (RISC-Q34, sandeep.kumar, 2026-12-11 05:12, all defaults)
+
+1. Criteria AC1 to AC6: **agreed as written** above ("Proposed criteria"). They are now the card's criteria, copied word for word onto the card's description.
+2. Cancelling a superseded search: **kept** (AC4 stands), by an optional cancel signal on RISC-11's request layer.
+3. Consequence: **contained**.
+
+Consequence: contained (a progress bar and read calls on the in-browser demo data; mark all read changes only demo data in the browser; one verifier)
+
+### RISC-11 is merged
+
+RISC-11 reached Done (pull request 7, merged to main at `40e15b8`, promoted). I merged `origin/main` into `card/RISC-24`; no conflicts. What its merged code settles for this design:
+
+- `src/lib/core/services/loading.svelte.ts` is a `LoadingService` class with `active = $state(0)` and public `start()` / `stop()` (never below 0), and one exported `loading`. So AC1's test can move the count directly at set times with `loading.start()` / `loading.stop()` under fake timers, including the pattern "a stop with nothing in flight". This replaces the workaround in self-read finding 1 above.
+- `src/lib/core/http/api.ts`: `api.get(url)` / `api.post(url, body?)` (a missing body is sent as `null`); `request` calls `loading.start()` before and `loading.stop()` in `.finally`, so an abort that rejects at once stops counting at once. Reads (GET) never toast; only an `HttpError` on a write does.
+- RISC-11's AC6 test pins only test files by hash, not `api.ts` or `loading.svelte.ts`, so adding to them leaves it green. RISC-11's AC3 tests call `api.get(url)` and `api.post(url, body)` only, so an optional third/second argument does not change them.
+
+### Fresh reader
+
+No specialist is in this run's brief, so no helper could be started: **gap**, as before. What there was: this Plan lead is a new session that did not write the design, and read it against the agreed criteria and RISC-11's merged code. Findings and how each is resolved:
+
+1. The first value. The old `loading$` emits the current state 120 ms after a reader subscribes (pattern "shell subscribes while a request is in flight": on at 170, not 120). Resolved in the design: the indicator's first run counts as a change, so if a request is in flight when it is created, `visible` turns true 120 ms later.
+2. What is a "change". The old pipe is `map(count > 0)`, `distinctUntilChanged`, `debounceTime(120)`: a count going 1 to 2 is not a change and does not restart the wait; busy to idle or idle to busy is. Resolved: the design's "each change of busy/idle restarts a 120 ms timer" is exactly this; Test design adds an overlap pattern check through AC1's recorded patterns (already among the 16).
+3. Abort on the network path. `network()` turns any `fetch` failure into `HttpError(0)`, which would make an aborted request look like "Network unavailable" rather than aborted. Resolved: an `AbortError` is rethrown as it is, before that conversion; on the mock path the abort clears the wait timer and rejects with an `AbortError` (a `DOMException` named `AbortError`, as `fetch` uses).
+4. A signal already aborted when `search` is called. Resolved: it rejects at once with `AbortError`; `start` and `stop` still pair, so the count is unchanged afterwards. An abort after the answer has no effect.
+5. `$effect` needs a component or `$effect.root`. Resolved: the shell creates the indicator in its script (a component); tests wrap it in `$effect.root`, which returns the cleanup, and use `flushSync` with fake timers.
+6. The 250 ms typing pause, the trim and the two-character minimum of the old global search are the shell's (RISC-15), not this service's; this card's `search(q, signal?)` sends what it is given. No change to the criteria.
+
+None of these changes a criterion; each is design detail for Test design and Build.
+
+### Roadmap (unchanged, now unblocked)
+
+RISC-11 has merged, so Test design can start at once (roadmap step 1 above). AC1 to AC5 tests go in `src/acceptance/risc-24/` named `AC<n>-...`, beside RISC-11's, and AC6 in `tests/acceptance/RISC-24-AC6-...` pinning the existing tests by hash.
+
+### Checkpoint
+
+- Learned: the answer (all defaults), RISC-11's merged interfaces, the six design findings above.
+- Decisions: merge main into the card branch now, so Test design writes against the real request layer.
+- Open: no fresh helper was available (gap, recorded).
+- Next step: Test design, roadmap step 1.
