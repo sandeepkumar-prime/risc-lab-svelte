@@ -155,3 +155,9 @@ Not met by a helper with fresh context: this run's brief names no specialists, a
 ### Question
 
 One question, three items plus the consequence mark: the criteria AC1 to AC6, Known differences 1 (retire the scaffold's three heading checks), Known differences 2 (placeholders), consequence contained.
+
+### Gaps
+
+- Not pushed: this machine's `git push` over SSH fails ("Host key verification failed"), and the guard refuses a credential helper. The Plan commits are on the local `card/RISC-15` in `/mnt/d/Projects/risc-lab-svelte`; the next run, or a person, pushes them before Test design opens the draft pull request.
+- Fresh reader: see above.
+- Build waits on RISC-24 (pull request 9) merging.
