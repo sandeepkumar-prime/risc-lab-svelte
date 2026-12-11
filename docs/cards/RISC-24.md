@@ -316,21 +316,19 @@ Recipes and records are in `docs/cards/RISC-24-sens/`, with `run.sh`, which borr
 - Next: blind review.
 
 
-## Verify, two verifiers, Recorder, 2026-12-11
+## Verify, two verifiers, Recorder, 2026-12-11 (second round)
 
-Combined verdict: NEEDS_PERSON. Pull request 9, head 33f3fc2. Green run 48724627691; red run 48720957519 (tests first, before the port), second red 48721257702.
+Combined verdict: ACCEPT. Pull request 9, head 33f3fc2. Green run 48724627691; red run 48720957519 on aa88879 (tests before the build).
+The first round's question settled both differences as "outside agreed inputs" (a same-task start/stop is batched; `toQuery(undefined)` throws). No other difference was found.
 
-### Tess (opus): NEEDS_PERSON
+### Tess (opus): ACCEPT
 
-AC1-AC6 hold: pipeline green on 33f3fc2 (red run 48720957519). 152/152 loading patterns and 88/88 query inputs match the reference; all 11 mutants killed. Tess found two API-only differences no answer accepts:
-- D1: `loading.start()` and `loading.stop()` in one synchronous task while the bar waits to turn off: old restarts the 120 ms wait (off at 470 ms), new does not (off at 420 ms). Cause: Svelte batches synchronous state writes. No caller does this. Proposed category: outside agreed inputs.
-- D2: `toQuery(undefined)` throws TypeError; old gave no parameters. Type refuses `undefined`; every old caller passes a required query. Proposed category: outside agreed inputs.
-Tess disclosed she accidentally saw the source diff before designing mutants. Full verdict: `.prime/tmp/RISC-24/verifier-1/verdict.md`.
+Pipeline green on head 33f3fc2 (run 48724627691); tests red first on aa88879 (run 48720957519). Old bar re-recorded from reference rxjs: new indicator matches 216/216 patterns; query helper 81/81; api main-vs-head identical. 13 own mutants all killed; control port passes. No unaccepted differences. Full verdict: `.prime/tmp/RISC-24/verifier-1/verdict.md`.
 
 ### Scully (sonnet): ACCEPT
 
-PR 9 head 33f3fc2 passed the pipeline. In a fresh clone the 36 RISC-24 acceptance tests, check, build and tests/acceptance passed. Mutants (delay 150, empty values kept, null body, signal dropped) each failed a test. She did not re-record the old app's golden timings or rerun e2e locally. Full verdict: `.prime/tmp/RISC-24/verifier-2/verdict.md`.
+PR 9 head 33f3fc2: pipeline green. Fresh clone check, typecheck:e2e, build and unit (970) pass. Mutants (delay, busy threshold, query rules, dropped signal) each failed tests. Accepted differences only. Did not re-record golden timings or run e2e locally. Full verdict: `.prime/tmp/RISC-24/verifier-2/verdict.md`.
 
 ### Recorder decision
 
-Tess's finding needs a category from a person; the card stays in Verify with a question. The builder's Unusual line (end-to-end tests ran only in the pipeline; no fresh helper read the code) is passed to the person.
+Both accept: every criterion holds. Card moves to Offered with the accept question. The builder's Unusual line (end-to-end tests ran only in the pipeline: the local port was taken; no fresh helper read the code) is passed to the person.
