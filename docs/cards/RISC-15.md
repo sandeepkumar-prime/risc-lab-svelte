@@ -83,3 +83,75 @@ Need feature pages, stay deferred by title naming their card, 25: "every sidebar
 3. **Proof**: the 23 reference specs above, byte-identical, undeferred on this card, plus unit tests. Default yes.
 
 Questions are asked once, at Plan.
+
+## Plan, the card lead, 2026-12-11
+
+The first Plan run ended with no plan written (a person released its claim at 08:06). This run picks up from Assess.
+
+### Design
+
+- **Navigation** `src/lib/layout/nav.ts`: the reference's nine items in three sections, each with its roles, and `visibleNav(role)` that keeps a section only when one of its items is left. Pure, so unit-tested without a browser.
+- **Shell** `src/routes/(app)/+layout.svelte` (now a bare frame), split where the file would pass about 150 lines into `src/lib/layout/Sidebar.svelte` and `Topbar.svelte`. Same markup, classes and texts as `shell.component.html`, because RISC-14's global stylesheet already styles them and the reference specs find elements by role and text.
+  - Sidebar: role-filtered links with the active one marked (`aria-current="page"`, the reference's class), collapse remembered in `localStorage['riskguard.sidebar']`; on a phone a menu button opens it over a scrim, closed by navigation, the scrim or Escape.
+  - Top bar: global search (RISC-24's `dashboard.search` with an `AbortController` per query, 250 ms wait, 2+ characters, groups customers, alerts, cases, "Searching…", "No matches for “…”", a result or an exact ID opens its page); notifications (`dashboard.notifications` on mount, unread count, open target, `markAllRead`); theme toggle (`riskguard.theme`, `data-theme` on `<html>`, applied at the moment the reference applies it; see Fresh reader 5); account menu (name, email, team, "My open alerts", "My active cases", sign out through `auth.logout()`; the dashboard placeholder's own "Sign out" button goes, see Fresh reader 2). Menus close on navigation (`afterNavigate`) and on a click outside (RISC-19's `clickOutside`).
+  - Progress bar: `createLoadingIndicator()` from RISC-24, shown while `visible`.
+- **Routing**
+  - `/`: `src/routes/+page.ts` redirects to `/dashboard`; the `(app)` sign-in guard (RISC-11) then sends a signed-out visit on to `/login`. `src/routes/+page.svelte` and its unit spec go (see Known differences 1).
+  - Role guards: `+layout.ts` in `(app)/sar`, `(app)/rules` and `(app)/admin`, which `await parent()` (the sign-in guard first) and then call RISC-11's `requireRole` with the reference's roles. Each folder has a `[...path]` placeholder so the guard covers every address below it (the reference spec deep-links `/rules/R001`, `/admin/audit`).
+  - Placeholders: `(app)/{alerts,cases,customers,transactions,screening,sar,rules,admin}/+page.svelte` and a `[...path]/+page.svelte` in every one of them, each with the reference's document title and one line naming its card; no copied heading. Each feature card replaces its folder.
+  - Titles: each route's `<svelte:head>` with the reference's `<Title> · RiskGuard`. Scroll to top on navigation is SvelteKit's default, as `scrollPositionRestoration: 'top'`.
+- **E2E**: the reference's `e2e/shell-navigation.spec.ts` copied byte-identical; its `e2e/mobile.spec.ts` copied byte-identical in content as `e2e/ref-mobile.spec.ts`, because `e2e/mobile.spec.ts` is RISC-7's own test (my decision, SA-3; imports are relative to `e2e/`, so the content runs unchanged). The 23 specs named under "Side-by-side" in Assess come out of `deferredSpecs`; the other 25 stay there by title, each tagged with the card that turns it on.
+
+### Roadmap
+
+1. Test design: merge `main` (with RISC-24 if merged); copy the two reference specs; undefer the 23; unit tests for `visibleNav` and the shell's stored state; acceptance checks named `RISC-15-ACn-…`; draft pull request; pipeline red.
+2. `nav.ts`, sidebar, collapse, mobile menu.
+3. Top bar: search, notifications, theme, account menu, progress bar.
+4. Routing: root redirect, role guards, placeholders, titles; the scaffold's home-page checks per the person's answer.
+5. All commands and the pipeline green on the last commit; ready for review.
+
+Build needs RISC-24 merged (pull request 9, in Verify). Test design can start before: the interfaces it uses (`dashboard.search(q, signal)`, `notifications()`, `markAllRead()`, `createLoadingIndicator()`) are fixed on that pull request.
+
+### Known differences (the person's to categorise; my proposed category)
+
+1. **`/` no longer shows the scaffold's "RiskGuard" page**: it goes to `/dashboard`, or `/login` when signed out, as the reference does. Three existing checks assert the old page: `e2e/home.spec.ts` "AC5 home page loads with the title and heading RiskGuard", the heading line of `e2e/mobile.spec.ts` "AC5 home page loads on mobile", and `src/routes/page.svelte.spec.ts` "AC4 shows the RiskGuard heading". SA-2 keeps existing tests unchanged, so this needs the person. Proposed: **intended**; retire those three heading checks (the reference's "the root URL redirects to the dashboard" replaces them), keep every environment check unchanged (they still pass after the redirect).
+2. **Feature pages are placeholders** with the reference's titles until each feature card. Proposed: **outside the agreed inputs** of this card; the 25 reference specs that need page content stay deferred by title with their card named.
+3. **Not run by the harness**: those 25 specs (listed under Side-by-side in Assess). They run when their cards land.
+
+Nothing else differs as a person sees it: the stored keys (`riskguard.sidebar`, `riskguard.theme`), the `data-theme` attribute, texts, titles and redirects are the reference's.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1 The reference's `e2e/shell-navigation.spec.ts` and `e2e/mobile.spec.ts` (as `e2e/ref-mobile.spec.ts`) are in the app with content unchanged from risc-lab `cba2465`, and in the pipeline the shell's specs from those and `e2e/auth.spec.ts` listed in the card file pass; the rest are left out by title, each naming the card that will turn it on.
+- AC2 The sidebar shows the reference's links, in its three sections, only to the roles the reference allows; marks the active link; collapses and expands, remembered across visits; on a phone sits behind a menu button and closes when a link is followed.
+- AC3 The top bar keeps the reference's global search (two or more characters, results grouped as customers, alerts and cases, "No matches" message, an ID opens its page), notifications (unread count, open target, mark all read), theme toggle (dark mode remembered), and account menu (name, email, team, "My open alerts", "My active cases", sign out); menus close on navigation and on a click outside; a progress bar shows while requests run.
+- AC4 `/` opens the dashboard (sign-in when signed out); SAR is open to investigators, compliance officers and admins, rules and admin to compliance officers and admins, at every address below them, and others are sent to the dashboard with "Access restricted"; every reference route has its document title; feature routes without a page yet show a placeholder.
+- AC5 `npm run check`, `npm run typecheck:e2e` and `npm run build` pass; the existing tests are unchanged and pass, except the three scaffold heading checks named in Known differences 1, which are retired; the new tests pass; the pipeline passes on the last commit.
+- AC6 Bundle budgets from the reference's `angular.json`: a first signed-in visit to `/dashboard` loads under 1.5 MB of JavaScript and CSS, and no component's own styles exceed 4 kB (RISC-11's build check covers the new components).
+
+Reference gates (`.prime/facts.md`): type checking (reference `tsconfig.json` strict) in AC5 through `npm run check` and `typecheck:e2e`; build budgets (`angular.json`) in AC6; unit and e2e runners as set by RISC-7; linting and coverage thresholds: none in the reference, none here.
+
+Proposed consequence: contained (a client-side shell over the mock back end: no real data, money or other teams' code; the role redirects are the reference's, client-side, and the blind review should check them per role).
+
+Slices: one, agreed by a person when RISC-24 was split out (comment 2026-12-10 10:28). Not asked again.
+
+### Decisions I took (SA-3)
+
+- Reference mobile spec as `e2e/ref-mobile.spec.ts`, not moving RISC-7's file: no existing file moves.
+- Shell split into a layout and two components, to keep each file readable and each component's styles under 4 kB.
+- Acceptance test names `RISC-15-ACn-…`, as RISC-11 and RISC-14 did, so this card's AC numbers stay apart from RISC-7's.
+
+### Fresh reader (exit criterion)
+
+Not met by a helper with fresh context: this run's brief names no specialists, and only the run script may start agents. Gap, recorded here and in the done comment. I read the design again against the criteria in a later turn, with the reference specs and RISC-11's code open. Findings, each resolved in the design:
+
+1. **Role guard before the sign-in guard.** SvelteKit runs a child layout's load beside its parent's unless it awaits `parent()`. A signed-out visit to `/sar` would then toast "Access restricted" and go to `/dashboard` instead of `/login?returnUrl=/sar`. Resolved: the `sar`, `rules` and `admin` loads `await parent()` before `requireRole`.
+2. **Two "Sign out" buttons.** RISC-11's dashboard placeholder has its own "Sign out" button; the reference fixture (`e2e/support/fixtures.ts` line 63) clicks the button named "Sign out" after opening the account menu, which would match two and fail. Resolved: the placeholder's button goes (no test refers to it); the account menu's is the one way out, as in the reference.
+3. **Detail addresses under every feature.** Notifications and search open `/alerts/AL-…`, `/cases/CS-…`, `/customers/C…`. Resolved: every feature folder gets a `[...path]` placeholder, not only the guarded three. Until its feature card, an unknown address under a feature shows the placeholder, not the not-found page (inside Known differences 2).
+4. **AC1's list.** Assess names the 23 specs by group. Resolved: Test design writes the exact titles into `deferredSpecs` and the card file, and the AC1 acceptance check pins them.
+5. **Theme timing.** I claimed the theme is applied before first paint; I had not read where the reference applies it. Resolved: Test design reads `shell.component.ts` and applies it at the same moment; any earlier or later application is a new Known difference for the person, not a choice of mine.
+6. AC2 to AC4 each map to roadmap steps 2 to 4 and to the reference specs plus unit tests; AC5 and AC6 to step 5. No criterion depends on an answer other than Known differences 1, which AC5 names.
+
+### Question
+
+One question, three items plus the consequence mark: the criteria AC1 to AC6, Known differences 1 (retire the scaffold's three heading checks), Known differences 2 (placeholders), consequence contained.
