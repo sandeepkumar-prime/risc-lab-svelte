@@ -169,3 +169,58 @@ The criteria live in the person's answer on the card (question RISC-Q42), not in
 - Not pushed: this machine's `git push` over SSH fails ("Host key verification failed"), and the guard refuses a credential helper. The Plan commits are on the local `card/RISC-15` in `/mnt/d/Projects/risc-lab-svelte`; the next run, or a person, pushes them before Test design opens the draft pull request.
 - Fresh reader: see above.
 - Build waits on RISC-24 (pull request 9) merging.
+
+## Test design, the card lead, 2026-12-11
+
+Tests committed at `2522928`, before any build.
+
+| Criterion | Tests | Where it runs |
+|---|---|---|
+| AC1 | `e2e/shell-navigation.spec.ts` and `e2e/ref-mobile.spec.ts` byte-identical from risc-lab `cba2465` (`.gitattributes` `-text`); `playwright.config.ts`: 25 specs needing page content in `deferredSpecs`, each tagged with its card or "no card yet"; `ref-mobile` and `risc-15-mobile` run in the mobile project only. `tests/acceptance/RISC-15-AC1-reference-shell-specs.test.mjs` (3): hashes, each spec in its project only, exactly 29 of the 54 run | Acceptance checks; E2E tests |
+| AC2 | `e2e/risc-15-shell.spec.ts` (3): sections Monitor, Investigate, Govern and the reference's link order; the active class follows navigation; collapse remembered across reloads (`riskguard.sidebar`). `e2e/risc-15-mobile.spec.ts` (1): a tap on the scrim closes the phone menu. Plus the reference's role link sets, active link, collapse, phone menu | E2E tests |
+| AC3 | `risc-15-shell.spec.ts` (5): no search under two characters, alerts group and opening an alert closes the dropdown; customer result shows name and ID; notifications close on a click outside; account menu shows name, role, email, team, one "Sign out", closes on navigation to "My open alerts"; progress bar shows while a slow (1.5 s) request runs and goes after. Plus the reference's search by ID, no matches, notifications, theme, account menu | E2E tests |
+| AC4 | `risc-15-shell.spec.ts` (7): signed-out `/` goes to sign-in; signed-out `/sar` asks for sign-in with `returnUrl=/sar` and no "Access restricted"; investigator, officer and admin reach their allowed addresses (deep ones too); nine document titles; twelve feature addresses show a placeholder in the shell, not "Page not found". Plus the reference's five role redirects, not-found, root redirect | E2E tests |
+| AC5 | `tests/acceptance/RISC-15-AC5-tests-unchanged.test.mjs` (3): 84 existing test files pinned at `40e15b8`; the retired forms of `home.spec.ts` and `mobile.spec.ts` pinned and `page.svelte.spec.ts` gone; every card test named `ACn …`. The rest is observed: check, e2e type check, build, all tests in the pipeline on the last commit | Acceptance checks; the pipeline |
+| AC6 | `e2e/risc-15-budget.spec.ts` (1): sign-in to the dashboard loads under 1.5 MB of JavaScript and CSS. Component styles: RISC-11's `tests/build/RISC-11-AC7-component-styles.test.mjs` measures every `.svelte` under `src/`, the shell's included | E2E tests; Build output |
+
+Retired per RISC-Q42 (item 2): `e2e/home.spec.ts` "AC5 home page loads with the title and heading RiskGuard" (deleted), the heading line of `e2e/mobile.spec.ts` "AC5 home page loads on mobile" (its environment checks kept), `src/routes/page.svelte.spec.ts` (deleted with the page it tests).
+
+### How step 3 was done (each test can pass)
+
+- Acceptance checks, local on `2522928`: 45 of 48 pass; the card's 6 pass. The 3 that fail are earlier cards' pins of the state this card changes (below).
+- `tsc -p e2e/tsconfig.json`: passes. `playwright test --list`: 72 tests in 12 files; 29 reference specs from the three files, none in the wrong project; 17 card tests (`.prime/tmp/RISC-15/td-pw-list.log`).
+- Each e2e expectation was read against the reference's `shell.component.ts`, `.html`, `nav.ts`, `app-routing.module.ts` and the seed (`.prime/tmp/RISC-15/ref/`): texts, classes (`sidebar__link--active`, `.progress`, `.dropdown__title`, `.dropdown--search`), storage values (`collapsed`/`expanded`), titles, team "L2 Investigations".
+- The e2e tests were not run locally: they need the shell, and Assess's side-by-side shows every signed-in spec stopping at the missing "Account menu" (fixtures line 52). That is the red they show until Build.
+
+### Design corrections from reading the reference
+
+- No Escape on the phone menu: the reference closes it only on navigation and the scrim. Plan's "or Escape" is dropped.
+- Theme timing (Fresh reader 5): the reference applies the saved theme in `index.html` before first paint; RISC-14 AC2 already does that in `src/app.html`. The shell only reads `data-theme`, as the reference's does.
+- `aria-current` is not asserted: the reference does not set it.
+
+### Conflict found (asked in this stage's question)
+
+Three earlier cards' acceptance checks pin what this card must change, and SA-2 keeps existing tests unchanged:
+- `RISC-11-AC1-reference-auth-specs` "AC1 the e2e run leaves out the eight … runs the other six": this card's AC1 runs nine of the auth specs.
+- `RISC-11-AC6-tests-unchanged` and `RISC-12-AC5-tests-unchanged`: they hash `e2e/home.spec.ts`, `e2e/mobile.spec.ts` and `src/routes/page.svelte.spec.ts`, the three checks RISC-Q42 retired.
+So AC1 and AC5 as agreed cannot both hold with SA-2. Proposed: update only those entries (the six-run list to the nine, the three hashes to the retired forms, `page.svelte.spec.ts` dropped from the two lists), recorded here.
+
+### Sensitivity checks Build must run
+
+- AC1: change one byte of `e2e/shell-navigation.spec.ts` in a copy, `AC1 … byte for byte` must fail; delete one deferred line, `AC1 the e2e run leaves out the 25 …` must fail; drop `**/ref-mobile.spec.ts` from the desktop `testIgnore`, `AC1 each reference spec runs in its reference project only` must fail.
+- AC2: stop writing `riskguard.sidebar`, `AC2 a collapsed sidebar is remembered` must fail; remove the scrim's click handler, `AC2 on a phone … scrim` must fail.
+- AC3: remove the click-outside action from the notifications wrapper, `AC3 the notifications menu closes on a click outside` must fail; hide the progress bar, `AC3 the progress bar …` must fail.
+- AC4: drop `await parent()` in `(app)/sar/+layout.ts`, `AC4 a signed-out visit to a role-guarded address …` must fail; remove `officer`'s role from the rules guard, `AC4 officer reaches …` must fail.
+- AC6: lower `BUDGET_BYTES` to 10 kB, the budget test must fail.
+
+### Gaps
+
+- Not pushed (SSH host key check fails here), so no draft pull request and no pipeline run on `2522928`. The red run is the next lead's first step after a push.
+- Pipeline order: acceptance checks run first and stop the job; until the conflict is answered and applied, the three pins above stop it there.
+
+### Checkpoint
+
+- Learned: the reference sets the theme in `index.html` (done by RISC-14); the shell's dropdowns close on `NavigationEnd` and click-outside; mock search returns nothing under two characters.
+- Decisions: tests as tabled; deferred tags name cards RISC-13 and RISC-16 or "no card yet".
+- Open: the question on the three earlier pins; push and draft pull request; RISC-24 merging before Build.
+- Next step: apply the answer to the three pin files (Test design, before any build), push, open the draft pull request, link it, read the red pipeline, then `prime-done` Test design.
