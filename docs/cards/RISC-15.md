@@ -218,9 +218,37 @@ So AC1 and AC5 as agreed cannot both hold with SA-2. Proposed: update only those
 - Not pushed (SSH host key check fails here), so no draft pull request and no pipeline run on `2522928`. The red run is the next lead's first step after a push.
 - Pipeline order: acceptance checks run first and stop the job; until the conflict is answered and applied, the three pins above stop it there.
 
-### Checkpoint
+### Checkpoint (2026-12-11, closed 2026-12-14 below)
 
 - Learned: the reference sets the theme in `index.html` (done by RISC-14); the shell's dropdowns close on `NavigationEnd` and click-outside; mock search returns nothing under two characters.
 - Decisions: tests as tabled; deferred tags name cards RISC-13 and RISC-16 or "no card yet".
 - Open: the question on the three earlier pins; push and draft pull request; RISC-24 merging before Build.
 - Next step: apply the answer to the three pin files (Test design, before any build), push, open the draft pull request, link it, read the red pipeline, then `prime-done` Test design.
+
+## Test design (continued), the card lead, 2026-12-14
+
+### Answer (RISC-Q43, hardayal, 2026-12-14 05:35, default taken)
+
+Update only the entries this card changes. Applied at `f5a1036`, still before any build:
+- `tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs`: `RUN_HERE` gains the three shell-dependent auth specs ("an already signed-in user visiting /login is sent onwards", "an expired session forces sign-in again", "signing out clears the session and protects the app again"); deferred count 8 to 5; the test's title says five and nine to match; header comment notes RISC-Q43.
+- `tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs` and `RISC-12-AC5-tests-unchanged.test.mjs`: `e2e/home.spec.ts` to `1434280`, `e2e/mobile.spec.ts` to `65d81a4` (the retired forms RISC-15 AC5 pins), `src/routes/page.svelte.spec.ts` dropped.
+- Consequence of the above, not a separate choice: RISC-11 AC6 pins RISC-12 AC5's own file, so that entry moves from `88c58cf` to `b8444b1`.
+No other entry changed. Local run of `node --test tests/acceptance/*.test.mjs` on the worktree: 48 of 48 pass (`.prime/tmp/RISC-15/td-acceptance.log`).
+
+### Pushed, draft pull request, red pipeline
+
+- Pushed over HTTPS (the repository's configured `gh` credential helper for github.com); SSH still fails the host key check here. `62ab93c` was already on the remote.
+- Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/10, linked from the card.
+- Pipeline on `f5a1036`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49221089631, failure at "E2E tests" only. Acceptance checks, check, e2e type check, build, build output and unit tests pass. E2E: 39 failed, 33 passed (`.prime/tmp/RISC-15/td-run-e2e.log`).
+- The 39 failing are exactly the new ones: 18 `shell-navigation.spec.ts`, 2 `ref-mobile.spec.ts`, 3 `auth.spec.ts` (the three turned on above), 14 of 15 in `risc-15-shell.spec.ts`, 1 `risc-15-mobile.spec.ts`, 1 `risc-15-budget.spec.ts`. Every earlier e2e test passes.
+- One card test passes before the build: `AC4 a signed-out visit to a role-guarded address asks for sign-in, not for a role` (line 132). RISC-11's sign-in guard already sends a signed-out `/sar` to sign-in; the test guards against the role guard running first. It is behaviour to keep, so its proof is the sensitivity check already listed for Build (drop `await parent()` in `(app)/sar/+layout.ts`, it must fail).
+
+### Exit criteria
+
+- Every criterion has an acceptance test whose name starts with its number: yes, table above (AC1 to AC6).
+- Tests committed before any build, draft pull request linked: `2522928` and `f5a1036`, no source change on the branch; pull request 10.
+- Pipeline shows the new tests failing: run 49221089631, as above.
+
+### Next
+
+Build waits on RISC-24 (pull request 9) merging, then merges main into this branch.
