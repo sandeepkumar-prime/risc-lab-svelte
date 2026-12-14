@@ -20,7 +20,7 @@ const EXISTING_TESTS = {
 	'e2e/package.json': 'a8409e011c26bfbb25044cd4de60ebd067f6542a',
 	'e2e/risc-11-auth-pages.spec.ts': 'd20f92b189b738420a3bbb40fd9c2d5ce93d831d',
 	'e2e/risc-11-budget.spec.ts': 'cec1f4ac7201f2018e51a40ae1337378c167bd7a',
-	'e2e/risc-11-signed-out-redirect.spec.ts': 'c48bed994669452d1db4cc4edadaf740ace11f31',
+	'e2e/risc-11-signed-out-redirect.spec.ts': 'a465bc7e1961cb23116682ac434349de6c6bc9c5',
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'e2e/support/fixtures.ts': 'a5d6fefe0ad460024d59875989a56f676ff90ddb',
 	'e2e/tsconfig.json': 'c53260b347808ae497dbf62232fbc9fe73ce40bb',
