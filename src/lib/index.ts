@@ -12,6 +12,7 @@ export { default as Skeleton } from './components/Skeleton.svelte';
 export { default as Tabs } from './components/Tabs.svelte';
 export { default as Modal } from './components/Modal.svelte';
 export { default as LineChart } from './components/LineChart.svelte';
+export { default as BarChart } from './components/BarChart.svelte';
 export { CHART_COLORS } from './charts';
 export { fileSize, flag, initials, isPast, money, relativeTime } from './format';
 export { autofocus, clickOutside } from './actions';
