@@ -327,3 +327,34 @@ https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49283107828: 
 
 - AC4 guard-order test does not catch a dropped `await parent()` (sensitivity table above); the blind review should check the role redirects per role (RISC-Q42).
 - No unit test for `nav.ts`; the e2e role link sets cover it.
+
+## Build (after blind review), the card lead, 2026-12-14
+
+### The reviewer's findings (two send-backs, same three findings, head was `d37a173`)
+
+1. `transactions/[...path]` placeholder where the reference has only `''`: **fixed**, removed; `/transactions/anything` is not found.
+2. Catch-alls in alerts, cases, customers, sar, rules, screening, admin accept addresses the reference rejects: **fixed**. The eight `[...path]` folders are gone; placeholders now sit only on the reference's child routes (risc-lab `cba2465`, `src/app/features/*/*.module.ts`): `alerts/[id]`, `cases/new`, `cases/[id]`, `customers/onboard`, `customers/[id]`, `screening/history`, `screening/watchlists`, `sar/[id]`, `rules/[id]`, `admin/audit`, `admin/system`. Anything else falls to RISC-11's `(app)/[...rest]` not-found page, as the reference's `**` does.
+3. No test pins not-found for unknown sub-addresses: **fixed**, new `e2e/risc-15-routes.spec.ts` (4 tests, all "AC4 ...") in `d85bcac`, committed before the fix `b3d0cea`.
+
+Taken with it (my decision, same criterion AC4, "every route matches the reference"): the placeholders carry the reference's child-route titles (`New case · RiskGuard`, `Onboard customer · RiskGuard`, `Screening history · RiskGuard`, `Watchlists · RiskGuard`, `Audit trail · RiskGuard`, `System · RiskGuard`, `Rule`, `SAR`) through a new optional `documentTitle` on `Placeholder.svelte`; `/cases/new` gets the reference's RoleGuard (investigator, compliance officer, admin) in `cases/new/+page.ts`.
+
+The existing acceptance test files are unchanged: the new tests are in a new file, so no pin list moved. It is not in `RISC-15-AC5`'s `CARD_TESTS` list, because changing that list would change a committed acceptance test; its names start with AC4.
+
+### Proof
+
+- New tests against the reviewed head `d37a173` (scratch worktree, the spec copied in): 3 of 4 fail (not-found on `/transactions/anything`; title of `/cases/new`; analyst not sent away from `/cases/new`); the investigator check passes there, as a positive control. Log `.prime/tmp/RISC-15/sens-old-out/e2e.log`.
+- Full local run on `b3d0cea` in Playwright's image (`.prime/tmp/RISC-15/full-run.sh`, logs `.prime/tmp/RISC-15/run3/`): npm ci, check, e2e type check, acceptance checks, build, build output tests, unit 969 of 969 in 55 files, E2E **76 passed** (72 before plus the 4 new), 0 failed.
+- Pipeline on `b3d0cea`: see "Pipeline" below.
+
+### Exit criteria
+
+- Pipeline passes on the latest commit, acceptance tests unchanged: see below.
+- Pull request ready for review: pull request 10 stays ready.
+
+### Carried to review
+
+- Still true from before: the guard-order test does not catch a dropped `await parent()`.
+
+### Pipeline on `b3d0cea`
+
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49326052648: **success**. Acceptance checks, check, e2e type check, build, build output, unit 969 of 969, E2E **76 passed**, 0 failed, the four new route tests among them (log `.prime/tmp/RISC-15/b3-run.log`). Every acceptance test of this card runs in that pipeline. The card-file commit after it changes only this file and gets its own run. Pull request 10 stays ready for review. Both exit criteria hold.
