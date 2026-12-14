@@ -184,3 +184,55 @@ Each in a copy; the named test must fail (KILLED):
 - Export `LineChart`, `BarChart`, `DonutChart`, `BarList` and `CHART_COLORS` from `src/lib/index.ts`; `statusLabel` from `src/lib/format.ts`.
 - Each component's only top-level element is its host (`app-line-chart` and so on); the line chart's `onmouseleave` goes on `div.chart` (the test dispatches it there, as the old template had it).
 - Texts are compared whole: no whitespace between sibling elements where the old template had none (tooltip, legend items, bar-list rows, `<title>`).
+
+## Build, Engie, 2026-12-14
+
+Commits on `card/RISC-27`, one per roadmap step, each with its tests green before the next: `6704446` (step 1, `statusLabel`), `a225a29` (step 1 fix, below), `bd3132c` (step 2, `charts.ts` and `LineChart.svelte`), `2d8b247` (step 3, `BarChart.svelte`), `5473b21` (step 4, `DonutChart.svelte` and `BarList.svelte`), `5d3a9fd` (step 5, exports). The acceptance tests of `f43486e`, every existing test and the three recorded files are unchanged (AC6's test checks it).
+
+### Proof per criterion
+
+Pipeline on `5d3a9fd`, the last code commit: [run 49259970412](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49259970412), job `ci`, **success**: acceptance 48 of 48, check 0 errors 0 warnings, build output 2 of 2, unit 1033 of 1033 (61 files), e2e 33 of 33. The commit that adds this section changes only this file; its run is read before Build is reported done.
+
+| Criterion | Test | Result on `5d3a9fd` |
+|---|---|---|
+| AC1 | `AC1 ...` in `LineChart`, `BarChart`, `DonutChart`, `BarList` `.svelte.spec.ts` (35 input sets and 4 record checks) | pass |
+| AC2 | `AC2 ...` in `LineChart.svelte.spec.ts` (10 sets, 6 positions each where recorded) | pass |
+| AC3 | `AC3 ...` in the four chart specs | pass |
+| AC4 | `src/lib/format.status-label.spec.ts` (2 tests, 184 inputs) | pass |
+| AC5 | Check step: `svelte-check found 0 errors and 0 warnings`, then `tsc -p src/lib/core/tsconfig.json` clean | pass |
+| AC6 | `tests/acceptance/RISC-27-AC6-tests-unchanged.test.mjs` (3 tests); job `ci` green | pass |
+| AC7 | the two `AC7 ...` tests in `LineChart.svelte.spec.ts` | pass |
+
+Card tests: 63 in the five spec files (line 26, bar 12, donut 11, bar list 12, `statusLabel` 2) plus AC6's 3.
+
+### Sensitivity check
+
+Run with `prime-sensitivity` on copies in the programme's scratch folder `.prime/tmp/RISC-27/sens/` (runner and records `m1.json` to `m6.json` copied to `docs/cards/RISC-27-sensitivity/`); browser mutants in Playwright's image. Each baseline passed on the unmodified copy. **6 of 6 killed.**
+
+| # | Recipe (in a copy) | Named test | Verdict |
+|---|---|---|---|
+| 1 | `BarList.svelte`: `</span><strong>` to `</span> <strong>` | `AC1 "dashboard alerts by scenario"` | KILLED |
+| 2 | `BarChart.svelte`: title `{format(s.values[i])}` to `{s.values[i]}` | `AC1 "missing values in a series"` | KILLED |
+| 3 | `LineChart.svelte`: `(e.clientX - rect.left)` to `e.clientX` | `AC2 "dashboard 30 days, unit alerts"` | KILLED |
+| 4 | `LineChart.svelte`: both `{#if point}` to `{#if hover >= 0}` (hover drawn without the datum) | `AC7 when the data shrinks under the hover` | KILLED |
+| 5 | `format.ts`: the `sar|kyc|pep|edd|ach|ubo` line removed | `AC4 statusLabel gives the old pipe's output` | KILLED |
+| 6 | `charts.ts`: `Math.ceil(v / mag)` to `Math.round(v / mag)` | `AC1 "14 days"` | KILLED |
+
+### Size
+
+New and changed source: 288 lines (`charts.ts` 22, `LineChart.svelte` 79, `BarChart.svelte` 61, `DonutChart.svelte` 53, `BarList.svelte` 32, `format.ts` +21, `core/reference.ts` +11 net, `index.ts` +5 net), under the 400-line limit.
+
+### Compared, not compared, known differences
+
+- **Compared:** 35 recorded input sets (line 11, bar 9, donut 7, bar list 8): every recorded attribute, whole text and style (styles as the browser serialises them), the line chart's hover at its recorded positions, and `statusLabel` on RISC-14's 184 recorded inputs.
+- **Not compared:** styles are compared as the browser serialises the recorded value, not as raw strings (the browser may shorten a long percentage's last digit). The old app was not rendered: the record comes from the old classes run with Angular's decorators stubbed (Assess).
+- **Known differences:** one, as Plan agreed: hovering a point that does not exist (no data, or data that shrank under the hover) draws no cursor, dot or tooltip and throws nothing; the old chart threw (AC7).
+
+### Decisions I took myself (SA-3)
+
+- `statusLabel` reads the label tables through `src/lib/core/reference.ts` (four tables added to its `WorkflowModule` shape), not from `core/utils/workflow.ts` directly: a direct import makes svelte-check report that pinned reference file's type imports (5 errors, AC5). Same door the dashboard already uses for `ROLE_LABEL` (RISC-11). It also loads the mock modules that door globs eagerly; the app already loads them.
+- Each component's library export was added in the step that built it, not all in step 5, because the specs reach the components through `#lib`; step 5 then added the two types and `statusLabel`.
+- `hover` lives in `$state` and the drawn point is `$derived` (`hover >= 0 ? data[hover] : undefined`); cursor, dot and tooltip draw only when that point exists (AC7).
+- Markup is written with tags abutting (`><`) wherever the old template had only whitespace between elements, so whole texts match Angular's (`Structuring31`, `Low99`, `1 casesDec 1`).
+- The step-1 commit imported the tables directly and failed `npm run check`; the fix is a new commit (`a225a29`), not a rewrite.
+- Locally the e2e run in Playwright's image timed out waiting for its web server (the worktree is on a Windows-mounted drive); the pipeline's e2e passed 33 of 33, which is the proof.
