@@ -303,4 +303,27 @@ Gap: the AC4 test "a signed-out visit to a role-guarded address asks for sign-in
 - Learned: the clash above; the guard-order test is blind to `await parent()`; local e2e needs Playwright's image with the main repository's `.git` mounted at its own path; push over HTTPS (SSH host key fails).
 - Decisions: RISC-Q43 applied to RISC-24's pin list; no unit test added for `nav.ts` (the e2e tests cover it; acceptance tests stay as designed).
 - Open: the question on the RISC-11 title line.
-- Next step: apply the answer (if the default: one line in `e2e/risc-11-signed-out-redirect.spec.ts`, its hash in `RISC-15-AC5-tests-unchanged` and `RISC-24-AC6-tests-unchanged`, the only two lists that pin it; then `node --test tests/acceptance/*.test.mjs`), push, read the pipeline, mark pull request 10 ready, `prime-done` Build with `--release`.
+- Next step: apply the answer (if the default: one line in `e2e/risc-11-signed-out-redirect.spec.ts`, its hash in `RISC-15-AC5-tests-unchanged` and `RISC-24-AC6-tests-unchanged`, the only two lists that pin it; then `node --test tests/acceptance/*.test.mjs`), push, read the pipeline, mark pull request 10 ready, `prime-done` Build with `--release`. (Closed below.)
+
+## Build (continued), the card lead, 2026-12-14
+
+### Answer (RISC-Q47, sandeep.kumar, 2026-12-14 12:07, default taken)
+
+Change the one line and the two pins. Applied at `4ddc1fb`, nothing else changed:
+- `e2e/risc-11-signed-out-redirect.spec.ts:38` expects `Cases · RiskGuard` instead of `Not found · RiskGuard`; the check still proves a signed-in deep link stays at `/cases`.
+- Its blob hash `c48bed9…` becomes `a465bc7…` in `tests/acceptance/RISC-15-AC5-tests-unchanged.test.mjs` and `RISC-24-AC6-tests-unchanged.test.mjs`, the only two lists that pin it (grep of `tests/`).
+- Local acceptance checks: 51 of 51 (`.prime/tmp/RISC-15/b2-acceptance.log`).
+
+### Pipeline on `4ddc1fb`
+
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49283107828: **success**. Acceptance checks 51 of 51, check, e2e type check, build, build output 2 of 2, unit 969 of 969 in 55 files, E2E **72 passed**, 0 failed (log `.prime/tmp/RISC-15/b2-run.log`). Every acceptance test of this card (AC1 to AC6) runs in that pipeline, so the run on the last code commit is their proof; the card-file commit after it is checked by its own run.
+
+### Exit criteria
+
+- Pipeline passes on the latest commit, acceptance tests unchanged: yes; the card's acceptance tests are as committed in Test design, apart from the RISC-15 AC5 pin the person's answer moved.
+- Pull request ready for review: pull request 10 marked ready after this commit's pipeline passed.
+
+### Carried to review
+
+- AC4 guard-order test does not catch a dropped `await parent()` (sensitivity table above); the blind review should check the role redirects per role (RISC-Q42).
+- No unit test for `nav.ts`; the e2e role link sets cover it.
