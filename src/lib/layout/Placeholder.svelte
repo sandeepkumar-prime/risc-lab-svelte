@@ -6,13 +6,15 @@
 		title: string;
 		/** The card that ports the page, when there is one. */
 		card?: string;
+		/** The reference's whole document title, when its route sets one unlike "<title> · RiskGuard". */
+		documentTitle?: string;
 	}
 
-	let { title, card }: Props = $props();
+	let { title, card, documentTitle }: Props = $props();
 </script>
 
 <svelte:head>
-	<title>{title} · RiskGuard</title>
+	<title>{documentTitle ?? `${title} · RiskGuard`}</title>
 </svelte:head>
 
 <p class="muted">{title} arrives with its own card{card ? ` (${card})` : ''}.</p>
