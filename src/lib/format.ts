@@ -1,6 +1,6 @@
 // The old app's formatting pipes (risc-lab cba2465, src/app/shared/pipes/pipes.ts) as plain functions.
 // Each body is the old transform, unchanged; RISC-19 AC1 compares them with the old pipes on 241 recorded inputs.
-import { ALERT_STATUS_LABEL, CASE_STATUS_LABEL, ROLE_LABEL, SAR_STATUS_LABEL, SCENARIO_LABEL } from './core/utils/workflow';
+import { ALERT_STATUS_LABEL, CASE_STATUS_LABEL, ROLE_LABEL, SAR_STATUS_LABEL, SCENARIO_LABEL } from './core/reference';
 
 /** "5m ago", "in 3d", "just now"; a dash for no value. */
 export function relativeTime(value: string | number | Date | null | undefined): string {
