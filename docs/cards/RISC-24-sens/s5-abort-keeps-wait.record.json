@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/http/api.ts",
+    "search": "\t\t\tclearTimeout(timer);\n\t\t\treject(abortError());\n",
+    "replace": "\t\t\t// abort ignored: the wait runs on\n"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC4-cancel-search.svelte.spec.ts",
+  "test_name": "AC4 a search cancelled after 50 ms"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC4 a search cancelled after 50 ms'",
+  "        109|   await vi.advanceTimersByTimeAsync(300);\n        110|   await expect(first).rejects.toMatchObject({ name: 'AbortError' });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af"
+ ]
+}

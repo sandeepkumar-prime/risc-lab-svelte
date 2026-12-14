@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/http-params.ts",
+    "search": "if (value === undefined || value === null || value === '') continue;",
+    "replace": "if (!value) continue;"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC5-query-helper.spec.ts",
+  "test_name": "AC5 other values are written as text, zero and false included"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC5 other values are written as text, zero and false included'",
+  "         36|    ['page', '2'],\n         37|    ['size', '0'],\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
