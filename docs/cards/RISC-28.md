@@ -174,3 +174,66 @@ Build starts after RISC-27 is merged (`statusLabel` in `src/lib/format.ts`); Tes
 - Numbered criteria written by a person: met (RISC-Q48, defaults accepted by the person).
 - Design and roadmap committed on `card/RISC-28`: met (this file).
 - A helper with fresh context read the design: **not met**. This programme's run gives the card lead no way to start a helper (no "Specialists" line in the brief). The writer's own second reading is above; a fresh reader is a gap the reviewer should cover.
+
+## Test design, the card lead, 2026-12-14
+
+Tests commit `6c325d8` on `card/RISC-28`, before any build. Draft pull request [12](https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/12), linked on the card.
+
+### Side-by-side record of the old components
+
+`docs/cards/RISC-28-sbs/build-ref.mjs` transpiles the reference's `ui.components.ts`, `pipes.ts`, `reference-data.ts` and `workflow.ts` (risc-lab `cba2465`, fresh clone in the scratch folder) with Angular's decorators stubbed (RISC-27's way; the sha256 of each source file is printed). `characterise-ref.mjs` runs the old classes and Angular 15.2.10's own `formatDate` (the lock file's version, installed alone in `.prime/tmp/RISC-28/ngdeps`, with `@angular/compiler` loaded first) under `TZ=UTC`, and writes `golden-ref.json` (blob `6598e1b`):
+
+- badge: 235 input sets: the 27 keys of the old `TONES` table and 11 more values (empty, null, undefined, unknown, `kyc`, `SAR`, mixed case, role and scenario values) in each of the 6 kinds, plus 7 sets with label, tone override, dot off, and no inputs;
+- date text: 8 instants (year ends, leap day, offsets `-05:00` and `+05:30`, 1999);
+- timeline: 5 sets (every type out of order, unknown type, ties, dates, empty);
+- notes: 3 sets (out of order with a newline in the text, one note, empty) and the old inputs' defaults.
+
+Rerun: `node docs/cards/RISC-28-sbs/build-ref.mjs <risc-lab>` then `TZ=UTC node docs/cards/RISC-28-sbs/characterise-ref.mjs <risc-lab> <folder with @angular/common, core, compiler 15.2.10>`.
+
+### Tests per criterion
+
+| AC | Test | What it shows |
+|---|---|---|
+| AC1 | `src/acceptance/risc-28/AC1-country-name.spec.ts` (Node) | the 12 RISC-14 inputs; the old spec's test with `name.transform(` swapped for `countryName(` |
+| AC2 | `AC2-badge.svelte.spec.ts` | host, span classes, dot element and exact text against all 235 recorded sets |
+| AC3 | `AC3-timeline.svelte.spec.ts` | the zone is UTC; `dateTime` on the 8 instants; each timeline set's order, icon name and size, message and meta text; the input not reordered |
+| AC4 | `AC4-notes.svelte.spec.ts` | list order, avatar (name, 30px), name, date, text; empty state; form defaults; read-only; counter and 2000 limit (typed past it); blank and busy disable; "Saving…"; add passes trimmed text once and clears |
+| AC5 | `AC5-has-role.svelte.spec.ts` | signed out, listed, not listed, empty list, with and without the alternative; follows sign-in, sign-out and a change of user; no wrapper element |
+| AC6 | `AC6-load-state.svelte.spec.ts` | loading first, then data (also falsy data), five failure kinds give `errorMessage`'s text; an `$effect` sees both states |
+| AC7 | observed: the pipeline's Check step (`npm run check`) on the last commit, 0 errors and 0 warnings | |
+| AC8 | `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs` | 98 existing test files pinned by blob hash at base `19bd306`; RISC-14's and this card's records pinned; own tests named after their criterion. The rest is the pipeline |
+
+The tests find the port by path (`import.meta.glob`, `src/acceptance/risc-28/modules.ts`, as RISC-11 and RISC-24 do), so before the build each file fails with "... is missing (the RISC-28 port is not built yet)", not a type error. The contract they assume:
+
+- `src/lib/format.ts`: `countryName(code)`, `dateTime(value)`.
+- `src/lib/components/Badge.svelte` (`value`, `kind`, `label`, `dot`, `toneOverride`), `Timeline.svelte` (`events`), `Notes.svelte` (`notes`, `busy`, `readonly`, `placeholder`, `onadd`), `HasRole.svelte` (`roles`, `children`, `fallback`).
+- `src/lib/load-state.svelte.ts`: `withLoadState(promise)` with a reactive `current`.
+
+Design change taken here (SA-3): has-role's alternative snippet is named `fallback`, not `else`, because `{#snippet else()}` cannot be written in Svelte markup.
+
+Test set-up change: `vite.config.ts` gets a `client-utc` browser project (Chromium, time zone UTC, locale en-US) for `src/acceptance/risc-28/**/*.svelte.spec.ts`, and the `client` project excludes that folder. The old date text is in the browser's zone, so without it AC3 and AC4 would pass in the pipeline (UTC runner) and fail on a laptop in another zone. Existing tests are not changed; the acceptance checks on `vite.config.ts` still pass (48 of 48).
+
+### Runs before the build
+
+- Local, this worktree: `npm run check` 0 errors, 0 warnings, 433 files; acceptance 48 of 48; the card's 6 test files all fail at their module load for the reason above (58 tests skipped behind the failed `beforeAll`). Logs: `.prime/tmp/RISC-28/td-*.log` in the programme folder.
+- Pipeline on the tests commit (red, as it should be): [run 49259260772](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49259260772) on `6c325d8` (pull request 12). Acceptance checks, check, e2e type check, build and build output pass; unit tests fail: 6 test files failed, 56 passed; tests 970 passed, 58 skipped of 1028. The 6 failed files are exactly `src/acceptance/risc-28/`, each at its module load ("... is missing" / "not exported yet"). E2E is not reached while the unit step fails. Log: `.prime/tmp/RISC-28/td-run-failed.log`.
+
+### Sensitivity checks Build must run (on its last commit)
+
+All criteria are new code, so the red run is the first proof. Build also runs, each in a copy, expecting the named test to fail:
+
+1. Badge: drop `toneOverride` from the tone rule -> AC2 "tone override".
+2. Badge: always draw the dot -> AC2 "dot off".
+3. `countryName`: return the code for empty input -> AC1 `null`, `""`, `undefined`.
+4. `dateTime`: use `h:mm` (12-hour) or `MMM dd` -> AC3 date text.
+5. Timeline: sort oldest first -> AC3 every-type set.
+6. Notes: emit untrimmed text, or leave `busy` out of the disabled rule -> AC4.
+7. HasRole: read the user once at mount -> AC5 "follows sign-in".
+8. load-state: skip the loading state -> AC6 "loading first".
+
+### Checkpoint (context past half its budget at the end of Test design)
+
+- Learned: the old outputs and dates are recorded; the tests are red for the right reason; the pipeline stops only at the unit step if check, build and acceptance pass (as RISC-24's red run did).
+- Decisions: above (UTC project, `fallback` name, glob loading).
+- Open: no fresh reader of design or tests (gap). Not yet shown that each test can pass: Build may need to fix a test's harness (never its expected values); say so in the card file if it does. Build waits for RISC-27's merge (`statusLabel` in `src/lib/format.ts`); merge main into `card/RISC-28` first.
+- Next step: Build. Write the files of the design, roadmap steps 1 to 5, run check, acceptance, unit and e2e, the sensitivity checks above, pipeline green on pull request 12, mark it ready, move to Ready for review with `--release`.
