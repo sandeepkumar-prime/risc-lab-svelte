@@ -11,6 +11,7 @@ import type { Component } from 'svelte';
 import { classes, iconOf, tags, text } from '../../test-helpers/ui';
 import { FORMAT_PATH, TIMELINE_PATH, component, golden, load, need, type FormatModule } from './modules';
 
+// Props go under `props`: a top-level `events` key is Svelte's mount option, not the prop (harness fix, Build).
 let Timeline: Component<any>;
 
 beforeAll(async () => {
@@ -34,7 +35,7 @@ describe('AC3 the date text', () => {
 describe('AC3 Timeline', () => {
 	for (const [name, record] of Object.entries(golden.timeline)) {
 		it(`AC3 draws the old timeline: ${name}`, async () => {
-			const { container } = await render(Timeline, { events: record.events });
+			const { container } = await render(Timeline, { props: { events: record.events } });
 			const host = container.querySelector('app-timeline');
 			expect(tags(host)).toEqual(['ol']);
 			const list = host?.firstElementChild;
@@ -76,7 +77,7 @@ describe('AC3 Timeline', () => {
 	it('AC3 does not reorder the events it was given', async () => {
 		const events = golden.timeline['case timeline, every type, out of order']?.events ?? [];
 		const before = JSON.stringify(events);
-		await render(Timeline, { events });
+		await render(Timeline, { props: { events } });
 		expect(JSON.stringify(events)).toBe(before);
 	});
 });
