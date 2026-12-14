@@ -89,3 +89,72 @@ Verdict: **proceed with review**: new files only; no codebase assessment of the 
 ### Gaps
 
 - e2e not run in the worktree (port 4317 held by another run; an environment prefix for `BASE_URL` needs approval here). The main pipeline's e2e result is the baseline.
+
+## Plan, the card lead, 2026-12-14
+
+### Known differences
+
+One group, found in Assess: **`countryName` on empty input.** The old pipe gives `—`; the new app's `referenceData.countryName` (RISC-12, a port of the old reference-data service) gives the input back. Not a difference of the port: the new `countryName` function keeps the pipe's `—`, and the service keeps the service's behaviour. Category: **keep today's behaviour** for both.
+
+Two the old code has that the port keeps unless the person says otherwise:
+
+- **Badge on a value that is an object key** (`constructor`, `toString`): the old `TONES[value]` finds the built-in function, so the class reads `badge--function Object() ...`. No page passes such a value (all come from the app's status enums). Category proposed: **outside the agreed inputs**; the new code uses the same lookup and no test covers it.
+- **Timeline and notes with an unparseable date**: Angular's date pipe throws and the item does not draw. Category proposed: **outside the agreed inputs** (the mock API writes ISO dates only).
+
+### Design
+
+- `src/lib/format.ts`: `countryName(code)`, the old pipe's body over `COUNTRIES` from `src/lib/core/mock/reference-data.ts`; and `dateTime(value)`, Angular's `'MMM d, y, HH:mm'` (en-US, the browser's time zone, as Angular's date pipe), written with `Intl.DateTimeFormat` parts so the comma and spacing are Angular's (`Dec 14, 2026, 09:05`).
+- `src/lib/components/Badge.svelte`: props `value`, `kind = 'plain'`, `label = ''`, `dot = true`, `toneOverride = ''`; the old `TONES` table copied; draws `<app-badge><span class="badge badge--{tone}">{#if dot}<span class="badge__dot"></span>{/if}{label || statusLabel(value, kind)}</span></app-badge>`, host element as RISC-19's components, no whitespace Angular would drop. `statusLabel` imported from `src/lib/format.ts` (RISC-27).
+- `src/lib/components/Timeline.svelte`: prop `events`; sorted copy, newest first (`b.at.localeCompare(a.at)`); the old `EVENT_ICON` table, `info` for an unknown type; `Icon` size 14; meta `"{actor} · {dateTime(at)}"`.
+- `src/lib/components/Notes.svelte`: props `notes`, `busy`, `readonly`, `placeholder = 'Add an investigation note…'`, `onadd(text)`; a `draft` in `$state`; form hidden when `readonly`; `maxlength="2000"`, counter `{draft.length}/2000`; button disabled when `!draft.trim() || busy`, text `Saving…` when busy else `Add note`; submit calls `onadd(draft.trim())` and clears; `EmptyState` with the old icon, title and message when there are no notes; list newest first with `Avatar` size 30.
+- `src/lib/components/HasRole.svelte`: props `roles`, `children`, `else` snippet; reads `auth.user` (a `$state` getter, so it follows sign-in and sign-out as the old `user$` subscription did); draws children when the user's role is listed, else the `else` snippet, else nothing.
+- `src/lib/load-state.svelte.ts`: `LoadState<T>` as old; `withLoadState(promise)` returns an object whose `current` is `{ loading: true }`, then `{ loading: false, data }` or `{ loading: false, error: errorMessage(err) }` with `errorMessage` from `src/lib/core/http/api.ts`. The old one was an rxjs operator; the new app has no rxjs, and its services return promises (RISC-24).
+- `src/lib/index.ts` exports all of them.
+
+### Roadmap (Build; each step one commit with its tests green)
+
+1. `countryName` and `dateTime` in `format.ts`, with the ported `countryName` spec test.
+2. `Badge.svelte` (needs RISC-27 merged, for `statusLabel`).
+3. `Timeline.svelte` and `Notes.svelte`.
+4. `HasRole.svelte` and `load-state.svelte.ts`.
+5. Exports; full pipeline green; the sensitivity check against the new tests.
+
+### Tests (for Test design)
+
+- Record the old outputs first, from the old classes with Angular's decorators stubbed (RISC-27's way): badge class, dot and text over every `TONES` key x every kind, plus empty, unknown, `label` and `toneOverride`; timeline order, icon and meta text for fixed events; the notes component's states. Record to `docs/cards/RISC-28-sbs/golden-ref.json`; Build compares the new DOM with it.
+- `countryName`: the 12 recorded inputs of RISC-14's record, and the old spec test word for word.
+- `dateTime`: Angular's `formatDate` on fixed instants in UTC (the e2e locale and zone), recorded.
+- Has-role: sign in as two roles and sign out under a mounted component.
+- An acceptance check that existing tests and the recorded files are unchanged.
+
+### Proposed criteria (the person's to agree; the default of the Plan question)
+
+- **AC1** `countryName` gives the old pipe's output for the 12 recorded inputs (`docs/cards/RISC-14-sbs/golden-ref.json`), and the old spec's `countryName` test passes with only the pipe call swapped for the function (as RISC-19 ported the other pipe tests).
+- **AC2** The badge draws what the old one drew (element, classes, dot, text) for every input recorded from the old component before Build (`docs/cards/RISC-28-sbs/golden-ref.json`): each status tone in each kind, empty and unknown values, a set label, a tone override, and the dot turned off.
+- **AC3** The timeline draws the events newest first, each with the old icon for its type (`info` when unknown), its message and `actor · date` with the date as the old app wrote it (`MMM d, y, HH:mm`, en-US, UTC in the tests).
+- **AC4** The notes component behaves as the old one: newest first with avatar, name and date; the old empty message with no notes; no form when read-only; a 2000-character limit and counter; "Add note" disabled when the text is blank or while saving, "Saving…" while saving; adding passes the trimmed text and clears the box.
+- **AC5** Has-role shows its content only to a signed-in user whose role is listed, else the alternative content when one is given, and follows sign-in and sign-out without a reload.
+- **AC6** The load-state helper reports loading first, then the data, or on failure the app's error message for that failure.
+- **AC7** The reference's gates, as `.prime/facts.md` lists them: the new code passes `npm run check` (TypeScript strict and svelte-check, `tsconfig.json`) with no errors or warnings. Not carried over: linting (the reference has none) and coverage (`karma.conf.js` reports it with no threshold).
+- **AC8** The existing tests and the recorded files of the side-by-side are unchanged, the existing tests pass, the new tests pass, and the pipeline on the latest commit is green.
+
+AC3 to AC6 hold only if the person takes item 1's default (these four parts on this card).
+
+### Decisions I took myself (SA-3)
+
+- Load state becomes a promise-based helper with a reactive `current`: the new app has no rxjs, and RISC-24's services return promises.
+- Has-role becomes a component with snippets: Svelte has no structural directives.
+- `dateTime` lives in `format.ts` so RISC-29 (customer list, which also needs the old date formats) can reuse it.
+- No fresh reader was available: this run cannot start specialists. I read the design again against the criteria in a later turn (below).
+
+### Second reading against the criteria (the card lead, no fresh reader), and what I did
+
+1. AC1 said "unchanged in substance", which no test can check: now says the old test with only the pipe call swapped, as RISC-19 did.
+2. AC2 named a record that did not exist yet: now names the file, made from the old component in Test design and pinned by AC8.
+3. Has-role: the old directive reads its role list once, when it starts; a role list changed later is ignored. The new component would follow it. No page changes the list after drawing (all pass literal arrays). Added as a known difference, category proposed: **outside the agreed inputs**.
+4. Notes: the old submit does not check `busy` itself; only the disabled button stops it. The design keeps that (the button rule is AC4), so no change.
+5. Each criterion maps to a test in "Tests" above; AC7 and AC8 to the pipeline and the diff. No gap found.
+
+Gap: Plan's exit criterion asks for a helper with fresh context. None could be started from this run, so the design was read again by its writer only.
+
+Size after the reading: about 250 new source lines (format 25, badge 45, timeline 35, notes 60, has-role 20, load state 25, exports), under the 400-line limit.
