@@ -141,3 +141,46 @@ Size after the findings: still about 260 lines of source.
 All three defaults taken: AC1 to AC7 as written above are the card's criteria; `statusLabel` is ported on this card and leaves RISC-28's scope; the card is contained, one verifier.
 
 Consequence: contained (display code in the new app; no data, security, money or other teams' code)
+
+## Test design, Tess, 2026-12-14
+
+Tests commit `f43486e` (tests only, before any build), on draft pull request [#11](https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/11).
+
+### Tests by criterion
+
+| Criterion | Test | How |
+|---|---|---|
+| AC1 | `src/lib/components/{LineChart,BarChart,DonutChart,BarList}.svelte.spec.ts`, tests `AC1 "<input set>": ...` (35, one per recorded input set), plus `AC1 the record holds ...` per chart | Renders the set of `scenarios.mjs`, reads attributes, whole texts (`textContent`, not trimmed) and inline styles back from the DOM, compares with `golden-ref.json`. A style matches when the browser holds what it holds for the recorded string, set either through the style property (Angular's way) or the style attribute (Svelte's first render): the two can differ in a long number's last digit (`0.0651238%` and `0.0651239%`). |
+| AC2 | `LineChart.svelte.spec.ts`, `AC2 "<input set>": ...` (10 sets with a recorded hover) | Box 600 px wide, 40 px from the body's edge (whole pixels, checked), the app's stylesheet loaded (`.chart__svg` 100% wide); a mousemove at the SVG's left + each recorded position; cursor x1/x2, dot cx/cy, tooltip left, value, label and whole text compared; the record's index is checked through the datum's label; mouseleave on `.chart` then hides all. |
+| AC3 | each chart spec, `AC3 with no inputs ...`, `AC3 with data ...`; `AC3 the library exports the old colour list` | Host element (`app-line-chart`...) as the only child, element tags, classes and fixed attributes; defaults by rendering with no props; `CHART_COLORS` from `#lib`. |
+| AC4 | `src/lib/format.status-label.spec.ts` | `statusLabel` from `format.ts` against RISC-14's 184 recorded inputs (all kinds). |
+| AC5 | observed | The pipeline's Check step on the last commit prints `svelte-check found 0 errors and 0 warnings` and passes (the step fails on errors only, so read the warnings count in its log). |
+| AC6 | `tests/acceptance/RISC-27-AC6-tests-unchanged.test.mjs`; the rest observed | Blob hashes of the 97 test files on main `19bd306` and of the three recorded files at `17e77c3`; the card's tests present and named by criterion. Observed: job `ci` green on the last commit (acceptance, check, build, unit, e2e). |
+| AC7 | `LineChart.svelte.spec.ts`, two `AC7 ...` tests | Hover an empty chart, and a 30-day chart hovered at its last point then given 7 points: no cursor, dot or tooltip, no error reported on `window`, and the chart still draws and hovers the new data as recorded. |
+
+Helper: `src/test-helpers/charts.ts` (loads `scenarios.mjs` through `import.meta.glob`, because a plain import makes svelte-check type-check that recorded file, which must not change).
+
+### Step 3: the tests can pass
+
+Stand-ins that replay the record and compute nothing (each finds the recorded set matching its props and draws the recorded strings inside the old markup; `statusLabel` looks up RISC-14's record), copied into the worktree for the run only, then deleted; kept in the programme's scratch folder `.prime/tmp/RISC-27/tess/standin/`. Run in Playwright's image: first 13 failures, all faults in the tests, fixed: a fractional left edge (a MouseEvent's `clientX` is whole), the style-serialisation path above, the SVG not 600 px wide without the app's stylesheet at a set height, a rerender that kept the earlier unit. Final: **63 of 63 pass**. Two mutants of the stand-in (a space between the bar-list label and value; hover ignoring the SVG's left) fail 20 tests.
+
+### Red run
+
+[Run 49256046678](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49256046678) on `f43486e`: acceptance 48 of 48, check 0 errors 0 warnings, build and build output pass; unit tests fail in the 5 new files only (56 other files pass), e2e skipped. All 58 failures are the missing build: `src/lib/index.ts exports no component LineChart` (25), `DonutChart` (9), `BarChart` (11), `BarList` (10); `CHART_COLORS` undefined (2, AC3); `src/lib/format.ts exports statusLabel` (1, AC4). The 5 record checks pass.
+
+### Sensitivity check Build must run (after green, with `bin/prime-sensitivity`)
+
+Each in a copy; the named test must fail (KILLED):
+
+1. Bar list: a space or newline between the row's `<span>` and `<strong>`: `AC1 "dashboard alerts by scenario"` (BarList).
+2. Bar chart: the title's value written as `{x.values[i]}`-style interpolation that renders `undefined` as empty (drop the `String(...)`/`format`): `AC1 "missing values in a series"` (BarChart).
+3. Line chart: hover from `e.clientX` without `- rect.left`: `AC2 "dashboard 30 days, unit alerts"`.
+4. Line chart: remove the guard that draws hover only when `data[hover]` exists: `AC7 when the data shrinks under the hover ...`.
+5. `statusLabel`: remove the `sar|kyc|pep|edd|ach|ubo` rule: `AC4 statusLabel gives the old pipe's output ...`.
+6. `niceMax`: `Math.ceil` to `Math.round`: `AC1 "large values (nice max 2000)"` (LineChart).
+
+### For Build
+
+- Export `LineChart`, `BarChart`, `DonutChart`, `BarList` and `CHART_COLORS` from `src/lib/index.ts`; `statusLabel` from `src/lib/format.ts`.
+- Each component's only top-level element is its host (`app-line-chart` and so on); the line chart's `onmouseleave` goes on `div.chart` (the test dispatches it there, as the old template had it).
+- Texts are compared whole: no whitespace between sibling elements where the old template had none (tooltip, legend items, bar-list rows, `<title>`).
