@@ -135,3 +135,9 @@ Two things the record cannot hold, and what the design does about each:
 6. `statusLabel` conditional in the design but assumed by the roadmap: the question says that porting it here takes it out of RISC-28's scope; if the person says wait, step 1 is dropped and Build waits for RISC-28.
 
 Size after the findings: still about 260 lines of source.
+
+### The person's answer (RISC-Q46, 2026-12-14)
+
+All three defaults taken: AC1 to AC7 as written above are the card's criteria; `statusLabel` is ported on this card and leaves RISC-28's scope; the card is contained, one verifier.
+
+Consequence: contained (display code in the new app; no data, security, money or other teams' code)
