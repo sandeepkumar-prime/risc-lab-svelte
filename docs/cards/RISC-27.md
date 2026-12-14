@@ -177,7 +177,7 @@ Each in a copy; the named test must fail (KILLED):
 3. Line chart: hover from `e.clientX` without `- rect.left`: `AC2 "dashboard 30 days, unit alerts"`.
 4. Line chart: remove the guard that draws hover only when `data[hover]` exists: `AC7 when the data shrinks under the hover ...`.
 5. `statusLabel`: remove the `sar|kyc|pep|edd|ach|ubo` rule: `AC4 statusLabel gives the old pipe's output ...`.
-6. `niceMax`: `Math.ceil` to `Math.round`: `AC1 "large values (nice max 2000)"` (LineChart).
+6. `niceMax`: `Math.ceil` to `Math.round`: `AC1 "14 days"` (LineChart; max 12 gives 20, rounded 10).
 
 ### For Build
 
