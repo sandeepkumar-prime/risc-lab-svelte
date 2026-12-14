@@ -6,7 +6,7 @@
 // this file: Vite's eager glob imports them as plain static imports, the type checker does not
 // follow a glob, and the shapes below say what the app uses. The reference files' own types are
 // checked by `tsc -p src/lib/core/tsconfig.json`. (RISC-11; docs/cards/RISC-11.md, Build.)
-import type { Role, User } from './models';
+import type { Country, Role, User } from './models';
 
 /** The mock back end's error: an HTTP status and a message. */
 export interface ApiErrorLike extends Error {
@@ -46,6 +46,9 @@ interface MockApiModule {
 interface MockDbModule {
 	MockDbService: new () => MockDb;
 }
+interface ReferenceDataModule {
+	COUNTRIES: Country[];
+}
 interface SeedModule {
 	DEMO_PASSWORD: string;
 }
@@ -53,7 +56,7 @@ interface WorkflowModule {
 	ROLE_LABEL: Record<Role, string>;
 }
 
-const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './utils/workflow.ts'], {
+const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './mock/reference-data.ts', './utils/workflow.ts'], {
 	eager: true
 });
 
@@ -64,6 +67,8 @@ function get<T>(path: string): T {
 }
 
 const mockApi = get<MockApiModule>('./mock/mock-api.ts');
+/** The old app's bundled country list (RISC-28: the countryName function). */
+export const COUNTRIES = get<ReferenceDataModule>('./mock/reference-data.ts').COUNTRIES;
 
 export const ApiError = mockApi.ApiError;
 export const MockApi = mockApi.MockApi;
