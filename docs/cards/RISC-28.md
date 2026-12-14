@@ -237,3 +237,42 @@ All criteria are new code, so the red run is the first proof. Build also runs, e
 - Decisions: above (UTC project, `fallback` name, glob loading).
 - Open: no fresh reader of design or tests (gap). Not yet shown that each test can pass: Build may need to fix a test's harness (never its expected values); say so in the card file if it does. Build waits for RISC-27's merge (`statusLabel` in `src/lib/format.ts`); merge main into `card/RISC-28` first.
 - Next step: Build. Write the files of the design, roadmap steps 1 to 5, run check, acceptance, unit and e2e, the sensitivity checks above, pipeline green on pull request 12, mark it ready, move to Ready for review with `--release`.
+
+## Build, part 1 (the card lead, rajat.manik's run, 2026-12-14)
+
+The operator's note for this run: build what does not need `statusLabel` now (roadmap steps 1, 3 and 4), and leave the badge until RISC-27 merges. This changes the order agreed in RISC-Q48 (Build after RISC-27's merge); the criteria are unchanged.
+
+### Commits
+
+- `02b21d0` step 1: `countryName` and `dateTime` in `src/lib/format.ts`. `COUNTRIES` comes through `src/lib/core/reference.ts` (RISC-11's door, one more glob entry and export), not from `core/mock/reference-data.ts` directly: importing that file pulls it under the root type check, where its plain `import { Country }` fails `verbatimModuleSyntax`, and the file's hash is pinned by RISC-8 AC1. `dateTime` builds the text from the `Date`'s local fields (en-US month names, `HH:mm`) instead of `Intl` parts: same output, no locale dependence.
+- `3395e57` step 3: `Timeline.svelte`, `Notes.svelte`. **Test harness fix in `AC3-timeline.svelte.spec.ts`** (two `render` calls): `render(Timeline, { events })` became `render(Timeline, { props: { events } })`. `events` is one of Svelte's `mount` options, so `@testing-library/svelte-core` took the object as mount options and the prop never reached the component (an empty `<ol>`). Expected values and assertions unchanged. The AC8 pin covers existing tests and records, not this file; the reviewer should check the diff is only the call shape.
+- `71e7c3b` step 4: `HasRole.svelte`, `load-state.svelte.ts`, and `src/lib/index.ts` exports for the built parts (step 5's exports, done here except `Badge`).
+
+### Runs on `71e7c3b`
+
+- Local: `npm run check` 0 errors, 0 warnings (437 files); acceptance 48 of 48; e2e type check and build pass; build output 2 of 2. Card tests: AC1, AC3, AC4, AC5, AC6 pass (44 tests); AC2 fails at module load (`Badge.svelte is missing`, 14 skipped), as expected. Full unit run locally: 997 passed, 17 failed: the AC2 file plus RISC-24's loading-timing tests, which pass alone (16 of 16, 4 of 4): load on this WSL machine, not the change. The pipeline below shows them green.
+- Pipeline [run 49349323833](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49349323833) (pull request 12): acceptance, check, e2e type check, build and build output pass; unit tests 1014 passed, 14 skipped of 1028, only `AC2-badge.svelte.spec.ts` failed (Badge missing). E2E not reached while the unit step fails.
+- Logs: `.prime/tmp/RISC-28/b-*.log` in the programme folder.
+
+### Sensitivity checks (Test design's list, items 3 to 8), each in place and restored
+
+| # | Fault put in | Caught by |
+|---|---|---|
+| 3 | `countryName` returns the code for empty input | AC1 `""`, `undefined`, `null`, old spec test |
+| 4a | `dateTime` 12-hour | AC3 date text, two timeline sets |
+| 4b | `dateTime` with `MMM dd` | AC3 date text, two timeline sets |
+| 5 | Timeline oldest first | AC3 three timeline sets |
+| 6a | Notes emits untrimmed text | AC4 "adding passes the trimmed text" |
+| 6b | Notes leaves `busy` out of the disabled rule | AC4 "while saving" |
+| 7 | HasRole reads the user once | AC5 "follows sign-in, sign-out", "comes and goes" |
+| 8 | load-state skips the loading state | AC6 three tests |
+
+Items 1 and 2 (badge) wait for the badge.
+
+### Checkpoint
+
+- Done: roadmap steps 1, 3, 4 (and step 5's exports bar `Badge`). AC1, AC3 to AC6 pass locally and in the pipeline; AC7 passes.
+- Open: step 2 (`Badge.svelte`, needs `statusLabel` from RISC-27, pull request 11, still open), the badge's exports, sensitivity checks 1 and 2, e2e, pipeline green, pull request 12 ready.
+- Merging: once RISC-27 is on main, merge main into `card/RISC-28`. Expect three small conflicts, all import or export lines: `src/lib/core/reference.ts` (keep both: `Country` and RISC-27's status types in the type import), `src/lib/format.ts` (keep both imports: `COUNTRIES` from `./core/reference` and RISC-27's labels; both sides add functions at the end, keep both), `src/lib/index.ts` (one export line from `./format`, with both sides' names). Checked with `git merge-tree` against `origin/card/RISC-27` at this commit.
+- Next step: merge, write `Badge.svelte` as the design says, add it to `index.ts`, run check, acceptance, unit, e2e, sensitivity 1 and 2, pipeline green, mark pull request 12 ready, move to Ready for review with `--release`.
+- The card stays in Build, blocked on RISC-27's merge, claim released.
