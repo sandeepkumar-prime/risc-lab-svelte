@@ -236,3 +236,39 @@ New and changed source: 288 lines (`charts.ts` 22, `LineChart.svelte` 79, `BarCh
 - Markup is written with tags abutting (`><`) wherever the old template had only whitespace between elements, so whole texts match Angular's (`Structuring31`, `Low99`, `1 casesDec 1`).
 - The step-1 commit imported the tables directly and failed `npm run check`; the fix is a new commit (`a225a29`), not a rewrite.
 - Locally the e2e run in Playwright's image timed out waiting for its web server (the worktree is on a Windows-mounted drive); the pipeline's e2e passed 33 of 33, which is the proof.
+
+## Build again, after the blind review, the card lead, 2026-12-14
+
+The blind review (send-back on the card, head `9938da6`) found two mutants the tests did not kill. Both are gaps in the inputs, not faults in the code: no source file changes. Following SA-2, the acceptance tests of `f43486e` and the recorded files stay unchanged (AC6 checks it); the new inputs are new tests beside them.
+
+| Finding | What I added | Inputs from |
+|---|---|---|
+| 1. `statusLabel` (AC4): dropping the alert or case table still passed, as the 184 recorded inputs never used a table entry whose label differs from the fallback | `src/lib/format.status-label.tables.spec.ts` (3 tests): every entry of the five old label tables (24 keys) under each of the six kinds and the default, 168 inputs; a check that each table gives at least one label differing from the fallback (`closed_fp` alert, `sar_filed` case, `rejected` sar, `analyst` role, `high_risk_geo` scenario) | the old pipe, `docs/cards/RISC-27-review/characterise-review.mjs` writes `golden-review.json` |
+| 2. `BarList` (AC1): `Math.max(0, ...)` to `Math.max(1, ...)` still passed, as no set had its largest value between 0 and 1 | `src/lib/components/BarList.under-one.svelte.spec.ts` (4 tests): three sets with the largest value 0.5, 0.8 (money) and 0.04, read back as the first spec reads them | the old `BarListComponent`, same script and file |
+
+To regenerate: `node docs/cards/RISC-27-sbs/build-ref.mjs <risc-lab>` then `node docs/cards/RISC-27-review/characterise-review.mjs`.
+
+### Sensitivity check, the reviewer's mutants
+
+Mutants 7 to 12 in `docs/cards/RISC-27-sensitivity/run.sh`, records `m7.json` to `m12.json` beside it; run with `prime-sensitivity` in copies under the programme's scratch folder `.prime/tmp/RISC-27/sens/`, each baseline passing first.
+
+| # | Recipe (in a copy) | Named test | Verdict |
+|---|---|---|---|
+| 7 | `format.ts`: `alert: ALERT_STATUS_LABEL` to `alert: {}` (the reviewer's first mutant) | `AC4 statusLabel gives the old pipe's output for every table entry` | KILLED |
+| 8 | `format.ts`: `case: CASE_STATUS_LABEL` to `case: {}` (the reviewer's first mutant) | same | KILLED |
+| 9 | `format.ts`: `sar: SAR_STATUS_LABEL` to `sar: {}` | same | KILLED |
+| 10 | `format.ts`: `role: ROLE_LABEL` to `role: {}` | same | KILLED |
+| 11 | `format.ts`: `scenario: SCENARIO_LABEL` to `scenario: {}` | same | KILLED |
+| 12 | `BarList.svelte`: `Math.max(0, ` to `Math.max(1, ` (the reviewer's second mutant) | `AC1 "largest value under one"` | KILLED |
+
+**6 of 6 killed**; with the first six, 12 of 12. Two runs had to be repeated for reasons of the runner, not the code: the first runs of 7 to 9 reused a scratch copy whose `node_modules` link already existed (the command now links only when missing), and the first run of 11 failed its baseline on a Vite cache rename (`EACCES`) on the shared `node_modules` of the Windows-mounted drive; rerun alone, its baseline passed.
+
+### Decisions I took myself (SA-3)
+
+- New tests beside the acceptance tests of `f43486e`, not edits to them, and a new record file rather than a regenerated `golden-ref.json`: SA-2, and AC6 pins both.
+- The tables spec covers every table entry under every kind, not only the four inputs the reviewer named, so that emptying any of the five tables fails it (mutants 7 to 11).
+
+### Compared, not compared, known differences (updated)
+
+- **Compared:** as above, plus `statusLabel` on 168 more inputs (every old table entry under each kind) and three more bar list sets whose largest value is under one.
+- **Not compared** and **Known differences:** unchanged.

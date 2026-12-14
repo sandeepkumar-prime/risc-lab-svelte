@@ -20,3 +20,15 @@ case "$1" in
 6) run 6 --file src/lib/charts.ts --search 'return Math.ceil(v / mag) * mag;' --replace 'return Math.round(v / mag) * mag;' \
    --test "$(img src/lib/components/LineChart.svelte.spec.ts)" --test-name 'AC1 "14 days"' ;;
 esac
+# Added after the blind review (send-back of 2026-12-14): the reviewer's two surviving mutants, each table emptied in turn.
+tab() { run $1 --file src/lib/format.ts --search "$2: $3" --replace "$2: {}" \
+   --test "{ test -e node_modules || ln -s $W/node_modules node_modules; } && npx vitest --run --project server src/lib/format.status-label.tables.spec.ts" --test-name "AC4 statusLabel gives the old pipe's output for every table entry" ; }
+case "$1" in
+7) tab 7 alert ALERT_STATUS_LABEL ;;
+8) tab 8 case CASE_STATUS_LABEL ;;
+9) tab 9 sar SAR_STATUS_LABEL ;;
+10) tab 10 role ROLE_LABEL ;;
+11) tab 11 scenario SCENARIO_LABEL ;;
+12) run 12 --file src/lib/components/BarList.svelte --search 'Math.max(0, ' --replace 'Math.max(1, ' \
+   --test "{ test -e node_modules || ln -s $W/node_modules node_modules; } && npx vitest --run --project client src/lib/components/BarList.under-one.svelte.spec.ts" --test-name 'AC1 "largest value under one"' ;;
+esac

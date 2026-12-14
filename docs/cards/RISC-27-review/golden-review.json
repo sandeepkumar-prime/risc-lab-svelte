@@ -1,0 +1,1249 @@
+{
+ "statusLabel": [
+  {
+   "args": [
+    "admin"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "alert"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "case"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "sar"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "role"
+   ],
+   "out": "Administrator"
+  },
+  {
+   "args": [
+    "admin",
+    "scenario"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "admin",
+    "plain"
+   ],
+   "out": "Admin"
+  },
+  {
+   "args": [
+    "analyst"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "alert"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "case"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "sar"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "role"
+   ],
+   "out": "L1 Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "scenario"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "analyst",
+    "plain"
+   ],
+   "out": "Analyst"
+  },
+  {
+   "args": [
+    "approved"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "alert"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "case"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "sar"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "role"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "scenario"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "approved",
+    "plain"
+   ],
+   "out": "Approved"
+  },
+  {
+   "args": [
+    "closed"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "alert"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "case"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "sar"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "role"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "scenario"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed",
+    "plain"
+   ],
+   "out": "Closed"
+  },
+  {
+   "args": [
+    "closed_fp"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "alert"
+   ],
+   "out": "Closed – false positive"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "case"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "sar"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "role"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "scenario"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_fp",
+    "plain"
+   ],
+   "out": "Closed fp"
+  },
+  {
+   "args": [
+    "closed_tp"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "alert"
+   ],
+   "out": "Closed – true positive"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "case"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "sar"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "role"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "scenario"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "closed_tp",
+    "plain"
+   ],
+   "out": "Closed tp"
+  },
+  {
+   "args": [
+    "compliance_officer"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "alert"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "case"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "sar"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "role"
+   ],
+   "out": "Compliance Officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "scenario"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "compliance_officer",
+    "plain"
+   ],
+   "out": "Compliance officer"
+  },
+  {
+   "args": [
+    "draft"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "alert"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "case"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "sar"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "role"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "scenario"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "draft",
+    "plain"
+   ],
+   "out": "Draft"
+  },
+  {
+   "args": [
+    "escalated"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "alert"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "case"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "sar"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "role"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "scenario"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "escalated",
+    "plain"
+   ],
+   "out": "Escalated"
+  },
+  {
+   "args": [
+    "filed"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "alert"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "case"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "sar"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "role"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "scenario"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "filed",
+    "plain"
+   ],
+   "out": "Filed"
+  },
+  {
+   "args": [
+    "high_risk_geo"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "alert"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "case"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "sar"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "role"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "scenario"
+   ],
+   "out": "High-risk geography"
+  },
+  {
+   "args": [
+    "high_risk_geo",
+    "plain"
+   ],
+   "out": "High risk geo"
+  },
+  {
+   "args": [
+    "in_review"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "alert"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "case"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "sar"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "role"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "scenario"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "in_review",
+    "plain"
+   ],
+   "out": "In review"
+  },
+  {
+   "args": [
+    "investigating"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "alert"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "case"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "sar"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "role"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "scenario"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigating",
+    "plain"
+   ],
+   "out": "Investigating"
+  },
+  {
+   "args": [
+    "investigator"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "alert"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "case"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "sar"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "role"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "scenario"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "investigator",
+    "plain"
+   ],
+   "out": "Investigator"
+  },
+  {
+   "args": [
+    "large_cash"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "alert"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "case"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "sar"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "role"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "scenario"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "large_cash",
+    "plain"
+   ],
+   "out": "Large cash"
+  },
+  {
+   "args": [
+    "new"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "alert"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "case"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "sar"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "role"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "scenario"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "new",
+    "plain"
+   ],
+   "out": "New"
+  },
+  {
+   "args": [
+    "open"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "alert"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "case"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "sar"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "role"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "scenario"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "open",
+    "plain"
+   ],
+   "out": "Open"
+  },
+  {
+   "args": [
+    "pending_review"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "alert"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "case"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "sar"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "role"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "scenario"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "pending_review",
+    "plain"
+   ],
+   "out": "Pending review"
+  },
+  {
+   "args": [
+    "rapid_movement"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "alert"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "case"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "sar"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "role"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "scenario"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rapid_movement",
+    "plain"
+   ],
+   "out": "Rapid movement"
+  },
+  {
+   "args": [
+    "rejected"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "alert"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "case"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "sar"
+   ],
+   "out": "Returned"
+  },
+  {
+   "args": [
+    "rejected",
+    "role"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "scenario"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "rejected",
+    "plain"
+   ],
+   "out": "Rejected"
+  },
+  {
+   "args": [
+    "round_amount"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "alert"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "case"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "sar"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "role"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "round_amount",
+    "scenario"
+   ],
+   "out": "Round amounts"
+  },
+  {
+   "args": [
+    "round_amount",
+    "plain"
+   ],
+   "out": "Round amount"
+  },
+  {
+   "args": [
+    "sar_filed"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "alert"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "case"
+   ],
+   "out": "SAR filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "sar"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "role"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "scenario"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "sar_filed",
+    "plain"
+   ],
+   "out": "Sar filed"
+  },
+  {
+   "args": [
+    "structuring"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "alert"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "case"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "sar"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "role"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "scenario"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "structuring",
+    "plain"
+   ],
+   "out": "Structuring"
+  },
+  {
+   "args": [
+    "velocity"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "alert"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "case"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "sar"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "role"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "scenario"
+   ],
+   "out": "Velocity"
+  },
+  {
+   "args": [
+    "velocity",
+    "plain"
+   ],
+   "out": "Velocity"
+  }
+ ],
+ "barList": {
+  "largest value under one": {
+   "inputs": {
+    "data": [
+     {
+      "label": "structuring",
+      "value": 0.5
+     },
+     {
+      "label": "velocity",
+      "value": 0.25
+     },
+     {
+      "label": "large_cash",
+      "value": 0
+     }
+    ]
+   },
+   "rows": [
+    {
+     "label": "Structuring",
+     "value": "0.5",
+     "rowText": "Structuring0.5",
+     "width": "100%",
+     "background": "#4f46e5"
+    },
+    {
+     "label": "Velocity",
+     "value": "0.25",
+     "rowText": "Velocity0.25",
+     "width": "50%",
+     "background": "#0ea5e9"
+    },
+    {
+     "label": "Large cash",
+     "value": "0",
+     "rowText": "Large cash0",
+     "width": "0%",
+     "background": "#10b981"
+    }
+   ]
+  },
+  "largest value under one, money": {
+   "inputs": {
+    "money": true,
+    "data": [
+     {
+      "label": "wire",
+      "value": 0.8
+     },
+     {
+      "label": "cash",
+      "value": 0.2
+     }
+    ]
+   },
+   "rows": [
+    {
+     "label": "Wire",
+     "value": "$0.8",
+     "rowText": "Wire$0.8",
+     "width": "100%",
+     "background": "#4f46e5"
+    },
+    {
+     "label": "Cash",
+     "value": "$0.2",
+     "rowText": "Cash$0.2",
+     "width": "25%",
+     "background": "#0ea5e9"
+    }
+   ]
+  },
+  "one value under one": {
+   "inputs": {
+    "data": [
+     {
+      "label": "only",
+      "value": 0.04
+     }
+    ]
+   },
+   "rows": [
+    {
+     "label": "Only",
+     "value": "0.04",
+     "rowText": "Only0.04",
+     "width": "100%",
+     "background": "#4f46e5"
+    }
+   ]
+  }
+ }
+}
