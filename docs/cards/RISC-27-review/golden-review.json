@@ -1245,5 +1245,483 @@
     }
    ]
   }
+ },
+ "line": {
+  "every value under one": {
+   "inputs": {
+    "data": [
+     {
+      "label": "Dec 1",
+      "value": 0.2
+     },
+     {
+      "label": "Dec 2",
+      "value": 0.5
+     },
+     {
+      "label": "Dec 3",
+      "value": 0.9
+     },
+     {
+      "label": "Dec 4",
+      "value": 0.35
+     }
+    ],
+    "unit": "ratio"
+   },
+   "viewBox": "0 0 600 220",
+   "height": "220px",
+   "color": "#4f46e5",
+   "unit": "ratio",
+   "grid": [
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "196",
+     "y2": "196"
+    },
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "8",
+     "y2": "8"
+    },
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "8",
+     "y2": "8"
+    }
+   ],
+   "area": "M28,158.4 L216,102 L404,26.799999999999997 L592,130.2 L592,198 L28,198 Z",
+   "line": "M28,158.4 L216,102 L404,26.799999999999997 L592,130.2",
+   "ticks": [
+    {
+     "y": "200",
+     "text": "0"
+    },
+    {
+     "y": "12",
+     "text": "1"
+    },
+    {
+     "y": "12",
+     "text": "1"
+    }
+   ],
+   "labels": [
+    {
+     "x": "28",
+     "y": "216",
+     "text": "Dec 1"
+    },
+    {
+     "x": "216",
+     "y": "216",
+     "text": "Dec 2"
+    },
+    {
+     "x": "404",
+     "y": "216",
+     "text": "Dec 3"
+    },
+    {
+     "x": "592",
+     "y": "216",
+     "text": "Dec 4"
+    }
+   ],
+   "hover": {
+    "0": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "158.4",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.2",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.2 ratioDec 1"
+    },
+    "28": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "158.4",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.2",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.2 ratioDec 1"
+    },
+    "100": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "158.4",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.2",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.2 ratioDec 1"
+    },
+    "300": {
+     "index": 1,
+     "cursorX": "216",
+     "dotCx": "216",
+     "dotCy": "102",
+     "tooltipLeft": "36%",
+     "tooltipValue": "0.5",
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "0.5 ratioDec 2"
+    },
+    "599": {
+     "index": 3,
+     "cursorX": "592",
+     "dotCx": "592",
+     "dotCy": "130.2",
+     "tooltipLeft": "98.66666666666667%",
+     "tooltipValue": "0.35",
+     "tooltipLabel": "Dec 4",
+     "tooltipText": "0.35 ratioDec 4"
+    },
+    "600": {
+     "index": 3,
+     "cursorX": "592",
+     "dotCx": "592",
+     "dotCy": "130.2",
+     "tooltipLeft": "98.66666666666667%",
+     "tooltipValue": "0.35",
+     "tooltipLabel": "Dec 4",
+     "tooltipText": "0.35 ratioDec 4"
+    }
+   }
+  },
+  "one value under one": {
+   "inputs": {
+    "data": [
+     {
+      "label": "Dec 1",
+      "value": 0.04
+     }
+    ]
+   },
+   "viewBox": "0 0 600 220",
+   "height": "220px",
+   "color": "#4f46e5",
+   "unit": "",
+   "grid": [
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "196",
+     "y2": "196"
+    },
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "8",
+     "y2": "8"
+    },
+    {
+     "x1": "28",
+     "x2": "596",
+     "y1": "8",
+     "y2": "8"
+    }
+   ],
+   "area": "M28,188.48 L28,198 L28,198 Z",
+   "line": "M28,188.48",
+   "ticks": [
+    {
+     "y": "200",
+     "text": "0"
+    },
+    {
+     "y": "12",
+     "text": "1"
+    },
+    {
+     "y": "12",
+     "text": "1"
+    }
+   ],
+   "labels": [
+    {
+     "x": "28",
+     "y": "216",
+     "text": "Dec 1"
+    }
+   ],
+   "hover": {
+    "0": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    },
+    "28": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    },
+    "100": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    },
+    "300": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    },
+    "599": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    },
+    "600": {
+     "index": 0,
+     "cursorX": "28",
+     "dotCx": "28",
+     "dotCy": "188.48",
+     "tooltipLeft": "4.666666666666667%",
+     "tooltipValue": "0.04",
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0.04 Dec 1"
+    }
+   }
+  }
+ },
+ "bar": {
+  "every value under one": {
+   "inputs": {
+    "labels": [
+     "a",
+     "b",
+     "c"
+    ],
+    "series": [
+     {
+      "name": "s",
+      "color": "#4f46e5",
+      "values": [
+       0.3,
+       0.6,
+       0.15
+      ]
+     }
+    ]
+   },
+   "viewBox": "0 0 600 200",
+   "height": "200px",
+   "legend": null,
+   "grid": [
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "178",
+     "y2": "178"
+    },
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "93",
+     "y2": "93"
+    },
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "8",
+     "y2": "8"
+    }
+   ],
+   "groups": [
+    {
+     "bars": [
+      {
+       "x": "77",
+       "y": "126.99999999999999",
+       "width": "46",
+       "height": "51.000000000000014",
+       "fill": "#4f46e5",
+       "title": "s · a: 0.3"
+      }
+     ],
+     "label": {
+      "x": "100",
+      "y": "196",
+      "text": "a"
+     }
+    },
+    {
+     "bars": [
+      {
+       "x": "277",
+       "y": "76",
+       "width": "46",
+       "height": "102",
+       "fill": "#4f46e5",
+       "title": "s · b: 0.6"
+      }
+     ],
+     "label": {
+      "x": "300",
+      "y": "196",
+      "text": "b"
+     }
+    },
+    {
+     "bars": [
+      {
+       "x": "477",
+       "y": "152.5",
+       "width": "46",
+       "height": "25.5",
+       "fill": "#4f46e5",
+       "title": "s · c: 0.15"
+      }
+     ],
+     "label": {
+      "x": "500",
+      "y": "196",
+      "text": "c"
+     }
+    }
+   ]
+  },
+  "two series under one": {
+   "inputs": {
+    "labels": [
+     "Q1",
+     "Q2"
+    ],
+    "series": [
+     {
+      "name": "x",
+      "color": "#10b981",
+      "values": [
+       0.4,
+       0.8
+      ]
+     },
+     {
+      "name": "y",
+      "color": "#6366f1",
+      "values": [
+       0.25,
+       0.5
+      ]
+     }
+    ]
+   },
+   "viewBox": "0 0 600 200",
+   "height": "200px",
+   "legend": [
+    {
+     "color": "#10b981",
+     "name": "x",
+     "text": "x"
+    },
+    {
+     "color": "#6366f1",
+     "name": "y",
+     "text": "y"
+    }
+   ],
+   "grid": [
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "178",
+     "y2": "178"
+    },
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "93",
+     "y2": "93"
+    },
+    {
+     "x1": "0",
+     "x2": "600",
+     "y1": "8",
+     "y2": "8"
+    }
+   ],
+   "groups": [
+    {
+     "bars": [
+      {
+       "x": "104",
+       "y": "110",
+       "width": "46",
+       "height": "68",
+       "fill": "#10b981",
+       "title": "x · Q1: 0.4"
+      },
+      {
+       "x": "150",
+       "y": "135.5",
+       "width": "46",
+       "height": "42.5",
+       "fill": "#6366f1",
+       "title": "y · Q1: 0.25"
+      }
+     ],
+     "label": {
+      "x": "150",
+      "y": "196",
+      "text": "Q1"
+     }
+    },
+    {
+     "bars": [
+      {
+       "x": "404",
+       "y": "41.99999999999999",
+       "width": "46",
+       "height": "136",
+       "fill": "#10b981",
+       "title": "x · Q2: 0.8"
+      },
+      {
+       "x": "450",
+       "y": "93",
+       "width": "46",
+       "height": "85",
+       "fill": "#6366f1",
+       "title": "y · Q2: 0.5"
+      }
+     ],
+     "label": {
+      "x": "450",
+      "y": "196",
+      "text": "Q2"
+     }
+    }
+   ]
+  }
  }
 }

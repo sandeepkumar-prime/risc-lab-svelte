@@ -276,3 +276,28 @@ Pipeline on `5180a15`: [run 49279087560](https://github.com/sandeepkumar-prime/r
 
 - **Compared:** as above, plus `statusLabel` on 168 more inputs (every old table entry under each kind) and three more bar list sets whose largest value is under one.
 - **Not compared** and **Known differences:** unchanged.
+
+## Build again, after the second blind review, the card lead, 2026-12-14
+
+The second blind review (send-back on the card, head `793d2f3`) found two more surviving mutants, the same gap as its BarList finding on the other two scaled charts: no line or bar set had every value between 0 and 1, so the axis floor of 1 could not be told from 0. The code matches the old formulas; only inputs were missing. No source file changes. As before (SA-2), the acceptance tests of `f43486e` and `golden-ref.json` stay unchanged; the new inputs are new tests beside them.
+
+| Finding | What I added | Inputs from |
+|---|---|---|
+| 1. `LineChart.svelte:22` (AC1): `Math.max(..., 1)` to `Math.max(..., 0)` passed | `src/lib/components/LineChart.under-one.svelte.spec.ts` (5 tests): two sets, every value in (0, 1) (four points 0.2 to 0.9 with a unit, and one point 0.04); the drawing (AC1) and the six recorded hover positions (AC2), since the dot's height depends on the axis too | the old `LineChartComponent`, `characterise-review.mjs` (now also records line and bar) into `golden-review.json`, keys `line` and `bar` |
+| 2. `BarChart.svelte:18` (AC1): `Math.max(1, ...)` to `Math.max(0, ...)` passed | `src/lib/components/BarChart.under-one.svelte.spec.ts` (3 tests): one series of 0.3, 0.6, 0.15, and two series (legend) of 0.4, 0.8 and 0.25, 0.5 | the old `BarChartComponent`, same script and file |
+
+Regenerating `golden-review.json` left its `statusLabel` and `barList` parts identical to `793d2f3` (checked by comparing the parsed files).
+
+### Sensitivity check, the second review's mutants
+
+| # | Recipe (in a copy) | Named test | Verdict |
+|---|---|---|---|
+| 13 | `LineChart.svelte`: `d.value), 1)` to `d.value), 0)` | `AC1 "every value under one"` (line) | KILLED |
+| 14 | `BarChart.svelte`: `Math.max(1, ...series` to `Math.max(0, ...series` | `AC1 "every value under one"` (bar) | KILLED |
+
+**2 of 2 killed**, each baseline passing first; records `m13.json`, `m14.json` in `docs/cards/RISC-27-sensitivity/`. With the earlier ones, 14 of 14.
+
+### Compared, not compared, known differences (updated)
+
+- **Compared:** as above, plus two line chart sets (drawing and six hover positions each) and two bar chart sets whose every value is under one.
+- **Not compared** and **Known differences:** unchanged.

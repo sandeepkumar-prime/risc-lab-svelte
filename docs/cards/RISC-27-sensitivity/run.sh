@@ -32,3 +32,10 @@ case "$1" in
 12) run 12 --file src/lib/components/BarList.svelte --search 'Math.max(0, ' --replace 'Math.max(1, ' \
    --test "{ test -e node_modules || ln -s $W/node_modules node_modules; } && npx vitest --run --project client src/lib/components/BarList.under-one.svelte.spec.ts" --test-name 'AC1 "largest value under one"' ;;
 esac
+# Added after the second blind review: the axis floor of the line and bar charts.
+case "$1" in
+13) run 13 --file src/lib/components/LineChart.svelte --search 'd.value), 1)' --replace 'd.value), 0)' \
+   --test "{ test -e node_modules || ln -s $W/node_modules node_modules; } && npx vitest --run --project client src/lib/components/LineChart.under-one.svelte.spec.ts" --test-name 'AC1 "every value under one"' ;;
+14) run 14 --file src/lib/components/BarChart.svelte --search 'Math.max(1, ...series' --replace 'Math.max(0, ...series' \
+   --test "{ test -e node_modules || ln -s $W/node_modules node_modules; } && npx vitest --run --project client src/lib/components/BarChart.under-one.svelte.spec.ts" --test-name 'AC1 "every value under one"' ;;
+esac
