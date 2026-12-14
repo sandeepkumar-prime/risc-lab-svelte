@@ -263,6 +263,10 @@ Mutants 7 to 12 in `docs/cards/RISC-27-sensitivity/run.sh`, records `m7.json` to
 
 **6 of 6 killed**; with the first six, 12 of 12. Two runs had to be repeated for reasons of the runner, not the code: the first runs of 7 to 9 reused a scratch copy whose `node_modules` link already existed (the command now links only when missing), and the first run of 11 failed its baseline on a Vite cache rename (`EACCES`) on the shared `node_modules` of the Windows-mounted drive; rerun alone, its baseline passed.
 
+### Proof on the final code commit
+
+Pipeline on `5180a15`: [run 49279087560](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49279087560), job `ci`, **success**: acceptance 48 of 48, check 0 errors 0 warnings, build output 2 of 2, unit 1040 of 1040 (63 files, the two new ones included: tables 3, under one 4), e2e 33 of 33. Every criterion's tests ran in it (AC5 read from the Check step). The commit that adds this paragraph changes only this file; its run is read before Build is reported done. The pull request description's Compared part is updated to match.
+
 ### Decisions I took myself (SA-3)
 
 - New tests beside the acceptance tests of `f43486e`, not edits to them, and a new record file rather than a regenerated `golden-ref.json`: SA-2, and AC6 pins both.
