@@ -29,7 +29,23 @@ export default defineConfig({
 						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					exclude: ['src/lib/server/**']
+					// RISC-28's browser tests run in the project below, in UTC.
+					exclude: ['src/lib/server/**', 'src/acceptance/risc-28/**']
+				}
+			},
+
+			// RISC-28: the old date text ('MMM d, y, HH:mm') is in the browser's time zone, so these tests run in
+			// UTC and en-US, as the reference's e2e does and as the side-by-side record was made.
+			{
+				extends: './vite.config.ts',
+				test: {
+					name: 'client-utc',
+					browser: {
+						enabled: true,
+						provider: playwright({ contextOptions: { timezoneId: 'UTC', locale: 'en-US' } }),
+						instances: [{ browser: 'chromium', headless: true }]
+					},
+					include: ['src/acceptance/risc-28/**/*.svelte.{test,spec}.{js,ts}']
 				}
 			},
 
