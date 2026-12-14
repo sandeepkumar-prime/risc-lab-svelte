@@ -85,3 +85,41 @@ One slice. The split was agreed by the person in RISC-Q26.
 
 - The 6-test count and reference behaviour rest on RISC-6's green run at `cba2465`; the reference was not re-run here.
 - No side-by-side in Assess (see above).
+
+## Plan, the card lead, 2026-12-14
+
+### Criteria proposed to the person (the Plan question; not agreed until answered)
+
+- AC1 The old app's six "Customer list" end-to-end tests (`e2e/customers.spec.ts`, copied byte-identical) pass on the new app; its "Customer 360" tests stay deferred by title for RISC-30.
+- AC2 The old app's phone-layout test for `/customers` (`mobile.spec.ts`) and its `/customers` smoke row and "stored data from an older seed version is replaced" test (`resilience.spec.ts`, copied byte-identical, the rest deferred) pass unchanged.
+- AC3 The customer service sends the same request as the old one (method, path, query string, body) for each of its seven calls, shown by unit tests.
+- AC4 Dates read as in the old app: the shared date formatter gives the same text as Angular's `formatDate` (en-US, UTC) for every seeded date in each of the 11 patterns the old app uses, shown by a side-by-side golden file.
+- AC5 Reference gates: `npm run check` (strict TypeScript, `tsconfig.json`, as the old app's `tsconfig.json`) and the component style budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`, as `angular.json`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC6 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence proposed: contained (a read-only list page over the mock back end; no data, security, money or other teams' code).
+
+### Design (under the proposed defaults)
+
+- `src/lib/core/services/customer.ts`: `customers = { list, profile, onboard, completeReview, overrideRisk, setAccountStatus, transactions }`, each one `api` call with `toQuery` (the shape of RISC-24's `dashboard.ts`). `TransactionPage` type beside it.
+- `src/lib/format.ts`: `formatDate(value, pattern)` for the 11 old patterns (`medium`, `y`, `HH:mm`, `MMM y`, `MMM d`, `MMM d, y`, `MMM d, HH:mm`, `MMM d, y HH:mm`, `MMM d, y, HH:mm`, `MMM d, y, h:mm a`, `EEEE, MMM d, y, HH:mm`), en-US, UTC, the old pipe's null/invalid handling. Built from `Intl.DateTimeFormat` parts, not a dependency.
+- `src/routes/(app)/customers/customer-list.ts`: the old component's pure logic (`DEFAULTS`, `parse`, `toQuery` for `update` dropping defaults, `toggleList`, `activeFilterCount`, `isReviewDue`), unit-testable.
+- `src/routes/(app)/customers/+page.svelte`: replaces RISC-15's placeholder; reads `page.url.searchParams`, `goto('?…', { keepFocus, noScroll })` for updates, loads with an `AbortController` so a newer query cancels the older (the old `switchMap`), retry re-runs the load; markup copied from the old template with RISC-19/27/28 components. Title `Customers · RiskGuard`.
+- `playwright.config.ts`: drop the `/customers` deferral lines; add deferral lines for "Customer 360" and the resilience rows of other pages.
+
+### Roadmap
+
+1. Merge `main` (after RISC-15, RISC-27, RISC-28 merge). Copy `customers.spec.ts` and `resilience.spec.ts`; update deferrals (Test design, tests first).
+2. Customer service and its request tests.
+3. `formatDate` and its golden side-by-side against Angular's `formatDate`.
+4. List logic module and the page.
+5. Full pipeline; sensitivity checks on filter parsing, the review-due rule and the date formatter.
+
+### Decisions taken myself
+
+- Build waits for RISC-15, RISC-27 and RISC-28; Plan and Test design go ahead now (machinery, not asked).
+- Fresh reader: no specialist is listed in my brief; I re-read the design against the proposed criteria after writing it. Finding: "Top bar global search ... navigates to them" stays deferred (needs RISC-30's profile); RISC-15's deferral comments name RISC-13 for `/customers` rows, which this card now owns.
+
+### Checkpoint
+
+Parked on the Plan question. Next: copy the criteria word for word from the answer onto the card's description, adjust the design to any changed item, commit, then Test design.
