@@ -74,3 +74,64 @@ One slice; no split proposed.
 ### Gaps
 
 - `.prime/facts.md` is a programme file outside this repository; the reference-gates line is written there but not committed (the programme repository is the person's).
+
+## Plan, the card lead, 2026-12-14
+
+### Known differences
+
+One, found by the fresh reader (below):
+
+- **Hovering a line chart that has no data.** The old chart sets its hover index to 0 on a mouse move over an empty chart (and keeps a stale index when the data shrinks), then its template reads a datum that is not there and throws; Angular logs the error and that chart stops updating. Proposed category: **intended difference**: the new chart draws no cursor, dot or tooltip when the hovered datum does not exist, and throws nothing. No page passes an empty trend today (the dashboard always sends 30 days), so no person would see the old error in normal use.
+
+Two things the record cannot hold, and what the design does about each:
+
+- **What the browser does with a style value.** Angular and Svelte both set a bound style through the DOM's style property, so the browser serialises it the same way in both (a long percentage may be shortened, a colour may read back as `rgb(...)`). The tests compare a style by setting the recorded value on a probe element and comparing the two serialisations, not the raw strings.
+- **The element that hosts each chart.** In the old app each chart sits in its own element (`app-line-chart`, `app-bar-chart`, `app-donut-chart`, `app-bar-list`). The new components draw the same host element around the same markup, as RISC-19's components do (`app-pagination` and the others), so a page or stylesheet rule that selects it keeps working.
+
+### Design
+
+- `src/lib/charts.ts`: the `Datum` and `Series` types, `CHART_COLORS` and `niceMax`, copied from the old file (no Svelte in it, so the Node test project can import it).
+- Four components in `src/lib/components/`: `LineChart.svelte`, `BarChart.svelte`, `DonutChart.svelte`, `BarList.svelte`. Each takes the old inputs as props with the old names and defaults, computes what the old `ngOnChanges` computed as `$derived` values (same formulas, same order of operations, so the floating-point strings match), and draws the old template inside its old host element, fixed attributes included (`preserveAspectRatio="none"`, `rx="3"`, `r="4"`, the cursor's `y1="6"`, the tick text's `x="2"`, `text-anchor="middle"`, the donut's `viewBox="0 0 42 42"` and circle geometry and `stroke="var(--border)"`, the total and caption positions). No whitespace between sibling elements where the old template had only whitespace (Angular drops it, Svelte keeps a space): the bar-list row must read `Structuring31`, as the old one does. Angular's `[attr.x]` becomes `x={...}`, `[style.height.px]` becomes `style:height="{h}px"`, `*ngFor` becomes `{#each}`, `*ngIf` becomes `{#if}`.
+- The line chart keeps a `hover` index in `$state` (-1 for none); `onmousemove` on the SVG and `onmouseleave` on the outer `div` do what the old handlers did, reading the SVG's own bounding box. The cursor, dot and tooltip draw only when `data[hover]` exists (the known difference above).
+- `statusLabel(value, kind = 'plain')` in `src/lib/format.ts`, the old pipe's body, using the label tables already in `src/lib/core/utils/workflow.ts` (if the person agrees to port it here; else the donut and bar list import it from RISC-28 once merged and this card waits).
+- `src/lib/index.ts` exports the four components, `CHART_COLORS`, the two types and `statusLabel`.
+
+### Roadmap (Build, each step one commit with its tests green)
+
+1. `statusLabel` in `format.ts`, exported.
+2. `charts.ts` and `LineChart.svelte` with hover.
+3. `BarChart.svelte`.
+4. `DonutChart.svelte` and `BarList.svelte`.
+5. Exports in `index.ts`; the full pipeline green; the sensitivity check (`prime:evidence`) against the chart tests.
+
+### Tests (for Test design)
+
+- One browser spec per chart (`src/lib/components/<Chart>.svelte.spec.ts`), named by criterion: render each input set of `docs/cards/RISC-27-sbs/scenarios.mjs`, read the drawn values back from the DOM into the shape of `golden-ref.json`, and compare, the recorded container texts included (bar-list row, donut legend item, bar legend item, tooltip). Each spec also checks the old fixed attributes once. Hover: the SVG exactly 600 pixels wide (checked), mouse moves at `clientX = svg left + recorded position`, then a mouse leave; the recorded index is compared through the tooltip's label, not read from the DOM. Plus one test that hovers an empty chart and a chart whose data shrinks under the hover.
+- A Node spec for `statusLabel` against RISC-14's recorded 184 inputs.
+- An acceptance check that the existing test files are unchanged (as RISC-11, RISC-12 and RISC-24 did), and that the recorded files (`RISC-27-sbs/scenarios.mjs`, `RISC-27-sbs/golden-ref.json`, `RISC-14-sbs/golden-ref.json`) are byte-identical to their Plan commit, so a build cannot regenerate the record to match itself.
+
+### Proposed criteria (the person's to agree; the default of the Plan question)
+
+- **AC1** Each of the four charts, given each of the 35 recorded input sets (`docs/cards/RISC-27-sbs/golden-ref.json`), draws what the old one drew: every recorded attribute, text (the whole text of rows, legend items and the tooltip too) and style, styles compared as the browser serialises them, including the old behaviour for empty, zero, negative and missing values.
+- **AC2** The line chart's hover: at each of the six recorded mouse positions the cursor line, dot and tooltip match the old ones; leaving the chart hides them.
+- **AC3** Each chart takes the old inputs with the old names and default values, uses the old colour list, and draws the old elements, class names and fixed attributes inside its old host element.
+- **AC4** `statusLabel` gives the old pipe's output for all 184 inputs RISC-14 recorded.
+- **AC5** The reference's gates, as `.prime/facts.md` lists them: the new code passes `npm run check` (TypeScript strict and svelte-check, `tsconfig.json`) with no errors or warnings. Not carried over: linting (the reference has none) and coverage (the reference's `karma.conf.js` reports it with no threshold).
+- **AC6** The existing tests and the recorded files of the side-by-side are unchanged, the existing tests pass, the new tests pass, and the pipeline on the latest commit is green.
+- **AC7** Hovering a line chart where the hovered point does not exist (no data, or data that shrank) draws no cursor, dot or tooltip and raises no error (the known difference above).
+
+### Decisions I took myself (SA-3)
+
+- One spec per chart rather than one for all four: a failure names the chart.
+- The scenario and golden files stay in `docs/cards/RISC-27-sbs/`, and the specs import them from there, as RISC-14's side-by-side did; nothing is copied.
+
+### The fresh reader's findings (Archie, 2026-12-14), and what I did
+
+1. Fixed template attributes were neither recorded nor in a criterion: now in the design, the tests and AC3.
+2. Hovering an empty line chart throws in the old app, unrecorded: now a known difference with a proposed category, AC7, and a test.
+3. Whitespace between the bar-list label and value differs between Angular and Svelte: the harness now records the whole text of rows, legend items and the tooltip (`golden-ref.json` regenerated, still 35 sets, 0 throws); the design says how to write the markup; AC1 covers it.
+4. Hover positions assumed the SVG at x 0: the tests now offset by the SVG's left edge and check its width; the index is compared through the tooltip's label.
+5. The record could be regenerated by a builder: AC6 and the unchanged-files check now pin the three recorded files.
+6. `statusLabel` conditional in the design but assumed by the roadmap: the question says that porting it here takes it out of RISC-28's scope; if the person says wait, step 1 is dropped and Build waits for RISC-28.
+
+Size after the findings: still about 260 lines of source.

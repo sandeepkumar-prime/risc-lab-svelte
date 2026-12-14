@@ -129,7 +129,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 alertsDec 1"
     },
     "28": {
      "index": 0,
@@ -138,7 +139,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 alertsDec 1"
     },
     "100": {
      "index": 4,
@@ -147,7 +149,8 @@
      "dotCy": "139.6",
      "tooltipLeft": "17.632183908045977%",
      "tooltipValue": "6",
-     "tooltipLabel": "Dec 5"
+     "tooltipLabel": "Dec 5",
+     "tooltipText": "6 alertsDec 5"
     },
     "300": {
      "index": 14,
@@ -156,7 +159,8 @@
      "dotCy": "92.6",
      "tooltipLeft": "50.04597701149426%",
      "tooltipValue": "11",
-     "tooltipLabel": "Dec 15"
+     "tooltipLabel": "Dec 15",
+     "tooltipText": "11 alertsDec 15"
     },
     "599": {
      "index": 29,
@@ -165,7 +169,8 @@
      "dotCy": "83.2",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "12",
-     "tooltipLabel": "Dec 30"
+     "tooltipLabel": "Dec 30",
+     "tooltipText": "12 alertsDec 30"
     },
     "600": {
      "index": 29,
@@ -174,7 +179,8 @@
      "dotCy": "83.2",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "12",
-     "tooltipLabel": "Dec 30"
+     "tooltipLabel": "Dec 30",
+     "tooltipText": "12 alertsDec 30"
     }
    }
   },
@@ -264,7 +270,8 @@
      "dotCy": "167.79999999999998",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "3",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "3 Dec 1"
     },
     "28": {
      "index": 0,
@@ -273,7 +280,8 @@
      "dotCy": "167.79999999999998",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "3",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "3 Dec 1"
     },
     "100": {
      "index": 2,
@@ -282,7 +290,8 @@
      "dotCy": "177.20000000000002",
      "tooltipLeft": "19.128205128205128%",
      "tooltipValue": "2",
-     "tooltipLabel": "Dec 3"
+     "tooltipLabel": "Dec 3",
+     "tooltipText": "2 Dec 3"
     },
     "300": {
      "index": 6,
@@ -291,7 +300,8 @@
      "dotCy": "130.2",
      "tooltipLeft": "48.05128205128205%",
      "tooltipValue": "7",
-     "tooltipLabel": "Dec 7"
+     "tooltipLabel": "Dec 7",
+     "tooltipText": "7 Dec 7"
     },
     "599": {
      "index": 13,
@@ -300,7 +310,8 @@
      "dotCy": "102",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 14"
+     "tooltipLabel": "Dec 14",
+     "tooltipText": "10 Dec 14"
     },
     "600": {
      "index": 13,
@@ -309,7 +320,8 @@
      "dotCy": "102",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 14"
+     "tooltipLabel": "Dec 14",
+     "tooltipText": "10 Dec 14"
     }
    }
   },
@@ -399,7 +411,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 Dec 1"
     },
     "28": {
      "index": 0,
@@ -408,7 +421,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 Dec 1"
     },
     "100": {
      "index": 1,
@@ -417,7 +431,8 @@
      "dotCy": "164.66666666666669",
      "tooltipLeft": "20.333333333333332%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "10 Dec 2"
     },
     "300": {
      "index": 3,
@@ -426,7 +441,8 @@
      "dotCy": "102",
      "tooltipLeft": "51.66666666666667%",
      "tooltipValue": "30",
-     "tooltipLabel": "Dec 4"
+     "tooltipLabel": "Dec 4",
+     "tooltipText": "30 Dec 4"
     },
     "599": {
      "index": 6,
@@ -435,7 +451,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "60",
-     "tooltipLabel": "Dec 7"
+     "tooltipLabel": "Dec 7",
+     "tooltipText": "60 Dec 7"
     },
     "600": {
      "index": 6,
@@ -444,7 +461,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "60",
-     "tooltipLabel": "Dec 7"
+     "tooltipLabel": "Dec 7",
+     "tooltipText": "60 Dec 7"
     }
    }
   },
@@ -519,7 +537,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "100",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "100 Dec 1"
     },
     "28": {
      "index": 0,
@@ -528,7 +547,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "100",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "100 Dec 1"
     },
     "100": {
      "index": 1,
@@ -537,7 +557,8 @@
      "dotCy": "9.880000000000003",
      "tooltipLeft": "18.095238095238095%",
      "tooltipValue": "99",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "99 Dec 2"
     },
     "300": {
      "index": 3,
@@ -546,7 +567,8 @@
      "dotCy": "13.640000000000004",
      "tooltipLeft": "44.952380952380956%",
      "tooltipValue": "97",
-     "tooltipLabel": "Dec 4"
+     "tooltipLabel": "Dec 4",
+     "tooltipText": "97 Dec 4"
     },
     "599": {
      "index": 7,
@@ -555,7 +577,8 @@
      "dotCy": "21.15999999999999",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "93",
-     "tooltipLabel": "Dec 8"
+     "tooltipLabel": "Dec 8",
+     "tooltipText": "93 Dec 8"
     },
     "600": {
      "index": 7,
@@ -564,7 +587,8 @@
      "dotCy": "21.15999999999999",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "93",
-     "tooltipLabel": "Dec 8"
+     "tooltipLabel": "Dec 8",
+     "tooltipText": "93 Dec 8"
     }
    }
   },
@@ -624,7 +648,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     },
     "28": {
      "index": 0,
@@ -633,7 +658,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     },
     "100": {
      "index": 0,
@@ -642,7 +668,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     },
     "300": {
      "index": 0,
@@ -651,7 +678,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     },
     "599": {
      "index": 0,
@@ -660,7 +688,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     },
     "600": {
      "index": 0,
@@ -669,7 +698,8 @@
      "dotCy": "8",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "5",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "5 Dec 1"
     }
    }
   },
@@ -793,7 +823,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 Dec 1"
     },
     "28": {
      "index": 0,
@@ -802,7 +833,8 @@
      "dotCy": "196",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "0 Dec 1"
     },
     "100": {
      "index": 1,
@@ -811,7 +843,8 @@
      "dotCy": "196",
      "tooltipLeft": "28.166666666666668%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "0 Dec 2"
     },
     "300": {
      "index": 2,
@@ -820,7 +853,8 @@
      "dotCy": "196",
      "tooltipLeft": "51.66666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 3"
+     "tooltipLabel": "Dec 3",
+     "tooltipText": "0 Dec 3"
     },
     "599": {
      "index": 4,
@@ -829,7 +863,8 @@
      "dotCy": "196",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 5"
+     "tooltipLabel": "Dec 5",
+     "tooltipText": "0 Dec 5"
     },
     "600": {
      "index": 4,
@@ -838,7 +873,8 @@
      "dotCy": "196",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "0",
-     "tooltipLabel": "Dec 5"
+     "tooltipLabel": "Dec 5",
+     "tooltipText": "0 Dec 5"
     }
    }
   },
@@ -918,7 +954,8 @@
      "dotCy": "80.004",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "1234",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "1234 Dec 1"
     },
     "28": {
      "index": 0,
@@ -927,7 +964,8 @@
      "dotCy": "80.004",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "1234",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "1234 Dec 1"
     },
     "100": {
      "index": 1,
@@ -936,7 +974,8 @@
      "dotCy": "76.52600000000001",
      "tooltipLeft": "15.111111111111109%",
      "tooltipValue": "1271",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "1271 Dec 2"
     },
     "300": {
      "index": 4,
@@ -945,7 +984,8 @@
      "dotCy": "66.09200000000001",
      "tooltipLeft": "46.444444444444436%",
      "tooltipValue": "1382",
-     "tooltipLabel": "Dec 5"
+     "tooltipLabel": "Dec 5",
+     "tooltipText": "1382 Dec 5"
     },
     "599": {
      "index": 9,
@@ -954,7 +994,8 @@
      "dotCy": "48.702000000000005",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "1567",
-     "tooltipLabel": "Dec 10"
+     "tooltipLabel": "Dec 10",
+     "tooltipText": "1567 Dec 10"
     },
     "600": {
      "index": 9,
@@ -963,7 +1004,8 @@
      "dotCy": "48.702000000000005",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "1567",
-     "tooltipLabel": "Dec 10"
+     "tooltipLabel": "Dec 10",
+     "tooltipText": "1567 Dec 10"
     }
    }
   },
@@ -1033,7 +1075,8 @@
      "dotCy": "170.93333333333334",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0.4",
-     "tooltipLabel": "a"
+     "tooltipLabel": "a",
+     "tooltipText": "0.4 a"
     },
     "28": {
      "index": 0,
@@ -1042,7 +1085,8 @@
      "dotCy": "170.93333333333334",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0.4",
-     "tooltipLabel": "a"
+     "tooltipLabel": "a",
+     "tooltipText": "0.4 a"
     },
     "100": {
      "index": 0,
@@ -1051,7 +1095,8 @@
      "dotCy": "170.93333333333334",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "0.4",
-     "tooltipLabel": "a"
+     "tooltipLabel": "a",
+     "tooltipText": "0.4 a"
     },
     "300": {
      "index": 1,
@@ -1060,7 +1105,8 @@
      "dotCy": "384",
      "tooltipLeft": "51.66666666666667%",
      "tooltipValue": "-3",
-     "tooltipLabel": "b"
+     "tooltipLabel": "b",
+     "tooltipText": "-3 b"
     },
     "599": {
      "index": 2,
@@ -1069,7 +1115,8 @@
      "dotCy": "33.06666666666666",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "2.6",
-     "tooltipLabel": "c"
+     "tooltipLabel": "c",
+     "tooltipText": "2.6 c"
     },
     "600": {
      "index": 2,
@@ -1078,7 +1125,8 @@
      "dotCy": "33.06666666666666",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "2.6",
-     "tooltipLabel": "c"
+     "tooltipLabel": "c",
+     "tooltipText": "2.6 c"
     }
    }
   },
@@ -1148,7 +1196,8 @@
      "dotCy": "194.12",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "10 Dec 1"
     },
     "28": {
      "index": 0,
@@ -1157,7 +1206,8 @@
      "dotCy": "194.12",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "10 Dec 1"
     },
     "100": {
      "index": 0,
@@ -1166,7 +1216,8 @@
      "dotCy": "194.12",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "10",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "10 Dec 1"
     },
     "300": {
      "index": 1,
@@ -1175,7 +1226,8 @@
      "dotCy": "177.20000000000002",
      "tooltipLeft": "51.66666666666667%",
      "tooltipValue": "100",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "100 Dec 2"
     },
     "599": {
      "index": 2,
@@ -1184,7 +1236,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "1000",
-     "tooltipLabel": "Dec 3"
+     "tooltipLabel": "Dec 3",
+     "tooltipText": "1000 Dec 3"
     },
     "600": {
      "index": 2,
@@ -1193,7 +1246,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "1000",
-     "tooltipLabel": "Dec 3"
+     "tooltipLabel": "Dec 3",
+     "tooltipText": "1000 Dec 3"
     }
    }
   },
@@ -1278,7 +1332,8 @@
      "dotCy": "164.66666666666669",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "1",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "1 casesDec 1"
     },
     "28": {
      "index": 0,
@@ -1287,7 +1342,8 @@
      "dotCy": "164.66666666666669",
      "tooltipLeft": "4.666666666666667%",
      "tooltipValue": "1",
-     "tooltipLabel": "Dec 1"
+     "tooltipLabel": "Dec 1",
+     "tooltipText": "1 casesDec 1"
     },
     "100": {
      "index": 1,
@@ -1296,7 +1352,8 @@
      "dotCy": "133.33333333333334",
      "tooltipLeft": "23.46666666666667%",
      "tooltipValue": "2",
-     "tooltipLabel": "Dec 2"
+     "tooltipLabel": "Dec 2",
+     "tooltipText": "2 casesDec 2"
     },
     "300": {
      "index": 2,
@@ -1305,7 +1362,8 @@
      "dotCy": "102",
      "tooltipLeft": "42.266666666666666%",
      "tooltipValue": "3",
-     "tooltipLabel": "Dec 3"
+     "tooltipLabel": "Dec 3",
+     "tooltipText": "3 casesDec 3"
     },
     "599": {
      "index": 5,
@@ -1314,7 +1372,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "6",
-     "tooltipLabel": "Dec 6"
+     "tooltipLabel": "Dec 6",
+     "tooltipText": "6 casesDec 6"
     },
     "600": {
      "index": 5,
@@ -1323,7 +1382,8 @@
      "dotCy": "8",
      "tooltipLeft": "98.66666666666667%",
      "tooltipValue": "6",
-     "tooltipLabel": "Dec 6"
+     "tooltipLabel": "Dec 6",
+     "tooltipText": "6 casesDec 6"
     }
    }
   }
@@ -1335,11 +1395,13 @@
    "legend": [
     {
      "color": "#10b981",
-     "name": "Inflow"
+     "name": "Inflow",
+     "text": "Inflow"
     },
     {
      "color": "#6366f1",
-     "name": "Outflow"
+     "name": "Outflow",
+     "text": "Outflow"
     }
    ],
    "grid": [
@@ -1549,15 +1611,18 @@
    "legend": [
     {
      "color": "#111111",
-     "name": "x"
+     "name": "x",
+     "text": "x"
     },
     {
      "color": "#222222",
-     "name": "y"
+     "name": "y",
+     "text": "y"
     },
     {
      "color": "#333333",
-     "name": "z"
+     "name": "z",
+     "text": "z"
     }
    ],
    "grid": [
@@ -2390,22 +2455,26 @@
     {
      "color": "#10b981",
      "label": "Low",
-     "value": "99"
+     "value": "99",
+     "text": "Low99"
     },
     {
      "color": "#f59e0b",
      "label": "Medium",
-     "value": "28"
+     "value": "28",
+     "text": "Medium28"
     },
     {
      "color": "#f97316",
      "label": "High",
-     "value": "6"
+     "value": "6",
+     "text": "High6"
     },
     {
      "color": "#ef4444",
      "label": "Critical",
-     "value": "7"
+     "value": "7",
+     "text": "Critical7"
     }
    ]
   },
@@ -2479,52 +2548,62 @@
     {
      "color": "#4f46e5",
      "label": "Part 0",
-     "value": "1"
+     "value": "1",
+     "text": "Part 01"
     },
     {
      "color": "#0ea5e9",
      "label": "Part 1",
-     "value": "2"
+     "value": "2",
+     "text": "Part 12"
     },
     {
      "color": "#10b981",
      "label": "Part 2",
-     "value": "3"
+     "value": "3",
+     "text": "Part 23"
     },
     {
      "color": "#f59e0b",
      "label": "Part 3",
-     "value": "4"
+     "value": "4",
+     "text": "Part 34"
     },
     {
      "color": "#ef4444",
      "label": "Part 4",
-     "value": "5"
+     "value": "5",
+     "text": "Part 45"
     },
     {
      "color": "#8b5cf6",
      "label": "Part 5",
-     "value": "6"
+     "value": "6",
+     "text": "Part 56"
     },
     {
      "color": "#ec4899",
      "label": "Part 6",
-     "value": "7"
+     "value": "7",
+     "text": "Part 67"
     },
     {
      "color": "#64748b",
      "label": "Part 7",
-     "value": "8"
+     "value": "8",
+     "text": "Part 78"
     },
     {
      "color": "#4f46e5",
      "label": "Part 8",
-     "value": "9"
+     "value": "9",
+     "text": "Part 89"
     },
     {
      "color": "#0ea5e9",
      "label": "Part 9",
-     "value": "10"
+     "value": "10",
+     "text": "Part 910"
     }
    ]
   },
@@ -2550,12 +2629,14 @@
     {
      "color": "#4f46e5",
      "label": "A",
-     "value": "0"
+     "value": "0",
+     "text": "A0"
     },
     {
      "color": "#0ea5e9",
      "label": "B",
-     "value": "0"
+     "value": "0",
+     "text": "B0"
     }
    ]
   },
@@ -2582,7 +2663,8 @@
     {
      "color": "#4f46e5",
      "label": "SAR",
-     "value": "3"
+     "value": "3",
+     "text": "SAR3"
     }
    ]
   },
@@ -2614,17 +2696,20 @@
     {
      "color": "#4f46e5",
      "label": "Pending review",
-     "value": "12"
+     "value": "12",
+     "text": "Pending review12"
     },
     {
      "color": "#0ea5e9",
      "label": "KYC",
-     "value": "1"
+     "value": "1",
+     "text": "KYC1"
     },
     {
      "color": "#10b981",
      "label": "Investigating",
-     "value": "6"
+     "value": "6",
+     "text": "Investigating6"
     }
    ]
   },
@@ -2650,12 +2735,14 @@
     {
      "color": "#4f46e5",
      "label": "A",
-     "value": "1"
+     "value": "1",
+     "text": "A1"
     },
     {
      "color": "#0ea5e9",
      "label": "B",
-     "value": "2"
+     "value": "2",
+     "text": "B2"
     }
    ]
   }
@@ -2666,24 +2753,28 @@
     {
      "label": "Structuring",
      "value": "31",
+     "rowText": "Structuring31",
      "width": "100%",
      "background": "#4f46e5"
     },
     {
      "label": "Velocity spike",
      "value": "22",
+     "rowText": "Velocity spike22",
      "width": "70.96774193548387%",
      "background": "#0ea5e9"
     },
     {
      "label": "High-risk country",
      "value": "17",
+     "rowText": "High-risk country17",
      "width": "54.83870967741935%",
      "background": "#10b981"
     },
     {
      "label": "Large cash",
      "value": "9",
+     "rowText": "Large cash9",
      "width": "29.03225806451613%",
      "background": "#f59e0b"
     }
@@ -2694,24 +2785,28 @@
     {
      "label": "Pending review",
      "value": "12",
+     "rowText": "Pending review12",
      "width": "100%",
      "background": "#4f46e5"
     },
     {
      "label": "Investigating",
      "value": "6",
+     "rowText": "Investigating6",
      "width": "50%",
      "background": "#0ea5e9"
     },
     {
      "label": "Escalated",
      "value": "7",
+     "rowText": "Escalated7",
      "width": "58.333333333333336%",
      "background": "#10b981"
     },
     {
      "label": "Closed",
      "value": "12",
+     "rowText": "Closed12",
      "width": "100%",
      "background": "#f59e0b"
     }
@@ -2722,24 +2817,28 @@
     {
      "label": "Wire",
      "value": "$1.5M",
+     "rowText": "Wire$1.5M",
      "width": "100%",
      "background": "#4f46e5"
     },
     {
      "label": "ACH",
      "value": "$220.4K",
+     "rowText": "ACH$220.4K",
      "width": "14.367666232073011%",
      "background": "#0ea5e9"
     },
     {
      "label": "Card",
      "value": "$999",
+     "rowText": "Card$999",
      "width": "0.06512385919165581%",
      "background": "#10b981"
     },
     {
      "label": "Cash",
      "value": "$0",
+     "rowText": "Cash$0",
      "width": "0%",
      "background": "#f59e0b"
     }
@@ -2750,54 +2849,63 @@
     {
      "label": "Row 0",
      "value": "9",
+     "rowText": "Row 09",
      "width": "100%",
      "background": "#4f46e5"
     },
     {
      "label": "Row 1",
      "value": "8",
+     "rowText": "Row 18",
      "width": "88.88888888888889%",
      "background": "#0ea5e9"
     },
     {
      "label": "Row 2",
      "value": "7",
+     "rowText": "Row 27",
      "width": "77.77777777777779%",
      "background": "#10b981"
     },
     {
      "label": "Row 3",
      "value": "6",
+     "rowText": "Row 36",
      "width": "66.66666666666666%",
      "background": "#f59e0b"
     },
     {
      "label": "Row 4",
      "value": "5",
+     "rowText": "Row 45",
      "width": "55.55555555555556%",
      "background": "#ef4444"
     },
     {
      "label": "Row 5",
      "value": "4",
+     "rowText": "Row 54",
      "width": "44.44444444444444%",
      "background": "#8b5cf6"
     },
     {
      "label": "Row 6",
      "value": "3",
+     "rowText": "Row 63",
      "width": "33.33333333333333%",
      "background": "#ec4899"
     },
     {
      "label": "Row 7",
      "value": "2",
+     "rowText": "Row 72",
      "width": "22.22222222222222%",
      "background": "#64748b"
     },
     {
      "label": "Row 8",
      "value": "1",
+     "rowText": "Row 81",
      "width": "11.11111111111111%",
      "background": "#4f46e5"
     }
@@ -2808,12 +2916,14 @@
     {
      "label": "A",
      "value": "0",
+     "rowText": "A0",
      "width": "0%",
      "background": "#4f46e5"
     },
     {
      "label": "B",
      "value": "0",
+     "rowText": "B0",
      "width": "0%",
      "background": "#0ea5e9"
     }
@@ -2824,12 +2934,14 @@
     {
      "label": "A",
      "value": "-5",
+     "rowText": "A-5",
      "width": "-50%",
      "background": "#4f46e5"
     },
     {
      "label": "B",
      "value": "10",
+     "rowText": "B10",
      "width": "100%",
      "background": "#0ea5e9"
     }
@@ -2843,18 +2955,21 @@
     {
      "label": "A",
      "value": "1",
+     "rowText": "A1",
      "width": "33.33333333333333%",
      "background": "#000000"
     },
     {
      "label": "B",
      "value": "2",
+     "rowText": "B2",
      "width": "66.66666666666666%",
      "background": "#ffffff"
     },
     {
      "label": "C",
      "value": "3",
+     "rowText": "C3",
      "width": "100%",
      "background": "#000000"
     }

@@ -23,7 +23,9 @@ function make(C, inputs) {
 
 function line(inputs) {
   const o = make(c.LineChartComponent, inputs);
-  const at = (i) => ({ cursorX: s(o.x(i)), dotCx: s(o.x(i)), dotCy: s(o.y(o.data[i].value)), tooltipLeft: `${(o.x(i) / o.W) * 100}%`, tooltipValue: s(o.data[i].value), tooltipLabel: o.data[i].label });
+  const at = (i) => ({ cursorX: s(o.x(i)), dotCx: s(o.x(i)), dotCy: s(o.y(o.data[i].value)), tooltipLeft: `${(o.x(i) / o.W) * 100}%`, tooltipValue: s(o.data[i].value), tooltipLabel: o.data[i].label,
+    // The tooltip's whole text: Angular keeps ' {{ unit }}' (one leading space) and there is no text around <br>.
+    tooltipText: `${o.data[i].value} ${o.unit}${o.data[i].label}` });
   const hover = {};
   for (const clientX of [0, 28, 100, 300, 599, 600]) {
     if (!o.data.length) break;
@@ -44,7 +46,7 @@ function bar(inputs) {
   const o = make(c.BarChartComponent, inputs);
   return {
     viewBox: `0 0 ${o.W} ${o.H}`, height: `${o.height}px`,
-    legend: o.series.length > 1 ? o.series.map((x) => ({ color: x.color, name: x.name })) : null,
+    legend: o.series.length > 1 ? o.series.map((x) => ({ color: x.color, name: x.name, text: x.name })) : null,
     grid: [0, 0.5, 1].map((t) => ({ x1: '0', x2: s(o.W), y1: s(8 + (1 - t) * (o.H - 30)), y2: s(8 + (1 - t) * (o.H - 30)) })),
     groups: o.labels.map((label, i) => ({
       bars: o.series.map((x, j) => ({ x: s(o.barX(i, j)), y: s(o.barY(x.values[i])), width: s(o.barW), height: s(o.H - 22 - o.barY(x.values[i])), fill: x.color, title: `${x.name} · ${label}: ${o.format(x.values[i])}` })),
@@ -58,14 +60,16 @@ function donut(inputs) {
   return {
     size: `${o.size}px`, total: s(o.total), caption: o.caption,
     segments: o.segments.map((x) => ({ stroke: x.color, dasharray: `${x.pct} ${100 - x.pct}`, dashoffset: s(x.offset), title: `${x.label}: ${x.value}` })),
-    legend: o.segments.map((x) => ({ color: x.color, label: statusLabel(x.label), value: s(x.value) })),
+    // The li's whole text: Angular drops whitespace-only text between the elements.
+    legend: o.segments.map((x) => ({ color: x.color, label: statusLabel(x.label), value: s(x.value), text: statusLabel(x.label) + s(x.value) })),
   };
 }
 
 function barList(inputs) {
   const o = make(c.BarListComponent, inputs);
   return {
-    rows: o.data.map((d, i) => ({ label: statusLabel(d.label), value: o.money ? money(d.value) : s(d.value), width: `${o.max ? (d.value / o.max) * 100 : 0}%`, background: o.colors[i % o.colors.length] })),
+    // rowText: the .bar-list__row's whole text, with no space between label and value (Angular drops whitespace-only text).
+    rows: o.data.map((d, i) => ({ label: statusLabel(d.label), value: o.money ? money(d.value) : s(d.value), rowText: statusLabel(d.label) + (o.money ? money(d.value) : s(d.value)), width: `${o.max ? (d.value / o.max) * 100 : 0}%`, background: o.colors[i % o.colors.length] })),
   };
 }
 
