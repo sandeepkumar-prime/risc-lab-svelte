@@ -158,3 +158,19 @@ AC3 to AC6 hold only if the person takes item 1's default (these four parts on t
 Gap: Plan's exit criterion asks for a helper with fresh context. None could be started from this run, so the design was read again by its writer only.
 
 Size after the reading: about 250 new source lines (format 25, badge 45, timeline 35, notes 60, has-role 20, load state 25, exports), under the 400-line limit.
+
+### The person's answer (RISC-Q48, sandeep.kumar, 2026-12-14 09:43 UTC)
+
+All three defaults accepted:
+
+1. Timeline, notes, has-role and load-state are on this card; one pull request of about 250 lines. Card retitled "Badge, country name, timeline, notes, has-role and load-state".
+2. Criteria **AC1 to AC8 as written above** are the card's criteria (copied into the card's description on Relay). The three old quirks no page reaches (object-key badge value, unparseable date, has-role list changed after drawing) are **outside the agreed inputs**: kept, untested.
+3. Consequence: **contained**; route guards stay the access check. One verifier.
+
+Build starts after RISC-27 is merged (`statusLabel` in `src/lib/format.ts`); Test design goes ahead now.
+
+### Plan exit criteria
+
+- Numbered criteria written by a person: met (RISC-Q48, defaults accepted by the person).
+- Design and roadmap committed on `card/RISC-28`: met (this file).
+- A helper with fresh context read the design: **not met**. This programme's run gives the card lead no way to start a helper (no "Specialists" line in the brief). The writer's own second reading is above; a fresh reader is a gap the reviewer should cover.
