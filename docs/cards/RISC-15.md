@@ -252,3 +252,55 @@ No other entry changed. Local run of `node --test tests/acceptance/*.test.mjs` o
 ### Next
 
 Build waits on RISC-24 (pull request 9) merging, then merges main into this branch.
+
+## Build, the card lead, 2026-12-14
+
+### What was done
+
+- RISC-24 merged (pull request 9); `main` at `19bd306` merged into the branch (`497e956`).
+- RISC-24's own tests-unchanged list pins the same files RISC-Q43 let this card update (`e2e/home.spec.ts`, `e2e/mobile.spec.ts`, `src/routes/page.svelte.spec.ts`, and the RISC-11 and RISC-12 pin files). RISC-24 merged after that answer, so the answer is applied to its list too, entries only: `c6092ec`. Acceptance checks after it: 51 of 51.
+- Build `7ef988c`: `src/lib/layout/nav.ts` (the reference's nine links, `visibleNav`, `isActive`, the guarded areas' roles), `Sidebar.svelte`, `Topbar.svelte` (search with the old 250 ms wait, trim, distinct, a newer query cancelling the older; notifications; theme; account menu; menus close on navigation and click outside), `Placeholder.svelte`; `src/routes/(app)/+layout.svelte` (collapse in `riskguard.sidebar`, phone menu and scrim, progress bar on `createLoadingIndicator()`); `src/routes/+page.ts` redirects `/` to `/dashboard` (`+page.svelte` removed, per RISC-Q42); `+layout.ts` in `sar`, `rules`, `admin` (`await parent()`, then `requireRole`); placeholder `+page.svelte` and `[...path]/+page.svelte` in the eight feature folders; RISC-11's dashboard placeholder loses its own "Sign out" button (Plan, fresh reader 2); `reference.ts` exposes `CASE_STATUS_LABEL`.
+- No component has its own styles; the global stylesheet (RISC-14) styles the reference's classes.
+
+### Runs on `7ef988c`
+
+Local, in Playwright's image (`.prime/tmp/RISC-15/full-run.sh`, logs `.prime/tmp/RISC-15/run1/`, `run2/`): `npm ci`, check (0 errors, 0 warnings), e2e type check, build, build output tests: pass. Acceptance checks 51 of 51. Unit 969 of 969 in 55 files. E2E: 71 passed, **1 failed**.
+Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49249542191, failure at "E2E tests" only, the same one test (71 passed, 1 failed; `.prime/tmp/RISC-15/b-run-e2e.log`).
+
+Every acceptance test of this card passes (the 29 reference specs, the 15 shell, 1 mobile and 1 budget tests, both acceptance check files).
+
+### Conflict found (asked in this stage's question)
+
+RISC-11's `e2e/risc-11-signed-out-redirect.spec.ts:32` "AC1 a signed-in deep link stays where it was asked for" goes to `/cases?status=escalated`, checks the path stays `/cases` and then expects the title `Not found · RiskGuard`, because RISC-11 had no cases page. With the placeholders a person agreed (RISC-Q42 item 3) `/cases` shows the "Cases · RiskGuard" placeholder, which this card's own AC4 tests require ("every reference route has its document title", "feature addresses ... show a placeholder"). Both cannot hold. SA-2 keeps the existing test unchanged, and the file is pinned by `RISC-15-AC5-tests-unchanged` and `RISC-24-AC6-tests-unchanged`, so changing it also changes this card's own acceptance check: a person's call.
+Proposed: change only that one line to expect `Cases · RiskGuard` (the test's point, staying at the asked-for path, is kept) and move the file's hash in the two pin lists.
+
+### Sensitivity checks (Test design's list)
+
+Script `.prime/tmp/RISC-15/sens/make.mjs` and `run.sh`: each mutated copy is mounted read-only over its file in the container, the named test run; summary `.prime/tmp/RISC-15/sens/summary.txt`, logs beside it. The worktree was never changed.
+
+| Check | Result |
+|---|---|
+| AC1 one byte of `shell-navigation.spec.ts` | caught: "byte for byte" fails |
+| AC1 one deferred line removed | caught: "leaves out the 25" fails |
+| AC1 `ref-mobile` no longer ignored on desktop | caught: "reference project only" fails |
+| AC2 sidebar state not written | caught (stored value null) |
+| AC2 scrim click handler removed | caught (menu stays in view) |
+| AC3 click-outside removed from notifications | caught (menu stays) |
+| AC3 progress bar hidden | caught |
+| AC4 `await parent()` dropped in `sar/+layout.ts` | **not caught**: the test passes |
+| AC4 officer removed from the rules guard | caught (sent to /dashboard) |
+| AC6 budget lowered to 10 kB | caught (247,738 bytes) |
+
+Gap: the AC4 test "a signed-out visit to a role-guarded address asks for sign-in, not for a role" cannot see the guard order. With this SvelteKit version the sign-in guard's redirect wins even without `await parent()` and no toast shows. The `await parent()` stays (it makes the order explicit, as Plan decided); the blind review should know the test does not guard it. Acceptance tests are not changed in Build.
+
+### Exit criteria
+
+- Pipeline passes on the latest commit, acceptance tests unchanged: **not yet**, the one RISC-11 test above; waits on the question.
+- Pull request ready for review: not yet (still draft, https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/10).
+
+### Checkpoint (2026-12-14)
+
+- Learned: the clash above; the guard-order test is blind to `await parent()`; local e2e needs Playwright's image with the main repository's `.git` mounted at its own path; push over HTTPS (SSH host key fails).
+- Decisions: RISC-Q43 applied to RISC-24's pin list; no unit test added for `nav.ts` (the e2e tests cover it; acceptance tests stay as designed).
+- Open: the question on the RISC-11 title line.
+- Next step: apply the answer (if the default: one line in `e2e/risc-11-signed-out-redirect.spec.ts`, its hash in `RISC-15-AC5-tests-unchanged` and `RISC-24-AC6-tests-unchanged`, the only two lists that pin it; then `node --test tests/acceptance/*.test.mjs`), push, read the pipeline, mark pull request 10 ready, `prime-done` Build with `--release`.
