@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/loading.svelte.ts",
+    "search": "\t$effect(() => {\n\t\tconst busy = isBusy;\n",
+    "replace": "\tlet first = true;\n\t$effect(() => {\n\t\tconst busy = isBusy;\n\t\tif (first) { first = false; return; }\n"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC1-loading-timings.svelte.spec.ts",
+  "test_name": "shell subscribes while a request is in flight"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'shell subscribes while a request is in flight'",
+  "         65|   });\n         66|  }\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

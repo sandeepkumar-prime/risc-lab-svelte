@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/http-params.ts",
+    "search": " || value === ''",
+    "replace": ""
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC3-dashboard-requests.svelte.spec.ts",
+  "test_name": "AC3 search with an empty q sends no q at all"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 search with an empty q sends no q at all'",
+  "         89|   expect(results).toEqual({ customers: [], alerts: [], cases: [] });\n         90|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
