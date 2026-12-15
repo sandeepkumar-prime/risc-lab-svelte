@@ -17,6 +17,7 @@ export { default as DonutChart } from './components/DonutChart.svelte';
 export { default as BarList } from './components/BarList.svelte';
 export { CHART_COLORS, type Datum, type Series } from './charts';
 export { countryName, dateTime, fileSize, flag, initials, isPast, money, relativeTime, statusLabel } from './format';
+export { default as Badge } from './components/Badge.svelte';
 export { default as Timeline } from './components/Timeline.svelte';
 export { default as Notes } from './components/Notes.svelte';
 export { default as HasRole } from './components/HasRole.svelte';
