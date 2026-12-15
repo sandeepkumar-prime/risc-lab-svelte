@@ -1,5 +1,6 @@
 // RISC-28 AC8, the parts a file check can prove: the existing tests are unchanged (each file's git blob hash on
-// the card's base, main at 19bd306), the side-by-side records the card's tests compare with are unchanged
+// the card's base, main at 19bd306, or main at 9946ffe for
+// the files RISC-15 and RISC-27 changed or removed on main after that), the side-by-side records the card's tests compare with are unchanged
 // (RISC-14's countryName record; this card's own record of the old badge, timeline, notes and date text, as
 // committed in Test design), and the card's acceptance tests are present with names that start with their
 // criterion. The rest of AC8 (every test passing, the pipeline green) is the pipeline itself on the last commit.
@@ -13,16 +14,16 @@ const EXISTING_TESTS = {
 	'e2e/auth.spec.ts': '6be7e164a547c0285e8b2cf57653e7537c7b21a5',
 	'e2e/fixtures/countries.json': 'aba3c56aad00eee0ed31cfe643579d53408940d6',
 	'e2e/fixtures/fx-latest-usd.json': '0b1b56f70f81a41b9d61bf1f28690a047b2738e2',
-	'e2e/home.spec.ts': 'f39c67fcf1d409a3f99b504147b72ee5ea365a45',
-	'e2e/mobile.spec.ts': '742e55460c300cbe21fce1c5cdd344b8dcb35a5f',
+	'e2e/home.spec.ts': '1434280b0c35249c64579d48428b12c52e740358', // main at 9946ffe (changed by RISC-15 or RISC-27)
+	'e2e/mobile.spec.ts': '65d81a491e41def5472d03ddfe17b9cd2fbcdb84', // main at 9946ffe (changed by RISC-15 or RISC-27)
 	'e2e/package.json': 'a8409e011c26bfbb25044cd4de60ebd067f6542a',
 	'e2e/risc-11-auth-pages.spec.ts': 'd20f92b189b738420a3bbb40fd9c2d5ce93d831d',
 	'e2e/risc-11-budget.spec.ts': 'cec1f4ac7201f2018e51a40ae1337378c167bd7a',
-	'e2e/risc-11-signed-out-redirect.spec.ts': 'c48bed994669452d1db4cc4edadaf740ace11f31',
+	'e2e/risc-11-signed-out-redirect.spec.ts': 'a465bc7e1961cb23116682ac434349de6c6bc9c5', // main at 9946ffe (changed by RISC-15 or RISC-27)
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'e2e/support/fixtures.ts': 'a5d6fefe0ad460024d59875989a56f676ff90ddb',
 	'e2e/tsconfig.json': 'c53260b347808ae497dbf62232fbc9fe73ce40bb',
-	'playwright.config.ts': 'c47109531d7e37e54088624c7cbf942a56871a38',
+	'playwright.config.ts': '1d42a3c8c38d9c308b23530b4b66efeb3015feb1', // main at 9946ffe (changed by RISC-15 or RISC-27)
 	'src/acceptance/risc-11/AC2-session.svelte.spec.ts': 'cc3881f9d8b5392172a5fc2634500447ae6da797',
 	'src/acceptance/risc-11/AC3-request-layer.svelte.spec.ts': 'f44cbc8f2511ea2d4a87b2e815ae6c0551fadc3d',
 	'src/acceptance/risc-11/AC4-confirm-leave.svelte.spec.ts': '3701b02e643f315efc6f8b834f0fe25aba5c7f12',
@@ -77,7 +78,7 @@ const EXISTING_TESTS = {
 	'src/lib/format.spec.ts': 'b8d5a1186c5096965a898dd7c54d12aefc0e2c4f',
 	'src/lib/transitions.svelte.spec.ts': 'ffd54a8099f7e9436e587fbedf0e2a407ce17485',
 	'src/routes/layout.spec.ts': '1694cde46bff418dee45232c3f68b5bbea9d483c',
-	'src/routes/page.svelte.spec.ts': '87da055b46d1ba1634f34ce06b89cd05ecc2868a',
+	// 'src/routes/page.svelte.spec.ts' left out: main removed it with RISC-15 (pull request 10).
 	'src/test-helpers/ui.ts': '936a00c0f98cafb6b95ed8c8387c292402594f1b',
 	'src/testing/AC4-environment.spec.ts': '65e18df7d3b792ff5e754b379912002441e6fcdb',
 	'src/testing/api-harness.ts': 'b7407b8fd35bfb717828d193779ff4c4edb07cab',
@@ -99,12 +100,12 @@ const EXISTING_TESTS = {
 	'tests/acceptance/fixtures/risc-lab-icon.component.ts': 'c24db7af151ca070ff72ddf7d5295a62322a3b4d',
 	'tests/acceptance/fixtures/risc-lab-styles.scss': '10681b61c5d2c105ca5b589d08a9987f0c594069',
 	'tests/acceptance/fixtures/risc-lab-ui.components.ts': 'ad4ec5cff6cb6f94ede430663e3c2a5eb02a21c2',
-	'tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs': 'ff57b5c5e959a32c0f55d81bfa407422bb0e45ff',
-	'tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs': '076dbbcba2394d5d0a00c48e7d56466377cfd6ed',
-	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': '88c58cf6cb16be7caf829f6c04e0b05250d3effe',
+	'tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs': 'a8ac82fca700ddda4f1000d57b63dd4078cfbb21', // main at 9946ffe (changed by RISC-15 or RISC-27)
+	'tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs': '9b36c8d45f38bac79da3f8ace42687749af24ba8', // main at 9946ffe (changed by RISC-15 or RISC-27)
+	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': 'b8444b124464b580721b8011e359b83bc0f5f218', // main at 9946ffe (changed by RISC-15 or RISC-27)
 	'tests/acceptance/RISC-14-AC1-global-stylesheet.test.mjs': '6dbaa451b537f5680d1a0a958f6301a9f2387feb',
 	'tests/acceptance/RISC-14-AC1-selectors.test.mjs': '102a82fd0f800381662520c97713c7f840687105',
-	'tests/acceptance/RISC-24-AC6-tests-unchanged.test.mjs': '5e24b7c44cd328849cf34106bcd07c3e950ab553',
+	'tests/acceptance/RISC-24-AC6-tests-unchanged.test.mjs': '0ddd9a5eb2f8f47a191fc79f82c8c423b58ab87b', // main at 9946ffe (changed by RISC-15 or RISC-27)
 	'tests/acceptance/risc8-core.mjs': '5426f1f9fd353b7bb7fea0d75b30329e5d6b34b1',
 	'tests/build/AC2-build-output.test.mjs': 'c0318d9e163f7cb0bb84ece15d9e2618f5b1fc57',
 	'tests/build/RISC-11-AC7-component-styles.test.mjs': 'a64541213ff6017ad3b69b7f2e220f3c6a50877b',
