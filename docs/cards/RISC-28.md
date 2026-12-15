@@ -312,3 +312,32 @@ With part 1's items 3 to 8, all eight planned faults are caught.
 
 - Pipeline on the latest commit passes, the acceptance tests unchanged: met (run above; the only test change of this run is AC8's re-pin, described above; AC1 to AC6 untouched).
 - Pull request 12 ready for review: done with this move.
+
+## Build, part 3: answer to the blind review (Ripley, rajat.manik's run, 2026-12-15)
+
+The blind reviewer sent the card back from head `382516f` with three tests that miss a planted fault, and two quirks the card calls kept that are not. Each finding, and what I did:
+
+| # | Finding | Answer |
+|---|---|---|
+| 1 | AC3 "does not reorder" passes with `events.sort` in place: earlier tests already sorted the shared golden array | New `src/acceptance/risc-28/AC3-timeline-input.svelte.spec.ts`: renders a `structuredClone` of the record, and first proves that record is out of order. Fault caught |
+| 2 | `getHours` to `getUTCHours` passes: AC3 runs only in UTC, the old pipe wrote local time | New `src/acceptance/risc-28/local-time/AC3-local-time.svelte.spec.ts`, run in two new browser projects in `vite.config.ts` (`client-Pacific/Kiritimati`, UTC+14, and `client-America/New_York`, daylight saving; `client-utc` excludes the folder). Expected text from Angular 15.2.10's own `formatDate` in each zone on the 8 recorded instants: `docs/cards/RISC-28-sbs/golden-local-ref.json`, made by `characterise-local-ref.mjs` (rerun line in its head). Checks `dateTime` and the timeline's meta text. Fault caught in both zones |
+| 3 | A counter of `draft.trim().length` passes | New `src/acceptance/risc-28/AC4-notes-counter.svelte.spec.ts`: spaces and new lines at the ends count. Fault caught |
+| 4 | Has-role follows a changed role list; the old did not | Fixed to keep the old behaviour, as the person agreed (RISC-Q48 item 2). The old directive reads `this.roles` at each `user$` emission, so the new one tracks `auth.user` and reads `roles` untracked: a list changed after drawing takes effect at the next sign-in or sign-out. Untested, as agreed |
+| 5 | An unparseable date gives `NaN` text where the old pipe threw | Not changed; for the person. Throwing would keep the old behaviour, but in Svelte a throw while drawing stops the whole page, where Angular stopped that view. No page reaches it (the mock API writes ISO dates only). My recommendation: keep the `NaN` text and call this one a known difference, not kept |
+
+Tests: the existing AC1 to AC6 files are unchanged; the three new files are added beside them, each test named after its criterion. The new record is a new file; `golden-ref.json` is unchanged (AC8 still pins it).
+
+### Commits
+
+- `5f33f96` the three new tests, the new record and its recorder, the two zone projects.
+- `b85bcbe` has-role reads its role list when the user changes.
+
+### Runs
+
+- Local, before the fix commit: the card's browser files 53 of 53 in `client-utc` and both zones; each of the three planted faults, put in and restored, fails exactly the new test named above (1, 4 and 1 failures); `npm run check` 0 errors, 0 warnings (499 files); acceptance 57 of 57; AC5 6 of 6 after the has-role change.
+- Pipeline on `b85bcbe` [run 49542546494](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49542546494): **green**. Acceptance 57 of 57; Check 0 errors, 0 warnings (AC7); e2e type check, build, build output 2 of 2; unit 1198 of 1198 in 75 files (the zone projects ran the local-time file, 3 tests each); e2e 80 of 80.
+
+### Build exit criteria
+
+- Pipeline on the latest commit passes, the acceptance tests unchanged: met (run above; the existing acceptance files are untouched, three new ones added).
+- Pull request 12 ready for review: it is.
