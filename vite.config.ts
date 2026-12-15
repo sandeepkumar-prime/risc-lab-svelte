@@ -45,9 +45,26 @@ export default defineConfig({
 						provider: playwright({ contextOptions: { timezoneId: 'UTC', locale: 'en-US' } }),
 						instances: [{ browser: 'chromium', headless: true }]
 					},
-					include: ['src/acceptance/risc-28/**/*.svelte.{test,spec}.{js,ts}']
+					include: ['src/acceptance/risc-28/**/*.svelte.{test,spec}.{js,ts}'],
+					// The local-time tests run in the two projects below.
+					exclude: ['src/acceptance/risc-28/local-time/**']
 				}
 			},
+
+			// RISC-28: the same date text outside UTC, where local time and UTC differ (UTC+14, and a zone with
+			// daylight saving), against Angular's own output in that zone.
+			...['Pacific/Kiritimati', 'America/New_York'].map((timezoneId) => ({
+				extends: './vite.config.ts',
+				test: {
+					name: `client-${timezoneId}`,
+					browser: {
+						enabled: true,
+						provider: playwright({ contextOptions: { timezoneId, locale: 'en-US' } }),
+						instances: [{ browser: 'chromium' as const, headless: true }]
+					},
+					include: ['src/acceptance/risc-28/local-time/**/*.svelte.{test,spec}.{js,ts}']
+				}
+			})),
 
 			{
 				extends: './vite.config.ts',
