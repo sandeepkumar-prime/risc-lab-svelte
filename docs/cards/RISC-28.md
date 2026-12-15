@@ -341,3 +341,23 @@ Tests: the existing AC1 to AC6 files are unchanged; the three new files are adde
 
 - Pipeline on the latest commit passes, the acceptance tests unchanged: met (run above; the existing acceptance files are untouched, three new ones added).
 - Pull request 12 ready for review: it is.
+
+## Build, part 4: answer to the second blind review (Ripley, rajat.manik's run, 2026-12-15)
+
+The blind reviewer sent the card back from head `15d9bea` (run 49543536294 green, part 3's three findings confirmed caught) with two tests that still miss a fault:
+
+| # | Finding | Answer |
+|---|---|---|
+| 1 | AC8 does not pin the test files RISC-15 and RISC-27 added on main (9946ffe); an edit to two of them passed. `RECORDS` leaves out `golden-local-ref.json` | `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs`: pins the 20 test files main added (blob hashes at 9946ffe, equal to the branch's); a new test, "AC8 every existing test file is pinned", walks `e2e/`, `src/`, `tests/` and `playwright.config.ts` and fails on any test file not pinned and not the card's own, so a file main adds later cannot slip past; `RECORDS` now holds every record a test compares with (RISC-12 `old.jsonl`, RISC-14, RISC-24, RISC-27 sbs and review, RISC-28 `golden-ref.json` and `golden-local-ref.json`); `OWN_TESTS` lists part 3's three new files. Planted: an edit to `src/lib/format.status-label.spec.ts`, a byte added to `golden-local-ref.json`, a new `e2e/zz-new.spec.ts`: each failed its test (3 of 4 AC8 tests failed), restored |
+| 2 | `getMinutes` to `getUTCMinutes` passes: every zone tested is a whole-hour offset | Third local-time project in `vite.config.ts`: `client-Australia/Adelaide` (UTC+9:30, +10:30 in summer). Record: `golden-local-ref.json` gains an `Australia/Adelaide` zone from Angular 15.2.10's own `formatDate` (`TZ=Australia/Adelaide node docs/cards/RISC-28-sbs/characterise-local-ref.mjs <RISC-14-tess/ref>`); the other zones' entries are unchanged. Asia/Kolkata was not used: Node names it `Asia/Calcutta`, so the record's key would not match what Chromium reports. Planted `getUTCMinutes`: both Adelaide tests fail, New York passes, as expected; restored |
+
+The unparseable date (NaN text) stays for the person, as in part 3.
+
+### Commits
+
+- `c2f6d5b` AC8 pins and completeness check, Adelaide project and record.
+
+### Runs (local, on `c2f6d5b`'s tree)
+
+- `node --test tests/acceptance/*.test.mjs`: 58 of 58. `npm run check`: 0 errors, 0 warnings (499 files). `client-Australia/Adelaide`: 3 of 3.
+- Pipeline: see the Build done comment.
