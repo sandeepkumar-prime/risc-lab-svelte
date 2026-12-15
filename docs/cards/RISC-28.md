@@ -281,3 +281,34 @@ Items 1 and 2 (badge) wait for the badge.
 
 - RISC-27's pull request 11 is still open (card in Ready to verify). The badge still waits; nothing built.
 - Main moved to `eaaa682` (RISC-15 merged, pull request 10). `git merge-tree origin/main card/RISC-28` shows one conflict, `src/lib/core/reference.ts`, the type import line only: keep `import type { CaseStatus, Country, Role, User } from './models';`. RISC-15's `CASE_STATUS_LABEL` lines and this card's `COUNTRIES` lines merge cleanly beside each other. Merge main when RISC-27 lands, in one merge with the three conflicts listed above.
+
+## Build, part 2 (the card lead, rajat.manik's run, 2026-12-15)
+
+RISC-27's pull request 11 was merged at 11:07 UTC (main `9946ffe`), so the badge could be built.
+
+### Commits
+
+- `219e46e` merge of main: the three import/export conflicts the checkpoint foresaw, both sides kept (`reference.ts` type import with `Country` and RISC-27's statuses; one `format.ts` import line; one `index.ts` export line from `./format` with `countryName`, `dateTime` and `statusLabel`).
+- `392ae00` step 2: `Badge.svelte` as the design says (old `TONES` table in the module script, tone `toneOverride || TONES[value ?? ''] || 'neutral'`, one-line markup, `statusLabel` from `src/lib/format.ts`), and its export in `src/lib/index.ts`.
+- `ba6eda3` **test fix in AC8** (`tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs`): the pipeline on `392ae00` failed only there, because main changed 8 pinned existing tests after `19bd306` (RISC-15, RISC-27) and removed one (`src/routes/page.svelte.spec.ts`, RISC-15). Those 8 are re-pinned to main's blobs at `9946ffe`, the removed one dropped. `git diff origin/main HEAD` on those files is empty: this card changes none of them. Every other pin and the records' pins are unchanged. The reviewer should check the diff is only those lines. (RISC-27 met the same drift by comparing with main's tip at test time, `16e53fb`.)
+
+### Sensitivity checks 1 and 2, each in place and restored
+
+| # | Fault put in | Caught by |
+|---|---|---|
+| 1 | tone rule without `toneOverride` | AC2 "tone override", "tone override, unknown value", "dot off, label and tone override" |
+| 2 | dot always drawn | AC2 "dot off", "dot off, label and tone override" |
+
+With part 1's items 3 to 8, all eight planned faults are caught.
+
+### Runs
+
+- Local on `392ae00`: `npm ci` ok; `npm run check` 0 errors, 0 warnings (495 files); the card's 6 files 58 of 58 (AC1 to AC6). Logs `.prime/tmp/RISC-28/b2-*.log` in the programme folder.
+- Pipeline on `392ae00` [run 49529784707](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49529784707): failed only at AC8 (the stale pins above). Log `b2-run-failed.log`.
+- Pipeline on `ba6eda3` [run 49530186918](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49530186918): **green**. Acceptance 57 of 57; Check (svelte-check) 0 errors, 0 warnings (AC7); e2e type check and build pass; build output 2 of 2; unit 1189 of 1189 in 71 files (AC1 to AC6 among them); e2e 80 of 80. Log `b2-run-green.log`.
+- Local on `ba6eda3`: acceptance 57 of 57; e2e type check, build and build output 2 of 2 pass. Full local unit run: 1164 passed, 19 failed, all from load on this WSL machine, not the change: RISC-24's loading-timing tests (15 + 4; they pass in a smaller run, 36 of 36) and AC5's `beforeAll` timing out at 30 s while loading modules (AC5 alone: 6 of 6; in the card-only run: 58 of 58). The pipeline shows all of them green. Local e2e: Playwright's web server did not start within 120 s on this machine; the pipeline's e2e (80 of 80) is the e2e proof.
+
+### Build exit criteria
+
+- Pipeline on the latest commit passes, the acceptance tests unchanged: met (run above; the only test change of this run is AC8's re-pin, described above; AC1 to AC6 untouched).
+- Pull request 12 ready for review: done with this move.
