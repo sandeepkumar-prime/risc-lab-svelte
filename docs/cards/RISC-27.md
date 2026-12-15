@@ -301,3 +301,36 @@ Regenerating `golden-review.json` left its `statusLabel` and `barList` parts ide
 
 - **Compared:** as above, plus two line chart sets (drawing and six hover positions each) and two bar chart sets whose every value is under one.
 - **Not compared** and **Known differences:** unchanged.
+
+## Verify, two verifiers, Verify, 2026-12-15
+
+Combined verdict: SEND BACK to Build (Tess sends back; Scully accepts). Head 1ed71d3, PR 11, green run 49315038968; first red run 49256046678.
+
+### Tess (opus): SEND_BACK
+Pipeline green on head 1ed71d3 and the first run was red. Two differences no answer accepts, both unseen by the tests: the line chart adds role="presentation" to its div and svg in all 18 sets (AC1, AC3), and bar-list widths serialise differently ("customer channel mix, money"), which the styleAs() match masks. statusLabel, hover and AC7 hold; recorded values match her old-app run.
+
+| AC | Result |
+|---|---|
+| AC1 | No (role attribute; bar list width serialisation, masked by styleAs) |
+| AC2 | Yes, apart from the role attribute |
+| AC3 | No (role attribute) |
+| AC4 | Yes (356 inputs identical) |
+| AC5 | Yes |
+| AC6 | Yes |
+| AC7 | Yes |
+
+Full verdict: .prime/tmp/RISC-27/verifier-1/verdict.md. Sensitivity check not run (owed before Offered).
+
+### Scully (sonnet): ACCEPT
+Pipeline green on head 1ed71d3. Rebuilt the old-app record byte-identical. check is clean, 1048 unit and 48 acceptance tests pass. Four mutants of her own each failed a test. All seven criteria hold. Open points: the record was rebuilt with the builder's own scripts, and she did not rerun e2e.
+
+Full verdict: .prime/tmp/RISC-27/verifier-2/verdict.md.
+
+### For the accept question
+- Tess: A line chart with no input bound draws ticks 0, 1, 1 where the old drew an empty grid; no old page leaves the input unbound.
+- Tess: Data changing under a hover while the hovered index still exists was not tested (old kept the tooltip on the new point).
+- Scully: The comparison record was regenerated with the builder's own scripts, not an independent path; bytes match.
+- Scully: E2E was seen green in the pipeline only, not rerun by her.
+
+### Send back to Build
+Remove the added role="presentation" on div.chart and svg.chart__svg of the line chart, or have a person accept it as a difference. Make bar list widths serialise as the old ones did (e.g. 0.0651238% not 0.0651239%), or have a person accept that. Make the AC1 and AC3 tests see added attributes and drop the two-way styleAs() match unless accepted.
