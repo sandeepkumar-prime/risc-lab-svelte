@@ -361,3 +361,48 @@ The unparseable date (NaN text) stays for the person, as in part 3.
 
 - `node --test tests/acceptance/*.test.mjs`: 58 of 58. `npm run check`: 0 errors, 0 warnings (499 files). `client-Australia/Adelaide`: 3 of 3.
 - Pipeline: see the Build done comment.
+
+## Verify, Verify (Tess, first and only verifier), 2026-12-15
+
+Blind check. I did not read the change's source, this card file, the builder's comments, commit bodies, the pull request description, the journal or the builder's scripts. Sources: the card's criteria and sandeep.kumar's answer to RISC-Q48, `.prime/facts.md`, `package.json`, `vite.config.ts`, the CI workflow, the card's tests, the reference app risc-lab cba2465, and my own runs. No `Note:` line was in my brief. Evidence folder (programme folder): `.prime/tmp/RISC-28-tess/` (scripts in `rec/`, results in `out/`).
+
+Verdict: **hold in Verify for a category.** Every criterion holds over the agreed inputs; the side-by-side found two groups of differences the change causes that no answer covers. One question to the person.
+
+### Pipeline
+
+- Head f1865191: CI run 49581664975, success (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49581664975). `svelte-check found 0 errors and 0 warnings`; unit 76 files, 1201 tests passed; e2e 80 passed; acceptance file checks 58 and 2 passed.
+- Red run on the test commit 6c325d8: run 49259260772, failure; the six new files AC1 to AC6 failed, the rest passed (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49259260772).
+- Acceptance tests changed after Test design: AC3-timeline now passes `events` under `props` (a top-level `events` is a Svelte mount option, so the old call passed no events); AC8's pin list follows main's merge; new files added. Nothing weakened.
+
+### Criteria
+
+| AC | Tests (CI run 49581664975) | Result | My own check |
+|---|---|---|---|
+| AC1 | AC1-country-name.spec.ts, 14 | pass | old pipe vs new over 61 inputs (45 codes, lower case, empty, null, undefined, unknown, padded): 0 differ, 5 zones |
+| AC2 | AC2-badge.svelte.spec.ts, 14 | pass | 7 kinds (6 + unset) x 61 values (27 tone keys, every label key incl. role and scenario, edge values) + 11 input sets = 438 badges, full markup: 0 differ |
+| AC3 | AC3-timeline, AC3-timeline-input, local-time AC3 (3 zones) | pass | 5 timelines, 32 dates, 5 zones: 0 differ in UTC; outside UTC one input differs (difference A) |
+| AC4 | AC4-notes, AC4-notes-counter | pass | 8 list renders x 5 zones and a 12-step form script: behaviour identical; markup-only difference B; date-only input as A |
+| AC5 | AC5-has-role, 6 | pass | my port of the old directive passes the same tests; 4 mutants killed |
+| AC6 | AC6-load-state, 4 | pass | 4 mutants killed |
+| AC7 | CI step Check | pass | log: 0 errors, 0 warnings |
+| AC8 | RISC-28-AC8 node test, whole suite | pass | 133 test, e2e, helper and side-by-side files on main: 0 changed at head; RISC-14's record unchanged; this card's record unchanged since 6c325d8 |
+
+### Side-by-side (main's reference app against head)
+
+Old: risc-lab cba2465 in Karma, Node 18, Chromium, my own recorder spec (`rec/old-record.spec.ts`), TZ = UTC, Pacific/Kiritimati, America/New_York, Australia/Adelaide, Asia/Kathmandu. New: head in Vitest browser mode, Chromium, en-US, the same five zones (`rec/new-record.svelte.spec.ts`). Compared: the element tree under each host (tag, sorted classes, attributes, normalised style, text with whitespace runs collapsed), notes form state after each step, the emitted values, input arrays left unchanged. Normalised: Angular's `_ng*` and `ng-reflect-*` attributes, `ng-*` and `svelte-*` classes, whitespace-only text nodes. Then masked only to group B: attributes on `app-*` hosts, `novalidate`, trailing space at the end of an element's text.
+
+- **A. Date-only value outside UTC** (AC3, AC4 date text). Input `2024-07-04`: old writes `Jul 4, 2024, 00:00` in every zone (Angular reads a date-only string as local midnight); new writes UTC midnight in local time: `Jul 3, 2024, 20:00` (New York), `Jul 4, 2024, 14:00` (Kiritimati), `09:30` (Adelaide), `05:45` (Kathmandu). Direction: different. Reach: API only: every date the app's data gives these components is a full timestamp from `toISOString()` (mock-api.ts, seed.ts). No test notices it: my mutant that parses date-only as UTC survived. Same in UTC.
+- **B. Markup only, notes** (AC4). The form has no `novalidate` (Angular's forms module adds it); the icon host lacks `name="send"` and the empty-state host lacks `icon`, `title`, `message` attributes (Angular wrote static attributes onto component hosts); the button text ends " Add note" not " Add note ". No visible or behavioural change: the textarea's limit stops typing at 2000, so browser validation never fires.
+- Everything else: 0 differences.
+
+Instrument: I replayed every input of the committed records (`docs/cards/RISC-28-sbs/golden-ref.json`, RISC-14's countryName entries) through the old app with my own spec and compared value for value (parsed JSON, classes sorted; not raw bytes, as the record's writer is not mine): 253 entries, 0 differ.
+
+### Sensitivity
+
+Reference port: my own Svelte port of the old badge, timeline, notes, has-role, load-state, countryName and date text, written from risc-lab cba2465 (`port/`). The card's 70 tests pass on it. 39 single-fault mutants of the port, run against the criterion's own test files (`rec/mutants.json`, `out/mut-*.json`): 38 killed, 1 survived (date-only parsed as UTC: difference A). Undoing the change (new files removed at head) fails every new test file.
+
+### Gaps and notes
+
+- The card's badge record holds the 27 tone keys only; role and scenario label keys are not in it. My sweep covered them: 0 differ.
+- In a mutant run under load, AC5's setup timed out once (30 s hook timeout); unrelated to the mutant, it passed elsewhere.
+- I pushed this section only; it starts a new pipeline run on a docs-only commit.
