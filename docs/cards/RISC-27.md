@@ -334,3 +334,52 @@ Full verdict: .prime/tmp/RISC-27/verifier-2/verdict.md.
 
 ### Send back to Build
 Remove the added role="presentation" on div.chart and svg.chart__svg of the line chart, or have a person accept it as a difference. Make bar list widths serialise as the old ones did (e.g. 0.0651238% not 0.0651239%), or have a person accept that. Make the AC1 and AC3 tests see added attributes and drop the two-way styleAs() match unless accepted.
+
+## Build again, after Verify's send-back, Ripley, 2026-12-15
+
+Verify (Tess) found two differences the tests could not see. Both are fixed in the code, and new tests beside the unchanged acceptance tests of `f43486e` now see them (SA-2: the earlier tests, `styleAs()` included, stay as they are; the new tests do not use it). No person was asked to accept either difference.
+
+| Finding | Fix (`233659a`) | New test (`49b9e11`, type fix `eaa010d`) |
+|---|---|---|
+| 1. `role="presentation"` on the line chart's `div.chart` and `svg.chart__svg` (AC1, AC3) | Both removed. Svelte's `a11y_no_static_element_interactions` warning on the two mouse handlers is silenced with a `svelte-ignore` comment (compiled away; `npm run check` 0 errors, 0 warnings), as the old elements had no role | `src/lib/components/charts.as-old.svelte.spec.ts`, `AC3 "<set>": every element has exactly the old template's attributes`: walks every element under each host and compares its attribute names with the old template's (a table from risc-lab `cba2465` `charts.components.ts`, static and bound), at rest and, for the line chart, at each recorded hover |
+| 2. Bar list width serialised `0.0651239%` where the old held `0.0651238%` (AC1) | Every bound style on the four charts now goes through `src/lib/components/old-style.ts`, an action that sets each property with `style.setProperty`, in the old binding order, removing it when the value is null, as Angular's renderer did. Svelte's `style:` directive writes the first render through the style attribute, which Chromium serialises differently for a long number | same file, `AC1 "<set>": every style attribute is the old renderer's`: the element's whole `style` attribute against a probe given the recorded values one by one through `style.setProperty` in the old order. One way only, so order, extra properties and serialisation all count |
+| Inputs | | the 35 sets of `golden-ref.json` and the 7 line, bar and bar list sets of `golden-review.json`: 84 tests |
+
+### Red, then green
+
+- Tests only, on `eaa010d`: [run 49474116039](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49474116039) **failure**: unit 14 failed, 1118 passed. The 14: `AC3` for all 13 line sets (the role) and `AC1 "customer channel mix, money"` (the width). Check passed. The run before it, on `49b9e11`, failed at Check on a type error in the new spec ([run 49473526439](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49473526439)); `eaa010d` fixes only that.
+- Locally on `233659a` (macOS, Node 24.22.3, Chromium native): `npm run check` 0 errors 0 warnings (444 files), acceptance 48/48, unit 1132/1132 (66 files). The pipeline run on the head is in the stage comment.
+
+### Sensitivity check, Verify's findings
+
+Runner `docs/cards/RISC-27-sensitivity/run-verify.sh`, copies in the programme's `.prime/tmp/RISC-27/ripley/sens/`, records `m15.json` to `m18.json` beside the runner; each baseline passed first.
+
+| # | Recipe (in a copy) | Named test | Verdict |
+|---|---|---|---|
+| 15 | `LineChart.svelte`: `role="presentation"` put back on `div.chart` | `AC3 "dashboard 30 days, unit alerts"` | KILLED |
+| 16 | `BarList.svelte`: `use:oldStyle` back to `style:width` and `style:background` | `AC1 "customer channel mix, money"` | KILLED |
+| 17 | `old-style.ts`: `setProperty` replaced by appending to `cssText` | `AC1 "customer channel mix, money"` | KILLED |
+| 18 | `BarList.svelte`: background bound before width | `AC1 "dashboard alerts by scenario"` | KILLED |
+
+**4 of 4 killed**; with the earlier ones, 18 of 18.
+
+### Size
+
+Source changed: 39 lines added, 14 removed (`old-style.ts` 18 new). Total new source about 330 lines, under 400.
+
+### Decisions I took myself (SA-3)
+
+- Fixed both rather than asking a person to accept them: each fix is small and brings the drawing back to the old one exactly.
+- All bound styles go through `oldStyle`, not only the bar list's width, so no other long value can serialise differently.
+- `oldStyle` is a Svelte action, so the style is set after mount in the browser: a server-rendered page would carry no inline chart style until hydration. No page draws a chart yet, and the old app rendered only in the browser.
+- The old template's attributes are written as a table in the new spec, read from `charts.components.ts` at `cba2465` (my own clone in the programme's `.prime/tmp/RISC-27/ripley/ref`), not taken from the verifier's record.
+
+### For the accept question (from Verify, still open, not criteria)
+
+- A line chart with no input bound draws ticks 0, 1, 1 where the old drew an empty grid; no old page leaves the input unbound.
+- Data changing under a hover while the hovered index still exists was not tested.
+
+### Compared, not compared, known differences (updated)
+
+- **Compared:** as above, plus every element's attribute names and every whole style attribute, one way, for 42 sets and every recorded hover.
+- **Not compared:** unchanged. **Known differences:** unchanged (AC7 only).
