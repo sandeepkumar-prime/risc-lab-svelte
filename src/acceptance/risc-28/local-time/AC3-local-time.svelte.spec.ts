@@ -1,6 +1,7 @@
 // RISC-28 AC3, outside UTC: the old date pipe ('MMM d, y, HH:mm', en-US) writes the browser's local time, so a
 // test that runs only in UTC cannot tell local time from UTC (blind review, 2026-12-15, finding 2). This file
-// runs in two browser projects, Pacific/Kiritimati (UTC+14) and America/New_York (daylight saving), and compares
+// runs in three browser projects, Pacific/Kiritimati (UTC+14), America/New_York (daylight saving) and
+// Australia/Adelaide (UTC+9:30 or +10:30, so local minutes differ from UTC's: second review), and compares
 // with Angular 15.2.10's own formatDate in the same zone: docs/cards/RISC-28-sbs/golden-local-ref.json.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';

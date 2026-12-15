@@ -3,6 +3,7 @@
 // Usage, once per zone, each run adding its zone to golden-local-ref.json:
 //   TZ=Pacific/Kiritimati node docs/cards/RISC-28-sbs/characterise-local-ref.mjs <folder holding node_modules/@angular/common 15.2.10>
 //   TZ=America/New_York   node docs/cards/RISC-28-sbs/characterise-local-ref.mjs <same folder>
+//   TZ=Australia/Adelaide node docs/cards/RISC-28-sbs/characterise-local-ref.mjs <same folder>
 // The text comes from Angular 15.2.10's own formatDate (what the old `date` pipe calls), locale en-US, on the
 // same instants as golden-ref.json, so no port of it is involved.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

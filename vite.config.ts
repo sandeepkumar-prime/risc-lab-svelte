@@ -46,14 +46,15 @@ export default defineConfig({
 						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/acceptance/risc-28/**/*.svelte.{test,spec}.{js,ts}'],
-					// The local-time tests run in the two projects below.
+					// The local-time tests run in the three projects below.
 					exclude: ['src/acceptance/risc-28/local-time/**']
 				}
 			},
 
-			// RISC-28: the same date text outside UTC, where local time and UTC differ (UTC+14, and a zone with
-			// daylight saving), against Angular's own output in that zone.
-			...['Pacific/Kiritimati', 'America/New_York'].map((timezoneId) => ({
+			// RISC-28: the same date text outside UTC, where local time and UTC differ (UTC+14, a zone with
+			// daylight saving, and a half-hour offset, so local minutes differ from UTC's), against Angular's own
+			// output in that zone.
+			...['Pacific/Kiritimati', 'America/New_York', 'Australia/Adelaide'].map((timezoneId) => ({
 				extends: './vite.config.ts',
 				test: {
 					name: `client-${timezoneId}`,
