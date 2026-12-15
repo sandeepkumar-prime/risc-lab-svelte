@@ -154,3 +154,49 @@ No finding changes a criterion or what the delivered program does, so nothing go
 - Numbered criteria written by a person: AC1 to AC6, agreed in RISC-Q49 (above).
 - Design and roadmap committed on `card/RISC-29`: the "Design" and "Roadmap" sections above, with this section's corrections.
 - Fresh reader: no fresh agent available (no specialists in the brief); a fresh card lead re-read it; six findings, all resolved above.
+
+## Test design, the card lead, 2026-12-15
+
+Branch merged with `main` `9946ffe` (RISC-15 and RISC-27) first. Tests committed on their own in `bca0cc4`, before any build. Draft pull request #13 (https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/13), linked on the card.
+
+### One test per criterion
+
+| Criterion | Test | Kind |
+|---|---|---|
+| AC1 | `e2e/customers.spec.ts` (old spec, byte-identical, blob `3c3c847`), its six "Customer list" tests; `tests/acceptance/RISC-29-AC1-customer-list-specs.test.mjs` checks the copy, that exactly the six are selected and "Customer 360" is not | e2e + file check |
+| AC2 | `e2e/ref-mobile.spec.ts` "/customers has no horizontal page scroll"; `e2e/resilience.spec.ts` (byte-identical, blob `8936da6`) "Smoke ... /customers" and "stored data from an older seed version is replaced"; `tests/acceptance/RISC-29-AC2-phone-and-smoke-specs.test.mjs` checks the copies and that only these three rows are selected | e2e + file check |
+| AC3 | `src/acceptance/risc-29/AC3-customer-requests.svelte.spec.ts`: 8 tests, one per call (two for `list`), method, path, query in order, body as JSON text; reads also compared with the mock's answer | Vitest, Chromium |
+| AC4 | `src/acceptance/risc-29/AC4-format-date.spec.ts`: 28 tests; golden `docs/cards/RISC-29-sbs/golden-dates.json` made by `characterise-dates.mjs` from the reference's own seed at a fixed clock (5,265 distinct dates, 237 of them calendar dates) through Angular 15.2.10 `formatDate`, en-US, 11 patterns, zones UTC and Asia/Kolkata; also null/undefined/'' show nothing, a non-date throws, numbers and Date objects read as their text, and RISC-28's `dateTime` equals `formatDate(v, 'MMM d, y, HH:mm')` | Vitest, Node |
+| AC5 | Observed, not a new test: the pipeline's "Check" step (`npm run check`, strict TypeScript) and "Build output" step (`tests/build/RISC-11-AC7-component-styles.test.mjs`, the style budget) on the last commit | pipeline |
+| AC6 | `tests/acceptance/RISC-29-AC6-tests-unchanged.test.mjs`: no test file of main's tip changed or removed (e2e, tests, src/acceptance, src/testing, src/test-helpers, every `*.spec.ts`/`*.test.ts`), and every card test name starts with its criterion; the rest is the whole pipeline green | file check + pipeline |
+
+### Decision: a second Playwright run for the reference page specs
+
+RISC-15's acceptance test `RISC-15-AC1-reference-shell-specs` pins `deferredSpecs` in `playwright.config.ts` (the `/customers` phone row must stay listed, and no other line may be added). Removing that line, or deferring "Customer 360" there, would change an existing test (SA-2). So `playwright.config.ts` keeps its list and only adds `customers.spec.ts` and `resilience.spec.ts` to the desktop `testIgnore`; a new `playwright.pages.config.ts` runs only the titles in its `pageSpecs` allow-list (nine here), and `npm run test:e2e` is now `playwright test && playwright test -c playwright.pages.config.ts`. Later page cards add their titles there. SA-3 (the agent picks the tool); a risk note on the card says every page card meets this.
+
+AC6's check reads main's tip with `git ls-remote` and waits for RISC-27's AC6 check to fetch it, rather than fetching too: two parallel shallow fetches race for `.git/shallow.lock` and one fails (seen locally on the first try).
+
+### Step 3: each test can pass
+
+- AC4: run once against a stand-in `formatDate` that calls Angular's own `formatDate` (and RISC-28's `dateTime` body): 28 of 28 pass. Stand-in removed, never committed. Log `.prime/tmp/RISC-29/logs/td-vitest-ac4-standin.log` (programme folder).
+- AC3: run once against a stand-in service written straight from the old one: first 7 of 8; the eighth was a fault in the test (its query matched no customer). Fixed (query changed to high and critical risk, with an empty `flags` array, which the old helper sent as `flags=`), then 8 of 8. Stand-in removed.
+- AC1, AC2, AC6: they pass now (62 of 62 acceptance checks locally); the e2e listing shows the pages run selects exactly the nine titles and the main run none of them.
+
+### Red run on `bca0cc4`
+
+Pipeline run 49533080846 (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49533080846): acceptance checks, check, e2e type check, build and build output pass; unit tests 34 failed, 1,133 passed: the 8 AC3 tests fail with "customer.ts is missing" and 26 AC4 tests with "formatDate is not exported yet"; AC4's two record and seed checks pass (the new seed holds the same 5,265 dates as the old). E2E was skipped by the failed step, so the e2e red run is local: `npm run build`, `vite preview` on port 4329, pages config with `BASE_URL`: 9 of 9 fail, each waiting for the Customers heading or the range label the placeholder page lacks (log `.prime/tmp/RISC-29/logs/td-e2e-pages.log`). The main run is unchanged by this commit apart from the two ignored files.
+
+### Sensitivity checks Build must run (kept checks)
+
+1. Delete one Customer list line from `pageSpecs`: AC1 "selects the six" must fail.
+2. Change one byte of `e2e/customers.spec.ts`: AC1 "byte for byte" must fail.
+3. Change one byte of an existing spec (for example `e2e/styles.spec.ts`) in a commit: AC6 "no existing test is changed" must fail.
+4. In `formatDate`, read calendar dates (`YYYY-MM-DD`) as UTC instead of local: AC4 in Asia/Kolkata must fail.
+5. In the customer service, send `flags` arrays through `String()` and skip the empty-value rule: AC3 `list(query)` must fail.
+
+### Checkpoint
+
+- Stage: Test design done; card moved to Ready to build and released, because the run's context passed half its budget.
+- Build waits for RISC-28 (badge, `countryName`, `dateTime`) to merge; then merge `main` (an append conflict in `src/lib/format.ts` at most), and AC4's `dateTime` test can pass.
+- Next: roadmap steps 2 to 5 of Plan (service, `formatDate` from `Intl.DateTimeFormat` parts in the browser's zone, list logic module, page), then the full pipeline and the sensitivity checks above.
+- Local e2e: port 4317 may be busy on this machine; serve the build with `vite preview <worktree> --port 4329` and set `BASE_URL`.
