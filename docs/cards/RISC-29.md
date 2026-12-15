@@ -122,4 +122,35 @@ Consequence proposed: contained (a read-only list page over the mock back end; n
 
 ### Checkpoint
 
-Parked on the Plan question. Next: copy the criteria word for word from the answer onto the card's description, adjust the design to any changed item, commit, then Test design.
+Parked on the Plan question. Next: adjust the design to any changed item, commit, then Test design. (Corrected 2026-12-15: the criteria are not copied onto the card's description, which is the person's; the answer is their record.)
+
+## Plan (resumed after the answer), the card lead, 2026-12-15
+
+### The person's answer
+
+Question RISC-Q49, answered by sandeep.kumar on 2026-12-15 with "accept all defaults". So:
+
+- Criteria AC1 to AC6 are agreed as written above under "Criteria proposed to the person". They are the criteria of this card from now on.
+- Scope: all seven customer-service calls and one shared date formatter for the 11 old patterns.
+- Consequence: contained, agreed.
+
+Consequence: contained (a read-only list page over the mock back end; no data, security, money or other teams' code)
+
+### Fresh reader
+
+No specialist is listed in this run's brief, so no other agent could be started. This run is a new card lead with no memory of the first Plan turn: it read the design cold against AC1 to AC6 and against `origin/main` `9946ffe` (RISC-15 and RISC-27 now merged) and RISC-28's branch `ba6eda3`. Findings, each resolved:
+
+1. **The reference's phone spec is `e2e/ref-mobile.spec.ts` on `main`** (RISC-15 renamed it beside RISC-7's own `e2e/mobile.spec.ts`). AC2's "`mobile.spec.ts`" means that file. Resolved: Test design deletes only the `/customers` line from `deferredSpecs` in `playwright.config.ts`; the `/customers/C10001` and `/customers/onboard` lines stay, their comments renamed to RISC-30 and RISC-13.
+2. **RISC-28 adds `dateTime()` to `src/lib/format.ts`** ('MMM d, y, HH:mm', the browser's time zone). The design said the new `formatDate` is "en-US, UTC"; that would differ from the old pipe for anyone not in UTC if the old app sets no time zone. Resolved: `formatDate` follows the old app's date-pipe settings exactly (Test design reads them from the reference's app config: `LOCALE_ID`, `DATE_PIPE_DEFAULT_OPTIONS`; with none, the browser's time zone). The AC4 golden side-by-side runs in two time zones (UTC and `Asia/Kolkata`, a half-hour offset) so a zone mistake shows. `dateTime` stays as RISC-28 wrote it; the AC4 test also checks `dateTime(v) === formatDate(v, 'MMM d, y, HH:mm')` for every seeded date, so the two cannot drift.
+3. **RISC-15's "feature addresses without a page yet show a placeholder" e2e test visits `/customers`.** It checks the account menu, a non-empty `main#main` and no "Page not found", which the real list page also meets. Resolved: no change; it is an existing test and must stay green (AC6), and Build checks it explicitly.
+4. **RISC-28 brings `withLoadState`** (promise, no cancellation). The old list used `switchMap` (a newer query cancels the older). Resolved: keep the design's `AbortController` load; do not use `withLoadState` here, so a slow old response can never overwrite a newer one.
+5. **Order.** RISC-28 (badge, `countryName`) is in Build, not merged; both it and this card append to `src/lib/format.ts`. Resolved: Test design goes ahead now on `main`; Build merges `main` after RISC-28 merges (an append conflict at most).
+6. **The global search test** ("Top bar global search ... navigates to them") stays deferred: it opens `/customers/C10001` (RISC-30). Its comment is renamed from RISC-13 to RISC-30.
+
+No finding changes a criterion or what the delivered program does, so nothing goes back to the person.
+
+### Plan exit criteria
+
+- Numbered criteria written by a person: AC1 to AC6, agreed in RISC-Q49 (above).
+- Design and roadmap committed on `card/RISC-29`: the "Design" and "Roadmap" sections above, with this section's corrections.
+- Fresh reader: no fresh agent available (no specialists in the brief); a fresh card lead re-read it; six findings, all resolved above.
