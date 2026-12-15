@@ -164,7 +164,7 @@ const reviewSets = review as unknown as {
 function sets<R>(kind: 'line' | 'bar' | 'donut' | 'barList'): [string, Record<string, unknown>, R][] {
 	const out: [string, Record<string, unknown>, R][] = [];
 	for (const [name, r] of Object.entries(golden[kind] as Record<string, R>)) out.push([name, scenarios[kind][name]!, r]);
-	const more = (reviewSets as Record<string, Record<string, R & { inputs: Record<string, unknown> }>>)[kind] ?? {};
+	const more = (reviewSets as unknown as Record<string, Record<string, R & { inputs: Record<string, unknown> }>>)[kind] ?? {};
 	for (const [name, r] of Object.entries(more)) out.push([`review: ${name}`, r.inputs, r]);
 	return out;
 }
