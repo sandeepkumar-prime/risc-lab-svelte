@@ -13,7 +13,7 @@ const EXISTING_TESTS = {
 	'e2e/auth.spec.ts': '6be7e164a547c0285e8b2cf57653e7537c7b21a5',
 	'e2e/fixtures/countries.json': 'aba3c56aad00eee0ed31cfe643579d53408940d6',
 	'e2e/fixtures/fx-latest-usd.json': '0b1b56f70f81a41b9d61bf1f28690a047b2738e2',
-	'e2e/home.spec.ts': 'f39c67fcf1d409a3f99b504147b72ee5ea365a45',
+	'e2e/home.spec.ts': '1434280b0c35249c64579d48428b12c52e740358',
 	'e2e/mobile.spec.ts': '742e55460c300cbe21fce1c5cdd344b8dcb35a5f',
 	'e2e/package.json': 'a8409e011c26bfbb25044cd4de60ebd067f6542a',
 	'e2e/risc-11-auth-pages.spec.ts': 'd20f92b189b738420a3bbb40fd9c2d5ce93d831d',
