@@ -383,3 +383,43 @@ Taken with it (my decision): Verify's minor note, `RISC-15-AC5`'s `CARD_TESTS` n
 ### Carried to review
 
 - Still true from before: the guard-order test does not catch a dropped `await parent()`.
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-15
+
+Source-blind. Read: the card's description and the person's answered questions (RISC-Q42, Q43, Q47) through the filter; the criteria AC1 to AC6 are not in the card's description, so I read only the "Proposed criteria" and "Known differences" lines of this file at commit `f031604` (the Plan the person agreed in RISC-Q42), nothing of Test design or Build. Not read: the rest of this file, the builder's comments, commit bodies, the pull request description, the journal, the builder's folder. The brief had no `Note:` line. No lessons file exists for Tess. For the mutants I located the lines to edit by grep and read only those lines. All runs in `.prime/tmp/RISC-15/verifier-1/`.
+
+### Pipeline (proof)
+
+- Pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/10, head `0377867`, contains main `19bd306`.
+- Green run on the head: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49468173061 (acceptance checks, check, e2e type check, build, build output, unit, e2e: all success).
+- Red run, tests before the build: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49221968273 on `66a293c`: 39 e2e failed, among them every AC2, AC3, AC4 and AC6 test of `e2e/risc-15-*.spec.ts` then present and the reference shell specs. Tests added after the build (AC2 per-persona sections, AC4 child routes and `/cases/new`) have no red run; my mutants below kill them instead.
+
+| Criterion | Tests | Run | Result |
+|---|---|---|---|
+| AC1 | `tests/acceptance/RISC-15-AC1-*`; `e2e/shell-navigation.spec.ts`, `e2e/ref-mobile.spec.ts`, `e2e/auth.spec.ts` (I compared all three with risc-lab `cba2465` myself: byte-identical) | 49468173061 | pass |
+| AC2 | `e2e/risc-15-shell.spec.ts` "RISC-15 sidebar", `e2e/risc-15-mobile.spec.ts`, reference shell and mobile specs | 49468173061 | pass |
+| AC3 | `e2e/risc-15-shell.spec.ts` "RISC-15 top bar", reference "Top bar" specs | 49468173061 | pass |
+| AC4 | `e2e/risc-15-shell.spec.ts` "RISC-15 routing", `e2e/risc-15-routes.spec.ts`, reference role-navigation specs | 49468173061 | pass |
+| AC5 | pipeline steps Check, Type check e2e, Build, all tests; `tests/acceptance/RISC-15-AC5-*` | 49468173061 | pass |
+| AC6 | `e2e/risc-15-budget.spec.ts`; `tests/build/RISC-11-AC7-component-styles.test.mjs` | 49468173061 | pass |
+
+AC5, existing tests: I diffed main against the head over every test file. Changed or removed: the three scaffold heading checks (`e2e/home.spec.ts`, one line of `e2e/mobile.spec.ts`, `src/routes/page.svelte.spec.ts`), as RISC-Q42 retired; the `/cases` title line of `e2e/risc-11-signed-out-redirect.spec.ts`, as RISC-Q47; the pins in the RISC-11, RISC-12 and RISC-24 unchanged-tests checks and RISC-11's run list (six to nine), as RISC-Q43 and Q47. Nothing else.
+
+Local rerun (not proof), Playwright image 1.65.2, Node 24, retries off: every pipeline step passed; unit 969 passed; e2e 80 passed.
+
+### Side-by-side
+
+Old: the reference risc-lab `cba2465`, built with Node 18 (`ng build`). New: the head build. Both served statically with an index.html fallback; Chromium, en-US, UTC, 1440x900, mock latency and faults off, public APIs blocked. Inputs: 5 visitors (signed out, analyst, investigator, officer, admin) x 32 addresses (every reference route and child route, guarded areas and below them, `/cases/new`, unknown addresses below each area and at the root, `/login`, a query string); per persona: 10 search terms (1 and 2 characters, IDs of an alert, case and customer, a name, no match), notifications, account menu, "My active cases", every sidebar link clicked, collapse and theme stored and reloaded, sign-out and a deep link after it; a phone visit with the menu. Compared: final address, document title, sidebar sections and links, active link, "Access restricted" toast, first-level heading, and the shell values. No masks beyond dropping relative notification times ("ago", "just now") on both sides.
+
+Result: 1,220 observations, 92 differ, all one group: the first-level heading of feature pages (the reference's page content against the placeholders, and the dashboard's greeting against "Dashboard"). That is Known difference 2, which the person accepted (RISC-Q42 item 3, placeholders until each feature card). Addresses, titles, redirects, toasts, sidebar, search, notifications, account menu, storage keys and sign-out agree on every input. Main has no shell (scaffold only), so main against head differs wherever the shell is, which is the card's intended change (RISC-Q42 items 1 and 2).
+
+### Sensitivity check (my own mutants, each in a fresh copy, card tests and reference shell specs run)
+
+All 14 killed:
+M1 role guard off: analyst `/cases/new`, `/sar`, `/rules`, `/admin/audit` tests fail. M2 analysts into SAR: "analyst deep-linking to /sar". M3 investigators into rules: "investigator deep-linking to /rules/R001". M4 investigators into admin: "investigator deep-linking to /admin". M5 collapse not stored: "AC2 a collapsed sidebar is remembered". M6 root to `/alerts`: "the root URL redirects to the dashboard". M7 one child title changed: "AC4 the reference's child routes ... titles". M8 search from one character: "AC3 search waits for two characters". M9 account menu stays open after navigation: "AC3 the account menu ... closes on navigation". M10 phone menu stays open after a link: "sidebar is hidden behind a menu button". M11 no progress bar: "AC3 the progress bar shows". M12 every link for every role: AC2 section tests and reference sidebar specs. M13 mark all read does nothing: reference "notifications ... can be marked read". M14 1.6 MB added to the shell bundle: "AC6 ... under 1.5 MB".
+Not mutated: the 4 kB component-style budget (an earlier card's build check, green on the head).
+
+### Verdict
+
+Every criterion holds on the head's pipeline run, the side-by-side agrees except the accepted placeholder headings, and every mutant was killed. Moved to Offered with the accept question.
+Outside every criterion, for the accept question: the 25 reference specs that need page content stay left out until their cards.
