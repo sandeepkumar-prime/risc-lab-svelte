@@ -110,7 +110,8 @@ const CARD_TESTS = [
 	'e2e/risc-15-shell.spec.ts',
 	'e2e/risc-15-mobile.spec.ts',
 	'tests/acceptance/RISC-15-AC5-tests-unchanged.test.mjs',
-	'e2e/risc-15-budget.spec.ts'
+	'e2e/risc-15-budget.spec.ts',
+	'e2e/risc-15-routes.spec.ts'
 ];
 
 function blob(relativePath) {

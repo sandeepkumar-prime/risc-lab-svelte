@@ -34,6 +34,31 @@ test.describe('RISC-15 sidebar', () => {
 		]);
 	});
 
+	// Each persona's sections and the links in each, per the reference's nav.ts sections and roles
+	// (added after Verify: a link moved to another section, or Govern shown to an investigator, must fail).
+	const MONITOR = ['Dashboard', 'Alerts', 'Transactions', 'Screening'];
+	const SECTIONS_BY_PERSONA: [Persona, [string, string[]][]][] = [
+		['analyst', [['Monitor', MONITOR], ['Investigate', ['Cases', 'Customers']]]],
+		['investigator', [['Monitor', MONITOR], ['Investigate', ['Cases', 'Customers', 'SAR filings']]]],
+		['officer', [['Monitor', MONITOR], ['Investigate', ['Cases', 'Customers', 'SAR filings']], ['Govern', ['Detection rules', 'Administration']]]],
+		['admin', [['Monitor', MONITOR], ['Investigate', ['Cases', 'Customers', 'SAR filings']], ['Govern', ['Detection rules', 'Administration']]]]
+	];
+	for (const [persona, expected] of SECTIONS_BY_PERSONA) {
+		test(`AC2 each link sits in the reference's section for the ${persona}`, async ({ page, app }) => {
+			await app.login(persona);
+			const sections = page.locator('nav[aria-label="Main"] .sidebar__section');
+			await expect(sections).toHaveCount(expected.length);
+			const actual: [string, string[]][] = [];
+			for (let i = 0; i < expected.length; i++) {
+				const section = sections.nth(i);
+				const title = (await section.locator('.sidebar__section-title').innerText()).trim();
+				const links = (await section.locator('a').allInnerTexts()).map((l) => l.trim());
+				actual.push([title, links]);
+			}
+			expect(actual.map(([t, l]) => [t.toLowerCase(), l])).toEqual(expected.map(([t, l]) => [t.toLowerCase(), l]));
+		});
+	}
+
 	test('AC2 the active link follows navigation', async ({ page, app }) => {
 		await app.open('analyst', '/alerts');
 		const alerts = app.nav().getByRole('link', { name: 'Alerts', exact: true });
