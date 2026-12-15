@@ -80,3 +80,10 @@ Not one slice: about 600 lines of Svelte against the 400-line limit, two pages a
 2. Build waits for RISC-27 and RISC-28 to merge (default yes).
 3. Criteria for slice 1, written in Plan.
 4. Consequence: contained.
+
+### Checkpoint (2026-12-15, after Assess)
+
+- Learned: see above. The side-by-side ran the reference spec copied in as a scratch file against `vite preview` on port 4416 with `BASE_URL`; the file was removed and is not committed.
+- Decided: none beyond the defaults proposed for Plan.
+- Open: Plan is full (RISC-29, limit 1), so the card waits in Ready to plan, released. RISC-27 (Offered) and RISC-28 (Build) are not on main; RISC-33 is open.
+- Next: a card lead takes the card into Plan when it has room: design and roadmap for slice 1, a fresh reader, then one question (split, criteria with the reference gates, build order and dates, consequence contained).
