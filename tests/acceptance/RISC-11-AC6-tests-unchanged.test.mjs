@@ -9,8 +9,9 @@ import { test } from 'node:test';
 import { exists, path, text } from './files.mjs';
 
 const EXISTING_TESTS = {
-	'e2e/home.spec.ts': 'f39c67fcf1d409a3f99b504147b72ee5ea365a45',
-	'e2e/mobile.spec.ts': '742e55460c300cbe21fce1c5cdd344b8dcb35a5f',
+	// RISC-15 retired the scaffold heading checks (RISC-Q42); the new forms pinned per RISC-Q43.
+	'e2e/home.spec.ts': '1434280b0c35249c64579d48428b12c52e740358', // was f39c67f
+	'e2e/mobile.spec.ts': '65d81a491e41def5472d03ddfe17b9cd2fbcdb84', // was 742e554
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'e2e/tsconfig.json': 'c53260b347808ae497dbf62232fbc9fe73ce40bb',
 	'src/acceptance/risc-12/AC1-toast.spec.ts': 'f2aa0aeae08bde79dcba5c7222ad8dc11cd02ab8',
@@ -53,7 +54,6 @@ const EXISTING_TESTS = {
 	'src/lib/format.spec.ts': 'b8d5a1186c5096965a898dd7c54d12aefc0e2c4f',
 	'src/lib/transitions.svelte.spec.ts': 'ffd54a8099f7e9436e587fbedf0e2a407ce17485',
 	'src/routes/layout.spec.ts': '1694cde46bff418dee45232c3f68b5bbea9d483c',
-	'src/routes/page.svelte.spec.ts': '87da055b46d1ba1634f34ce06b89cd05ecc2868a',
 	'src/test-helpers/ui.ts': '936a00c0f98cafb6b95ed8c8387c292402594f1b',
 	'src/testing/AC4-environment.spec.ts': '65e18df7d3b792ff5e754b379912002441e6fcdb',
 	'src/testing/api-harness.ts': 'b7407b8fd35bfb717828d193779ff4c4edb07cab',
@@ -71,7 +71,7 @@ const EXISTING_TESTS = {
 	'tests/acceptance/AC5-e2e-config.test.mjs': '8ab791ecddb2c47d481e87d0c6bdf254fed7f06f',
 	'tests/acceptance/AC6-pipeline.test.mjs': '6d8c5c402fa729894e404f326cc42d72d628777a',
 	'tests/acceptance/AC7-readme.test.mjs': '660e8b9063009a16116f5f5b340429ad98cb184f',
-	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': '88c58cf6cb16be7caf829f6c04e0b05250d3effe',
+	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': 'b8444b124464b580721b8011e359b83bc0f5f218', // was 88c58cf, per RISC-Q43
 	'tests/acceptance/RISC-14-AC1-global-stylesheet.test.mjs': '6dbaa451b537f5680d1a0a958f6301a9f2387feb',
 	'tests/acceptance/RISC-14-AC1-selectors.test.mjs': '102a82fd0f800381662520c97713c7f840687105',
 	'tests/acceptance/files.mjs': 'cfb881d6ea9d85df0a67503533bd6b78936d4fe1',

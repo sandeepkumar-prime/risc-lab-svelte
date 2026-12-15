@@ -8,5 +8,4 @@ test('AC5 home page loads on mobile (Pixel 7), en-US, UTC', async ({ page }, tes
 	expect(await page.evaluate(() => navigator.maxTouchPoints > 0)).toBe(true);
 	expect(await page.evaluate(() => navigator.language)).toBe('en-US');
 	expect(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone)).toBe('UTC');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText('RiskGuard');
 });

@@ -9,14 +9,32 @@ const baseURL = process.env['BASE_URL'] ?? `http://localhost:${port}`;
 // reference, so they are left out here by title; the card that builds the page deletes its lines,
 // and the spec then runs as that card's proof (docs/cards/RISC-11.md, Test design).
 export const deferredSpecs: RegExp[] = [
-	/Authentication signs in with e-mail and password and lands on the dashboard$/, // shell RISC-15, dashboard
-	/Authentication a persona button signs in with one click$/, // shell RISC-15, dashboard
-	/Authentication returns to the originally requested page after sign-in$/, // shell RISC-15, alerts RISC-16
-	/Authentication the session survives a full page reload$/, // shell RISC-15, cases
-	/Authentication an expired session forces sign-in again$/, // shell RISC-15
-	/Authentication a token the API rejects ends the session and explains why$/, // shell RISC-15, alerts RISC-16
-	/Authentication signing out clears the session and protects the app again$/, // shell RISC-15
-	/Authentication an already signed-in user visiting \/login is sent onwards$/ // shell RISC-15
+	/Authentication signs in with e-mail and password and lands on the dashboard$/, // dashboard page (no card yet)
+	/Authentication a persona button signs in with one click$/, // dashboard page (no card yet)
+	/Authentication returns to the originally requested page after sign-in$/, // alerts RISC-16
+	/Authentication the session survives a full page reload$/, // cases page (no card yet)
+	/Authentication a token the API rejects ends the session and explains why$/, // alerts RISC-16
+	// RISC-15: the reference's shell specs that need page content (docs/cards/RISC-15.md, Test design).
+	/Role-based navigation every sidebar link opens its page with the right heading and document title$/, // every feature page, dashboard
+	/Top bar global search finds customers, alerts and cases and navigates to them$/, // customers RISC-13
+	/Mobile layout \/dashboard has no horizontal page scroll$/, // dashboard page (no card yet)
+	/Mobile layout \/alerts has no horizontal page scroll$/, // alerts RISC-16
+	/Mobile layout \/alerts\/AL-00051 has no horizontal page scroll$/, // alerts RISC-16
+	/Mobile layout \/transactions has no horizontal page scroll$/, // transactions page (no card yet)
+	/Mobile layout \/screening has no horizontal page scroll$/, // screening page (no card yet)
+	/Mobile layout \/cases has no horizontal page scroll$/, // cases page (no card yet)
+	/Mobile layout \/cases\/CS-02051 has no horizontal page scroll$/, // cases page (no card yet)
+	/Mobile layout \/customers has no horizontal page scroll$/, // customers RISC-13
+	/Mobile layout \/customers\/C10001 has no horizontal page scroll$/, // customers RISC-13
+	/Mobile layout \/customers\/onboard has no horizontal page scroll$/, // customers RISC-13
+	/Mobile layout \/sar has no horizontal page scroll$/, // SAR page (no card yet)
+	/Mobile layout \/sar\/SAR-00501 has no horizontal page scroll$/, // SAR page (no card yet)
+	/Mobile layout \/rules has no horizontal page scroll$/, // rules page (no card yet)
+	/Mobile layout \/rules\/R001 has no horizontal page scroll$/, // rules page (no card yet)
+	/Mobile layout \/admin has no horizontal page scroll$/, // admin page (no card yet)
+	/Mobile layout \/admin\/audit has no horizontal page scroll$/, // admin page (no card yet)
+	/Mobile layout \/admin\/system has no horizontal page scroll$/, // admin page (no card yet)
+	/Mobile layout alert triage is possible on a phone$/ // alerts RISC-16
 ];
 
 export default defineConfig({
@@ -36,12 +54,13 @@ export default defineConfig({
 	projects: [
 		{
 			name: 'desktop',
-			testIgnore: '**/mobile.spec.ts',
+			// ref-mobile.spec.ts is the reference's mobile.spec.ts, renamed beside RISC-7's own (RISC-15).
+			testIgnore: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/risc-15-mobile.spec.ts'],
 			use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }
 		},
 		{
 			name: 'mobile',
-			testMatch: ['**/mobile.spec.ts', '**/styles.spec.ts'],
+			testMatch: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/styles.spec.ts', '**/risc-15-mobile.spec.ts'],
 			use: { ...devices['Pixel 7'] }
 		}
 	],
