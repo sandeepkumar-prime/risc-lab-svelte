@@ -3,6 +3,7 @@
 	// value, as Angular dropped it: the row reads "Structuring31", as the old one did.
 	import { CHART_COLORS, type Datum } from '../charts';
 	import { money as moneyText, statusLabel } from '../format';
+	import { oldStyle } from './old-style';
 
 	interface Props {
 		data?: Datum[];
@@ -23,8 +24,7 @@
 				><div class="bar-list__track"
 					><div
 						class="bar-list__fill"
-						style:width="{max ? (d.value / max) * 100 : 0}%"
-						style:background={colors[i % colors.length]}
+						use:oldStyle={{ width: `${max ? (d.value / max) * 100 : 0}%`, background: colors[i % colors.length] }}
 					></div></div
 				></li
 			>{/each}

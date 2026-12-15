@@ -3,6 +3,7 @@
 	// $derived, with the old formulas in the old order, so every number is written as the old chart wrote it.
 	import { CHART_COLORS, type Datum } from '../charts';
 	import { statusLabel } from '../format';
+	import { oldStyle } from './old-style';
 
 	interface Props {
 		data?: Datum[];
@@ -27,7 +28,7 @@
 
 <app-donut-chart
 	><div class="donut"
-		><svg viewBox="0 0 42 42" class="donut__svg" style:width="{size}px" style:height="{size}px"
+		><svg viewBox="0 0 42 42" class="donut__svg" use:oldStyle={{ width: `${size}px`, height: `${size}px` }}
 			><circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--border)" stroke-width="5"
 			></circle
 			>{#each segments as s, k (k)}<circle
@@ -44,7 +45,7 @@
 			></svg
 		><ul class="donut__legend">
 			{#each segments as s, k (k)}<li
-					><i style:background={s.color}></i><span class="donut__label">{statusLabel(s.label)}</span><strong
+					><i use:oldStyle={{ background: s.color }}></i><span class="donut__label">{statusLabel(s.label)}</span><strong
 						>{s.value}</strong
 					></li
 				>{/each}
