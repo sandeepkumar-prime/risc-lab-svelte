@@ -383,3 +383,21 @@ Source changed: 39 lines added, 14 removed (`old-style.ts` 18 new). Total new so
 
 - **Compared:** as above, plus every element's attribute names and every whole style attribute, one way, for 42 sets and every recorded hover.
 - **Not compared:** unchanged. **Known differences:** unchanged (AC7 only).
+
+## Verify, two verifiers, Verify, 2026-12-15 (second round)
+
+Combined verdict: ACCEPT (both accept). Head 8938da1, PR 11, green run 49474690442; red run 49256046678 (a later red run, 49474116039, is on the tests-only commit of the fix).
+
+### Tess (opus): ACCEPT
+Pipeline green on head 8938da1, red run 49256046678. Old and new agree on 246 of 255 records over 66 inputs, hover, two browsers and locales. The only difference is the accepted empty-hover change (AC7). 40 of 41 mutants killed; the survivor (all-negative bar list) is outside every criterion. Also outside: svelte-check passes on warnings.
+
+### Scully (sonnet): ACCEPT
+Pipeline green on 8938da1. My own old Angular against new Svelte run over 41 scenarios, with hover and statusLabel, matched except the accepted AC7 empty-hover difference. check clean, 1133 unit tests pass, two mutants caught. Open: PR conflicts with main in reference.ts; bare-mounted line chart differs, unreachable.
+
+Full verdicts: .prime/tmp/RISC-27/verifier-1/verdict.md, .prime/tmp/RISC-27/verifier-2/verdict.md. Scully did not regenerate golden-ref.json from the old app; Tess did (175 of 175 agree).
+
+### For the accept question
+- Tess: A bar list whose values are all negative is outside the 35 recorded sets. The new matches the old, but no card test guards it.
+- Tess: `npm run check` exits 0 on svelte-check warnings, so a later warning would not turn the pipeline red.
+- Scully: PR 11 conflicts with current main in src/lib/core/reference.ts; needs a rebase before merge, and the pipeline has not run on the merged result.
+- Scully: A line chart mounted with no `data` input: old drew no grid or ticks; new draws them. Unreachable, the app always binds data.
