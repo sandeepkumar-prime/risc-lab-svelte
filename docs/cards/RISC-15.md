@@ -358,3 +358,28 @@ The existing acceptance test files are unchanged: the new tests are in a new fil
 ### Pipeline on `b3d0cea`
 
 https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49326052648: **success**. Acceptance checks, check, e2e type check, build, build output, unit 969 of 969, E2E **76 passed**, 0 failed, the four new route tests among them (log `.prime/tmp/RISC-15/b3-run.log`). Every acceptance test of this card runs in that pipeline. The card-file commit after it changes only this file and gets its own run. Pull request 10 stays ready for review. Both exit criteria hold.
+
+## Build (after Verify), the card lead, 2026-12-15
+
+### Verify's finding (send-back 2026-12-15, head was `0bc0002`)
+
+AC2 sidebar sections were not pinned per persona: moving `SAR filings` under Govern (M6) or `Detection rules` under Investigate (M5) in `src/lib/layout/nav.ts` left every test green. The code was right; the tests were blind to it.
+
+**Fixed in tests only** (`6382a30`, no code change): `e2e/risc-15-shell.spec.ts` gains four tests "AC2 each link sits in the reference's section for the analyst / investigator / officer / admin". Each signs in, reads the sidebar's `.sidebar__section` blocks in order and compares each title and its links to the reference's `nav.ts` (risc-lab `cba2465`): analyst Monitor (Dashboard, Alerts, Transactions, Screening) and Investigate (Cases, Customers); investigator adds SAR filings to Investigate and has no Govern; officer and admin add Govern (Detection rules, Administration).
+
+Taken with it (my decision): Verify's minor note, `RISC-15-AC5`'s `CARD_TESTS` now lists `e2e/risc-15-routes.spec.ts`, so its AC-prefix naming is checked too. This adds a file to a list in a committed acceptance test and removes nothing; every acceptance file of earlier cards is untouched.
+
+### Proof
+
+- Sensitivity, `prime-sensitivity` on copies of `6382a30` (recipes and verdicts `.prime/tmp/RISC-15/sens-build/m5.json`, `m6.json`): M6 SAR filings under Govern **KILLED** (investigator, officer, admin section tests fail); M5 Detection rules under Investigate **KILLED** (officer and admin section tests fail).
+- Local on `6382a30`: e2e type check clean; acceptance checks 51 of 51; full e2e **80 passed** (76 before plus the 4 new), 0 failed (log `.prime/tmp/RISC-15/e2e-6382a30.log`). The worktree's `node_modules` lacked rolldown's native binding; `npm ci` in the worktree fixed it (no lockfile change).
+- Pipeline on `6382a30`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49467434310 **success**: every step green (acceptance checks, check, e2e type check, build, build output, unit 969 of 969, E2E 80 passed, the four new AC2 tests among them). Log `.prime/tmp/RISC-15/run-49467434310-full.log` (gh's log download omitted the first steps; step results read from the run's jobs).
+
+### Exit criteria
+
+- Pipeline passes on the latest code commit, with the acceptance tests unchanged except Verify's requested AC2 addition and the AC5 list line above: holds. This card-file commit changes only this file and gets its own run.
+- Pull request ready for review: pull request 10 stays ready.
+
+### Carried to review
+
+- Still true from before: the guard-order test does not catch a dropped `await parent()`.
