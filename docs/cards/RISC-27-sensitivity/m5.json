@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/format.ts",
+    "search": "\tif (/^(sar|kyc|pep|edd|ach|ubo)$/i.test(value)) return value.toUpperCase();\n",
+    "replace": "",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -s /mnt/d/projects/AI-Labs/prime-plugin-test/risc/risc-lab-migration-programme/.prime/tmp/RISC-27/work/node_modules node_modules && npx vitest --run --project server src/lib/format.status-label.spec.ts",
+  "test_name": "AC4 statusLabel gives the old pipe's output"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names \"AC4 statusLabel gives the old pipe's output\"",
+  "         43|  });\n         44| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

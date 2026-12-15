@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/components/old-style.ts",
+    "search": "node.style.setProperty(property, value);",
+    "replace": "node.style.cssText += `${property}: ${value};`;",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "{ test -e node_modules || ln -s /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-27/work/node_modules node_modules; } && npx vitest --run --project client src/lib/components/charts.as-old.svelte.spec.ts",
+  "test_name": "AC1 \"customer channel mix, money\""
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC1 \"customer channel mix, money\"'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +0ms         -  src/lib/components/charts.as-old.svelte.spec.ts:152:8\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

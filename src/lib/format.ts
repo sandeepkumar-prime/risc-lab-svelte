@@ -1,6 +1,6 @@
 // The old app's formatting pipes (risc-lab cba2465, src/app/shared/pipes/pipes.ts) as plain functions.
 // Each body is the old transform, unchanged; RISC-19 AC1 compares them with the old pipes on 241 recorded inputs.
-import { COUNTRIES } from './core/reference';
+import { ALERT_STATUS_LABEL, CASE_STATUS_LABEL, COUNTRIES, ROLE_LABEL, SAR_STATUS_LABEL, SCENARIO_LABEL } from './core/reference';
 
 /** "5m ago", "in 3d", "just now"; a dash for no value. */
 export function relativeTime(value: string | number | Date | null | undefined): string {
@@ -74,4 +74,24 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 export function dateTime(value: string | number | Date): string {
 	const d = new Date(value);
 	return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/** A status or code as a label: the kind's table first, then SAR/KYC/... upper-cased, else "pending_review" as "Pending review"; a dash for no value. */
+export function statusLabel(
+	value: string | null | undefined,
+	kind: 'alert' | 'case' | 'sar' | 'role' | 'scenario' | 'plain' = 'plain'
+): string {
+	if (!value) return '—';
+	const maps: Record<string, Record<string, string>> = {
+		alert: ALERT_STATUS_LABEL,
+		case: CASE_STATUS_LABEL,
+		sar: SAR_STATUS_LABEL,
+		role: ROLE_LABEL,
+		scenario: SCENARIO_LABEL
+	};
+	const label = maps[kind]?.[value];
+	if (label) return label;
+	if (/^(sar|kyc|pep|edd|ach|ubo)$/i.test(value)) return value.toUpperCase();
+	const text = value.replace(/_/g, ' ');
+	return text.charAt(0).toUpperCase() + text.slice(1);
 }

@@ -3,6 +3,8 @@
 // AC1 compares with are unchanged (as recorded in Assess, commit 4d0c484), and the card's own acceptance
 // tests are present with names that start with their criterion. The rest of AC6 (check, e2e type check,
 // build, every test passing, the pipeline) is the pipeline itself on the card's last commit.
+// RISC-15 (answer RISC-Q43): the entries for e2e/home.spec.ts, e2e/mobile.spec.ts and the RISC-11 and
+// RISC-12 pin files take the forms RISC-15 gave them; src/routes/page.svelte.spec.ts is retired and dropped.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -13,12 +15,12 @@ const EXISTING_TESTS = {
 	'e2e/auth.spec.ts': '6be7e164a547c0285e8b2cf57653e7537c7b21a5',
 	'e2e/fixtures/countries.json': 'aba3c56aad00eee0ed31cfe643579d53408940d6',
 	'e2e/fixtures/fx-latest-usd.json': '0b1b56f70f81a41b9d61bf1f28690a047b2738e2',
-	'e2e/home.spec.ts': 'f39c67fcf1d409a3f99b504147b72ee5ea365a45',
-	'e2e/mobile.spec.ts': '742e55460c300cbe21fce1c5cdd344b8dcb35a5f',
+	'e2e/home.spec.ts': '1434280b0c35249c64579d48428b12c52e740358',
+	'e2e/mobile.spec.ts': '65d81a491e41def5472d03ddfe17b9cd2fbcdb84',
 	'e2e/package.json': 'a8409e011c26bfbb25044cd4de60ebd067f6542a',
 	'e2e/risc-11-auth-pages.spec.ts': 'd20f92b189b738420a3bbb40fd9c2d5ce93d831d',
 	'e2e/risc-11-budget.spec.ts': 'cec1f4ac7201f2018e51a40ae1337378c167bd7a',
-	'e2e/risc-11-signed-out-redirect.spec.ts': 'c48bed994669452d1db4cc4edadaf740ace11f31',
+	'e2e/risc-11-signed-out-redirect.spec.ts': 'a465bc7e1961cb23116682ac434349de6c6bc9c5',
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'e2e/support/fixtures.ts': 'a5d6fefe0ad460024d59875989a56f676ff90ddb',
 	'e2e/tsconfig.json': 'c53260b347808ae497dbf62232fbc9fe73ce40bb',
@@ -69,7 +71,6 @@ const EXISTING_TESTS = {
 	'src/lib/format.spec.ts': 'b8d5a1186c5096965a898dd7c54d12aefc0e2c4f',
 	'src/lib/transitions.svelte.spec.ts': 'ffd54a8099f7e9436e587fbedf0e2a407ce17485',
 	'src/routes/layout.spec.ts': '1694cde46bff418dee45232c3f68b5bbea9d483c',
-	'src/routes/page.svelte.spec.ts': '87da055b46d1ba1634f34ce06b89cd05ecc2868a',
 	'src/test-helpers/ui.ts': '936a00c0f98cafb6b95ed8c8387c292402594f1b',
 	'src/testing/AC4-environment.spec.ts': '65e18df7d3b792ff5e754b379912002441e6fcdb',
 	'src/testing/api-harness.ts': 'b7407b8fd35bfb717828d193779ff4c4edb07cab',
@@ -87,9 +88,9 @@ const EXISTING_TESTS = {
 	'tests/acceptance/AC5-e2e-config.test.mjs': '8ab791ecddb2c47d481e87d0c6bdf254fed7f06f',
 	'tests/acceptance/AC6-pipeline.test.mjs': '6d8c5c402fa729894e404f326cc42d72d628777a',
 	'tests/acceptance/AC7-readme.test.mjs': '660e8b9063009a16116f5f5b340429ad98cb184f',
-	'tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs': 'ff57b5c5e959a32c0f55d81bfa407422bb0e45ff',
-	'tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs': '076dbbcba2394d5d0a00c48e7d56466377cfd6ed',
-	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': '88c58cf6cb16be7caf829f6c04e0b05250d3effe',
+	'tests/acceptance/RISC-11-AC1-reference-auth-specs.test.mjs': 'a8ac82fca700ddda4f1000d57b63dd4078cfbb21',
+	'tests/acceptance/RISC-11-AC6-tests-unchanged.test.mjs': '9b36c8d45f38bac79da3f8ace42687749af24ba8',
+	'tests/acceptance/RISC-12-AC5-tests-unchanged.test.mjs': 'b8444b124464b580721b8011e359b83bc0f5f218',
 	'tests/acceptance/RISC-14-AC1-global-stylesheet.test.mjs': '6dbaa451b537f5680d1a0a958f6301a9f2387feb',
 	'tests/acceptance/RISC-14-AC1-selectors.test.mjs': '102a82fd0f800381662520c97713c7f840687105',
 	'tests/acceptance/files.mjs': 'cfb881d6ea9d85df0a67503533bd6b78936d4fe1',

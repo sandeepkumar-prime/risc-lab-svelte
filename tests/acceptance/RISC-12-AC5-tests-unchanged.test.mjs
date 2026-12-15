@@ -10,8 +10,9 @@ import { test } from 'node:test';
 import { exists, path, root, text } from './files.mjs';
 
 const EXISTING_TESTS = {
-	'e2e/home.spec.ts': 'f39c67fcf1d409a3f99b504147b72ee5ea365a45',
-	'e2e/mobile.spec.ts': '742e55460c300cbe21fce1c5cdd344b8dcb35a5f',
+	// RISC-15 retired the scaffold heading checks (RISC-Q42); the new forms pinned per RISC-Q43.
+	'e2e/home.spec.ts': '1434280b0c35249c64579d48428b12c52e740358', // was f39c67f
+	'e2e/mobile.spec.ts': '65d81a491e41def5472d03ddfe17b9cd2fbcdb84', // was 742e554
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'src/lib/components/Icon.svelte.spec.ts': '00f62593364c1ddbd34c89792958fd86d6e714f5',
 	'src/lib/core/mock/mock-api.alerts-cases.spec.ts': 'd025d990ad2d2877c817c43aae5f3c9355fec838',
@@ -25,7 +26,6 @@ const EXISTING_TESTS = {
 	'src/lib/core/utils/rule-engine.spec.ts': 'd8f543d022825643d40f70d6020ad694cc8d9e5f',
 	'src/lib/core/utils/workflow-prng.spec.ts': 'e5c2a4f678cac745ec784f13bead732604c90946',
 	'src/routes/layout.spec.ts': '1694cde46bff418dee45232c3f68b5bbea9d483c',
-	'src/routes/page.svelte.spec.ts': '87da055b46d1ba1634f34ce06b89cd05ecc2868a',
 	'src/testing/AC4-environment.spec.ts': '65e18df7d3b792ff5e754b379912002441e6fcdb',
 	'src/testing/api-harness.ts': 'b7407b8fd35bfb717828d193779ff4c4edb07cab',
 	'src/testing/vitest-globals.d.ts': 'f3e17e197956f6cfb3eb73eaecb0809285289c2e',
