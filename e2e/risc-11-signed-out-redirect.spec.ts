@@ -35,7 +35,7 @@ test.describe('RISC-11 signed-out redirect and return address', () => {
 		await expect(page).toHaveURL(/\/dashboard$/);
 		await page.goto('/cases?status=escalated');
 		expect(new URL(page.url()).pathname).toBe('/cases');
-		await expect(page).toHaveTitle('Not found · RiskGuard');
+		await expect(page).toHaveTitle('Cases · RiskGuard');
 	});
 
 	test('AC4 signing in with a hostile return address opens a page on this site, not /dashboard', async ({ page }) => {

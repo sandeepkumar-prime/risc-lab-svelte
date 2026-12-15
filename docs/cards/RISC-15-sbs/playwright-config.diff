@@ -1,0 +1,32 @@
+diff --git a/mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-15/work/playwright.config.ts b/mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-15/sbs/new/playwright.config.ts
+index c471095..3a2944a 100755
+--- a/mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-15/work/playwright.config.ts
++++ b/mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-15/sbs/new/playwright.config.ts
+@@ -23,10 +23,10 @@ export default defineConfig({
+ 	testDir: './e2e',
+ 	testMatch: '**/*.spec.ts',
+ 	fullyParallel: true,
+-	grepInvert: deferredSpecs.length ? deferredSpecs : undefined,
++	grepInvert: undefined,
+ 	forbidOnly: !!process.env['CI'],
+ 	retries: process.env['CI'] ? 1 : 0,
+-	reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
++	reporter: [['list'], ['json', { outputFile: '/out/results.json' }]],
+ 	use: {
+ 		baseURL,
+ 		locale: 'en-US',
+@@ -36,12 +36,12 @@ export default defineConfig({
+ 	projects: [
+ 		{
+ 			name: 'desktop',
+-			testIgnore: '**/mobile.spec.ts',
++			testIgnore: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts'],
+ 			use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }
+ 		},
+ 		{
+ 			name: 'mobile',
+-			testMatch: ['**/mobile.spec.ts', '**/styles.spec.ts'],
++			testMatch: ['**/mobile.spec.ts', '**/styles.spec.ts', '**/ref-mobile.spec.ts'],
+ 			use: { ...devices['Pixel 7'] }
+ 		}
+ 	],

@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/components/LineChart.svelte",
+    "search": "(e.clientX - rect.left)",
+    "replace": "e.clientX",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "docker run --rm --ipc=host -e CI=1 -v \"$(pwd)\":/w -v /mnt/d/projects/AI-Labs/prime-plugin-test/risc/risc-lab-migration-programme/.prime/tmp/RISC-27/work/node_modules:/w/node_modules -w /w mcr.microsoft.com/playwright:v1.65.2-noble sh -c 'npx vitest --run --project client src/lib/components/LineChart.svelte.spec.ts'",
+  "test_name": "AC2 \"dashboard 30 days, unit alerts\""
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC2 \"dashboard 30 days, unit alerts\"'",
+  "    \u001b[2m  step           locator  start  duration  location\u001b[22m\n      svelte.render  \u001b[36mpage   \u001b[39m   +4ms  \u001b[2m       -\u001b[22m  \u001b[2msrc/lib/components/LineChart.svelte.spec.ts:29:23\u001b[22m\n    \n    \u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[6/6]\u23af\u001b[22m\u001b[39m"
+ ]
+}

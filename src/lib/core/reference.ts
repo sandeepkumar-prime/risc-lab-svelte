@@ -6,7 +6,7 @@
 // this file: Vite's eager glob imports them as plain static imports, the type checker does not
 // follow a glob, and the shapes below say what the app uses. The reference files' own types are
 // checked by `tsc -p src/lib/core/tsconfig.json`. (RISC-11; docs/cards/RISC-11.md, Build.)
-import type { Role, User } from './models';
+import type { AlertStatus, CaseStatus, Role, SarStatus, User } from './models';
 
 /** The mock back end's error: an HTTP status and a message. */
 export interface ApiErrorLike extends Error {
@@ -51,6 +51,10 @@ interface SeedModule {
 }
 interface WorkflowModule {
 	ROLE_LABEL: Record<Role, string>;
+	ALERT_STATUS_LABEL: Record<AlertStatus, string>;
+	CASE_STATUS_LABEL: Record<CaseStatus, string>;
+	SAR_STATUS_LABEL: Record<SarStatus, string>;
+	SCENARIO_LABEL: Record<string, string>;
 }
 
 const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './utils/workflow.ts'], {
@@ -69,4 +73,9 @@ export const ApiError = mockApi.ApiError;
 export const MockApi = mockApi.MockApi;
 export const MockDbService = get<MockDbModule>('./mock/mock-db.service.ts').MockDbService;
 export const DEMO_PASSWORD = get<SeedModule>('./mock/seed.ts').DEMO_PASSWORD;
-export const ROLE_LABEL = get<WorkflowModule>('./utils/workflow.ts').ROLE_LABEL;
+const workflow = get<WorkflowModule>('./utils/workflow.ts');
+export const ROLE_LABEL = workflow.ROLE_LABEL;
+export const ALERT_STATUS_LABEL = workflow.ALERT_STATUS_LABEL;
+export const CASE_STATUS_LABEL = workflow.CASE_STATUS_LABEL;
+export const SAR_STATUS_LABEL = workflow.SAR_STATUS_LABEL;
+export const SCENARIO_LABEL = workflow.SCENARIO_LABEL;

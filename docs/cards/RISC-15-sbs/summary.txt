@@ -1,0 +1,55 @@
+Counter({('unexpected', 'shell-navigation.spec.ts'): 20, ('unexpected', 'ref-mobile.spec.ts'): 20, ('unexpected', 'auth.spec.ts'): 8, ('expected', 'auth.spec.ts'): 6})
+expected desktop auth.spec.ts 4 unauthenticated visitors are sent to the sign-in page with a return URL | 
+expected desktop auth.spec.ts 11 offers one-click personas for each role | 
+unexpected desktop auth.spec.ts 18 signs in with e-mail and password and lands on the dashboard | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 25 a persona button signs in with one click | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 32 returns to the originally requested page after sign-in | Error: expect(locator).toBeVisible() failed
+expected desktop auth.spec.ts 38 rejects a wrong password with an inline error | 
+expected desktop auth.spec.ts 47 rejects an unknown user with the same generic error | 
+expected desktop auth.spec.ts 55 blocks a deactivated account | 
+expected desktop auth.spec.ts 64 validates the form before calling the API | 
+unexpected desktop auth.spec.ts 75 the session survives a full page reload | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 86 an expired session forces sign-in again | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 97 a token the API rejects ends the session and explains why | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 109 signing out clears the session and protects the app again | Error: expect(locator).toBeVisible() failed
+unexpected desktop auth.spec.ts 117 an already signed-in user visiting /login is sent onwards | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 14 analyst sees exactly the permitted sidebar links | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 14 investigator sees exactly the permitted sidebar links | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 14 officer sees exactly the permitted sidebar links | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 14 admin sees exactly the permitted sidebar links | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 33 analyst deep-linking to /sar is redirected with an explanation | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 33 analyst deep-linking to /rules is redirected with an explanation | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 33 analyst deep-linking to /admin/audit is redirected with an explanation | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 33 investigator deep-linking to /rules/R001 is redirected with an explanation | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 33 investigator deep-linking to /admin is redirected with an explanation | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 40 every sidebar link opens its page with the right heading and document title | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 61 the active sidebar link is highlighted | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 68 unknown routes show a friendly not-found page | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 76 the root URL redirects to the dashboard | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 84 global search finds customers, alerts and cases and navigates to them | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 94 global search by ID jumps straight to a case | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 101 global search reports when nothing matches | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 107 notifications show unread items, open their target and can be marked read | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 121 theme toggle switches to dark mode and is remembered | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 132 account menu shows identity and shortcuts to my work | Error: expect(locator).toBeVisible() failed
+unexpected desktop shell-navigation.spec.ts 141 sidebar can be collapsed and expanded | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 10 sign-in page fits the screen and works | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 16 sidebar is hidden behind a menu button | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /dashboard has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /alerts has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /alerts/AL-00051 has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /transactions has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /screening has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /cases has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /cases/CS-02051 has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /customers has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /customers/C10001 has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /customers/onboard has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /sar has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /sar/SAR-00501 has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /rules has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /rules/R001 has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /admin has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /admin/audit has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 28 /admin/system has no horizontal page scroll | Error: expect(locator).toBeVisible() failed
+unexpected mobile ref-mobile.spec.ts 35 alert triage is possible on a phone | Error: expect(locator).toBeVisible() failed

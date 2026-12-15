@@ -4,3 +4,6 @@ tests/acceptance/fixtures/** -text
 e2e/auth.spec.ts -text
 e2e/support/** -text
 e2e/fixtures/** -text
+# RISC-15: the old app's shell-navigation and mobile e2e specs, byte-identical (blob hashes checked).
+e2e/shell-navigation.spec.ts -text
+e2e/ref-mobile.spec.ts -text
