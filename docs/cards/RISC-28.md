@@ -276,3 +276,8 @@ Items 1 and 2 (badge) wait for the badge.
 - Merging: once RISC-27 is on main, merge main into `card/RISC-28`. Expect three small conflicts, all import or export lines: `src/lib/core/reference.ts` (keep both: `Country` and RISC-27's status types in the type import), `src/lib/format.ts` (keep both imports: `COUNTRIES` from `./core/reference` and RISC-27's labels; both sides add functions at the end, keep both), `src/lib/index.ts` (one export line from `./format`, with both sides' names). Checked with `git merge-tree` against `origin/card/RISC-27` at this commit.
 - Next step: merge, write `Badge.svelte` as the design says, add it to `index.ts`, run check, acceptance, unit, e2e, sensitivity 1 and 2, pipeline green, mark pull request 12 ready, move to Ready for review with `--release`.
 - The card stays in Build, blocked on RISC-27's merge, claim released.
+
+### Check, 2026-12-15 (Ripley)
+
+- RISC-27's pull request 11 is still open (card in Ready to verify). The badge still waits; nothing built.
+- Main moved to `eaaa682` (RISC-15 merged, pull request 10). `git merge-tree origin/main card/RISC-28` shows one conflict, `src/lib/core/reference.ts`, the type import line only: keep `import type { CaseStatus, Country, Role, User } from './models';`. RISC-15's `CASE_STATUS_LABEL` lines and this card's `COUNTRIES` lines merge cleanly beside each other. Merge main when RISC-27 lands, in one merge with the three conflicts listed above.
