@@ -335,3 +335,23 @@ Full detail: /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/
 - Tess: a deep link with `%40` in the search shows `%40` in the address bar where the old app showed `@`; list identical.
 - Tess: Customer 360 (row link target) is a placeholder until RISC-30; the slice defers it.
 - Scully: nothing.
+
+## Build (after Verify's send-back), Ripley, 2026-12-16
+
+Verify sent the card back on AC4 (Tess): three inputs beyond the seeded dates where the shared `formatDate` did not read as Angular 15.2.10's. Each is fixed in `src/lib/format.ts` (commit `ec4c07e`) by following Angular's own code (read in `@angular/common` 15.2.10, `fesm2020/common.mjs`):
+
+| # | Finding | Fix (Angular's rule) |
+|---|---|---|
+| 1 | Calendar date with year 0001-0099 read as 19xx (`new Date(y, m, d)`) | `createDate`: `new Date(0)`, `setFullYear(y, m, d)`, `setHours(0, 0, 0)` |
+| 2 | Years 0 and below printed `0`, `-1` | `padNumber` with `negWrap` for `y`: year <= 0 prints `1 - year` |
+| 3 | Non-finite or out-of-range numbers threw | `toDate` throws only at its last step (a text no rule reads, or an invalid Date object); a number, number text or ISO text out of range gives an invalid Date, printed `undefined` for names and `NaN` for numbers. `h` now follows `dateGetter` so it prints `NaN` too, not `12` |
+
+Tests: `src/lib/format.date-pipe-edges.spec.ts` (Node, 13 tests, names start "AC4"), expected texts recorded from Angular's `formatDate` behind the old pipe's empty rule; run in UTC, Asia/Kolkata and New York, plus Verify's New York case. The AC4 acceptance test is unchanged (Build's exit criterion); these sit beside it, as RISC-19's `format.edges.spec.ts` does.
+
+### Proof
+
+- Side by side (scratch `.prime/tmp/RISC-29/b3/sbs.mjs`, `zones.sh`): Angular 15.2.10 `formatDate` against the new one, 11 patterns x 5,319 inputs (the 5,265 golden inputs and 54 edges: years 0-100 and below 0, Date range ends, non-finite numbers, DST, offsets, malformed, null/''/NaN, Date objects), 58,509 comparisons per zone in 8 zones (UTC, Kolkata, New York, Kiritimati, Lord Howe, St John's, Honolulu, London): 0 differ. The same sweep on the pre-fix formatter: 186 to 226 differ per zone.
+- Sensitivity: the pre-fix `format.ts` put back in the worktree: 10 of the 13 new tests fail (every case but "not a date is still refused", which both versions meet); AC4's 28 pass either way. Log `logs/b3-sens-prefix.log`.
+- Pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49811233127 on `ec4c07e`: success. Acceptance 65/65, build output 2/2, unit 1,258/1,258 in 81 files, e2e 80/80 main run and 9/9 pages run.
+- Acceptance tests unchanged: `git diff bca0cc4 ec4c07e` over `e2e`, `tests`, `src/acceptance/risc-29`, `playwright.pages.config.ts` shows only RISC-28's own file from `main`.
+- Local: `npm run check` 0 errors 0 warnings; acceptance 65/65 (AC6 reached the remote this time).
