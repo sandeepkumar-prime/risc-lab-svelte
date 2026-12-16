@@ -424,3 +424,59 @@ Sensitivity (local, in the worktree, restored after): with RISC-29's `playwright
 Exit criterion "the acceptance tests unchanged": AC8's test changed by the person's decision RISC-Q60 (a), the only change; AC1 to AC7 tests are unchanged.
 
 Pipeline on `98b0b00` (the test change): run 49740969538, success (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49740969538). Acceptance checks 57 of 57 (58 before, less the removed walk test), the three AC8 tests pass; svelte-check 0 errors and 0 warnings; unit 76 files, 1201 tests; e2e 80 passed; build output 2 of 2. Pull request 12 is ready for review and mergeable. This docs-only commit starts one more run.
+
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-16
+
+Source-blind: I read the card's description and the person's answered questions (RISC-Q48, RISC-Q58) only, the build files, the tests and `.prime/facts.md`; not the change's source, this file's earlier sections, the commit bodies, the pull request text or the builder's folder. No `Note:` line was in my brief. Evidence and harness: `docs/cards/RISC-28-verify-tess/`.
+
+Verified commit: `a93cddf` (head of pull request #12, contains main `9946ffe`). Pipeline on it: run 49741724989, success (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49741724989). Red run: 49259260772 on the test commit `6c325d8` (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49259260772): Unit tests failed, the six files AC1 to AC6 failing, 56 others passing.
+
+### Per criterion
+
+| Criterion | Test (run 49741724989) | Result | Red run 49259260772 | Sensitivity (my mutants) |
+|---|---|---|---|---|
+| AC1 | `src/acceptance/risc-28/AC1-country-name.spec.ts` (14 tests) | pass | file failed | 3 of 3 killed |
+| AC2 | `AC2-badge.svelte.spec.ts` (14) | pass | file failed | 4 of 4 killed |
+| AC3 | `AC3-timeline.svelte.spec.ts` (8), `AC3-timeline-input.svelte.spec.ts` (2), `local-time/AC3-local-time.svelte.spec.ts` (3 in each of 3 zones) | pass | timeline file failed | 6 of 6 killed (one equivalent set aside) |
+| AC4 | `AC4-notes.svelte.spec.ts` (12), `AC4-notes-counter.svelte.spec.ts` (1) | pass | notes file failed | 10 of 10 killed |
+| AC5 | `AC5-has-role.svelte.spec.ts` (6) | pass | file failed | 4 of 4 killed |
+| AC6 | `AC6-load-state.svelte.spec.ts` (4) | pass | file failed | 3 of 3 killed |
+| AC7 | pipeline step Check, `npm run check`: "svelte-check found 0 errors and 0 warnings", core `tsc` clean | pass | (not a new test) | type error killed; a warning alone is not (see Gaps) |
+| AC8 | `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs` (3 tests, in "Acceptance checks", 57 of 57 pass) | pass | (added later) | 4 of 4 killed |
+
+Whole run 49741724989: 76 unit files, 1201 tests passed; 80 e2e passed; build and e2e type check passed. My own rerun of `npm run check` and `npm run test:unit` on a fresh clone of `a93cddf` (Node 26, Playwright image 1.65.2) agreed: 0 errors and 0 warnings, 76 files passed. That rerun is a control, not the proof.
+
+AC8 by my own path as well: `git diff --name-status origin/main...a93cddf` modifies only `src/lib/core/reference.ts`, `src/lib/format.ts`, `src/lib/index.ts` and `vite.config.ts`; every other path is added. No existing test file and no recorded side-by-side file (`docs/cards/RISC-14-sbs/`) is changed.
+
+### Side-by-side, old against new
+
+Old: risc-lab `cba2465`, its own components and pipes under Angular 15.2 in Karma (Node 18.20.8, Chromium 130), driven by my spec `old-zz-sbs.spec.ts`. As a control, the old app's own 209 specs passed in the same container. New: `a93cddf` in Vitest browser mode (Chromium, Playwright 1.65), driven by `new-zz-sbs.svelte.spec.ts`. Both sides read one generated input file (`gen-inputs.mjs`, enumerating the old app's own tables) and write a canonical DOM (`ser.ts`). Each was run in 7 time zones: UTC, Pacific/Kiritimati, America/New_York, Australia/Adelaide, Asia/Kolkata, America/St_Johns and Europe/London, all with locale en-US.
+
+Inputs per zone: 55 country inputs (every code in the old table, plus empty, null, undefined, lower case, padded and unknown); 384 badges (every tone key and every label key of the old tables plus 19 odd values, null and undefined, each in all 6 kinds, plus 30 label, tone-override and dot-off combinations); 28 instants (daylight-saving edges, half-hour zones, offsets, year ends); 5 timelines (every type, unknown types, ties, whitespace, empty); 4 note lists, each drawn with and without read-only; the notes form through 13 steps (typing, blank, 2000 characters, busy, click while busy, add, Enter-submit, blank submit, placeholder, read-only later), comparing DOM, box value, button state and what was added; has-role over 6 role lists, with and without the alternative, through 9 sign-in and sign-out steps; 22 load-state cases (8 data values, 14 failures).
+
+Result, the same in every zone: country, dateTime, badge (384 of 384), timeline, note lists and has-role are the same. The notes form agrees in value, disabled state and the text passed on at every step. Its markup differs only in the groups below.
+
+| Group | Example | Category | Direction, source, reach |
+|---|---|---|---|
+| Framework attributes the old app's form library added: `novalidate`, the classes `ng-pristine`/`ng-dirty`/`ng-untouched`/`ng-valid`/`ng-submitted`; static `name` on the inner icon, `icon`/`title`/`message` on the empty-state tag; one trailing space in the button text | `<form class="ng-pristine ng-untouched ng-valid notes__form" novalidate>` against `<form class="notes__form">` | accepted by the person, RISC-Q58 item 2 ("markup only") | different; platform; user-reachable markup with nothing visible. No stylesheet rule or code in the old or the new app matches `.ng-*` (searched). |
+| Whitespace-only text between elements (the old framework strips them) | `<span class="timeline__icon">…</span>" "<div>` | inside the same "markup only" group | Checked under the app's own `src/app.css`: removing them changes neither the visible text nor any element's box in any timeline or notes view (13 of 13, `new-zz-ws.svelte.spec.ts`) |
+
+Masks, listed: comments and Angular's `_ngcontent`/`_nghost`/`ng-reflect`/`ng-version` attributes; Svelte's `svelte-*` scoping classes (71 a zone, all inside existing icon markup); empty text nodes (Svelte's block anchors, 2506). With only those masks the raw comparison shows the groups above and nothing else (`compare-raw.txt`; `compare-accepted.txt` adds the accepted groups).
+
+Not this change: with one failure input, a 401 whose status text is empty, the old error object reports "Unknown Error" (Angular's `HttpErrorResponse` fills in an empty status text) and the new one "" (its `HttpError` keeps it). `withLoadState` hands both to the app's own `errorMessage` unchanged, which AC6 asks for. The difference lies in the error objects I built for each side, which are code from an earlier card. A date given without a time is outside the agreed inputs (RISC-Q58 item 1), so I did not sweep it.
+
+### Sensitivity
+
+This is a reference port of my own, written from the old source only (`port/` in my scratch folder, recipes in `mutate.mjs`). With it in place of the change's six modules, every card test passes. Results of the single-fault mutants are in `mut-result.txt` and `mut2-result.txt`:
+- 30 mutants killed, each by a test of its own criterion. The "unknown type draws icon help" mutant is equivalent, because the existing Icon draws `info` for any unknown name; I set it aside and replaced it with "unknown type draws alert", which was killed.
+- Undoing the change (the new modules removed, `format.ts` as on main) fails 11 test lines.
+- AC8: an existing unit test, an existing e2e test, the RISC-14 record and the RISC-28 badge record, each changed alone, were all killed.
+- AC7 on head itself: a type error appended to Badge makes `npm run check` exit 1. A warning alone (an `<img>` without `alt`) gives "0 errors and 1 warning" with exit 0. My port's own Badge had one type error of its own under check, which does not touch the head result.
+
+### Gaps
+
+- AC7's "no warnings" holds on `a93cddf`: the pipeline's log reads 0 warnings. But `npm run check` exits 0 on a warning, so a later warning would leave the pipeline green. This concerns the project's check script, not this card's code, and I name it in the accept question.
+- Tooling: `bin/prime-sensitivity` would not start on this host (CRLF line endings), so I ran the mutants with my own script (`mutate.mjs`). Per SA-3, no question asked.
+
+Verdict: every criterion holds on the latest code commit. The side-by-side agrees apart from the accepted markup group, and the sensitivity check is done. Offered for accept.
