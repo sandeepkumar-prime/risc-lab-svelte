@@ -1,12 +1,15 @@
 // RISC-28 AC8, the parts a file check can prove: the existing tests are unchanged (each file's git blob hash on
 // the card's base, main at 19bd306, or main at 9946ffe for
-// the files RISC-15 and RISC-27 added, changed or removed on main after that), every test file in the tree is pinned, the side-by-side records the card's tests compare with are unchanged
+// the files RISC-15 and RISC-27 added, changed or removed on main after that), the side-by-side records the card's tests compare with are unchanged
 // (RISC-14's countryName record; this card's own record of the old badge, timeline, notes and date text, as
 // committed in Test design), and the card's acceptance tests are present with names that start with their
 // criterion. The rest of AC8 (every test passing, the pipeline green) is the pipeline itself on the last commit.
+// Per RISC-Q60 (a), the pin list holds only test files that existed at the card's base (main at 9946ffe), and
+// playwright.config.ts is not pinned, so test files later cards add and their changes to playwright.config.ts do not
+// fail this test. The list was checked against `git ls-tree -r 9946ffe` (docs/cards/RISC-28.md, Build part 5).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { exists, path } from './files.mjs';
 
@@ -29,7 +32,7 @@ const EXISTING_TESTS = {
 	'e2e/styles.spec.ts': '83828159faa18e7a1c904db950ce6093cd9969f9',
 	'e2e/support/fixtures.ts': 'a5d6fefe0ad460024d59875989a56f676ff90ddb',
 	'e2e/tsconfig.json': 'c53260b347808ae497dbf62232fbc9fe73ce40bb',
-	'playwright.config.ts': '1d42a3c8c38d9c308b23530b4b66efeb3015feb1', // main at 9946ffe (changed by RISC-15 or RISC-27)
+	// 'playwright.config.ts' left out per RISC-Q60 (a): later cards add projects to it.
 	'src/acceptance/risc-11/AC2-session.svelte.spec.ts': 'cc3881f9d8b5392172a5fc2634500447ae6da797',
 	'src/acceptance/risc-11/AC3-request-layer.svelte.spec.ts': 'f44cbc8f2511ea2d4a87b2e815ae6c0551fadc3d',
 	'src/acceptance/risc-11/AC4-confirm-leave.svelte.spec.ts': '3701b02e643f315efc6f8b834f0fe25aba5c7f12',
@@ -164,33 +167,6 @@ function blob(file) {
 test('AC8 the existing tests are unchanged', () => {
 	const changed = Object.entries(EXISTING_TESTS).filter(([f, h]) => !exists(f) || blob(f) !== h).map(([f]) => f);
 	assert.deepEqual(changed, []);
-});
-
-// Every test file in the tree, found the way main's test files are: e2e/, tests/, src/acceptance/, src/testing/,
-// src/test-helpers/, playwright.config.ts, and any *.spec.ts or *.test.* file. The card's own tests are left out.
-const SKIP_DIRS = new Set(['node_modules', '.svelte-kit', 'test-results', 'playwright-report', 'build', '.vite']);
-const OWN = (f) => f.startsWith('src/acceptance/risc-28/') || f.startsWith('tests/acceptance/RISC-28-');
-function testFiles(dir) {
-	const out = [];
-	for (const e of readdirSync(path(dir), { withFileTypes: true })) {
-		const f = `${dir}/${e.name}`;
-		if (e.isDirectory()) {
-			if (!SKIP_DIRS.has(e.name)) out.push(...testFiles(f));
-		} else if (
-			/^(e2e|tests|src\/acceptance|src\/testing|src\/test-helpers)\//.test(f) ||
-			/\.spec\.ts$|\.test\.(m?js|ts)$/.test(f)
-		) {
-			out.push(f);
-		}
-	}
-	return out;
-}
-
-test('AC8 every existing test file is pinned', () => {
-	const files = ['e2e', 'src', 'tests'].flatMap(testFiles);
-	if (exists('playwright.config.ts')) files.push('playwright.config.ts');
-	const unpinned = files.filter((f) => !OWN(f) && !(f in EXISTING_TESTS)).sort();
-	assert.deepEqual(unpinned, []);
 });
 
 test('AC8 the side-by-side records are unchanged', () => {

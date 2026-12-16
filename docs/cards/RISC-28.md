@@ -406,3 +406,19 @@ Reference port: my own Svelte port of the old badge, timeline, notes, has-role, 
 - The card's badge record holds the 27 tone keys only; role and scenario label keys are not in it. My sweep covered them: 0 differ.
 - In a mutant run under load, AC5's setup timed out once (30 s hook timeout); unrelated to the mutant, it passed elsewhere.
 - I pushed this section only; it starts a new pipeline run on a docs-only commit.
+
+## Build, part 5: narrow the AC8 pin test per RISC-Q60 (Ripley, hardayal's run, 2026-12-16)
+
+The person answered RISC-Q60 (asked on RISC-29) with (a): RISC-28 back to Build before merge, so its unchanged-tests test pins only files that existed at its base and neither later cards' new test files nor their changes to `playwright.config.ts` fail it. RISC-Q58 was answered with its defaults (difference A outside the agreed inputs, kept and untested; difference B accepted as markup only), so nothing else changes.
+
+Change, in `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs` only:
+
+- Removed the test "AC8 every existing test file is pinned" (part 4's walk, which failed on any test file not in the list, so on every later card's).
+- Removed `playwright.config.ts` from the pin list. This card does not change it (`git diff --stat 9946ffe HEAD`); RISC-29 does.
+- The other 116 pins, `RECORDS` and the own-tests check are unchanged. No existing test changed.
+
+Base: `git merge-base HEAD main` is 9946ffe (main has not moved). The 117 pinned paths before this change were exactly the 117 test files at 9946ffe selected as the walk selected them (`git ls-tree -r 9946ffe`, compared by `.prime/tmp/RISC-28/base-check.mjs`: none missing, none extra), so part 4's coverage of the base holds; only files added after the base go unpinned.
+
+Sensitivity (local, in the worktree, restored after): with RISC-29's `playwright.config.ts` and `tests/acceptance/RISC-29-AC6-tests-unchanged.test.mjs` in place, AC8 passes 3 of 3; with a newline also added to the pinned `e2e/risc-15-routes.spec.ts`, "AC8 the existing tests are unchanged" fails naming that file.
+
+Exit criterion "the acceptance tests unchanged": AC8's test changed by the person's decision RISC-Q60 (a), the only change; AC1 to AC7 tests are unchanged.
