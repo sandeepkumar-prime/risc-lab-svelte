@@ -282,3 +282,33 @@ Local runs in Playwright's image (logs `.prime/tmp/RISC-29/logs/` in the program
 
 - No mutation testing in this project, so no score.
 - The page's own behaviour beyond the old specs (for example a slow older answer arriving after a newer one) has no test; the old app had none either.
+
+## Build (after the blind reviewer's send-back), Ripley, 2026-12-16
+
+The reviewer sent the card back from `8cf49a5` with three findings. Each one and what was done:
+
+| # | Finding | Done |
+|---|---|---|
+| 1 | `isReviewDue` and the red next-review date: changing the window from 30 to 90 days left every test green | Fixed. `src/routes/(app)/customers/customer-list.spec.ts` (Node, 4 tests) pins the 30-day edge (due at 30 days less 1 ms, not due at 30 days, 60 and 400 days not due, past due). `page.svelte.spec.ts` checks the red class on the rendered rows (-3 and 10 days red, 60 and 400 days not). |
+| 2 | Error state, Retry and the cancel of an older load untested | Fixed. `src/routes/(app)/customers/page.svelte.spec.ts` (Chromium, 4 tests) renders the page with the customer service stubbed so the test settles each answer, and `$app/state` replaced by `page-state.svelte.ts` (a reactive url, so a query change reloads as a navigation does). Tests: error message shown and table hidden, Retry loads again with the same query and its answer shows; a query change aborts the older load's signal; the older load's abort shows no error; an older answer arriving after the newer one never shows. That last test found a gap: the success handler did not check the abort. `+page.svelte` now returns early when its load was cancelled (two lines). |
+| 3 | AC4 reads its recorded data from `docs/cards/RISC-29-sbs`; AC4 fails if `docs/` moves | Not changed; answered. Moving the data means editing `src/acceptance/risc-29/AC4-format-date.spec.ts`, and Build's exit criterion is that the acceptance tests stay unchanged since `bca0cc4`. If the data should move, that is a change to the agreed tests for a person to ask for; it is noted here as a known coupling. |
+
+The new tests are not acceptance tests (no criterion changed), so they sit beside the page and are outside AC6's list of card tests.
+
+### Sensitivity (each mutation in the worktree, restored after; log `.prime/tmp/RISC-29/logs/b2-sens.log`, script `sens-review.sh`)
+
+| # | Mutation | Caught by |
+|---|---|---|
+| S1 | Review window 30 to 90 days | 3 tests: two in `customer-list.spec.ts`, the red-date page test |
+| S2 | Red class never set | Red-date page test |
+| S3 | Success handler ignores the abort | "an answer already on its way never shows" |
+| S4 | Error handler ignores the abort | "its abort shows no error" |
+| S5 | Effect cleanup does not abort | both cancel tests |
+| S6 | Retry does nothing | error-state and Retry test |
+
+### Exit criteria on `a957041`
+
+- Pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49795903554: success. Acceptance 65/65, build output 2/2, unit 1,245/1,245 in 80 files (the 8 new among them), e2e 80/80 main run and 9/9 pages run.
+- Acceptance tests unchanged: `git diff bca0cc4 a957041` over `e2e`, `tests`, `src/acceptance/risc-29`, `playwright.pages.config.ts` shows only RISC-28's own file from `main`.
+- Pull request 13 is ready for review (not a draft), head `a957041`.
+- Local (macOS, Node 24, native `npm ci`): `npm run check` 0 errors 0 warnings; the 8 new tests pass (`b2-new-tests.log`).
