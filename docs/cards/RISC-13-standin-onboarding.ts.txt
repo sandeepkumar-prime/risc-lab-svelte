@@ -1,0 +1,162 @@
+// SCRATCH STAND-IN (Test design step 3): proves the AC3 tests can pass. Not committed.
+import type { CustomerType, KycDocument, OnboardingRequest } from '$lib/core/models';
+import type { RiskInput } from '$lib/core/utils/risk-scoring';
+
+type DocType = KycDocument['type'];
+type Errors = Record<string, unknown> | null;
+
+export const REQUIRED_DOCS: Record<CustomerType, DocType[]> = {
+	individual: ['passport', 'utility_bill'],
+	business: ['incorporation', 'ubo_declaration', 'bank_statement']
+};
+
+export const DOC_LABEL: Record<DocType, string> = {
+	passport: 'Passport or national ID',
+	national_id: 'National ID',
+	utility_bill: 'Proof of address (≤ 3 months)',
+	incorporation: 'Certificate of incorporation',
+	ubo_declaration: 'Beneficial ownership (UBO) declaration',
+	bank_statement: 'Recent bank statement'
+};
+
+export function adultValidator(minAge = 18) {
+	return (value: string): Errors => {
+		if (!value) return null;
+		const dob = new Date(value);
+		if (isNaN(dob.getTime())) return { date: true };
+		const age = (Date.now() - dob.getTime()) / (365.25 * 86_400_000);
+		if (age < 0) return { future: true };
+		return age < minAge ? { minAge: { required: minAge, actual: Math.floor(age) } } : null;
+	};
+}
+
+// Angular's Validators.email pattern.
+const EMAIL =
+	/^(?=.{1,254}$)(?=.{1,64}@)[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
+export interface OnboardingForm {
+	identity: { type: CustomerType; name: string; dob: string; country: string; email: string; phone: string; address: string };
+	profile: { segment: string; industry: string; occupation: string; expectedMonthlyVolume: number; cashIntensive: boolean; pep: boolean; adverseMedia: boolean };
+	documents: { received: Partial<Record<DocType, boolean>>; accountType: string; currency: string; consent: boolean };
+}
+
+export function initialState(): OnboardingForm {
+	const form: OnboardingForm = {
+		identity: { type: 'individual', name: '', dob: '', country: '', email: '', phone: '', address: '' },
+		profile: { segment: 'retail', industry: '', occupation: '', expectedMonthlyVolume: 10000, cashIntensive: false, pep: false, adverseMedia: false },
+		documents: { received: {}, accountType: 'checking', currency: 'USD', consent: false }
+	};
+	applyType(form, 'individual');
+	return form;
+}
+
+export function applyType(form: OnboardingForm, type: CustomerType): void {
+	if (type === 'individual') {
+		if (form.profile.segment === 'sme' || form.profile.segment === 'corporate') form.profile.segment = 'retail';
+		if (form.documents.accountType === 'business') form.documents.accountType = 'checking';
+	} else {
+		form.identity.dob = '';
+		if (form.profile.segment === 'retail' || form.profile.segment === 'private') form.profile.segment = 'sme';
+		form.documents.accountType = 'business';
+	}
+	form.documents.received = Object.fromEntries(REQUIRED_DOCS[type].map((d) => [d, false]));
+}
+
+const empty = (v: unknown) => v === null || v === undefined || v === '';
+const join = (...e: Errors[]): Errors => {
+	const out = Object.assign({}, ...e.filter(Boolean));
+	return Object.keys(out).length ? out : null;
+};
+const required = (v: unknown): Errors => (empty(v) ? { required: true } : null);
+const minLength = (n: number) => (v: string): Errors => (empty(v) || v.length >= n ? null : { minlength: { requiredLength: n, actualLength: v.length } });
+const maxLength = (n: number) => (v: string): Errors => (empty(v) || v.length <= n ? null : { maxlength: { requiredLength: n, actualLength: v.length } });
+
+export function fieldErrors(form: OnboardingForm) {
+	const { identity: i, profile: p, documents: d } = form;
+	const individual = i.type === 'individual';
+	return {
+		'identity.name': join(required(i.name), minLength(3)(i.name), maxLength(120)(i.name)),
+		'identity.dob': individual ? join(required(i.dob), adultValidator(18)(i.dob)) : null,
+		'identity.country': required(i.country),
+		'identity.email': join(required(i.email), empty(i.email) || EMAIL.test(i.email) ? null : { email: true }),
+		'identity.phone': join(required(i.phone), empty(i.phone) || /^\+?[0-9 ()-]{7,20}$/.test(i.phone) ? null : { pattern: true }),
+		'identity.address': join(required(i.address), minLength(8)(i.address)),
+		'profile.segment': required(p.segment),
+		'profile.industry': required(p.industry),
+		'profile.occupation': individual ? required(p.occupation) : null,
+		'profile.expectedMonthlyVolume': join(
+			required(p.expectedMonthlyVolume),
+			p.expectedMonthlyVolume < 0 ? { min: true } : null,
+			p.expectedMonthlyVolume > 100_000_000 ? { max: true } : null
+		),
+		'documents.received': Object.values(d.received).every(Boolean) ? null : { missingDocs: true },
+		'documents.accountType': required(d.accountType),
+		'documents.currency': required(d.currency),
+		'documents.consent': d.consent === true ? null : { required: true }
+	};
+}
+
+export function canGoTo(form: OnboardingForm, current: number, target: number, emailTaken = false): boolean {
+	if (target <= current) return true;
+	const errs = fieldErrors(form);
+	const groupValid = (g: string) => Object.entries(errs).every(([k, e]) => !k.startsWith(g + '.') || e === null) && !(g === 'identity' && emailTaken);
+	return ['identity', 'profile', 'documents'].slice(0, target).every(groupValid);
+}
+
+type List = (q: { q: string; pageSize: number }) => Promise<{ items: { email: string }[] }>;
+
+export function createEmailCheck(list: List, delayMs = 400) {
+	let latest = 0;
+	let pendingResolve: ((v: undefined) => void) | null = null;
+	return (raw: string): Promise<Errors | undefined> => {
+		const id = ++latest;
+		pendingResolve?.(undefined);
+		pendingResolve = null;
+		const value = String(raw ?? '').trim().toLowerCase();
+		if (!value || !EMAIL.test(raw)) return Promise.resolve(null);
+		return new Promise((resolve) => {
+			pendingResolve = resolve;
+			setTimeout(async () => {
+				if (id !== latest) return;
+				let result: Errors;
+				try {
+					const r = await list({ q: value, pageSize: 5 });
+					result = r.items.some((c) => c.email.toLowerCase() === value) ? { emailTaken: true } : null;
+				} catch {
+					result = null;
+				}
+				resolve(id === latest ? result : undefined);
+			}, delayMs);
+		});
+	};
+}
+
+export function buildRequest(form: OnboardingForm): OnboardingRequest {
+	const { identity, profile, documents } = form;
+	return {
+		...identity,
+		...profile,
+		dob: identity.type === 'individual' ? identity.dob : undefined,
+		occupation: identity.type === 'individual' ? profile.occupation : undefined,
+		documents: Object.entries(documents.received)
+			.filter(([, v]) => v)
+			.map(([k]) => k as DocType),
+		accountType: documents.accountType,
+		currency: documents.currency
+	} as OnboardingRequest;
+}
+
+export function riskInput(form: OnboardingForm): RiskInput {
+	const { identity, profile } = form;
+	return {
+		type: identity.type,
+		segment: profile.segment,
+		country: identity.country,
+		industry: profile.industry,
+		pep: profile.pep,
+		sanctionsHit: false,
+		adverseMedia: profile.adverseMedia,
+		expectedMonthlyVolume: Number(profile.expectedMonthlyVolume) || 0,
+		cashIntensive: profile.cashIntensive
+	} as RiskInput;
+}

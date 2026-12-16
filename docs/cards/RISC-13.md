@@ -153,3 +153,34 @@ Consequence: contained (one page over the in-browser mock back end; no real data
 11. `touched` in the old forms means the field lost focus, `dirty` means the person typed in it; `err()` shows on either. Resolved: the page marks touched on `blur`, dirty on `input`/`change`, and Continue marks the step's fields touched. A type change by code (the resets in 6) does not make the form dirty, as in the old app.
 
 None of these changes what the program does compared with the old one; no entry for "Known differences".
+
+**Correction to roadmap step 1.** RISC-29 (branch `card/RISC-29`, not merged) keeps `deferredSpecs` as RISC-15's acceptance test pins it and runs page specs in `playwright.pages.config.ts`, whose list its own AC2 test pins exactly. Deleting a `deferredSpecs` line or adding to `pageSpecs` would change what an existing test checks (SA-2). So this card runs its titles in a run of its own, `playwright.onboarding.config.ts` (Test design below). Build does not touch either list.
+
+## Test design, the card lead, 2026-12-16
+
+Tests commit `259fb87` on `card/RISC-13`, before any build. Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/14.
+
+| Criterion | Test | How it shows the criterion |
+|---|---|---|
+| AC1 | `e2e/onboarding.spec.ts` (risc-lab `cba2465`, blob `b7a5ef2`), run by `playwright.onboarding.config.ts`; `tests/acceptance/RISC-13-AC1-onboarding-specs.test.mjs` | The file check proves the spec is byte for byte and that the run selects the 14 wizard tests on desktop only and not in the main run. It neither requires nor forbids "a clean applicant ... C10141" (RISC-30's profile), as AC1 allows. That they pass is the pipeline's E2E step. |
+| AC2 | `e2e/ref-mobile.spec.ts` (from RISC-15) and `e2e/resilience.spec.ts` (copied byte for byte, blob `8936da6`, identical to RISC-29's copy so the merge is clean); `tests/acceptance/RISC-13-AC2-phone-and-smoke-specs.test.mjs` | Same shape: hashes, the `/customers/onboard` phone and smoke rows selected, resilience left out of the main run. |
+| AC3 | `src/acceptance/risc-13/AC3-onboarding-rules.spec.ts` (30 tests, Vitest `server` project), contract `src/acceptance/risc-13/modules.ts` | Loads `/src/lib/customers/onboarding.ts` by path; each export the design names (`REQUIRED_DOCS`, `DOC_LABEL`, `adultValidator`, `initialState`, `applyType`, `fieldErrors`, `canGoTo`, `createEmailCheck`, `buildRequest`, `riskInput`) is tested against the old component's rules, findings 1, 2 and 6 to 10 included. |
+| AC4 | Observed, no new test: the pipeline's "Check" step (`npm run check`) and `tests/build/RISC-11-AC7-component-styles.test.mjs`, which measures every `.svelte` file under `src/`, on the final commit. | |
+| AC5 | `tests/acceptance/RISC-13-AC5-tests-unchanged.test.mjs` | No test file on main's tip is changed or removed; every card test name starts with its criterion. The rest is the pipeline on the final commit. |
+
+Wiring committed with the tests: `.gitattributes` keeps the two copied specs byte for byte; `playwright.config.ts` desktop `testIgnore` adds `onboarding.spec.ts` and `resilience.spec.ts`; `npm run test:e2e` is now `playwright test && playwright test -c playwright.onboarding.config.ts`. RISC-29 changes the same two lines: at Build's merge keep both cards' entries (`testIgnore` gets the union; the script runs main, pages, then onboarding).
+
+**Step 3, each test can pass.** No recorded outputs exist for the wizard's rules, so I wrote a scratch stand-in of `onboarding.ts` from the old component (kept as `docs/cards/RISC-13-standin-onboarding.ts.txt`, not built or imported) and ran AC3 against it in Playwright's image: 30 of 30 pass (`.prime/tmp/RISC-13/ac3-standin.log`). The first run found one fault in a test, fixed before the commit: the old e-mail rule rejects an address with spaces around it, so the old app never looks it up; the test had expected a lookup. AC1, AC2 and the RISC-15 and RISC-7 config tests pass with the wiring (11 of 11). `npm run check` passes with the new files.
+
+**Step 5, red for the right reason.** Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49735726882 on `259fb87`: Acceptance checks (AC1, AC2, AC5 included), Check, Build and Build output pass; Unit tests fail only on AC3's file, "/src/lib/customers/onboarding.ts is missing" (65 other test files pass); E2E is skipped after that failure. So the e2e red run was done in Playwright's image locally (`.prime/tmp/RISC-13/red-e2e.log`): 16 selected, 16 fail; the 14 wizard tests in `beforeEach` on the missing "Onboard customer" link on `/customers` (RISC-29's page), the phone and smoke rows on the missing "Onboard a new customer" heading. Kept behaviour is not the case here (the page is new), so no sensitivity check is set; Build's side-by-side of `e2e/onboarding.spec.ts` against both builds stays in the roadmap.
+
+Gaps: none against the criteria. The node tests that read `git` (RISC-27 AC6, this card's AC5) cannot run inside the container from this worktree (its `.git` points outside the mount); they pass in the pipeline.
+
+## Checkpoint, the card lead, 2026-12-16
+
+Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
+
+- Learned: RISC-29's pinned-list pattern forces a run per page card (risk note posted). The app's tsconfig type-checks any core file the app imports, and `src/lib/core/utils/risk-scoring.ts` fails there (`verbatimModuleSyntax`: type imports without `type`); `src/acceptance/risc-13/modules.ts` restates `RiskInput` for that reason. Build's `src/lib/customers/onboarding.ts` must not make `npm run check` read that file either: import `calculateRisk` from where `src/lib` already does, or keep the risk call in the page, and run `npm run check` early.
+- Decisions: own Playwright run; stand-in kept as `.txt` evidence only.
+- Open: Build waits for RISC-28 and RISC-29 to merge (RISC-Q59 item 3). RISC-30 not waited for.
+- Next step (Build): merge `main`; resolve the `testIgnore` and `test:e2e` lines as above; write `src/lib/customers/onboarding.ts` to the contract in `modules.ts` (the stand-in is a start); then roadmap steps 3 to 5. Local runs: npm on this host is the Windows one, so use `docker run ... mcr.microsoft.com/playwright:v1.65.2-noble` with the scratch folder mounted; push over HTTPS (`git push https://github.com/sandeepkumar-prime/risc-lab-svelte.git card/RISC-13:card/RISC-13`), as SSH to GitHub fails here.
