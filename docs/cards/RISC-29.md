@@ -200,3 +200,38 @@ Pipeline run 49533080846 (https://github.com/sandeepkumar-prime/risc-lab-svelte/
 - Build waits for RISC-28 (badge, `countryName`, `dateTime`) to merge; then merge `main` (an append conflict in `src/lib/format.ts` at most), and AC4's `dateTime` test can pass.
 - Next: roadmap steps 2 to 5 of Plan (service, `formatDate` from `Intl.DateTimeFormat` parts in the browser's zone, list logic module, page), then the full pipeline and the sensitivity checks above.
 - Local e2e: port 4317 may be busy on this machine; serve the build with `vite preview <worktree> --port 4329` and set `BASE_URL`.
+
+## Build, the card lead, 2026-12-16
+
+Started from the Test design checkpoint on `b047773`. `main` is still `9946ffe`: RISC-28 (pull request 12) is in Verify, not merged, so the page (it needs RISC-28's badge and `countryName`) is not built yet.
+
+### This machine
+
+- Node here is 22 on Linux and `npm` is the Windows one, so every run used Playwright's image (`mcr.microsoft.com/playwright:v1.65.2-noble`, as `docs/cards/RISC-14-in-playwright-image.sh`), with `npm ci` inside it. Logs in the programme folder, `.prime/tmp/RISC-29/`.
+- `origin` (ssh) is not reachable from here; fetch and push go over https with the person's `gh` sign-in.
+- No git identity is set on this machine; commits carry `Ripley (Prime card lead) <ripley@prime.invalid>` given on the command line, no config changed (SA-3).
+
+### Built (commit `2de4ea5`)
+
+| Roadmap step | File | Proof (local, in the image) |
+|---|---|---|
+| 2 Customer service | `src/lib/core/services/customer.ts`: the seven old calls on `api`, `toQuery` for the two list reads; `list` takes an optional `signal` for the page's cancel | AC3: 8 of 8 pass (`ac34.log`) |
+| 3 `formatDate` | `src/lib/format.ts`, appended after `statusLabel` (no name shared with RISC-28's `MONTHS`/`pad2`, so the merge is an append at most): Angular 15.2.10's `toDate` and ISO parse (calendar dates read as local midnight, no zone read as local, a zone read as given, numeric text as a number), tokens of the 11 patterns, `medium` as `MMM d, y, h:mm:ss a`; '' for null, undefined, '' and NaN; throws for a text that is not a date | AC4: 27 of 28 pass; the 28th needs RISC-28's `dateTime` |
+| 4 List logic | `src/routes/(app)/customers/customer-list.ts`: `DEFAULTS`, `parse`, `updateSearch` (Angular's query encoding, commas kept, defaults left out, back to page 1), `activeFilterCount`, `hasInList`, `toggleList`, `isReviewDue` | `npm run check`: 0 errors, 0 warnings |
+| 4 Page | not built: waits for RISC-28 | - |
+
+### Sensitivity checks run so far
+
+- 4: calendar dates read as UTC in `formatDate`: AC4 fails in Asia/Kolkata for the 7 patterns with a time (log `sens-4-5.log`). Caught.
+- 5: `list` sends `String()` of every value with no empty-value rule: AC3 `list(query)` fails. Caught.
+- 1 to 3 (AC1, AC6 file checks) wait for the final commit.
+
+### Found: RISC-28's AC8 fails on this branch once RISC-28 merges
+
+RISC-28's `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs` (at `f186519`) pins `playwright.config.ts` at `main` `9946ffe` and fails on any test file it does not list. Run against this branch (probe copied in, run, removed; log `probe-risc28-ac8.log`): "existing tests are unchanged" fails on `playwright.config.ts` (this card adds two `testIgnore` entries), and "every existing test file is pinned" fails on this card's nine test files. Every later card that adds a test fails it the same way. Under SA-2 this card may not edit that test, so the pipeline cannot be green here until a person settles it. Raised as a risk on the card and asked as the Build question.
+
+### Checkpoint
+
+- Done: service, `formatDate`, list logic; AC3 and AC4 (but the `dateTime` test) pass; two sensitivity checks caught.
+- Waiting: (1) the person's answer on RISC-28's AC8; (2) RISC-28's merge.
+- Next: merge `main`; build `+page.svelte` from the old template (`features/customers/customer-list.component.html`, 91 lines) with `customer-list.ts`, an `AbortController` load (not `withLoadState`), title `Customers · RiskGuard`; run the e2e pages config (port 4329 if 4317 is busy) and the whole pipeline; sensitivity checks 1 to 3; mark pull request 13 ready; move to Ready for review.
