@@ -1,0 +1,15 @@
+AC7 head as is: exit 0
+AC7 head + warning only: exit 0 svelte-check found 0 errors and 1 warning in 1 file
+AC7 head + type error: exit 1 svelte-check found 3 errors and 0 warnings in 2 files
+BASELINE port: all pass
+KILLED AC3 unknown type icon alert :: AC3 draws the old timeline: unknown type draws the info icon | client-utc (chromium)  src/acceptance/risc-28/AC3-timeline.svelte.spec.ts:37 > AC3 Timeline > AC3 draws the old timeline: unknown type draws
+KILLED undo the change (new modules removed, format.ts as on main): 11 failing lines
+AC7 check on the port: FAIL svelte-check found 1 error and 0 warnings in 1 file
+KILLED AC7 a type error in Badge: svelte-check found 2 errors and 0 warnings in 2 files
+KILLED AC7 a warning only (img without alt) in Badge: svelte-check found 1 error and 1 warning in 2 files
+AC8 baseline: pass
+KILLED AC8 an existing unit test changed
+KILLED AC8 an existing e2e test changed
+KILLED AC8 the RISC-14 record changed
+KILLED AC8 the RISC-28 badge record changed
+END
