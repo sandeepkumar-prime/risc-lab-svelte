@@ -136,3 +136,20 @@ No specialist is listed in this run's brief, so no other agent could be started.
 5. Every one of the 15 specs starts on `/customers` and clicks "Onboard customer", so Test design's red run fails in `beforeEach` until RISC-29 merges, not on the wizard itself. Resolved: expected; Test design records that the red run is for that reason, and the AC3 unit tests fail on the missing module.
 
 Plan exit criteria now: design and roadmap committed on `card/RISC-13`; fresh read done (above); criteria wait on the person's answer to the Plan question.
+
+### Plan resumed, the card lead, 2026-12-16 (a new session)
+
+**Criteria agreed.** hardayal answered RISC-Q59 on 2026-12-16 with all defaults: AC1 to AC5 as written above are the person's criteria; consequence contained; Build waits for RISC-28 and RISC-29 but not RISC-30.
+
+Consequence: contained (one page over the in-browser mock back end; no real data, security, money or other teams' code; confirmed by hardayal in RISC-Q59)
+
+**Second fresh read.** The first read above was by the design's writer in a later turn. This session started with no memory of writing it, read the design cold against AC1 to AC5 and the reference component (`onboarding-wizard.component.ts`, risc-lab `cba2465`), and found these gaps. Each is resolved in the design here, so Build follows this list too:
+
+6. `applyType` does more than the design said. For an individual it makes date of birth (required, adult) and occupation required; for a business it clears both validators, empties date of birth, and always sets account type to `business` (not only a reset). On every type change the document ticks are rebuilt for the new type, so earlier ticks are lost. Resolved: all of it goes in `onboarding.ts`'s per-type rule and AC3's tests ("occupation required only for an individual", "document ticks cleared on type change", "business sets account type to business").
+7. Field rules missing from the design: name 3 to 120 characters; email required and valid; phone `^\+?[0-9 ()-]{7,20}$`; address at least 8 characters; country and industry required; expected monthly volume 0 to 100,000,000; consent must be ticked; documents valid only when every required one is ticked. Resolved: these are exported from `onboarding.ts` as one validation table and unit-tested under AC3, so the page and the tests share one source.
+8. The risk panel reads `Number(expectedMonthlyVolume) || 0`, so an empty or bad volume scores as 0. Resolved: kept in the `$derived` risk.
+9. A failed submit only clears `submitting`: no message, the form stays dirty, the result stays empty, so the leave guard still asks. Resolved: kept; no new error text.
+10. "Onboard another" resets every field to its starting value (type individual, segment retail, volume 10000, account checking, currency USD), goes to step 1, and re-applies the individual rules. Resolved: one `initialState()` in `onboarding.ts` used at start and on reset.
+11. `touched` in the old forms means the field lost focus, `dirty` means the person typed in it; `err()` shows on either. Resolved: the page marks touched on `blur`, dirty on `input`/`change`, and Continue marks the step's fields touched. A type change by code (the resets in 6) does not make the form dirty, as in the old app.
+
+None of these changes what the program does compared with the old one; no entry for "Known differences".
