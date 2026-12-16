@@ -422,3 +422,5 @@ Base: `git merge-base HEAD main` is 9946ffe (main has not moved). The 117 pinned
 Sensitivity (local, in the worktree, restored after): with RISC-29's `playwright.config.ts` and `tests/acceptance/RISC-29-AC6-tests-unchanged.test.mjs` in place, AC8 passes 3 of 3; with a newline also added to the pinned `e2e/risc-15-routes.spec.ts`, "AC8 the existing tests are unchanged" fails naming that file.
 
 Exit criterion "the acceptance tests unchanged": AC8's test changed by the person's decision RISC-Q60 (a), the only change; AC1 to AC7 tests are unchanged.
+
+Pipeline on `98b0b00` (the test change): run 49740969538, success (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49740969538). Acceptance checks 57 of 57 (58 before, less the removed walk test), the three AC8 tests pass; svelte-check 0 errors and 0 warnings; unit 76 files, 1201 tests; e2e 80 passed; build output 2 of 2. Pull request 12 is ready for review and mergeable. This docs-only commit starts one more run.
