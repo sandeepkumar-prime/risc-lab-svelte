@@ -52,6 +52,8 @@
 		// must depend on the filters and the retry count only, or each answer would start another load.
 		untrack(() => customers.list(f as unknown as ListQuery, controller.signal)).then(
 			(res) => {
+				// A load cancelled by a newer one never shows, even if its answer was already on the way.
+				if (controller.signal.aborted) return;
 				result = res;
 				loading = false;
 			},
