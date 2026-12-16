@@ -106,14 +106,35 @@ const DATE_PIPE_NAMED: Record<string, string> = { medium: 'MMM d, y, h:mm:ss a' 
 const DATE_ONLY = /^(\d{4}(-\d{1,2}(-\d{1,2})?)?)$/;
 const ISO8601 = /^(\d{4,})-?(\d\d)-?(\d\d)(?:T(\d\d)(?::?(\d\d)(?::?(\d\d)(?:\.(\d+))?)?)?(Z|([+-])(\d\d):?(\d\d))?)?$/;
 
-/** Angular's toDate: the value as a Date, read the way the old pipe read it; throws for a text that is not a date. */
+/**
+ * Angular's toDate: the value as a Date, read the way the old pipe read it. Like Angular, only the last step
+ * (a text no rule reads) throws; a number, a number text or an ISO text out of a Date's range gives an invalid
+ * Date, which the old pipe printed as "undefined NaN, NaN" rather than refusing.
+ */
 function oldToDate(value: string | number | Date): Date {
-	if (value instanceof Date) return new Date(value.valueOf());
+	if (value instanceof Date && !isNaN(value.valueOf())) return new Date(value.valueOf());
 	if (typeof value === 'number') return new Date(value);
-	const text = value.trim();
+	if (typeof value === 'string') {
+		const parsed = oldTextToDate(value.trim());
+		if (parsed) return parsed;
+	}
+	const date = new Date(value);
+	if (isNaN(date.valueOf())) throw new Error(`Unable to convert "${String(value)}" into a date`);
+	return date;
+}
+
+/** Angular's createDate: local midnight of the calendar date, years 0 to 99 kept as they are (not 19xx). */
+function oldCreateDate(year: number, month: number, day: number): Date {
+	const date = new Date(0);
+	date.setFullYear(year, month, day);
+	date.setHours(0, 0, 0);
+	return date;
+}
+
+function oldTextToDate(text: string): Date | undefined {
 	if (DATE_ONLY.test(text)) {
 		const [y, m = 1, d = 1] = text.split('-').map(Number);
-		return new Date(y, m - 1, d);
+		return oldCreateDate(y, m - 1, d);
 	}
 	const number = parseFloat(text);
 	if (!isNaN(Number(text) - number)) return new Date(number);
@@ -139,22 +160,25 @@ function oldToDate(value: string | number | Date): Date {
 		}
 		return date;
 	}
-	return new Date(text);
+	return undefined;
 }
 
-/** The old `date` pipe: `formatDate(v, 'MMM d, y')`; '' where the pipe showed nothing (null, undefined, '', NaN). */
+/**
+ * The old `date` pipe: `formatDate(v, 'MMM d, y')`; '' where the pipe showed nothing (null, undefined, '', NaN).
+ * As Angular's formatters: a year of 0 or less prints as its era year (0 as 1, -1 as 2), and an invalid Date
+ * (from a number out of range or not finite) prints "undefined" for names and "NaN" for numbers.
+ */
 export function formatDate(value: string | number | Date | null | undefined, pattern: string): string {
 	if (value == null || value === '' || value !== value) return '';
 	const d = oldToDate(value);
-	if (isNaN(d.valueOf())) throw new Error(`Unable to convert "${String(value)}" into a date`);
 	const format = DATE_PIPE_NAMED[pattern] ?? pattern;
 	const pad = (n: number) => String(n).padStart(2, '0');
 	return format.replace(/EEEE|MMM|HH|mm|ss|[dyha]/g, (token) => {
 		switch (token) {
 			case 'EEEE':
-				return DATE_PIPE_DAYS[d.getDay()];
+				return String(DATE_PIPE_DAYS[d.getDay()]);
 			case 'MMM':
-				return DATE_PIPE_MONTHS[d.getMonth()];
+				return String(DATE_PIPE_MONTHS[d.getMonth()]);
 			case 'HH':
 				return pad(d.getHours());
 			case 'mm':
@@ -163,10 +187,14 @@ export function formatDate(value: string | number | Date | null | undefined, pat
 				return pad(d.getSeconds());
 			case 'd':
 				return String(d.getDate());
-			case 'y':
-				return String(d.getFullYear());
-			case 'h':
-				return String(d.getHours() % 12 || 12);
+			case 'y': {
+				const year = d.getFullYear();
+				return String(year <= 0 ? 1 - year : year);
+			}
+			case 'h': {
+				const hours = d.getHours();
+				return String(hours > 12 ? hours - 12 : hours === 0 ? 12 : hours);
+			}
 			default:
 				return d.getHours() < 12 ? 'AM' : 'PM';
 		}
