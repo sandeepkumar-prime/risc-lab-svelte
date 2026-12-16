@@ -1,6 +1,6 @@
 // The old app's formatting pipes (risc-lab cba2465, src/app/shared/pipes/pipes.ts) as plain functions.
 // Each body is the old transform, unchanged; RISC-19 AC1 compares them with the old pipes on 241 recorded inputs.
-import { ALERT_STATUS_LABEL, CASE_STATUS_LABEL, ROLE_LABEL, SAR_STATUS_LABEL, SCENARIO_LABEL } from './core/reference';
+import { ALERT_STATUS_LABEL, CASE_STATUS_LABEL, COUNTRIES, ROLE_LABEL, SAR_STATUS_LABEL, SCENARIO_LABEL } from './core/reference';
 
 /** "5m ago", "in 3d", "just now"; a dash for no value. */
 export function relativeTime(value: string | number | Date | null | undefined): string {
@@ -59,6 +59,21 @@ export function flag(code: string | null | undefined): string {
 /** True when the ISO date is in the past. */
 export function isPast(value: string | null | undefined): boolean {
 	return !!value && Date.parse(value) < Date.now();
+}
+
+/** The old CountryNamePipe: the country's name for a known code, the code unchanged otherwise; a dash for no value. */
+export function countryName(code: string | null | undefined): string {
+	if (!code) return '—';
+	return COUNTRIES.find((c) => c.code === code)?.name ?? code;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/** The old date pipe with 'MMM d, y, HH:mm' (en-US, the browser's time zone): "Dec 14, 2026, 09:05". */
+export function dateTime(value: string | number | Date): string {
+	const d = new Date(value);
+	return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
 /** A status or code as a label: the kind's table first, then SAR/KYC/... upper-cased, else "pending_review" as "Pending review"; a dash for no value. */
