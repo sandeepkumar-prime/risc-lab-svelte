@@ -312,3 +312,26 @@ The new tests are not acceptance tests (no criterion changed), so they sit besid
 - Acceptance tests unchanged: `git diff bca0cc4 a957041` over `e2e`, `tests`, `src/acceptance/risc-29`, `playwright.pages.config.ts` shows only RISC-28's own file from `main`.
 - Pull request 13 is ready for review (not a draft), head `a957041`.
 - Local (macOS, Node 24, native `npm ci`): `npm run check` 0 errors 0 warnings; the 8 new tests pass (`b2-new-tests.log`).
+
+## Verify, two verifiers, Verify recorder, 2026-12-16
+
+Combined verdict: SEND_BACK (Tess sends back, Scully accepts). Head dd82a99, pipeline run 49796871955 green.
+
+### Tess (opus): SEND_BACK
+Pipeline green on head dd82a99; the customer-list page matches the old app in 81 of 83 scenarios across 4 environments. AC4 fails: the shared formatDate shows years 1-99 as 19xx, prints era years 0 and below wrongly, and throws on non-finite numbers. No accepted difference covers these and no test catches them.
+
+Findings (AC4), same in every environment, 11 patterns x 5,315 inputs, 8 environments:
+1. Date-only text with year 0001 to 0099: old `"0099-06-15"` with `'MMM d, y'` gives `Jun 15, 99`, new `Jun 15, 1999` (weekday also differs). Reachable once a later page formats a typed date (onboarding wizard).
+2. Years 0 and below: old prints era year (`Dec 31, 1`, `Jun 14, 2`), new prints `0` and `-1`. API only.
+3. Non-finite or out-of-range numbers (`Infinity`, `8640000000000001`): old renders `undefined NaN, NaN`, new throws. API only.
+No AC4 test notices these (inputs are the seeded dates only). Fix: match the old pipe and add these inputs to the AC4 test, or ask the person to place them outside the agreed inputs.
+Full detail: /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-29/verifier-1/verdict.md
+
+### Scully (sonnet): ACCEPT
+All six criteria hold. The pipeline is green on head dd82a99. In a fresh clone, the 9 page e2e tests pass, and the unit tests (1245) and the type check pass. Dates match Angular's formatDate in 3 time zones, with 242 cases and 0 differences. The service calls match the old ones. Both mutants were caught. No gaps outside the criteria.
+Full detail: /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-29/verifier-2/verdict.md
+
+### For the accept question
+- Tess: a deep link with `%40` in the search shows `%40` in the address bar where the old app showed `@`; list identical.
+- Tess: Customer 360 (row link target) is a placeholder until RISC-30; the slice defers it.
+- Scully: nothing.
