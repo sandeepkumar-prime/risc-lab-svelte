@@ -64,3 +64,63 @@ Not runnable in Assess. For Verify, run `onboarding.spec.ts` against both builds
 
 - The 15-spec count rests on RISC-6's run at `cba2465`; not re-run here.
 - Criteria are for a person to write at Plan, for the wizard only.
+
+## Plan, the card lead, 2026-12-16
+
+Branch `card/RISC-13` now has `origin/main` `9946ffe` merged in (RISC-15, RISC-24, RISC-27 merged since Assess). Reference read again at risc-lab `cba2465`, cloned to `.prime/tmp/RISC-13/ref` (programme folder).
+
+### What the wizard needs (from the reference, checked line by line)
+
+| Need | Where it comes from | State |
+|---|---|---|
+| Route `/customers/onboard`, title "Onboard customer · RiskGuard", leave guard | `confirmLeave` (`src/lib/core/guards/confirm-leave.ts`, RISC-11); placeholder page exists (RISC-15) | on main |
+| `customers.list` (unique-email check, 400 ms) and `customers.onboard` | `src/lib/core/services/customer.ts`, RISC-29 | RISC-29 in Ready to build |
+| "Onboard customer" link on `/customers`, which every one of the 15 specs clicks first; the list's range label "of 141" | customer list page, RISC-29 | RISC-29 |
+| Review date of birth `MMM d, y` | shared `formatDate`, RISC-29 AC4 | RISC-29 |
+| `statusLabel`, `countryName`, badge | RISC-28 | RISC-28 in Verify |
+| `flag`, `money`, `PageHeader`, `RiskScore`, `Icon` | `src/lib/format.ts`, `src/lib/components/` | on main |
+| Countries list, `INDUSTRIES`, `OCCUPATIONS`, `calculateRisk` | `referenceData` (RISC-12), `src/lib/core/mock/reference-data.ts`, `src/lib/core/utils/risk-scoring.ts` (RISC-8) | on main |
+| Onboarding decisions (approved, EDD, blocked) and the new id C10141 | mock back end's onboard endpoint (RISC-8) | on main |
+| "View customer profile" then the profile heading | customer 360 page, RISC-30 | RISC-30 in Ready, not started |
+
+Findings against Assess: RISC-28 and the date formatter are dependencies after all (Assess thought not). One of the 15 specs, "a clean applicant is approved and becomes customer C10141", also needs RISC-30's profile page. RISC-27 (charts) is not used.
+
+### Design
+
+One page, `src/routes/(app)/customers/onboard/+page.svelte`, replacing the placeholder, plus a small module `src/lib/customers/onboarding.ts` that holds what can be tested without a browser: `adultValidator` (same arithmetic: 365.25-day years, `minAge`, `future`, `date`), the email-taken check (trim, lower-case, `list({ q, pageSize: 5 })`, errors read as "not taken"), `REQUIRED_DOCS`, `DOC_LABEL`, the per-type rules of `applyType` (segment and account type reset, date of birth cleared for a business), and the request built by `submit` (date of birth and occupation only for an individual; documents = ticked keys).
+
+The Angular reactive form becomes Svelte 5 state: one `$state` object per step group, a `touched` set per field (an error shows when touched or dirty, as `err()` does), and a `$derived` risk from `calculateRisk` with `sanctionsHit: false`. Validation per step on Continue marks the step's fields touched and stays on the step; the email check's pending state shows "Checking for existing customers…" and Continue waits for it, as `next()` retries while pending. `goTo` keeps the reference rule (back always, forward only over valid steps). `dirty` turns true on the first user edit and false after a successful submit or "Onboard another"; the guard is `confirmLeave(() => dirty && !result)`. Markup and class names copied from the reference template so the global stylesheet (RISC-14) applies and the black-box specs find the same labels and roles.
+
+### Roadmap (Build, after the dependencies merge)
+
+1. Merge `main` (with RISC-28 and RISC-29); delete the onboarding lines from `deferredSpecs` (the `/customers/onboard` phone row and the resilience row RISC-29 leaves deferred).
+2. `onboarding.ts` with its unit tests.
+3. Steps 1 to 4 and the live risk panel, with the leave guard.
+4. Submit and the result screen (three decisions, watchlist hits, "Onboard another", "View customer profile").
+5. Run the whole pipeline; side-by-side of `e2e/onboarding.spec.ts` against both builds with `BASE_URL`.
+
+### Size
+
+About 465 reference lines, over the 400-line limit. Kept whole: the card's description, written by the person, says so ("kept whole because part of the wizard cannot be tried alone"). No clean cut found: the result screen cannot be tried without submit, and submit not without the steps. Not asked again.
+
+### Known differences
+
+None found in Plan. Any found in Test design or Build are added here and go to the person.
+
+### Criteria proposed to the person (the Plan question; not agreed until answered)
+
+- AC1 The old app's "Customer onboarding wizard" end-to-end tests (`e2e/onboarding.spec.ts`, copied byte-identical from risc-lab `cba2465`) pass on the new app. "A clean applicant is approved and becomes customer C10141" opens the customer profile, so it stays left out by title, naming RISC-30, unless RISC-30 has merged when Build ends; the other 14 pass.
+- AC2 The old app's phone-layout test for `/customers/onboard` (`e2e/ref-mobile.spec.ts`) and its `/customers/onboard` smoke row in `e2e/resilience.spec.ts` (heading "Onboard a new customer", title "Onboard customer · RiskGuard") pass unchanged.
+- AC3 The wizard's rules match the old app's, shown by unit tests: adult check (under 18, future date, no date), email-taken check (request sent, case and spaces ignored, an error read as not taken), documents required per customer type, the segment and account-type resets when the type changes, and the onboarding request sent on submit.
+- AC4 Reference gates: `npm run check` (strict TypeScript, `tsconfig.json`, as the old app's `tsconfig.json`) and the component style budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`, as `angular.json`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC5 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence proposed: contained (one page over the mock back end in the browser; no real data, security, money or other teams' code).
+
+Order proposed: Test design can start now (the tests are written to fail); Build starts when RISC-28 and RISC-29 are merged and merges `main` first; it does not wait for RISC-30.
+
+### Decisions I took (machinery, not asked)
+
+- Merged `main` into the branch now, so the design reads today's code (SA-3).
+- `src/lib/customers/onboarding.ts` for the testable rules, so AC3 runs in Vitest without a browser.
+- The "Top bar global search" line in `deferredSpecs` is commented "customers RISC-13"; it opens a customer profile, so it belongs to RISC-29 or RISC-30, not this card. Left to them.
