@@ -235,3 +235,50 @@ RISC-28's `tests/acceptance/RISC-28-AC8-tests-unchanged.test.mjs` (at `f186519`)
 - Done: service, `formatDate`, list logic; AC3 and AC4 (but the `dateTime` test) pass; two sensitivity checks caught.
 - Waiting: (1) the person's answer on RISC-28's AC8; (2) RISC-28's merge.
 - Next: merge `main`; build `+page.svelte` from the old template (`features/customers/customer-list.component.html`, 91 lines) with `customer-list.ts`, an `AbortController` load (not `withLoadState`), title `Customers · RiskGuard`; run the e2e pages config (port 4329 if 4317 is busy) and the whole pipeline; sensitivity checks 1 to 3; mark pull request 13 ready; move to Ready for review.
+
+## Build (resumed after RISC-28's merge), the card lead, 2026-12-16
+
+### The person's answer and the merge
+
+RISC-Q60 answered by hardayal: (a), RISC-28 narrowed its pinning test before merge. RISC-28 merged as pull request 12 (`main` `99ffe0c`). This branch merged `main` (`src/lib/format.ts` merged on its own, no conflict). RISC-28's AC8 now passes here unchanged (65 of 65 acceptance checks in the pipeline), so the conflict is closed with no edit to any existing test.
+
+### Built (commit `ab78d8b`)
+
+- `src/routes/(app)/customers/+page.svelte` replaces RISC-15's placeholder: the old template line for line on `PageHeader`, `Icon`, `ErrorState`, `Skeleton`, `EmptyState`, `Avatar`, `RiskScore`, `Badge`, `SortHeader`, `Pagination`, and `statusLabel`, `flag`, `countryName`, `formatDate(…, 'MMM d, y')`. Filters come from `page.url.searchParams` through `customer-list.ts`; `update` and `clearFilters` call `goto` with `reset: false` (the old `router.navigate` left scroll and focus alone). One `$effect` loads on each query-string change or retry with an `AbortController`, so a newer load cancels the older (the old `switchMap`); the error and loading states follow the old component (result kept and dimmed while loading; error hides the table). The old `(search)` binding is a `search` event listener, because Svelte's element types have no `onsearch`.
+- `customer-list.ts`: `parse` takes `Pick<URLSearchParams, 'get'>` so SvelteKit's read-only search params type-check. No behaviour change.
+- Found and fixed before commit: the load effect first tracked the request layer's app-wide loading count (it reads and writes it as a request starts), so each answer started another load (`effect_update_depth_exceeded`, caught by the existing e2e "no errors during normal use" check). The call now runs in `untrack`.
+
+### Exit criteria
+
+| Criterion | Proof on the last code commit `ab78d8b` |
+|---|---|
+| AC1 six "Customer list" specs | Pipeline run 49762069196: pages run 9 of 9 pass (six list, the phone row, two resilience rows); AC1 file checks pass |
+| AC2 phone and smoke rows | Same run, same 9; AC2 file checks pass |
+| AC3 customer requests | Unit step: 8 of 8 AC3 tests pass |
+| AC4 dates | Unit step: 28 of 28 AC4 tests pass, the golden side-by-side (5,265 seeded dates, 11 patterns, UTC and Asia/Kolkata, against Angular 15.2.10 `formatDate`) and `dateTime` equal to `formatDate(v, 'MMM d, y, HH:mm')` |
+| AC5 strict type check and style budget | Check step and Build output step pass |
+| AC6 existing tests unchanged, new tests pass | AC6 checks pass against `main`'s tip; whole pipeline green: acceptance 65/65, build output 2/2, unit 1,237/1,237, e2e 80/80 main run and 9/9 pages run, no retries |
+
+Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49762069196 (success). The acceptance tests are unchanged since `bca0cc4` (`git diff bca0cc4 ab78d8b` over `e2e`, `tests`, `src/acceptance/risc-29`, `playwright.pages.config.ts` shows only RISC-28's own file from `main`).
+
+Local runs in Playwright's image (logs `.prime/tmp/RISC-29/logs/` in the programme folder) agreed, except AC6, whose `git ls-remote origin` cannot reach the ssh remote from here; a scratch clone with an https remote ran all 65 acceptance checks green (`sens-0-baseline.log`). One local unit run timed out twice on AC4's first cold module load in the container on the Windows disk; the rerun and the pipeline passed. Not seen in the pipeline.
+
+### Sensitivity checks (all five planned, all caught)
+
+| # | Change, in a scratch clone (`.prime/tmp/RISC-29/sens`) | Test that failed | Log |
+|---|---|---|---|
+| 1 | One "Customer list" line removed from `pageSpecs` | AC1 "selects the six Customer list tests" | `sens-1.log` |
+| 2 | One byte added to `e2e/customers.spec.ts` | AC1 "byte for byte" | `sens-2.log` |
+| 3 | One byte added to `e2e/styles.spec.ts`, committed | AC6 "no existing test is changed or removed" (names the file) | `sens-3.log` |
+| 4 | Calendar dates read as UTC in `formatDate` | AC4 in Asia/Kolkata, 7 patterns | `sens-4-5.log` |
+| 5 | `list` sends `String()` of every value | AC3 `list(query)` | `sens-4-5.log` |
+
+### Decisions taken myself
+
+- `untrack` around the request, not a change to the shared loading service (it belongs to RISC-11 and its tests pin it).
+- No unit test of the page itself: the old six list specs, the phone row and the two resilience rows are the agreed proof (AC1, AC2).
+
+### Gaps
+
+- No mutation testing in this project, so no score.
+- The page's own behaviour beyond the old specs (for example a slow older answer arriving after a newer one) has no test; the old app had none either.
