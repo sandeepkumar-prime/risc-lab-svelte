@@ -59,15 +59,17 @@
 		name?: string;
 		size?: number;
 		stroke?: number;
+		/** Classes from the component that draws it (the old [class.x] bindings on app-icon). */
+		class?: string;
 	}
 
-	let { name = 'info', size = 18, stroke = 2 }: Props = $props();
+	let { name = 'info', size = 18, stroke = 2, class: className = '' }: Props = $props();
 
 	const path = $derived(ICONS[name] ?? ICONS['info']);
 </script>
 
 <!-- The <app-icon> element keeps the old markup, so the global stylesheet's app-icon rules still apply. -->
-<app-icon>
+<app-icon class={className || undefined}>
 	<svg
 		width={size}
 		height={size}

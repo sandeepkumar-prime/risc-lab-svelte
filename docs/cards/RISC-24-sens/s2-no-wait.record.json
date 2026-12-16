@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/loading.svelte.ts",
+    "search": "const timer = setTimeout(() => (visible = busy), LOADING_DELAY_MS);",
+    "replace": "visible = busy; const timer = setTimeout(() => {}, 0);"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC1-loading-timings.svelte.spec.ts",
+  "test_name": "AC1"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC1'",
+  "         65|   });\n         66|  }\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[13/13]\u23af"
+ ]
+}

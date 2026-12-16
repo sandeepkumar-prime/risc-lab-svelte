@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/dashboard.ts",
+    "search": "'/api/notifications/read-all', {})",
+    "replace": "'/api/notifications/read-all')"
+   }
+  ],
+  "test": "sh /Users/sandeep.kumar/prime/risc-lab-migration-programme/.prime/tmp/RISC-24/sens/run.sh src/acceptance/risc-24/AC3-dashboard-requests.svelte.spec.ts",
+  "test_name": "AC3 markAllRead() is POST"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 markAllRead() is POST'",
+  "        114|   expect(body).not.toBeNull();\n        115|   expect(list.length).toBeGreaterThan(0);\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

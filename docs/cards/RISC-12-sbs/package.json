@@ -1,0 +1,9 @@
+{
+  "name": "risc-12-sbs",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.24.0",
+    "rxjs": "7.8.1"
+  }
+}

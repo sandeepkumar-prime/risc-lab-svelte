@@ -1,0 +1,312 @@
+{
+ "rxjs": "7.8.2",
+ "scenarios": {
+  "idle, nothing in flight": {
+   "emissions": [
+    [
+     120,
+     false
+    ]
+   ],
+   "visible": []
+  },
+  "fast request, 50 ms": {
+   "emissions": [
+    [
+     170,
+     false
+    ]
+   ],
+   "visible": []
+  },
+  "request of 119 ms": {
+   "emissions": [
+    [
+     239,
+     false
+    ]
+   ],
+   "visible": []
+  },
+  "request of exactly 120 ms": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     240,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     240,
+     false
+    ]
+   ]
+  },
+  "request of 121 ms": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     241,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     241,
+     false
+    ]
+   ]
+  },
+  "slow request, 400 ms": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     520,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     520,
+     false
+    ]
+   ]
+  },
+  "start after the idle value has settled": {
+   "emissions": [
+    [
+     120,
+     false
+    ],
+    [
+     420,
+     true
+    ],
+    [
+     820,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     420,
+     true
+    ],
+    [
+     820,
+     false
+    ]
+   ]
+  },
+  "two overlapping requests": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ]
+  },
+  "short gap of 50 ms between two slow requests": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     370,
+     true
+    ],
+    [
+     620,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     620,
+     false
+    ]
+   ]
+  },
+  "gap of exactly 120 ms between two slow requests": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     440,
+     true
+    ],
+    [
+     720,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     720,
+     false
+    ]
+   ]
+  },
+  "long gap of 200 ms between two slow requests": {
+   "emissions": [
+    [
+     120,
+     true
+    ],
+    [
+     320,
+     false
+    ],
+    [
+     520,
+     true
+    ],
+    [
+     720,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ],
+    [
+     320,
+     false
+    ],
+    [
+     520,
+     true
+    ],
+    [
+     720,
+     false
+    ]
+   ]
+  },
+  "a stop with nothing in flight, then a slow request": {
+   "emissions": [
+    [
+     130,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     130,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ]
+  },
+  "ten back-to-back fast requests, 30 ms apart": {
+   "emissions": [
+    [
+     410,
+     false
+    ]
+   ],
+   "visible": []
+  },
+  "request that never ends": {
+   "emissions": [
+    [
+     120,
+     true
+    ]
+   ],
+   "visible": [
+    [
+     120,
+     true
+    ]
+   ]
+  },
+  "shell subscribes while a request is in flight": {
+   "emissions": [
+    [
+     170,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ],
+   "visible": [
+    [
+     170,
+     true
+    ],
+    [
+     420,
+     false
+    ]
+   ]
+  },
+  "shell subscribes after a request ended": {
+   "emissions": [
+    [
+     200,
+     false
+    ]
+   ],
+   "visible": []
+  }
+ }
+}

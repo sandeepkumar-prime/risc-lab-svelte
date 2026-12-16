@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/shared/components/ConfirmDialog.svelte",
+    "search": "confirm.resolve(true, comment.trim());",
+    "replace": "confirm.resolve(true, comment);",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn ../../work/node_modules node_modules && npx vitest run --project client src/acceptance/risc-12/AC4-overlays.svelte.spec.ts",
+  "test_name": "AC4 a required comment"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC4 a required comment'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +1ms         -  src/acceptance/risc-12/AC4-overlays.svelte.spec.ts:224:31\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
