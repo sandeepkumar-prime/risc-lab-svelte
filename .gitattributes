@@ -7,3 +7,6 @@ e2e/fixtures/** -text
 # RISC-15: the old app's shell-navigation and mobile e2e specs, byte-identical (blob hashes checked).
 e2e/shell-navigation.spec.ts -text
 e2e/ref-mobile.spec.ts -text
+# RISC-13: the old app's onboarding and resilience e2e specs, byte-identical (blob hashes checked).
+e2e/onboarding.spec.ts -text
+e2e/resilience.spec.ts -text
