@@ -42,7 +42,7 @@ export const FLAG_OPTIONS = [
 ];
 
 /** The filters a query string holds, the default for each one it leaves out. */
-export function parse(params: URLSearchParams): CustomerFilters {
+export function parse(params: Pick<URLSearchParams, 'get'>): CustomerFilters {
 	const out = { ...DEFAULTS };
 	for (const k of KEYS) {
 		const v = params.get(k);
