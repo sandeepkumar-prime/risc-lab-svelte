@@ -124,3 +124,15 @@ Order proposed: Test design can start now (the tests are written to fail); Build
 - Merged `main` into the branch now, so the design reads today's code (SA-3).
 - `src/lib/customers/onboarding.ts` for the testable rules, so AC3 runs in Vitest without a browser.
 - The "Top bar global search" line in `deferredSpecs` is commented "customers RISC-13"; it opens a customer profile, so it belongs to RISC-29 or RISC-30, not this card. Left to them.
+
+### Fresh read of the design
+
+No specialist is listed in this run's brief, so no other agent could be started. I read the design again in a later turn against AC1 to AC5 and the reference component, line by line. Findings, each resolved:
+
+1. The old email check uses `switchMap`, so a newer value cancels an older lookup still waiting. Resolved: the design's email check keeps only the latest lookup (a counter or `AbortController`); a stale answer is dropped. AC3's unit tests include "a newer value supersedes an older one".
+2. The old check does not run while the address is not a valid email (`hasError('email')`) or is empty. Resolved: same rule in `onboarding.ts`, tested under AC3.
+3. `next()` calls `window.scrollTo({ top: 0 })` after a valid step. Resolved: kept in step 3 of the roadmap; no spec reads it, so it is listed here so Build does not drop it.
+4. AC2's smoke row lives in `e2e/resilience.spec.ts`, which RISC-29 copies with the other rows deferred. Resolved: covered by the order (Build waits for RISC-29); step 1 of the roadmap deletes the onboarding row's `deferredSpecs` line.
+5. Every one of the 15 specs starts on `/customers` and clicks "Onboard customer", so Test design's red run fails in `beforeEach` until RISC-29 merges, not on the wizard itself. Resolved: expected; Test design records that the red run is for that reason, and the AC3 unit tests fail on the missing module.
+
+Plan exit criteria now: design and roadmap committed on `card/RISC-13`; fresh read done (above); criteria wait on the person's answer to the Plan question.
