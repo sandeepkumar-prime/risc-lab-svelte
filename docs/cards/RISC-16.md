@@ -263,3 +263,25 @@ One question with three items plus the consequence mark:
 2. The split into two cards, with Known differences 1 and 2.
 3. The build order: wait for RISC-28 and RISC-29 to merge.
 4. Consequence: contained.
+
+### Answer (RISC-Q62, rajat.manik, 2026-12-16)
+
+Every default was accepted:
+1. **Criteria:** AC1 to AC5 as written under "Proposed criteria" are now the card's criteria, reference gates included.
+2. **Split:** two cards. This card is the alert queue (slice 1). Known differences 1 and 2 are outside this slice.
+3. **Order and consequence:** Test design and Build wait until RISC-28 and RISC-29 are merged. Consequence: contained, one verifier.
+
+### After the answer (card lead, 2026-12-16)
+
+- **Plan's exit criteria hold:** the criteria were agreed by a person (RISC-Q62); the design and roadmap are on this branch; the fresh reader's findings are resolved.
+- **Gap: the card's description does not carry AC1 to AC5.** Agents may not edit the description. The criteria live here and in the answer. A person may paste them into the description.
+- **Slice 2 card not created.** Relay refuses an agent creating a card in Ready (`enter: person`). A person creates it, with this text:
+  - Title: "Alerts: alert investigation page (slice 2 of RISC-16)"
+  - Description: "Slice of RISC-16: port the reference's alert investigation page at /alerts/:id (alert detail, notes, status changes, assign, escalate), keeping every user flow and UI. Brings into the harness the specs slice 1 leaves out (docs/cards/RISC-16.md, Plan, Known differences 2). Split agreed in RISC-Q62. Builds on RISC-16 slice 1."
+- **main merged into the branch** after RISC-28 merged (PR #12), so `Badge` is here.
+- **RISC-29 is still in Build**, so Test design cannot start (it needs `playwright.pages.config.ts` and `formatDate`). The card waits in Ready for test design.
+
+### Checkpoint (2026-12-16, after Plan)
+
+- **Next step:** when RISC-29 is merged, a card lead takes the card into Test design. First merge main into `card/RISC-16`, then follow Roadmap step 1.
+- **Open items:** the slice 2 card (a person's); the criteria in the description (a person's, optional).
