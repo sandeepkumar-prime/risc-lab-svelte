@@ -90,54 +90,176 @@ Not one slice: about 600 lines of Svelte against the 400-line limit, two pages a
 
 ## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-16
 
-Resumed from the Assess checkpoint when Plan had room. Main merged into `card/RISC-16` (now with RISC-27's `statusLabel`). RISC-28 (`Badge`, `withLoadState`) is in Offered, not merged; RISC-29 (Build) carries a shared `formatDate(value, pattern)` in `src/lib/format.ts`, the old `date` pipe, which is RISC-33's option 1.
+I resumed from the Assess checkpoint when Plan had room and merged main into `card/RISC-16`, so the branch now has RISC-27's `statusLabel`. Two other cards matter here:
 
-This plan is for slice 1, the alert queue. Slice 2 (the investigation page) gets its own card once a person agrees the split.
+- RISC-28 has `Badge` and is in Offered, not merged.
+- RISC-29 is in Build. It carries a shared `formatDate(value, pattern)` in `src/lib/format.ts`, the old `date` pipe (RISC-33's option 1). It also adds the second Playwright run for page specs (`playwright.pages.config.ts`, `pageSpecs`).
+
+This plan is for slice 1, the alert queue. Slice 2 (the investigation page) becomes its own card once a person agrees the split.
 
 ### Design
 
-- **Service** `src/lib/core/services/alerts.ts`: the reference's `AlertService`, all seven calls (`list`, `get`, `assign`, `setStatus`, `bulkAssign`, `addNote`, `escalate`) over RISC-11's `api` with `toQuery` from `http-params.ts`, promise based like `dashboard.ts`. Same URLs, methods and bodies as `alert.service.ts`. Slice 2 uses the other five calls.
-- **Filters as pure code** `src/lib/features/alerts/alert-filters.ts`: `DEFAULTS` (status `open`, sort `createdAt`, dir `desc`, page 1, pageSize 20), `parseFilters(URLSearchParams)`, `filtersToSearch(next)` (a value equal to its default is left out of the URL, and any change other than the page resets page to 1), `toListQuery` (`all` sends no status), `activeFilterCount`, `selectableIds` (only `new` and `in_review`), `isOverdue`. The same rules as `alert-list.component.ts`, unit tested without a browser.
-- **Page** `src/routes/(app)/alerts/+page.svelte` replaces the placeholder: the same markup, classes and texts as `alert-list.component.html`, since RISC-14's stylesheet styles them and the specs find elements by role, label and text. State comes from `page.url` (`$app/state`). A change of filter, sort, page or page size calls `goto('?' + search, { keepFocus: true, noScroll: true })`. Refresh and "Try again" reload without changing the URL. The load reads with `$effect` on the URL and a refresh counter, and a newer load replaces an older one, as `switchMap` did. Keep the old rows while loading, with `is-loading` on the table. Selection is a `SvelteSet`. It drops the ids that are no longer on the page after each load. Bulk assign uses `Modal` with the users from `referenceData.users()` (active, not admin) and calls `alerts.bulkAssign`. It shows the toast "Alerts reassigned" / "N alert(s) updated.", clears the selection, closes the modal and reloads. On an error it only clears busy, because the api has already shown "Action failed". Components: `PageHeader`, `Icon`, `ErrorState`, `Skeleton`, `EmptyState`, `SortHeader`, `Pagination`, `Avatar`, `Modal`, `Badge` (RISC-28). Formatting: `money`, `relativeTime`, `statusLabel`; the created-at title 'medium' and the due 'MMM d' through the shared `formatDate` (RISC-29). The page writes no date code of its own.
-- **Detail route** `/alerts/[id]` stays a placeholder until slice 2. A row's ID link still goes to `/alerts/AL-…`.
-- **E2E** `e2e/alerts.spec.ts` is the reference's, byte-identical. In `playwright.config.ts`, `deferredSpecs` loses the alerts lines this slice turns on: auth "a token the API rejects…" and mobile "/alerts has no horizontal page scroll". It gains, by title and tagged with slice 2, the 12 "Alert investigation" specs and the queue's "clicking an alert ID opens its detail page", which needs the detail page's `AL-00051` heading (Known differences 2). Auth "returns to the originally requested page…", mobile "/alerts/AL-00051…" and "alert triage is possible on a phone" stay deferred and are tagged with slice 2.
-- **Acceptance checks** `tests/acceptance/RISC-16-ACn-*.test.mjs`, the pattern RISC-11 to RISC-27 used: the spec matches the reference byte for byte, the deferred list matches exactly, and the existing tests are unchanged against main's tip.
+**Service.** `src/lib/core/services/alerts.ts` ports the reference's `AlertService`, all seven calls: `list`, `get`, `assign`, `setStatus`, `bulkAssign`, `addNote`, `escalate`.
+- It goes over RISC-11's `api` with `toQuery` from `http-params.ts`, and is promise based like `dashboard.ts`.
+- It uses the same URLs, methods and bodies as `alert.service.ts`.
+- `list` takes an optional `signal`, so a newer load aborts an older one, as `switchMap` did and as `dashboard.search` does.
+- Slice 2 uses the other five calls.
+
+**Reference data reaches the mock.** `src/lib/core/services/reference-data.ts:123` builds the service with plain `fetch`, so `/api/users` never reaches the mock API. Under `vite preview` it gets `index.html` and the user list comes back empty. The fix: `createReferenceData(api.get)`, as the comment there intended. RISC-12's tests build their own instance with their own `get`, so they are unaffected.
+
+**Filters as pure code.** `src/routes/(app)/alerts/alert-list.ts` follows RISC-29's `customer-list.ts` convention. It holds the same rules as `alert-list.component.ts` and is unit tested without a browser:
+- `DEFAULTS`: status `open`, sort `createdAt`, dir `desc`, page 1, pageSize 20.
+- `parseFilters(URLSearchParams)`.
+- `filtersToSearch(next)`: a value equal to its default is left out of the URL, and any change other than the page resets page to 1.
+- `toListQuery`: `all` sends no status.
+- `activeFilterCount`, `selectableIds` (only `new` and `in_review`) and `isOverdue`.
+
+**Page.** `src/routes/(app)/alerts/+page.svelte` replaces the placeholder. It keeps the same markup, classes and texts as `alert-list.component.html`, because RISC-14's stylesheet styles them and the specs find elements by role, label and text.
+- **Title:** `<svelte:head><title>Alerts · RiskGuard</title>`, which RISC-15's title spec expects.
+- **URL state:**
+  - State comes from `page.url`.
+  - A change of filter, sort, page or page size calls `goto(pathname + search, { keepFocus: true, noScroll: true })`.
+  - "Clear (n)" and "Clear filters" go to the bare `/alerts`. That also drops sort and paging, as the reference's `queryParams: {}` did.
+  - The page never rewrites the URL it is opened with. For example, "My open alerts" keeps `status=open&assignee=me`.
+- **Search:** it updates `q` on submit and on the input's native `search` event (Enter, or the clear button).
+- **Loading:**
+  - Refresh and "Try again" reload without changing the URL.
+  - The load is an `$effect` on the URL and a refresh counter.
+  - The old rows stay while loading, with `is-loading` on the table.
+  - The skeleton shows only before the first result.
+  - The error state shows the api's message with "Try again".
+- **Assignee filter:** "Anyone", "Assigned to me", "Unassigned", then the active users who are not admins, by name.
+- **Selection:** a `SvelteSet`. After each load it drops the ids that are no longer on the page.
+- **Bulk assign:** a `Modal` with "— Unassign —" and the same users shown as "name · team", calling `alerts.bulkAssign`.
+  - On success: toast "Alerts reassigned" / "N alert(s) updated.", clear the selection, close the modal and reload.
+  - On error: only clear busy. The api has already toasted "Action failed", and the modal and selection stay.
+- **Components:** `PageHeader`, `Icon`, `ErrorState`, `Skeleton`, `EmptyState`, `SortHeader`, `Pagination`, `Avatar`, `Modal`, and `Badge` from RISC-28.
+- **Formatting:** `money`, `relativeTime` and `statusLabel`. The created-at title ('medium') and the due date ('MMM d') go through the shared `formatDate` from RISC-29. The page writes no date code of its own.
+
+**Detail route.** `/alerts/[id]` stays a placeholder until slice 2. A row's ID link still goes to `/alerts/AL-…`.
+
+**E2E.**
+- `e2e/alerts.spec.ts` is the reference's, byte-identical.
+- `playwright.config.ts`'s `deferredSpecs` is not touched. RISC-15's and RISC-11's acceptance checks pin it, and SA-2 keeps them unchanged.
+- I use RISC-29's mechanism instead:
+  - `e2e/alerts.spec.ts` goes in the desktop `testIgnore`.
+  - Its 12 queue titles (all but "clicking an alert ID opens its detail page") go in `pageSpecs` of `playwright.pages.config.ts`.
+  - So do auth "a token the API rejects ends the session and explains why" and mobile "/alerts has no horizontal page scroll", the mobile one in the mobile project.
+- Every other alerts title is not run until slice 2.
+
+**The card's own e2e.** `e2e/risc-16-queue.spec.ts` covers what the reference specs do not:
+- the loading skeleton and `is-loading`;
+- the error state and "Try again", by failure injection through the mock's settings;
+- Refresh;
+- the columns and badges: customer risk "X risk", the rule code with its scenario label, the score line, the customer link;
+- "Overdue" against the 'MMM d' due date, and the 'medium' title, with a fixed clock;
+- unassign;
+- a failed bulk assign keeping the selection and the modal.
+
+**Acceptance checks.** `tests/acceptance/RISC-16-ACn-*.test.mjs`, the pattern of earlier cards:
+- the spec matches the reference byte for byte;
+- `pageSpecs` holds exactly the titles named in AC1;
+- the existing tests are unchanged against main's tip.
 
 ### Roadmap
 
-1. Test design: copy `e2e/alerts.spec.ts`; edit `deferredSpecs` as above; unit specs for `alert-filters.ts` and `alerts.ts` (URLs, methods, bodies through a stubbed `api`); acceptance checks named `RISC-16-ACn-…`; draft pull request; pipeline red on the new tests.
-2. `alerts.ts` and `alert-filters.ts`, unit specs green.
-3. The queue page: toolbar, filters in the URL, table, sorting, paging, the empty, error and loading states.
-4. Selection, select-all of open alerts, bulk assign modal.
+1. Test design:
+   - copy `e2e/alerts.spec.ts`;
+   - add the `testIgnore` entry and the `pageSpecs` titles;
+   - write unit specs for `alert-list.ts` and `alerts.ts` (URLs, methods and bodies through a stubbed `api`) and for the reference-data wiring;
+   - write `e2e/risc-16-queue.spec.ts`;
+   - write the acceptance checks;
+   - open the draft pull request; the pipeline goes red on the new tests.
+2. `reference-data.ts` goes over `api.get`; `alerts.ts` and `alert-list.ts`; the unit specs go green.
+3. The queue page: toolbar, filters in the URL, table, sorting, paging, and the empty, error and loading states.
+4. Selection, select-all of open alerts, and the bulk assign modal.
 5. All commands and the pipeline green on the last commit; sensitivity check; ready for review.
 
-Build waits until RISC-28 (`Badge`) and RISC-29 (`formatDate`) are on main (Question item 3).
+**Order:**
+- Test design needs RISC-29 merged for `playwright.pages.config.ts`. It reuses that config and does not invent another.
+- Build also needs RISC-28 (`Badge`) merged.
+- RISC-28 and RISC-29 both change `src/lib/format.ts`. Whichever merges second resolves the conflict.
+- Until both are on main, the card waits in Ready for test design (Question item 3).
 
 ### Known differences (the person's to categorise; my proposed category)
 
 1. **`/alerts/:id` stays a placeholder** until slice 2. Proposed: **outside the agreed inputs** of this slice.
-2. **Not run by the harness until slice 2**: the 12 "Alert investigation" specs, the queue's "clicking an alert ID opens its detail page" (the link and URL work in slice 1, but the spec checks the detail page's heading), auth "returns to the originally requested page after sign-in", mobile "/alerts/AL-00051 has no horizontal page scroll" and "alert triage is possible on a phone". Each is deferred by title and names slice 2.
+2. **Not run by the harness until slice 2:**
+   - the 12 "Alert investigation" specs;
+   - the queue's "clicking an alert ID opens its detail page". The link and URL work in slice 1, but the spec checks the detail page's heading.
+   - auth "returns to the originally requested page after sign-in";
+   - mobile "/alerts/AL-00051 has no horizontal page scroll";
+   - mobile "alert triage is possible on a phone".
 
 Nothing else differs as a person sees it. The query-string keys and defaults, texts, labels, toasts, columns, the select-all rule and the overdue rule are the reference's.
 
 ### Proposed criteria (a person's to agree; not criteria until then)
 
-- AC1 The reference's `e2e/alerts.spec.ts` is in the app with content unchanged from risc-lab `cba2465`. In the pipeline, its 12 "Alert queue" specs other than "clicking an alert ID opens its detail page" pass, and so do auth "a token the API rejects ends the session and explains why" and mobile "/alerts has no horizontal page scroll". The specs named in Known differences 2 are left out by title, each naming the investigation card.
-- AC2 The alert queue at `/alerts` keeps the reference's behaviour. Search and the status, priority, scenario and assignee filters live in the URL, survive a reload, and can be cleared with a count. It sorts by column header and pages with a choice of page size. It shows the reference's loading, empty ("No alerts match these filters") and error ("Try again") states. Rows show the same columns, badges, amounts, assignee, created time and due date, or "Overdue". Refresh reloads.
-- AC3 Only open alerts (new, in review) can be selected, singly or all on the page. Bulk assign sets the chosen analyst, or unassigns, for every selected alert, toasts "Alerts reassigned" with the count, clears the selection and reloads. A failed bulk assign leaves the selection and the page as they were.
-- AC4 The alert service makes the reference's seven calls (list, get, assign, set status, bulk assign, add note, escalate) with the same methods, URLs and bodies.
-- AC5 `npm run check`, `npm run typecheck:e2e` and `npm run build` pass. The existing tests are unchanged and pass. The new tests pass. The pipeline passes on the last commit.
+- AC1: The reference's `e2e/alerts.spec.ts` is in the app with content unchanged from risc-lab `cba2465`. The pipeline's page-spec run passes these specs:
+  - its "Alert queue" specs except "clicking an alert ID opens its detail page";
+  - auth "a token the API rejects ends the session and explains why";
+  - mobile "/alerts has no horizontal page scroll".
 
-Reference gates (`.prime/facts.md`):
-- Type checking (reference `tsconfig.json`, strict, `strictTemplates`): in AC5, through `npm run check` (svelte-check) and `npm run typecheck:e2e`.
-- Unit and e2e runners: as RISC-7 set them (Vitest, Playwright `playwright.config.ts`), in AC1 and AC5.
+  The specs listed in Known differences 2 do not run until slice 2 of RISC-16.
+- AC2: At `/alerts`:
+  - search and the status, priority, scenario and assignee filters live in the URL, survive a reload, and clear with a count;
+  - "Clear filters" returns to the bare address;
+  - column headers sort the list, and paging offers a choice of page size;
+  - a skeleton shows on the first load; an error shows its message and "Try again"; an empty result shows "No alerts match these filters";
+  - Refresh reloads;
+  - rows show the reference's columns: the ID with its score, the customer with its risk badge, the rule with its scenario, priority, amount, status, assignee or "Unassigned", the created time with the full date as its title, and the due date as 'MMM d', or "Overdue" for an open alert past due.
+- AC3: Only open alerts (new, in review) can be selected, singly or all on the page. Bulk assign:
+  - sets the chosen analyst, or unassigns, for every selected alert;
+  - then toasts "Alerts reassigned" with the count, clears the selection and reloads;
+  - if it fails, the selection and the dialog stay as they were.
+- AC4: The alert service makes the reference's seven calls (list, get, assign, set status, bulk assign, add note, escalate) with the same methods, URLs and bodies. The users offered in the assignee lists come from the app's API, as in the reference.
+- AC5:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`):
+- Type checking (reference `tsconfig.json`, strict, `strictTemplates`): AC5, through `npm run check` and `npm run typecheck:e2e`.
+- Unit and e2e runners as RISC-7 set them (Vitest; Playwright `playwright.config.ts` and RISC-29's `playwright.pages.config.ts`): AC1 and AC5.
+- Build budgets (reference `angular.json`: 4 kB of styles per component, 1.5 MB initial): AC5, through RISC-11's `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`.
 - Linting: none in the reference, none here.
 - Coverage thresholds: none in the reference (`karma.conf.js` only reports), none here.
 
-Proposed consequence: contained (a client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code).
+**Proposed consequence:** contained. This is a client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code.
 
 ### Decisions I took (SA-3)
 
-- Filter rules in a pure module, so they are unit tested apart from the page and slice 2 does not need them.
-- All seven service calls in this slice, as Assess proposed (the service came whole from RISC-9). The unit tests cover all seven now.
-- Acceptance test names `RISC-16-ACn-…`, as earlier cards.
+- **Filter rules in a pure module beside the page**, as RISC-29 does, so they are unit tested apart from the page.
+- **All seven service calls in this slice**, as Assess proposed, because the service came whole from RISC-9.
+- **RISC-29's page-spec run, not a change to `deferredSpecs`**, because SA-2 keeps the existing tests unchanged.
+- **The reference-data wiring fix in this card.** It is two lines, and the queue is the first page that reads `users()`.
+- **Acceptance test names `RISC-16-ACn-…`.**
+
+### Fresh reader (exit criterion)
+
+Archie (prime:archie) read the design with fresh context on 2026-12-16. Each of his 13 findings and how it was resolved:
+
+1. **Editing `deferredSpecs` breaks RISC-15-AC1 and RISC-11-AC1.** Resolved: RISC-29's page-spec run; `deferredSpecs` is not touched; the order depends on RISC-29.
+2. **`referenceData.users()` uses plain `fetch`, so the user lists would be empty.** Resolved: roadmap step 2, covered by AC4 and a unit spec.
+3. **Assignee filter options.** Resolved in the design.
+4. **Clear goes to the bare path.** Resolved in the design and AC2.
+5. **Native `search` event.** Resolved in the design.
+6. **Document title.** Resolved in the design.
+7. **The page must not rewrite the URL it is opened with.** Resolved in the design.
+8. **Parts of AC2 and AC3 had no tests, and AC2 was too broad.** Resolved: AC2 now lists the points a person sees, and `e2e/risc-16-queue.spec.ts` covers what the reference specs do not.
+9. **AC1 named a card that does not exist.** Resolved: AC1 says "slice 2 of RISC-16". The new card is created once the split is agreed.
+10. **Build budgets.** Resolved: listed under Reference gates, covered by AC5.
+11. **Dependencies.** Resolved under Order.
+12. **File placement.** Resolved: `src/routes/(app)/alerts/alert-list.ts`.
+13. **Stale loads.** Resolved: `list` takes a `signal`.
+
+He confirmed the spec titles and their slices.
+
+### Question
+
+One question with three items plus the consequence mark:
+1. The criteria AC1 to AC5.
+2. The split into two cards, with Known differences 1 and 2.
+3. The build order: wait for RISC-28 and RISC-29 to merge.
+4. Consequence: contained.
