@@ -355,3 +355,21 @@ Tests: `src/lib/format.date-pipe-edges.spec.ts` (Node, 13 tests, names start "AC
 - Pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49811233127 on `ec4c07e`: success. Acceptance 65/65, build output 2/2, unit 1,258/1,258 in 81 files, e2e 80/80 main run and 9/9 pages run.
 - Acceptance tests unchanged: `git diff bca0cc4 ec4c07e` over `e2e`, `tests`, `src/acceptance/risc-29`, `playwright.pages.config.ts` shows only RISC-28's own file from `main`.
 - Local: `npm run check` 0 errors 0 warnings; acceptance 65/65 (AC6 reached the remote this time).
+
+## Verify, two verifiers (second round), Verify recorder, 2026-12-16
+
+Head 7062cd0, pipeline run 49812487810 passed. Combined verdict: ACCEPT. Full verdicts: `.prime/tmp/RISC-29/verifier-1/verdict.md` and `.prime/tmp/RISC-29/verifier-2/verdict.md`.
+
+- Tess (opus): ACCEPT. All six criteria hold on head 7062cd0. Pipeline run 49812487810 passed. Old and new dates gave 0 differences across 5,315 seeded and edge inputs in 8 environments, plus 1,158 more inputs in 4 time zones. The round-one AC4 findings are fixed. The page matched in 81 of 83 scenarios; the two differences fall outside every criterion. Both undo mutants (date fix and page) were killed. There was no Note line to ignore.
+- Scully (sonnet): ACCEPT. All six criteria hold on PR head 7062cd0. CI is green (run 49812487810). My fresh-clone customer e2e passed 9 of 9. Dates match Angular's formatDate in 242 cases across 3 time zones, with 0 differences. A mutant reverting format.ts fails 10 tests. No gaps outside the criteria.
+
+Red runs: 49533080846 (AC3 and AC4 red), 49738597635 (one AC4 test red). Not run by Scully: old Angular app side by side in a browser (Tess did, 83 scenarios).
+
+## For the accept question
+
+Tess:
+- A deep link with `%40` in the search shows `%40` in the address bar where the old app showed `@`; list identical.
+- Customer 360 (row link target) is a placeholder until its own card; the slice's description defers it.
+- Only the /customers rows of the old resilience spec run; its other routes' rows wait for their pages' cards.
+
+Scully: nothing.
