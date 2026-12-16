@@ -73,3 +73,66 @@ One slice: one page a person can try, about 330 lines of Svelte plus a 15-line c
 2. "Escalating to a new case…" stays out of the harness until the case detail page has a card; the page still escalates and navigates (default yes). A person creates a cases card.
 3. Case list for "Add to existing case": a `cases.ts` with `list` only, here (default), rather than waiting for a cases card.
 4. Consequence: contained (client-side page over the mock back end).
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-16
+
+Planned on main `99ffe0c` and on RISC-16's design (its card file, Plan) and RISC-29's branch, which this card builds on. Test design starts by merging main once both are merged, and checks the names below against what landed.
+
+### Design
+
+**Service calls.** The page uses slice 1's `src/lib/core/services/alerts.ts` (`get`, `assign`, `setStatus`, `addNote`, `escalate`; same URLs, methods and bodies as `alert.service.ts`). New `src/lib/core/services/cases.ts` holds only `list(query, signal?)`, `GET /api/cases` with `toQuery`, as `case.service.ts` `list` does; the cases card adds the rest. Users come from `referenceData.users()` after slice 1's fix.
+
+**Rules as pure code.** `src/routes/(app)/alerts/[id]/alert-detail.ts`, unit tested without a browser, holds what the component computes:
+- `FP_REASONS` (5) and `TP_REASONS` (3), the reference's texts;
+- `isOpen(alert)` (`new` or `in_review`);
+- `detailTabs(alert)`: Overview, Transactions (count), Notes (count), History (count of timeline), ids `overview`, `transactions`, `notes`, `timeline`;
+- `activityTotals(transactions)`: inflow, outflow, distinct counterparty countries in first-seen order;
+- `disposition(reason, comment)`: `reason – comment` when the trimmed comment is not empty, else `reason`;
+- `escalateDefaults(alert, customerCases)`: mode `existing` when the customer has active cases else `new`, first case id, title `customer – rule`, summary `<rule> triggered on <n> transaction(s) totalling $<rounded, en-US grouping>.`, no assignee;
+- `escalatePayload(state)`: `{ caseId }` or `{ title, summary, assigneeId | undefined }`;
+- `investigatorOptions(users)` (active, not admin, not analyst, "name · team") and `assigneeOptions(users)` (active, not admin).
+
+**Page.** `src/routes/(app)/alerts/[id]/+page.svelte` replaces the placeholder, with the reference's markup, classes and texts (RISC-14's stylesheet styles them; the specs find by role, label and text):
+- Load: an `$effect` on `page.params.id` and a reload counter. Skeleton (6 rows, 60 px) only while there is no alert or the id changed; on error "Could not load alert" with the api message and "Try again". After the alert, `cases.list({ customerId, status: 'active', pageSize: 50 })`, its failure ignored. A newer load aborts an older one (`signal`), as `switchMap` did.
+- Header: `PageHeader` title the id, subtitle `rule · customer`, crumbs Alerts › id, badge `Badge kind="alert"`. When open: "Assign to me" (hidden when already the assignee), "Close as false positive", "Close as true positive", "Escalate to case", all disabled while busy. With a case: link "Open case <id>" to `/cases/<id>`.
+- Tabs: Overview (score, priority badge, scenario label, amount, generated `dateTime`, SLA due `formatDate 'MMM d, y'` red when open and past; "Why this alert fired" callout with rule params as `toLocaleString('en-US', {maximumFractionDigits: 3})`, Angular's `number`; activity summary; disposition banner), Transactions (date 'MMM d, HH:mm', id, description, channel upper case, counterparty with flag, signed amount), Notes (`Notes`, read-only when not open; a new note is appended to the list without a reload, as the reference does), History (`Timeline`).
+- Side: Customer card (Profile link, `RiskScore` 56, name, id · type · segment, risk badge "<level> risk", PEP and Sanctions hit badges, country with flag and name, industry, expected volume "/mo", KYC badge, customer since 'MMM y', "Screen against watchlists" to `/screening?name=&country=`); Assignment select `aria-label="Assignee"`, "Unassigned" plus `assigneeOptions`, disabled when not open or busy; change calls `assign(id or null)`.
+- Writes: assign toasts "Assignment updated" and reloads; close (modal titled by kind, "Disposition reason *" select, "Rationale (recommended)" textarea with the reference placeholder, Cancel, "Close alert"/"Closing…" disabled while busy or no reason) toasts "Alert closed" with the disposition and reloads; escalate (modal "Escalate to investigation", segmented "Create new case" / "Add to existing case (n)" disabled with no cases, "Case title *", "Summary", "Assign investigator" with "Leave in team queue", or "Active cases for this customer"; "Escalate"/"Escalating…" disabled while busy, title blank or no case) toasts "Alert escalated" / "Linked to case <id>" and goes to `/cases/<id>`. A failed write only clears busy: the api has toasted "Action failed".
+- Document title: the reference's detail route sets none, so the shell's default stays (resilience Smoke row expects `''`, that is no check).
+
+**E2E.** Slice 1 copies `e2e/alerts.spec.ts` and lists only queue titles in `pageSpecs`. This card adds to `pageSpecs` the 18 titles of the Assess table ("This card"), in the projects RISC-29 set (desktop `alerts.spec.ts`, `auth.spec.ts`, `resilience.spec.ts`; mobile `ref-mobile.spec.ts`), adding `alerts.spec.ts` and `auth.spec.ts` to the desktop `testMatch` if slice 1 has not. `auth.spec.ts` is already in the app; its "originally requested" title stays in `deferredSpecs` (pinned by RISC-11 and RISC-15, SA-2) and runs in the page-spec run instead. `playwright.config.ts` is not touched.
+
+**The card's own e2e.** `e2e/risc-36-investigation.spec.ts` covers what the reference specs do not: add to an existing case (an alert whose customer has an active case), the investigator list, the overview's values (score, SLA due red when past with a fixed clock, rule params, inflow and outflow, countries, disposition banner), the transactions columns, the customer card's values and links, a failed write keeping the page (failure injection through the mock's settings), read-only notes on a closed alert.
+
+**Acceptance checks.** `tests/acceptance/RISC-36-ACn-*.test.mjs`: `pageSpecs` holds the AC1 titles; `e2e/alerts.spec.ts` still matches the reference; the existing tests are unchanged against main's tip.
+
+### Roadmap
+
+1. Test design (after RISC-16 and RISC-29 merge): merge main; add the `pageSpecs` titles; unit specs for `alert-detail.ts` and `cases.ts`; `e2e/risc-36-investigation.spec.ts`; acceptance checks; draft pull request, pipeline red on the new tests.
+2. `cases.ts` and `alert-detail.ts`; unit specs green.
+3. The page: load, header actions, tabs, customer and assignment panels.
+4. The close and escalate dialogs, notes.
+5. All commands and the pipeline green on the last commit; sensitivity check; ready for review.
+
+### Known differences (the person's to categorise; my proposed category)
+
+1. "Alert investigation › escalating to a new case creates it and navigates there" does not run: after escalating, it checks the new case's heading and title on `/cases/CS-02056`, the case detail page, which has no card. The page escalates and navigates there; the placeholder shows. Proposed: **outside the agreed inputs** until a cases card exists.
+2. Admin "Audit trail › records sign-ins and business actions" and "System & mock API › reset discards all changes and reseeds" do not run: they need `/admin/audit` and `/admin/system`. Proposed: **outside the agreed inputs**, with the admin card.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The pipeline's page-spec run passes, unchanged from risc-lab `cba2465`: the 11 "Alert investigation" specs other than "escalating to a new case…"; "Alert queue › clicking an alert ID opens its detail page"; auth "returns to the originally requested page after sign-in"; mobile "/alerts/AL-00051 has no horizontal page scroll" and "alert triage is possible on a phone"; resilience Smoke "/alerts/AL-00051" and Persistence "work survives a reload and a new sign-in" and "turning persistence off keeps changes in memory only". Known differences 1 and 2 do not run.
+- AC2: At `/alerts/:id` a person sees the reference's overview (score, priority, scenario, amount, generated time, SLA due in red when an open alert is past due, why the alert fired with the rule's parameters, inflow, outflow and countries, the disposition once closed), transactions, notes and history tabs with counts, and the customer panel with its badges, details and links.
+- AC3: On an open alert a person can assign to themselves or anyone (or unassign), close as false or true positive with the kind's own reasons and an optional rationale, and escalate to a new case (title required, summary, investigator) or to an active case of the same customer; each toasts as the reference does, and a failed action leaves the page and dialog as they were. A closed or escalated alert offers none of these and its notes are read-only; an escalated one links to its case.
+- AC4: `npm run check`, `npm run typecheck:e2e` and `npm run build` pass; the existing tests are unchanged and pass, the build budgets among them; the new tests pass; the pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`): type checking (AC4 through `npm run check` and `npm run typecheck:e2e`); unit and e2e runners as RISC-7 and RISC-29 set them (AC1, AC4); build budgets (AC4, RISC-11's component-styles check and `e2e/risc-15-budget.spec.ts`); linting none; coverage thresholds none.
+
+**Proposed consequence:** contained. A client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code.
+
+### Decisions I took (SA-3)
+
+- Rules in a pure module beside the page, as RISC-16 and RISC-29 do.
+- A `cases.ts` with `list` only, here, so "Add to existing case" works without waiting for a cases card.
+- RISC-29's page-spec run, not `deferredSpecs` (SA-2).
+- Acceptance test names `RISC-36-ACn-…`.
