@@ -180,3 +180,11 @@ Fresh reader: this change follows the person's answer word for word and touches 
 - Design and roadmap on this branch; the answer's change recorded above.
 - Fresh reader's six findings resolved (above).
 - Next: Ready for test design. Test design starts only when RISC-16 slice 1 is merged to main (RISC-16 is in Build, pull request #15): merge main, then roadmap step 1 with the config above.
+
+## Checkpoint, the card lead (ripley), 2026-12-17
+
+- Learned: RISC-16 was accepted with merge (RISC-Q83, 15:55) and sits in Offered, but pull request #15 is still open at `5145a0a` (not merged; waited 9 minutes for a state change, none). Main is `4f6489c` and has no `alerts.ts`.
+- Decision: RISC-Q65 item 3 has Test design wait for slice 1 on main, so no Test design work started; no claim taken. Added the `RISC-16 blocks RISC-36` link on the board, as agreed by that answer, so runs stop picking this card before RISC-16 is done; a person removes it if merge lands before RISC-16 is done.
+- Open items: none beyond the wait.
+- Next step: once #15 is merged, merge main into `card/RISC-36`, recheck the names in "Design change from the answer" against what landed, then roadmap step 1 (Test design).
+- Waits on: RISC-16 (pull request #15 merge).
