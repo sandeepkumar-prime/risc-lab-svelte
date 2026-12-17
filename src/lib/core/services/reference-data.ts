@@ -7,7 +7,9 @@
 // shape or a bad date falls back as catchError did. A timed-out request is not cancelled; its late
 // answer is ignored. `users` has no fallback and is requested again after an error, as rxjs 7's
 // shareReplay resubscribed after an error.
-import { COUNTRIES } from '../mock/reference-data';
+import { api } from '../http/api';
+// Through the app's door into the reference code, so svelte-check can follow a page that imports this file.
+import { COUNTRIES } from '../reference';
 import type { Country, User } from '../models';
 
 export interface FxRates {
@@ -119,5 +121,8 @@ export const fetchJson: GetJson = async <T>(url: string): Promise<T> => {
 	return (await response.json()) as T;
 };
 
-/** The app's one reference-data service. RISC-11 replaces `fetchJson` with its `api.get`. */
-export const referenceData = createReferenceData(fetchJson);
+/**
+ * The app's one reference-data service, over the app's `api.get` (RISC-16), as the reference's went through
+ * HttpClient: `/api/users` reaches the mock back end, with the session's token, instead of the static host.
+ */
+export const referenceData = createReferenceData((url) => api.get(url));
