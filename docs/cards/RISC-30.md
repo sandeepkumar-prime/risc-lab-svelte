@@ -152,6 +152,26 @@ No specialist is listed in the brief, so the fresh reader is this run's card lea
 3. The C10141 test moves to the profile run rather than the onboarding config, so RISC-13's onboarding list stays as pinned (its test neither requires nor forbids the title). Resolved in the design.
 4. No other finding: the earlier second read's points (global search, case back-navigation, phone tables, AC5's old build) stand.
 
+## Test design, the card lead, 2026-12-17
+
+Tests committed before any build: `121eaf6` (tests) and `fbf3e09` (glob fix), after merging main (`904b871`, RISC-16) into the branch. Draft pull request [#16](https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/16).
+
+| Criterion | Test | How it can pass / why it fails now |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-30-AC1-customer-360-specs.test.mjs` (file check: spec byte for byte, the profile run selects the ten, not the two left out); the ten tests themselves run in `playwright.profile.config.ts` | File check passes now. The ten e2e tests pass on the old build (stand-in below) and fail on the placeholder page. |
+| AC2 | `tests/acceptance/RISC-30-AC2-other-profile-specs.test.mjs`; the four rows run in the profile run | As AC1. |
+| AC3 | `src/acceptance/risc-30/AC3-profile-links-and-actions.svelte.spec.ts` (8 tests) | Fail now: the placeholder has no profile heading. Assertions read against `customer-detail.component.{ts,html}` (texts, confirm options, bodies, toasts). |
+| AC4 | `src/acceptance/risc-30/AC4-profile-load.svelte.spec.ts` (2 tests); title by `e2e/risc-15-routes.spec.ts` (unchanged) | Fail now: `+page.ts` does not exist. Accepts a SvelteKit redirect or `goto` to `/customers`. |
+| AC5 | `e2e/risc-30-profile-text.spec.ts` against `e2e/fixtures/risc-30-profile-text.json` | Golden captured from the old build (risc-lab `cba2465`, `ng build`, served from the scratch folder) with `AC5_CAPTURE=1`: customers C10001, C10020, C10006 (PEP), C10009 (overdue), C10003 (accounts removed in stored data: the seed has no customer without accounts). Fixed clock 2026-11-20T10:00Z, UTC, en-US, FX and countries fixtures, compliance officer. Nothing masked. |
+| AC6 | Observed: the pipeline's `npm run check` and `tests/build/RISC-11-AC7-component-styles.test.mjs` steps | Both pass now; Build must keep them green. |
+| AC7 | `tests/acceptance/RISC-30-AC7-tests-unchanged.test.mjs`; the pipeline | Passes now. |
+
+Stand-in run (step 3): the whole profile run against the old build: 15 of 15 pass (10 AC1, 4 AC2, AC5 compare), log `.prime/tmp/RISC-30/logs/profile-old.log` in the programme folder. Locally on `fbf3e09`: acceptance 88 of 88, `npm run check` and `typecheck:e2e` pass; the 10 AC3/AC4 tests fail, each for the missing page or load (log `td-unit-risc30.log`). One test fault found and fixed before the push: the module glob did not match the `(app)` folder.
+
+Sensitivity checks Build must run: remove the load's toast (AC4 fails); send `riskOverride` without trimming the 10-character rule (AC3 override fails); drop `commentRequired` on freeze (AC3 freeze fails); change a date pattern on the profile (AC5 fails).
+
+Pipeline on `fbf3e09`: run [50100289598](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50100289598), failure as intended. Acceptance checks, Check, Type check e2e, Build and Build output pass; Unit tests: 88 files pass, the 2 new files fail, all 10 tests on the missing page (no profile heading) or the missing `+page.ts`. Gap: the E2E step is skipped after a failed step, so the pipeline does not show the profile run (AC1, AC2, AC5) failing on the placeholder; it was not run locally against the new build either. The old-build run above shows those tests can pass; Build's pipeline is their proof.
+
 ### Checkpoint
 
-Plan done. Next: Test design (roadmap task 1) with the profile run above; acceptance tests named `RISC-30-AC<n>-...`.
+Test design done (context past half its budget, so this run stops at the stage boundary). Next: Build, roadmap tasks 2 to 5, on this branch. Scripts in the scratch folder: `profile-run.sh <label> <url>`, `ac5.sh`, `step.sh`, `serve-old.mjs` (old build in `old/dist/riskguard`).
