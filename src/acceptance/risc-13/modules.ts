@@ -78,6 +78,8 @@ export interface OnboardingModule {
 	buildRequest?: (form: OnboardingForm) => OnboardingRequest;
 	/** The old recalculate()'s input to calculateRisk. */
 	riskInput?: (form: OnboardingForm) => RiskInput;
+	/** The old `declarations` getter: the review step's Declarations row (the page shows 'None' when empty). */
+	declarations?: (form: OnboardingForm) => string[];
 }
 
 export const ONBOARDING_PATH = '/src/lib/customers/onboarding.ts';

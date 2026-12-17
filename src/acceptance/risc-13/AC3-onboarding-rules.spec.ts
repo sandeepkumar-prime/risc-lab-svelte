@@ -334,6 +334,30 @@ describe('AC3 the age limit on the form', () => {
 	});
 });
 
+describe('AC3 the declarations on the review step', () => {
+	const declared = (change: (form: OnboardingForm) => void) => {
+		const form = validIndividual();
+		change(form);
+		return need(mod.declarations, 'declarations')(form);
+	};
+
+	it('AC3 a PEP declares PEP alone', () => {
+		expect(declared((f) => (f.profile.pep = true))).toEqual(['PEP']);
+	});
+
+	it('AC3 adverse media declares Adverse media alone', () => {
+		expect(declared((f) => (f.profile.adverseMedia = true))).toEqual(['Adverse media']);
+	});
+
+	it('AC3 a cash-intensive business declares Cash intensive alone', () => {
+		expect(declared((f) => (f.profile.cashIntensive = true))).toEqual(['Cash intensive']);
+	});
+
+	it('AC3 nothing ticked declares nothing, which the review step shows as None', () => {
+		expect(declared(() => {})).toEqual([]);
+	});
+});
+
 describe('AC3 the request sent on submit', () => {
 	it('AC3 an individual sends identity, profile, the ticked documents, account and currency', () => {
 		const form = validIndividual();
