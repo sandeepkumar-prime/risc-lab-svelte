@@ -69,7 +69,8 @@ export interface RiskResult {
 	factors: RiskFactor[];
 }
 interface ReferenceDataServiceModule {
-	referenceData: { countries(): Promise<Country[]> };
+	// users: the alert queue's assignee lists (RISC-16).
+	referenceData: { countries(): Promise<Country[]>; users(): Promise<User[]> };
 }
 interface RiskScoringModule {
 	calculateRisk(input: RiskInput): RiskResult;

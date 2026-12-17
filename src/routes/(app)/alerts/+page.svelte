@@ -20,9 +20,8 @@
 	import { errorMessage } from '../../../lib/core/http/api';
 	import type { Alert, Paged, User } from '../../../lib/core/models';
 	import { alerts } from '../../../lib/core/services/alerts';
-	import { referenceData } from '../../../lib/core/services/reference-data';
 	import { toast } from '../../../lib/core/services/toast.svelte';
-	import { SCENARIO_LABEL } from '../../../lib/core/reference';
+	import { SCENARIO_LABEL, referenceData } from '../../../lib/core/reference';
 	import { formatDate, money, relativeTime, statusLabel } from '../../../lib/format';
 	import {
 		STATUS_OPTIONS,
