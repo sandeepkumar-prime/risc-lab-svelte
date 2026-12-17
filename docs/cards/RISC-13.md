@@ -274,3 +274,47 @@ Stopped at the Test design boundary because the run's context passed half its bu
 - Decisions: own Playwright run; stand-in kept as `.txt` evidence only.
 - Open: Build waits for RISC-28 and RISC-29 to merge (RISC-Q59 item 3). RISC-30 not waited for.
 - Next step (Build): merge `main`; resolve the `testIgnore` and `test:e2e` lines as above; write `src/lib/customers/onboarding.ts` to the contract in `modules.ts` (the stand-in is a start); then roadmap steps 3 to 5. Local runs: npm on this host is the Windows one, so use `docker run ... mcr.microsoft.com/playwright:v1.65.2-noble` with the scratch folder mounted; push over HTTPS (`git push https://github.com/sandeepkumar-prime/risc-lab-svelte.git card/RISC-13:card/RISC-13`), as SSH to GitHub fails here.
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-17
+
+Verdict: **PASS**. Source-blind check of PR #14 at `0228718` (the head when verified). I read only the card's description and the person's answered questions, `.prime/facts.md`, the workflow file, build files, tests and the pipeline; not this file's earlier sections, the commits' bodies, the PR text, the builder's comments or scratch folder. No `Note:` line was in my brief. No Tess lessons file exists.
+
+Criteria: the person agreed "AC1 to AC5 as written" (Plan question). Judged from the agreed summary in that question: old wizard tests pass unchanged; phone and smoke tests for the page; unit tests of its rules; strict type check and style budget; existing tests unchanged. The one old test that opens the new customer's profile ("a clean applicant ... becomes customer C10141") is left out until RISC-30 merges, as the person answered.
+
+### Per criterion (pipeline: CI run 50054965291 on `0228718`, green)
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 old wizard specs pass unchanged | `tests/acceptance/RISC-13-AC1-onboarding-specs.test.mjs` (3) + `e2e/onboarding.spec.ts` 14 of 15 via `playwright.onboarding.config.ts` | [50054965291](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50054965291) | pass; 14/14 e2e, no retries |
+| AC2 phone and smoke tests | `tests/acceptance/RISC-13-AC2-phone-and-smoke-specs.test.mjs` (3) + `ref-mobile.spec.ts` and `resilience.spec.ts` `/customers/onboard` rows | 50054965291 | pass 2/2 e2e |
+| AC3 unit tests of its rules | `src/acceptance/risc-13/AC3-onboarding-rules.spec.ts` (46), `onboard/page.svelte.spec.ts` (1), `onboard/page-submit.svelte.spec.ts` (2) | 50054965291 | pass |
+| AC4 strict type check, style budget | pipeline steps "Check" (`npm run check`, 0 errors) and "Build output" (`RISC-11-AC7-component-styles.test.mjs`) | 50054965291 | pass |
+| AC5 existing tests unchanged | `tests/acceptance/RISC-13-AC5-tests-unchanged.test.mjs` (2) + every existing suite (acceptance 73, unit 1307, e2e 80+9+16) | 50054965291 | pass |
+
+Red run: [49735726882](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49735726882) on `259fb87` (and 49736444597 on `bf7a3c5`): AC3 fails, "onboarding.ts is missing (the RISC-13 wizard is not built yet)". The pipeline stopped at the unit step, so the AC1/AC2 e2e red was not shown there; I showed it myself: the same 16 e2e selections against main `b59a62d`'s build fail 16/16, and pass 16/16 on the head build (local, my scratch).
+
+Gap (minor, not a criterion failure): no test is named AC4; AC4 is proved by the pipeline's existing gates. The onboard page has no component styles of its own (0 bytes against 4 kB), so the style budget holds trivially.
+
+### Instrument
+`e2e/onboarding.spec.ts`, `e2e/resilience.spec.ts` and `e2e/ref-mobile.spec.ts` (= reference `mobile.spec.ts`) compared with `cmp` against my own clone of risc-lab `cba2465`: byte-identical. `e2e/support/` identical too.
+
+### Side by side (reference app against head)
+Reference risc-lab `cba2465` served by `ng serve` (Node 24; its own 15 onboarding specs pass 15/15 there), head build by `vite preview`. My own probe (`zz-probe.spec.ts`, not committed) drove 42 cases on both: identity edges (name 2/3/120/121, phone 6/7/20/21 and letters, bad and upper-case taken e-mails, date of birth at 18 years, 18 years + 2 days, 17, today, tomorrow, 1900, address 7/8, business empty and valid), profile (volume 0, -1, empty, 100,000,000, 100,000,001, 5,000,000; PEP, adverse media, both; high-risk country; business plain, cash-intensive, corporate, all flags) through documents, review and submit, plus sanctions block, missing documents and step-tab jumps. Compared: the main area's visible text after each step (whitespace collapsed; nothing else masked). Result: 42/42 identical, including risk score, rating, outcome heading and customer number. Not compared: the request body itself (only what the mock back end shows from it), styling and layout. Environment: desktop 1440x900 and Pixel 7 (pipeline), en-US, UTC only; no other timezone tried.
+The deferred C10141 test on head passes the wizard and the URL check and fails at the profile heading (line 158), the RISC-30 page, as the person accepted.
+
+### Sensitivity (my own mutants, `prime-sensitivity`, records beside my scratch folder)
+| Mutant | Test that must fail | Verdict |
+|---|---|---|
+| undo the change (main's build) | 16 onboarding e2e | KILLED 16/16 |
+| years of 365 days, not 365.25 | AC3 "years are 365.25 days..." | KILLED |
+| name minimum 2, not 3 | AC3 "a name of 3 characters passes..." | KILLED |
+| volume ceiling 1,000,000,000 | AC3 "...0 to 100,000,000" | KILLED |
+| e-mail match case-sensitive | AC3 "...exact match, case aside" | KILLED |
+| cash-intensive declaration dropped | AC3 "...Cash intensive alone" | KILLED |
+| leave guard never asks | AC1 e2e "leaving a dirty wizard asks for confirmation" | KILLED |
+| leave guard asks after submit too | none | equivalent: submit success clears the dirty flag too (read 30 lines of the page to judge this) |
+| type error in the rules module | AC4 `npm run check` | KILLED |
+
+To place the mutants I grepped single lines of `onboarding.ts` and the page; I did not read the change otherwise.
+
+For the accept question: the clean-applicant test that opens the customer profile stays out until RISC-30 merges; only UTC and en-US were tried.
