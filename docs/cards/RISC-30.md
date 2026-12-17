@@ -90,3 +90,53 @@ Decisions taken myself: `toLocaleDateString` in the review toast is kept as the 
 - The reference was not re-run here; its result rests on RISC-6's green run at `cba2465`.
 - No side-by-side in Assess (nothing built yet).
 - The dollar budget ($40) is ample for this card at its current spend.
+
+## Plan, the card lead, 2026-12-17
+
+### Criteria proposed to the person (the Plan question; not agreed until answered)
+
+- AC1 The old app's "Customer 360" end-to-end tests (`e2e/customers.spec.ts`, unchanged) pass on the new app, except "header shortcuts open screening and transactions for this customer" and "investigators can open a case directly from the profile", which stay left out by title until the transactions, screening and new-case pages are ported (they check the page they land on).
+- AC2 The old app's other tests that open a profile pass unchanged: "Mobile layout /customers/C10001 has no horizontal page scroll" (`ref-mobile.spec.ts`), the smoke row `/customers/C10001` (`resilience.spec.ts`), "a clean applicant is approved and becomes customer C10141" (`onboarding.spec.ts`) and "Top bar global search finds customers, alerts and cases and navigates to them" (`shell-navigation.spec.ts`).
+- AC3 The profile's shortcuts and actions do what the old ones do, shown by own tests: Screen opens `/screening?name=<name>&country=<code>`, Transactions opens `/transactions?customerId=<id>`, Open case opens `/cases/new?customerId=<id>`, alert and case rows open `/alerts/<id>` and `/cases/<id>`; completing a review, overriding the rating and freezing or unfreezing an account send the same request as the old page, and Cancel on the confirm sends none.
+- AC4 A profile that cannot be loaded shows the toast "Could not open customer" with the old error text and returns to `/customers`; the profile's document title is "Customers · RiskGuard", as the old app's.
+- AC5 The profile reads as in the old app: for five seeded customers (C10001, low risk; C10020, critical with a sanctions match; one PEP; one with no accounts; one with an overdue review), the visible text of the header, side card and every tab matches the old build's, compared as a golden file with both builds on the same clock and the same FX fixture. Nothing is masked; anything that differs is listed for the person.
+- AC6 Reference gates: `npm run check` (strict TypeScript, `tsconfig.json`, as the old app's `tsconfig.json`) and the component style budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`, as `angular.json`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC7 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence proposed: contained (one page over the mock back end; its writes are the mock's: no real data, security, money or other teams' code).
+
+### Known differences
+
+None found in Assess. Any the golden comparison (AC5) finds is listed here, with a proposed category, before Build ends.
+
+### Design (under the proposed defaults)
+
+- `src/routes/(app)/customers/[id]/+page.ts`: the old resolver. Loads `customers.profile(params.id)` before the page renders; on failure `toast.error('Could not open customer', errorMessage(err))` and `redirect(307, '/customers')`. SvelteKit reruns it when the id changes, as `runGuardsAndResolvers: 'always'` did.
+- `src/routes/(app)/customers/[id]/profile.ts`: the component's getters as pure functions (tabs with counts, activity series and labels, last-month volume, volume ratio, review overdue, open alerts, `toUsd`, total USD, review cycle and due-diligence sentence, factor bar width and colour, `DOC_LABEL`), unit-tested.
+- `src/routes/(app)/customers/[id]/+page.svelte`: replaces RISC-15's placeholder. Markup copied from the old template with the components on main (PageHeader, Badge, Icon, Tabs, BarChart, BarList, EmptyState, RiskScore, Modal, HasRole); `formatDate`, `statusLabel`, `money`, `flag`, `countryName` from `src/lib/format.ts`; FX from `referenceData.fx()`. The profile is local state seeded from the load and replaced after each successful action, as the old page did. The active tab is not reset when the id changes, as the old reused component kept it.
+- Actions: `confirm.ask(...)`, then the customer service; toasts with the old texts. The review toast keeps `toLocaleDateString('en-US', { month: 'short', year: 'numeric' })` (browser time zone, as the old one).
+- `playwright.pages.config.ts`: add the AC1 and AC2 titles. The main config's deferred list is pinned by RISC-15's acceptance test, so the global-search test runs here, with `shell-navigation.spec.ts` added to this config's desktop files. `playwright.onboarding.config.ts`: take in the C10141 test. The AC5 golden script and output in `docs/cards/RISC-30-sbs/`.
+
+### Roadmap
+
+1. Tests first: own tests for AC3 and AC4, acceptance tests pinning AC1, AC2 and AC7, config titles (Test design).
+2. The profile load and `profile.ts` with its unit tests.
+3. The page: header, banners, tabs, side card, override modal and actions.
+4. AC5: build the old app, capture the five profiles' text, compare with the new build, list differences.
+5. Full pipeline, sensitivity checks (load failure path, role gates, the override's 10-character rule, the freeze reason), pull request ready.
+
+### Decisions taken myself
+
+- No specialist is listed in my brief, so no fresh reader could be started; I re-read the design against the criteria in a later turn (next section).
+- The AC5 customers other than C10001 and C10020 are picked from the seed by property in Test design, and their ids recorded there.
+
+### Second read of the design (no fresh reader available)
+
+- The global-search test is in the main config's deferred list, which RISC-15's acceptance test pins: resolved, it runs through the pages config (design, last bullet), so the main list stays as it is.
+- "alerts and cases tabs link through" goes back from a case to the profile: the load runs again and the profile reloads, as the old resolver did on a new navigation; the test then picks the Alerts tab itself. No change.
+- A phone-width profile can scroll sideways if a table is not wrapped as the old `.table-wrap`: AC2's phone test would catch it; noted for Build.
+- AC5 needs the old app built (Node 18, Angular deps). RISC-29's scratch holds a copy of the reference and its dependencies; Build reuses that approach. If it cannot run, that is a gap reported on the card, not a changed criterion.
+
+### Checkpoint
+
+Parked on the Plan question. Next: adjust the design to any item the person changes, commit, then Test design (roadmap task 1).
