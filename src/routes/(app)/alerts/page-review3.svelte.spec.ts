@@ -13,6 +13,7 @@ import { render } from 'vitest-browser-svelte';
 import { tick } from 'svelte';
 import { mockDb } from '../../../lib/core/http/api';
 import { auth } from '../../../lib/core/services/auth.svelte';
+import { SCENARIO_LABEL } from '../../../lib/core/reference';
 import { page } from './page-state.svelte';
 
 vi.mock('$app/navigation', async () => {
@@ -99,6 +100,18 @@ describe('alert page after the third blind review', () => {
 		const status = container.querySelector<HTMLSelectElement>('select[aria-label="Status"]')!;
 		expect(status.value).toBe('all');
 		expect(status.selectedOptions[0].textContent).toBe('All statuses');
+	});
+
+	// Not in the review: the same kept value for the other three lists, found in the lead's own sweep.
+	it('AC2 a reloaded address shows its priority, scenario and assignee in their lists', async () => {
+		const scenario = Object.keys(SCENARIO_LABEL)[0];
+		page.url = new URL(`http://localhost/alerts?status=all&priority=high&scenario=${scenario}&assignee=unassigned`);
+		const { container } = await render(Page);
+		await until(() => container.querySelector('app-empty-state, table.table'), 'the list or its empty state');
+		const value = (label: string) => container.querySelector<HTMLSelectElement>(`form select[aria-label="${label}"]`)!.value;
+		expect(value('Priority')).toBe('high');
+		expect(value('Scenario')).toBe(scenario);
+		expect(value('Assignee')).toBe('unassigned');
 	});
 
 	it('AC2 a failed Refresh shows the error without the table it had before', async () => {
