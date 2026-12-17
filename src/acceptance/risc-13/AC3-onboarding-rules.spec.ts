@@ -359,6 +359,22 @@ describe('AC3 the field limits at their edges', () => {
 		expect(errorsAt('profile.expectedMonthlyVolume', (f) => (f.profile.expectedMonthlyVolume = 100_000_000))).toEqual([]);
 		expect(errorsAt('profile.expectedMonthlyVolume', (f) => (f.profile.expectedMonthlyVolume = 100_000_001))).toEqual(['max']);
 	});
+
+	it('AC3 an e-mail local part of 64 characters passes and one of 65 is refused', () => {
+		const email = (value: string) => errorsAt('identity.email', (f) => (f.identity.email = value));
+		expect(email('a'.repeat(64) + '@example.com')).toEqual([]);
+		expect(email('a'.repeat(65) + '@example.com')).toEqual(['email']);
+	});
+
+	it('AC3 an e-mail of 254 characters passes and one of 255 is refused', () => {
+		const email = (value: string) => errorsAt('identity.email', (f) => (f.identity.email = value));
+		const address = (lastLabel: number) =>
+			'a'.repeat(64) + '@' + 'b'.repeat(63) + '.' + 'c'.repeat(63) + '.' + 'd'.repeat(lastLabel);
+		expect(address(61)).toHaveLength(254);
+		expect(email(address(61))).toEqual([]);
+		expect(address(62)).toHaveLength(255);
+		expect(email(address(62))).toEqual(['email']);
+	});
 });
 
 describe('AC3 the currencies offered', () => {
@@ -447,5 +463,19 @@ describe('AC3 the request sent on submit', () => {
 			expectedMonthlyVolume: 0,
 			cashIntensive: true
 		});
+	});
+
+	it('AC3 the live risk reads adverse media from the profile', () => {
+		const form = validIndividual();
+		form.profile.adverseMedia = true;
+		expect(need(mod.riskInput, 'riskInput')(form).adverseMedia).toBe(true);
+	});
+
+	it('AC3 the live risk reads each segment from the profile', () => {
+		for (const segment of ['retail', 'private', 'sme', 'corporate'] as const) {
+			const form = validIndividual();
+			form.profile.segment = segment;
+			expect(need(mod.riskInput, 'riskInput')(form).segment, segment).toBe(segment);
+		}
 	});
 });

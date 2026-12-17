@@ -243,6 +243,16 @@ The fourth send-back (on `50cdb44`) had four findings, all untested limits in `s
 
 **Proof.** Local (macOS node): AC3 41 of 41 pass; `npm run check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
 
+## Build after fifth blind review, the card lead (Ripley), 2026-12-17
+
+The fifth send-back (on `4a69b6d`) had two findings in `src/lib/customers/onboarding.ts`: `riskInput` could drop adverse media or fix the segment to 'retail' unnoticed (line 240), and the e-mail pattern's length lookaheads (254 total, 64 local part, line 78) could be removed unnoticed.
+
+**Fix.** Four new AC3 tests. In `describe('AC3 the field limits at their edges')`: a 64-character local part passes and 65 is refused; a 254-character address passes and 255 is refused (the test asserts the lengths, built from labels of 63, 63 and 61 or 62 so only the total length rule decides). In `describe('AC3 the request sent on submit')`: `riskInput` carries adverse media when ticked, and carries each of the four segments (retail, private, sme, corporate). These are the old Angular `Validators.email` limits and the old `recalculate()` input. No application code changed and no existing test changed; AC3 grows from 41 to 45 tests.
+
+**Sensitivity** (script and output in `docs/cards/RISC-13-sensitivity/sens-fifth-review.sh` and `.log`, run in the worktree with the file restored after): adverse media fixed to false, segment fixed to 'retail', the 254 lookahead removed, the 64 lookahead removed, 254 changed to 253, and 64 changed to 63: all six caught by the new tests.
+
+**Proof.** Local (macOS node): AC3 45 of 45 pass; `npm run check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
