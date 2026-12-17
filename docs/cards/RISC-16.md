@@ -405,3 +405,39 @@ Both baselines passed on the unmodified copy.
 ### Pull request
 
 #15 is marked ready, and its description carries Compared, Not compared and Known differences.
+
+## Build, after the blind review (ripley, lead-sandeep.kumar), 2026-12-17
+
+The blind reviewer sent the card back on `f90f5ca` with two guards that no test caught. Both are now covered by tests in a new file, `e2e/risc-16-review.spec.ts` (commit `30e4d1a`). The page code did not change. No existing test changed, the card's own acceptance tests included.
+
+The tests control the mock's latency. It is `min + Math.random() * (max - min)`, with min 0 and max 3000 ms, and `Math.random` is held from sessionStorage. So the test decides which request is slow.
+
+| Finding | Test | Sensitivity check (copy under `.prime/tmp/RISC-16/sens/`) |
+|---|---|---|
+| 1. A newer load cancels an older one (`+page.svelte` :78, :81) | "AC2 a newer load replaces an older one still on its way, whose answer never shows". It starts a slow load for priority critical, then a fast one for high, and waits past the slow answer. | I dropped the `signal` and both `aborted` checks. The test fails because the list shows "1–20 of 53" (critical), where it expects "of 47". **KILLED** (`sens/sensitivity-stale.json`, logs in `sens/stale/`). |
+| 2. Assign is disabled and reads "Assigning…" while the request runs (`+page.svelte` :336) | "AC3 the bulk dialog's Assign button is disabled and reads "Assigning…" while the request runs" | I removed `disabled={bulkBusy}` and the label. The test fails because the "Assigning…" button is not found. **KILLED** (`sens/sensitivity-busy.json`, logs in `sens/busy/`). |
+
+Both baselines passed on the unmodified copy. In the copies, `node_modules` was linked from the worktree.
+
+**Why a new file:** the card's acceptance test files stay byte for byte as Test design committed them (SA-2). AC5's check lists those files, and it is not changed either. The new tests' names start with the criterion they serve.
+
+**Reviewer's remark on the criteria:** the description does not hold the criteria text. AC1 to AC5 are in this file under Plan, "Proposed criteria", and the person agreed them in RISC-Q62. Copying them into the description is a person's edit.
+
+### Runs on the final commit
+
+The last code commit is `30e4d1a`. Its pipeline run is https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50032759176 (success, no retries). Log summary: `.prime/tmp/RISC-16/run-30e4d1a.log`.
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 72 of 72 |
+| svelte-check | 0 errors |
+| Build output | 2 of 2 |
+| Unit | 1279 of 1279, 83 files |
+| E2E main run | 96 of 96, the two new tests among them |
+| E2E pages run | 23 of 23 |
+
+The docs commit after it changes only this file, and its run is linked from the card's comment.
+
+### Reply to the reviewer
+
+Posted on the card as "Reply from the card lead, to the blind reviewer".
