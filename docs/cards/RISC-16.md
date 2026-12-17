@@ -309,7 +309,7 @@ The contract the tests set for Build (from the Plan design): `src/lib/core/servi
 - E2E, `e2e/risc-16-queue.spec.ts`: 14 of 14 fail. Log `e2e-card-red.log`.
 - E2E, pages run: 13 fail (12 queue titles and the /alerts phone check); 10 pass (RISC-29's 9, and auth "a token the API rejects…", which already holds because the shell rejects the token before the placeholder renders; it stays as AC1 proof that the page keeps it). Log `e2e-pages-red.log`.
 - `npm run check` and `npm run typecheck:e2e` pass.
-- The pipeline on the pushed commit: see the pull request (it stops at the unit step, so the e2e red is the stand-in run above).
+- The pipeline on `e1f3f61` (draft PR https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/15), run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49998530358: acceptance checks, check, type check e2e, build and build output pass; unit tests fail with exactly the 21 card specs (81 other files pass); E2E is skipped after the unit step, so the e2e red is the stand-in run above.
 
 ### Decisions I took (SA-3)
 
