@@ -86,3 +86,7 @@ The case list (`/cases`) and the create page (`/cases/new`) are placeholders wit
 
 RISC-Q84 answered by rajat.manik, 2026-12-17 16:18: split as proposed. This card is slice A, retitled "Cases: case detail page, read" (8 reference specs, listed above). Slice B is RISC-48, "Cases: case detail actions" (10 specs), created by the person and linked from this card; it follows this one. Main `904b871` merged into the branch (`20881d0`: RISC-16's alerts page; nothing in this card's change map moved). Every Assess exit criterion holds.
 
+
+## Checkpoint
+
+- Stage: Assess done, split agreed (RISC-Q84). Next: Plan for slice A.
