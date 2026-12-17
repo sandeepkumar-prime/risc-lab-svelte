@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/alerts/+page.svelte",
+    "search": "size=\"sm\" onclose={() => (bulkOpen = false)}>",
+    "replace": "size=\"sm\">"
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-16/work/node_modules node_modules && ./node_modules/.bin/vitest --run --project client page-review3 -t 'AC3 Escape'",
+  "test_name": "AC3 Escape"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 Escape'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +163ms         -  src/routes/(app)/alerts/page-review3.svelte.spec.ts:116:31\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
