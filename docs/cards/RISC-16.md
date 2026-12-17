@@ -441,3 +441,34 @@ The docs commit after it changes only this file, and its run is linked from the 
 ### Reply to the reviewer
 
 Posted on the card as "Reply from the card lead, to the blind reviewer".
+
+## Build, after the second blind review (ripley, lead-rajat.manik), 2026-12-17
+
+The blind reviewer sent the card back on `6bce175` with one finding: with `|| null` removed at `+page.svelte:151`, "— Unassign —" sends `{"assigneeId":""}` and every test stays green. The person also asked on the card for a test that the bulk dialog's Cancel closes it without assigning (acked on the card).
+
+Both are covered by a new browser unit test file, `src/routes/(app)/alerts/page.svelte.spec.ts`, with a stand-in for `$app/state` beside it (`page-state.svelte.ts`, not imported by the app). Commit `72f5b2d`. The page renders on the real alert service, request layer and mock back end, and `api.post` is watched, calling through, so the test sees the body the page sends. The page code and every existing test are unchanged (SA-2); the card's acceptance test files are byte for byte as Test design committed them.
+
+| Finding | Test | Sensitivity check (copy under `.prime/tmp/RISC-16/sens/r2/`) |
+|---|---|---|
+| 1. Unassign sends null (`+page.svelte:151`) | "AC3 "— Unassign —" in the bulk dialog sends assigneeId null, as the old page did, not an empty string" (and "AC3 an analyst chosen in the bulk dialog is sent by id") | `bulkAssignee || null` replaced by `bulkAssignee as string \| null`: the test fails, it receives `"assigneeId":""`. **KILLED** (`r2/null.log`) |
+| Person's comment: Cancel assigns nothing | "AC3 the bulk dialog's Cancel closes it without assigning, and the selection stays" | Cancel wired to `bulkAssign`: the test fails, one bulk-assign request is sent. **KILLED** (`r2/cancel.log`) |
+
+Both other tests in the file passed in each copy, so each mutant is caught by its own test only.
+
+### Runs on the final commit
+
+The last code commit is `72f5b2d`. Its pipeline run is https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50050372166 (success). Log: `.prime/tmp/RISC-16/run-72f5b2d.log`.
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 72 of 72 |
+| Build output | 2 of 2 |
+| Unit | 1282 of 1282, 84 files (the three new tests among them) |
+| E2E main run | 96 of 96 |
+| E2E pages run | 23 of 23 |
+
+Locally on the same commit: `npm run check` 0 errors; the new file 3 of 3 (`.prime/tmp/RISC-16/logs/r4-*.log`).
+
+### Reply to the reviewer
+
+Posted on the card as "Reply from the card lead, to the blind reviewer".
