@@ -373,3 +373,35 @@ All three wait on the answer about the test.
   - If a person corrects the test's address (the default), rerun everything on the last commit.
   - Run the sensitivity check: remove the `isSelectable` guard in a scratch copy, and the AC3 tests should fail.
   - Push, read the pipeline, `gh pr ready 15`, then move the card to Ready for review.
+
+## Build, after RISC-Q76 (ripley, lead-rajat.manik), 2026-12-17
+
+**The answer:** RISC-Q76, item 1, default taken: change only the address of the AC3 select-all test to `/alerts?status=all&page=5`. Done in `b454116`, one line in `e2e/risc-16-queue.spec.ts`. No other test changed; AC5's check still passes, since the card's own spec is not on main.
+
+### Runs on the final code commit `b454116`
+
+Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50013315103 (success).
+
+| Step | Result |
+|---|---|
+| Node acceptance checks (`tests/acceptance`) | 72 of 72 pass |
+| check, typecheck:e2e, build | pass |
+| Build checks (`tests/build`) | 2 of 2 pass |
+| Unit (vitest) | 1279 of 1279 pass, 83 files, the card's 21 among them |
+| E2E main run | 94 of 94 pass, `risc-16-queue.spec.ts:196` (the changed AC3 test) among them |
+| E2E pages run | 23 of 23 pass |
+
+The run on `1acea93` (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50004123871) failed only that AC3 test, 93 passed.
+
+Locally on this machine, check, typecheck, build and the node checks pass. The unit run gave 16 timeouts (timing specs of RISC-24, cold first tests of RISC-16 and RISC-29 files) on a slow WSL `/mnt/d` disk, against 1279 of 1279 in the pipeline. The pipeline is the record.
+
+### Sensitivity check (roadmap step 5), in copies under `.prime/tmp/RISC-16/sens/`
+
+- `selectableIds` and `isSelectable` made to accept every status: unit "AC3 the selectable alerts on a page are the new and in-review ones, in page order" fails. **KILLED** (`sens/sensitivity.json`).
+- `isSelectable` alone made to return true: e2e "AC3 closed and escalated alerts cannot be selected, and select-all takes only the open ones on the page" fails. **KILLED** (`sens/sensitivity-e2e.json`).
+
+Both baselines passed on the unmodified copy.
+
+### Pull request
+
+#15 is marked ready, and its description carries Compared, Not compared and Known differences.
