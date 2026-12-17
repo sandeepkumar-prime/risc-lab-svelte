@@ -321,6 +321,19 @@ describe('AC3 the address boundary', () => {
 	});
 });
 
+describe('AC3 the age limit on the form', () => {
+	it('AC3 the wizard refuses a 17-year-old and takes an 18-year-old', () => {
+		vi.useFakeTimers({ now: Date.parse('2026-12-16T00:00:00Z') });
+		const dobErrors = (dob: string) => {
+			const form = validIndividual();
+			form.identity.dob = dob;
+			return need(mod.fieldErrors, 'fieldErrors')(form)['identity.dob'];
+		};
+		expect(dobErrors('2009-06-01')).toEqual({ minAge: { required: 18, actual: 17 } });
+		expect(dobErrors('2008-12-15')).toBeNull();
+	});
+});
+
 describe('AC3 the request sent on submit', () => {
 	it('AC3 an individual sends identity, profile, the ticked documents, account and currency', () => {
 		const form = validIndividual();

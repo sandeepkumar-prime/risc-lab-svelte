@@ -213,6 +213,16 @@ No existing test changed; AC3 grows from 30 to 32 tests.
 
 **Proof.** Local, Playwright's image: AC3 32 of 32 and the page test pass (`fix-unit.log`); `npm run check` 0 errors (`fix-check.log`); whole unit run 81 of 83 files, the 2 failures RISC-28/29 date files timing out at 5 s under load on this mount, as before (`fix-unit-all.log`). Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49997753577 on `b6d1382`: every step green, unit 83 of 83 files (the page test and AC3's 32 included), e2e 80, 9 and 16 passed.
 
+## Build after second blind review, the card lead (Ripley), 2026-12-17
+
+The second send-back had one finding: the age limit `fieldErrors` uses was untested (AC3's adult-check tests call `adultValidator(18)` directly, and the field-rules test uses a date of birth about 11 years back, so `adultValidator(16)` in `fieldErrors` passed every test).
+
+**Fix.** A new AC3 test, "the wizard refuses a 17-year-old and takes an 18-year-old", calls `fieldErrors` with the clock at 2026-12-16: date of birth 2009-06-01 gives `{ minAge: { required: 18, actual: 17 } }`, 2008-12-15 gives no error. No code changed and no existing test changed; AC3 grows from 32 to 33 tests.
+
+**Sensitivity.** `fieldErrors` changed to `adultValidator(16)` in the worktree, then restored: the new test fails, 32 of 33 pass (scratch `sens-age.log`).
+
+**Proof.** Local, Playwright's image: `npm run check` 0 errors, whole unit run 83 of 83 files, 1,292 tests passed (scratch `age-full.log`). Pipeline on the pushed commit: see the Build done comment.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
