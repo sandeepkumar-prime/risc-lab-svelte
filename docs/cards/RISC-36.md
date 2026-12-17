@@ -236,3 +236,47 @@ RISC-16 is merged (main `904b871`); main was merged into `card/RISC-36` at `da15
 
 - **Next step:** Build, roadmap steps 2 to 5: make these tests pass without changing them; the pipeline green on the last commit; sensitivity check; then Ready for review.
 - **Open:** none.
+
+## Build, the card lead (engie for ripley), 2026-12-17
+
+Roadmap steps 2 to 5 built on `card/RISC-36`, the tests unchanged. Code commits: `ba7bff5` (step 2), `391b949` and `e4e8d17` (steps 3 and 4). This section's commit changes only this file. Logs in `.prime/tmp/RISC-36/logs/` in the programme folder.
+
+### What was built
+
+- `src/lib/core/services/cases.ts` (12 lines): `cases.list(query, signal?)`, `GET /api/cases` with `toQuery`, as `case.service.ts` `list`.
+- `src/routes/(app)/alerts/[id]/alert-detail.ts` (94 lines): the exports `modules.ts` names, plus `screeningLink` (Angular's query encoding) and `ruleNumber` (the `number` pipe, en-US, up to 3 decimals).
+- `src/routes/(app)/alerts/[id]/+page.svelte` (369 lines, replaces the placeholder): load by `page.params.id` (a newer load wins; the case list gets the load's `signal`), skeleton, "Could not load alert" with "Try again" (reloads only a loaded alert, as the reference), header actions, the four tabs, customer and assignment panels, close and escalate dialogs, notes appended without a reload, `<title>Alerts · RiskGuard</title>`. A failed write only clears busy.
+- `src/lib/components/Tabs.svelte` (2 lines): the space before a tab's count is drawn only when there is a count (see Decisions).
+- Lines: 474 added, 6 removed, over the roughly 400 the plan set: the page keeps the reference's 157-line template one element per line, as the other ported pages do.
+
+### Build exit criteria
+
+| Criterion | How it holds |
+|---|---|
+| Acceptance tests pass unchanged on the last commit | Pipeline on `e4e8d17`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50114601491, success, every step (acceptance checks, check, type check e2e, build, build output, unit tests, E2E tests). The run on this section's commit is in the lead's report and the pull request's checks. |
+| `node --test tests/acceptance/*.test.mjs` | 89 of 89 pass (`build-node-acceptance.log`). |
+| `node --test tests/build/*.test.mjs` (after `npm run build`) | 2 of 2 pass (`build-node-build.log`, `build-build.log`). |
+| `npm run check`, `npm run typecheck:e2e`, `npm run build` | exit 0, 0 errors and 0 warnings (`build-check.log`, `build-typecheck-e2e.log`, `build-build.log`). |
+| `npm run test:unit` | The card's 28 specs pass (`build-unit-risc36.log`). Whole suite in the pipeline: pass. Whole suite locally: 1348 of 1367; the 19 that fail are RISC-24's loading-bar timing specs and one RISC-29 date spec, timeouts on this WSL machine under the full run; the same files alone pass 54 of 54 (`build-unit-timing-files-alone.log`); the full local run before the build (`5089cac`, scratch clone) fails the same RISC-24 timing specs and more (`unit-full-at-5089cac-before-build.log`), so they are this machine, not the change. |
+| `npm run test:e2e`, four runs | 113 + 23 + 16 + 19 = 171 of 171 pass, against `vite preview` on 4317 with `BASE_URL` (`build-e2e-all.log`). The card's own spec 17 of 17; the 19 AC1 reference specs 19 of 19. Two earlier local attempts are kept: the pages run's web server timed out at 120 s (`build-e2e-all-webserver-timeout.log`), and a run under load had 3 timeouts that passed on rerun (`build-e2e-all-run2.log`, `build-e2e-rerun-3-failed-files.log`). |
+
+### Sensitivity check (scratch clone, not the worktree)
+
+- **A. Disposition banner removed** from the page: the card e2e fails 2 of 17, "AC2 a closed alert shows its disposition…" and "AC3 the close dialogs offer the old reasons… records 'reason – rationale'" (`sens-A-no-banner-card-e2e.log`). The 19 reference specs still pass (`sens-A-no-banner-alert-detail.log`): no reference spec reads the banner, so the card's e2e is what guards it.
+- **B. A failed escalation navigates** (`goto('/alerts')` in the error path): `AC3-failed-writes.svelte.spec.ts` fails 2 of 7, both escalate tests, on `expect(goto).not.toHaveBeenCalled()` (`sens-B-failed-escalate-navigates.log`).
+
+### Decisions I took (SA-3)
+
+- **Tabs' trailing space.** The card's e2e reads the tab names as `/^Overview$/`; Tabs drew `{label}` then a space, so a tab without a count read "Overview ". Fixed in the component (space only before a count); the rendered tabs and `Tabs.svelte.spec.ts` are unchanged. Not a known difference: the space was invisible.
+- **Latest load wins** through one `AbortController` for every load (route change, "Try again", reload after a write), and the controller's signal goes to `cases.list`. `alerts.get` takes no signal, so an older answer is dropped on arrival.
+- **Users** from `referenceData.users()` once on mount; `assigneeOptions` and `investigatorOptions` filter them.
+- **Screening link** with Angular's query encoding, as `alert-list.ts` does.
+- Local e2e against a preview started once, with `BASE_URL`, because the per-config web server was slow to rebuild here.
+
+### For the pull request
+
+**Compared.** The 19 reference specs of AC1, unchanged from risc-lab `cba2465`, run against the new page (19 of 19 pass), plus the card's 17 e2e tests, 7 failed-write component tests and 21 rule and request tests that check the page's texts, values, requests and dialogs against the reference component.
+
+**Not compared.** No mask. Outputs the specs do not read: pixel layout, and the toasts' wording beyond their titles and the disposition and "Linked to case" lines.
+
+**Known differences.** 1: "escalating to a new case creates it and navigates there" does not run (it checks the case detail page, no card yet). 2: Admin "Audit trail" and "System reset" do not run (admin pages). Both outside the agreed inputs (RISC-Q65).
