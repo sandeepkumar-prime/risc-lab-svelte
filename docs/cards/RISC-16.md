@@ -285,3 +285,39 @@ Every default was accepted:
 
 - **Next step:** when RISC-29 is merged, a card lead takes the card into Test design. First merge main into `card/RISC-16`, then follow Roadmap step 1.
 - **Open items:** the slice 2 card (a person's); the criteria in the description (a person's, optional).
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-17
+
+RISC-28 and RISC-29 are merged (main `b59a62d`). I merged main into `card/RISC-16` (`13e4d88`); the three conflicts (`.gitattributes`, `playwright.config.ts`, `src/lib/format.ts`) took main's side, since the branch had changed only this file. Reference clone at `cba2465`: `.prime/tmp/RISC-16/ref` in the programme folder.
+
+### Tests, by criterion
+
+| Criterion | Tests |
+|---|---|
+| AC1 | `e2e/alerts.spec.ts` (the reference's, blob `21358375…`, `-text` in `.gitattributes`), run by `playwright.pages.config.ts` through its new `alertQueueSpecs` list: the 12 queue titles, auth "a token the API rejects…", mobile "/alerts has no horizontal page scroll". `tests/acceptance/RISC-16-AC1-alert-queue-specs.test.mjs` checks the bytes, that exactly those titles are selected and none of Known differences 2, and which project runs each file. |
+| AC2 | `src/acceptance/risc-16/AC2-AC3-alert-list-rules.spec.ts` (node: defaults, parse, `filtersToSearch`, clear count, "All statuses", overdue) and `e2e/risc-16-queue.spec.ts` (title, every column of 20 rows against the mock database, assignee options, opened address kept, Clear (n), the `search` event, skeleton and `is-loading`, Refresh, error and Try again). |
+| AC3 | The same two files: `selectableIds`; disabled boxes and select-all, selection dropped after a load, the bulk dialog's options and toast, unassign, a failed bulk assign keeping selection and dialog. |
+| AC4 | `src/acceptance/risc-16/AC4-alert-requests.svelte.spec.ts` (Chromium): the seven calls' method, path, query and body on `api`, the list's `signal`, and `referenceData.users()` answering with the mock's `/api/users`. |
+| AC5 | `tests/acceptance/RISC-16-AC5-tests-unchanged.test.mjs` (no test on main changed or removed; every card test named `ACn …`), plus the pipeline itself. |
+
+The contract the tests set for Build (from the Plan design): `src/lib/core/services/alerts.ts` exports `alerts` with the seven calls, `list(query, signal?)`; `src/routes/(app)/alerts/alert-list.ts` exports `DEFAULTS`, `parseFilters`, `filtersToSearch(filters, patch)` (returns `?…` or `''`), `toListQuery`, `activeFilterCount`, `selectableIds`, `isOverdue(alert, now?)`. Failures in e2e are injected through the mock's failure rate with `Math.random` held from `sessionStorage` (`risc16.random`), so the test picks which request fails.
+
+### Red before the build (stand-in runs in the worktree, `13e4d88` plus these tests)
+
+- Node acceptance: all pass (72), the card's AC1 and AC5 file checks included, RISC-29's AC1 and AC2 unchanged and passing.
+- Unit, card specs: 21 of 21 fail: 20 "…is missing (the RISC-16 port is not built yet)", and the users test fails on `index.html` parsed as JSON, the reference-data bug the design names. Log `.prime/tmp/RISC-16/unit-risc16.log`.
+- E2E, `e2e/risc-16-queue.spec.ts`: 14 of 14 fail. Log `e2e-card-red.log`.
+- E2E, pages run: 13 fail (12 queue titles and the /alerts phone check); 10 pass (RISC-29's 9, and auth "a token the API rejects…", which already holds because the shell rejects the token before the placeholder renders; it stays as AC1 proof that the page keeps it). Log `e2e-pages-red.log`.
+- `npm run check` and `npm run typecheck:e2e` pass.
+- The pipeline on the pushed commit: see the pull request (it stops at the unit step, so the e2e red is the stand-in run above).
+
+### Decisions I took (SA-3)
+
+- **The queue titles go in a second list, `alertQueueSpecs`, beside `pageSpecs`.** RISC-29's `RISC-29-AC2-phone-and-smoke-specs.test.mjs` asserts that `pageSpecs` selects the /customers phone row and "no other row"; adding `/alerts` there would break it, and SA-2 keeps it unchanged. Its check now reads as "RISC-29's rows only". Raised as a risk on the card, since every later page card meets it.
+- `auth.spec.ts` added to the pages run's desktop `testMatch`; only the titles in the two lists run there, so the main run's own auth tests are not run twice.
+
+### Checkpoint (2026-12-17, after Test design)
+
+- **Next step:** Build, Roadmap steps 2 to 5. Make the tests above pass without changing them; the pipeline green on the last commit; sensitivity check; then Ready for review.
+- **Open:** the slice 2 card and the criteria in the description (a person's, optional, from Plan).
+- **Stopped here** at half the context budget, by the charter: a fresh card lead takes Build.
