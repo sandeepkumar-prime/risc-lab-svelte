@@ -194,7 +194,7 @@ test.describe('RISC-16 alert queue', () => {
 	});
 
 	test('AC3 closed and escalated alerts cannot be selected, and select-all takes only the open ones on the page', async ({ page, app }) => {
-		await app.open('analyst', '/alerts?status=all');
+		await app.open('analyst', '/alerts?status=all&page=5');
 		await expect(app.rangeLabel()).toHaveText(/of 249$/);
 		const { alerts } = await db(page);
 		const ids = (await app.rows().locator('td:nth-child(2) a').allInnerTexts()).map((t) => t.trim());
