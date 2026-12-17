@@ -1,4 +1,4 @@
-# RISC-47: Cases, case detail page
+# RISC-47: Cases, case detail page, read (slice A of 2)
 
 Card: port the reference's case detail page at `/cases/:id`, keeping every user flow and UI. Needed by RISC-36 (escalate to a new case lands here) and by the old e2e specs listed in risk RISC-37 (created under its "mitigate" option).
 
@@ -82,7 +82,7 @@ The split, item 1 (default: split as above). A split is a person's act (`prime:f
 
 The case list (`/cases`) and the create page (`/cases/new`) are placeholders with no card. At least 6 reference specs need them (case list 5, "Opening a case" 3, auth "the session survives a full page reload"). Posted as a risk note for Pim.
 
-## Checkpoint
+### Answer and outcome (Assess)
 
-- Stage: Assess, waiting on the split question. Plan is full (RISC-30, waiting on a person).
-- Next step once answered: if split, the person creates slice B (or agrees I create it), retitles this card as slice A; then Plan for slice A: design, roadmap, proposed criteria (the 8 specs as AC1), fresh reader, question for criteria. If not split: Plan the whole page, 18 specs as AC1.
+RISC-Q84 answered by rajat.manik, 2026-12-17 16:18: split as proposed. This card is slice A, retitled "Cases: case detail page, read" (8 reference specs, listed above). Slice B is RISC-48, "Cases: case detail actions" (10 specs), created by the person and linked from this card; it follows this one. Main `904b871` merged into the branch (`20881d0`: RISC-16's alerts page; nothing in this card's change map moved). Every Assess exit criterion holds.
+
