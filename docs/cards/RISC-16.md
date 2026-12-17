@@ -472,3 +472,45 @@ Locally on the same commit: `npm run check` 0 errors; the new file 3 of 3 (`.pri
 ### Reply to the reviewer
 
 Posted on the card as "Reply from the card lead, to the blind reviewer".
+
+## Build, after the third blind review (ripley, lead-sandeep.kumar), 2026-12-17
+
+The blind reviewer sent the card back on `b2ca98d` with six guards in `+page.svelte` that no test noticed when removed. The person had already answered RISC-Q78 (issue RISC-45) with option 1: the lead fixes the findings and the card goes back to review.
+
+Each finding now has a test in a new browser unit file, `src/routes/(app)/alerts/page-review3.svelte.spec.ts` (commit `9d5b717`). Its `goto` stand-in writes the shallow navigation's state, as SvelteKit's does, so a filter change reaches the page. I added one more test from my own sweep of the same kind of guard: the priority, scenario and assignee lists show a reloaded address's values (commit `a00c9a1`). The card's acceptance test files and every existing test are unchanged (SA-2). The page code is unchanged apart from one import line (see "Merge of main" below).
+
+| Finding | Test | Guard removed in a copy (records in `docs/cards/RISC-16-sensitivity-r3/`) |
+|---|---|---|
+| 1. `:181 value={filters.q}` | "AC2 a reloaded address with ?q= shows that text in the search box", "AC2 Clear empties the search box of the text that was searched" | both fail: **KILLED** (`sensitivity-q.json`) |
+| 2. `:185 value={filters.status}` | "AC2 a reloaded address with ?status=all shows "All statuses" in the status list" | **KILLED** (`sensitivity-status.json`) |
+| 3. `:249 !error && result` | "AC2 a failed Refresh shows the error without the table it had before" | **KILLED** (`sensitivity-error.json`) |
+| 4. `:326 onclose` | "AC3 Escape, the backdrop and the X each close the bulk dialog without assigning" | **KILLED** (`sensitivity-onclose.json`) |
+| 5. `:266 disabled={!selectable.length}` | "AC3 select-all is disabled when no alert on the page is open" | **KILLED** (`sensitivity-selectall.json`) |
+| 6. `:282 class:is-selected` | "AC3 a selected row is marked, and unmarked when it is cleared" | **KILLED** (`sensitivity-isselected.json`) |
+| Own sweep: `value={filters.priority/scenario/assignee}` | "AC2 a reloaded address shows its priority, scenario and assignee in their lists" | each of the three: **KILLED** (`sensitivity-priority.json`, `-scenario.json`, `-assignee.json`) |
+
+Each check first passed on the unmodified copy (prime-sensitivity baseline).
+
+### Merge of main, and an import cycle it exposed
+
+Pull request 15 had a conflict with main after RISC-13 merged (PR 14), and GitHub ran no pipeline on `a00c9a1`. I merged `origin/main` into the branch (`1f5df9f`), keeping both sides in `.gitattributes` and `playwright.config.ts` (alerts and onboarding specs both ignored by the desktop project) and taking main's `package.json` and `src/lib/core/reference.ts`.
+
+The pipeline on `1f5df9f` hung in Unit tests and was cancelled (run 50072154228). Cause: main's `reference.ts` now loads `services/reference-data.ts` eagerly, and this card had made that service import `../reference` and `../http/api` (which imports `reference.ts`). RISC-13's onboarding specs mock `reference.ts` with `importOriginal`, so the original module's load reached the mocked one and waited on itself. Fix (`7acc072`): the service imports the bundled countries directly again (as before this card) and loads `api.ts` lazily; the alert page takes `referenceData` through `reference.ts`, whose type now lists `users()`. Locally on `7acc072`: `npm run check` 0 errors; unit 1339 of 1339 in 88 files (`.prime/tmp/RISC-16/unit-merge.log`).
+
+### Runs on the final commit
+
+The last code commit is `7acc072`. Its pipeline run is https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50078222050 (success). Log: `.prime/tmp/RISC-16/run-7acc072.log`.
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 80 of 80 (RISC-13's merged in), build output 2 of 2 |
+| Unit | 1339 of 1339, 88 files (the eight new tests among them) |
+| E2E main run | 96 of 96 |
+| E2E pages run | 23 of 23 |
+| E2E onboarding run (RISC-13, from main) | 16 of 16 |
+
+Since the reviewed head `b2ca98d`, the only RISC-16 changes are the new test file, the import fix in three files, and this section; `e2e/alerts.spec.ts` and the card's acceptance test files are unchanged.
+
+### Reply to the reviewer
+
+Posted on the card as "Reply from the card lead, to the blind reviewer".
