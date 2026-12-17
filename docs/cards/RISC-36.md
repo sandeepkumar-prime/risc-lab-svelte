@@ -151,3 +151,32 @@ Archie (prime:archie) read the design with fresh context on 2026-12-16. His six 
 4. **Retry differs from the reference.** Resolved: the page keeps the reference's behaviour; no known difference.
 5. **Failed-write e2e not buildable through the mock's settings.** Resolved: a component spec with `alerts` mocked to reject.
 6. **Texts.** Resolved: `−` sign, "N / 100", the disposition banner whenever set; AC2 reworded.
+
+### Answer (RISC-Q65, rajat.manik, 2026-12-17)
+
+1. Criteria: **AC1 to AC4 agreed** as under "Proposed criteria"; Known differences 1 and 2 are **outside the agreed inputs**.
+2. **No exception to SA-2** (Sandeep's decision on RISC-29): RISC-29-AC2 stays unchanged. This card adds **its own page-spec run and config** beside `playwright.pages.config.ts`, as RISC-29 did.
+3. Test design and Build **wait for RISC-16 slice 1 to merge** (RISC-29 is on main, `b59a62d`). Consequence **contained, one verifier**.
+
+### Design change from the answer (item 2), 2026-12-17
+
+Replaces "E2E" and the first point of "Acceptance checks" above; the rest of the design stands.
+
+**E2E, this card's own run.** New `playwright.alert-detail.config.ts`, built like `playwright.pages.config.ts` (spreads `playwright.config.ts`, takes its `desktop` and `mobile` projects' `use`): `export const alertDetailSpecs: RegExp[]` with the 19 AC1 titles, `grep: alertDetailSpecs`, `grepInvert: undefined`, `outputDir: 'test-results/alert-detail'`, report folder `playwright-report/alert-detail`; projects desktop `testMatch: ['**/alerts.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts']`, mobile `['**/ref-mobile.spec.ts']`. `package.json` `test:e2e` gains `&& playwright test -c playwright.alert-detail.config.ts` at its end. `playwright.config.ts` and `playwright.pages.config.ts` are not touched; `ci.yml` is not touched (its "E2E tests" step runs `npm run test:e2e`).
+
+Checked against the existing pins (on `card/RISC-16` `1acea93`, which merges first, and main `b59a62d`):
+- RISC-29-AC1/AC2 and RISC-16-AC1 `e2eRunsBothConfigs`: the script still starts `playwright test` without `-c`, still includes `playwright test -c playwright.pages.config.ts`, and has no `||`. Holds.
+- RISC-16-AC1 "the pages run selects none of the tests that wait for slice 2": holds only because this card's titles stay out of `playwright.pages.config.ts`. A further reason for the own config.
+- RISC-29-AC2 (`pageSpecs` is RISC-29's rows only) and RISC-16-AC1 (`grep: [...pageSpecs, ...alertQueueSpecs]`): untouched.
+- AC5 (`test:e2e` starts `playwright test`, installs no browsers) and AC6 (pipeline step order): hold.
+
+**Acceptance checks** (`tests/acceptance/RISC-36-ACn-*.test.mjs`): `alertDetailSpecs` selects exactly the 19 AC1 titles and none of Known differences 1 and 2; neither `pageSpecs` nor `alertQueueSpecs` selects any of them; the new config's projects run the four spec files as above, and the main config runs none of `alerts.spec.ts`'s investigation titles; `test:e2e` runs the main, pages and alert-detail configs in that order with `&&`; `e2e/alerts.spec.ts` matches the reference blob; the existing tests are unchanged against main's tip. Whether the 19 pass is the pipeline's "E2E tests" step.
+
+Fresh reader: this change follows the person's answer word for word and touches only the run's wiring; I checked it against every existing pin above rather than start a second reader.
+
+### Plan, exit
+
+- Numbered criteria agreed by a person: AC1 to AC4, RISC-Q65 item 1.
+- Design and roadmap on this branch; the answer's change recorded above.
+- Fresh reader's six findings resolved (above).
+- Next: Ready for test design. Test design starts only when RISC-16 slice 1 is merged to main (RISC-16 is in Build, pull request #15): merge main, then roadmap step 1 with the config above.
