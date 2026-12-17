@@ -321,3 +321,55 @@ The contract the tests set for Build (from the Plan design): `src/lib/core/servi
 - **Next step:** Build, Roadmap steps 2 to 5. Make the tests above pass without changing them; the pipeline green on the last commit; sensitivity check; then Ready for review.
 - **Open:** the slice 2 card and the criteria in the description (a person's, optional, from Plan).
 - **Stopped here** at half the context budget, by the charter: a fresh card lead takes Build.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-17
+
+Roadmap steps 2 to 4 are built in commit `b8e0047`:
+- `src/lib/core/services/alerts.ts`: the seven calls.
+- `src/routes/(app)/alerts/alert-list.ts`: the old component's rules.
+- `src/routes/(app)/alerts/+page.svelte`: the queue.
+- `reference-data.ts` now goes over `api.get`. It reaches the bundled countries through `core/reference.ts`, so svelte-check can follow the page.
+- `app.d.ts` gains `App.PageState.alertSearch`.
+
+No test file was changed.
+
+### Runs on `b8e0047` (stand-in, in the worktree; logs in `.prime/tmp/RISC-16/` in the programme folder)
+
+- `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+- Node acceptance and build checks: 74 of 74 pass (`build-node-tests.log`).
+- Unit: 1279 of 1279 pass in 83 files, the card's 21 among them (`build-unit.log`).
+- E2E pages run: 23 of 23 pass. That is AC1's 12 queue titles, auth "a token the API rejects…", mobile "/alerts has no horizontal page scroll", and RISC-29's rows (`build-e2e-pages.log`). "Filters survive a reload" passed 20 of 20 repeats (`build-e2e-reload.log`).
+- E2E main run: 93 pass and **1 fails**: `e2e/risc-16-queue.spec.ts` "AC3 closed and escalated alerts cannot be selected, and select-all takes only the open ones on the page" (`build-e2e-main.log`).
+
+### The failing test is wrong about the data, not the page
+
+The test opens `/alerts?status=all` and expects page 1 to hold both open and closed or escalated alerts (`expect(open.length).toBeLessThan(ids.length)`). In the mock database, the 20 newest alerts are all open: 14 new and 6 in review. The page shows exactly what the API answers in the reference's default order (newest first), so no correct page can pass that line.
+
+I ran a scratch copy of the same test with only the address changed, to `/alerts?status=all&page=5`. It passes: closed and escalated boxes are disabled, and select-all takes only the open ones. The copy is `.prime/tmp/RISC-16/scratch-ac3-page5.spec.ts` and its log is `scratch-ac3.log`. Changing an acceptance test is a person's decision (the stage-build charter, step 3), so it is asked.
+
+### Decisions I took (SA-3)
+
+- **Filter changes are shallow navigations.**
+  - `goto(…, { shallow: true, state: { alertSearch } })`, with the filters read from `page.state.alertSearch`, else `page.url`.
+  - The reason: a full `goto` re-runs the route's loaders and writes the address about 20 ms after the click. The reference spec reloads right after clicking Next page, and it failed 3 to 6 times in 10.
+  - The old `router.navigate([], { queryParams })` ran no guard again either.
+  - Back, Forward and the sidebar's Alerts link were checked in a scratch spec, which passed (`scratch-back-forward.spec.ts`).
+- **A change made while another is on its way builds on the pending address.** For example, a filter and then Next page.
+- **A failed users read leaves the assignee lists with their fixed options**, as the old async pipe did.
+
+### Not done yet
+
+- The sensitivity check (step 4).
+- Pushing, then reading the pipeline on the last commit.
+- Marking the pull request ready.
+
+All three wait on the answer about the test.
+
+### Checkpoint (2026-12-17, Build, parked)
+
+- **Learned:** the page passes every card and reference test except the one AC3 test, whose premise fails on the mock data. In this worktree, run Playwright as `npx --prefix <work> playwright test -c <work>/playwright.config.ts`. `npm run test:e2e` through `--prefix` loads two copies of Playwright, because of the `Prime`/`prime` path case.
+- **Open:** the person's answer on the AC3 test.
+- **Next step:** act on the answer.
+  - If a person corrects the test's address (the default), rerun everything on the last commit.
+  - Run the sensitivity check: remove the `isSelectable` guard in a scratch copy, and the AC3 tests should fail.
+  - Push, read the pipeline, `gh pr ready 15`, then move the card to Ready for review.
