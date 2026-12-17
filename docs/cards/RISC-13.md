@@ -176,6 +176,30 @@ Wiring committed with the tests: `.gitattributes` keeps the two copied specs byt
 
 Gaps: none against the criteria. The node tests that read `git` (RISC-27 AC6, this card's AC5) cannot run inside the container from this worktree (its `.git` points outside the mount); they pass in the pipeline.
 
+## Build, the card lead, 2026-12-17
+
+RISC-29 merged (PR 13, main `b59a62d`); RISC-28 and RISC-27 merged before. RISC-30 not merged, so AC1's C10141 test stays left out, naming RISC-30 (RISC-Q59 item 3).
+
+**Merge of main** (`3d5e68b`). Three conflicts, each resolved by keeping both cards' entries: `.gitattributes` (RISC-29's customers spec and golden dates, plus `e2e/onboarding.spec.ts`; `resilience.spec.ts` once), `playwright.config.ts` desktop `testIgnore` (union), `test:e2e` = main run, then `playwright.pages.config.ts`, then `playwright.onboarding.config.ts`. Both cards' script checks (`e2eRunsBothConfigs`, `e2eRunsOnboardingConfig`) hold. No test file changed.
+
+**Code** (`62a7b0f`):
+- `src/lib/customers/onboarding.ts`: the rules to the contract in `src/acceptance/risc-13/modules.ts`, plus `groupValid`, `groupFields`, `emailCheckable`, `declarations`, `missingDocs` for the page. It imports types only, so the AC3 tests load it without the app.
+- `src/routes/(app)/customers/onboard/+page.svelte`: the old template's markup and classes; one `$state` form; touched on `focusout`, dirty on `input`/`change` (by the control's `name`); Continue waits on a pending e-mail lookup (50 ms retries) then marks the step touched; `confirmLeave(() => dirty && !result)`; submit failure only clears `submitting` (finding 9).
+- `src/lib/core/reference.ts`: `calculateRisk`, `INDUSTRIES`, `OCCUPATIONS` and the shared `referenceData` reach the app through its glob, as the checkpoint warned (importing `risk-scoring.ts` or `services/reference-data.ts` directly makes `npm run check` read files that break `verbatimModuleSyntax`).
+
+**Proof, local** (Playwright image `v1.65.2-noble`, logs in `.prime/tmp/RISC-13/`):
+- `npm run check`: 0 errors, 0 warnings (`build-check.log`). AC4 (check half).
+- AC3: 30 of 30 (`build-unit-rerun.log`). Whole unit run: 81 of 82 files; the one failure was RISC-29's AC4 date file timing out at 5 s under full-run load on this mount; alone it passes (`build-unit.log`, `build-unit-rerun.log`).
+- Node acceptance and build tests: 72 of 75; the 3 that fail reach `origin` over SSH, which this host cannot (`build-node.log`). Includes AC1, AC2, the RISC-11 AC7 style budget (AC4 style half) and RISC-15's config tests.
+- `playwright.onboarding.config.ts`: 16 of 16 (14 wizard tests, the `/customers/onboard` phone and smoke rows), first run (`build-e2e-onboarding.log`). AC1, AC2.
+- Full `npm run test:e2e`: main run 80 of 80; the pages run could not start its preview server here (Vite's command lock from the earlier run in this mount). Main's pipeline runs the same chain green, so this is local only (`build-e2e-full.log`).
+
+**Side-by-side.** The old app's own black-box record, `e2e/onboarding.spec.ts` byte for byte (blob `b7a5ef2`), passes 14 of 15 on the new build; the 15th is RISC-30's. The reference build ran the same file green in RISC-6 (252 of 252 at `cba2465`). No new run of the reference build: nothing in the criteria needs more, and its result is recorded.
+
+**Known differences.** None.
+
+**Acceptance tests unchanged.** `git diff --stat bf7a3c5 HEAD` over `tests/`, `src/acceptance/`, the two copied specs and `playwright.onboarding.config.ts` shows only main's new files (RISC-28, RISC-29); no RISC-13 test changed since the tests commit `259fb87`.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
