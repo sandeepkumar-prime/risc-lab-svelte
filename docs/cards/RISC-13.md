@@ -253,6 +253,19 @@ The fifth send-back (on `4a69b6d`) had two findings in `src/lib/customers/onboar
 
 **Proof.** Local (macOS node): AC3 45 of 45 pass; `npm run check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
 
+## Build after sixth blind review, the card lead (Ripley), 2026-12-17
+
+The sixth send-back (on `85c5306`) had three faults that left every test green: `age < 0` changed to `age < -1` in `adultValidator` (`onboarding.ts:71`), "Onboard another" not clearing `touched` (`+page.svelte:169`), and the submit validity guard removed (`+page.svelte:142`).
+
+**Fix.** Three new tests, no application code changed and no existing test changed:
+1. AC3 (`AC3-onboarding-rules.spec.ts`): "a date of birth one day ahead is in the future, and today is a minor of age 0", with the clock at 2026-12-16.
+2. New page test `src/routes/(app)/customers/onboard/page-submit.svelte.spec.ts` (Chromium, customer service stubbed): "Onboard another" after a touched, failed Continue and a full submit shows the identity step with an empty name and no `.field__error`.
+3. Same file: "an invalid form is not sent on submit". The UI cannot reach Review with an invalid form except through time, so only `Date` is faked: a date of birth of 2008-12-14 is an adult at 2026-12-16 noon, the clock is set to 2026-12-13 noon (a minor, 17.997 of the old 365.25-day years) and "Screen & onboard" must not call `onboard`. (2026-12-14 noon is exactly 18.000 such years, so not a minor: a first draft of the test caught that.)
+
+**Sensitivity** (`docs/cards/RISC-13-sensitivity/sens-sixth-review.sh` and `.log`, run in the worktree with each file restored after): baseline 49 of 49; each of the three faults fails exactly its new test; restored 49 of 49.
+
+**Proof.** Local (macOS node): onboarding tests 49 of 49 (AC3 46, page 3), `npm run check` 0 errors, AC5's node test 2 of 2. Pipeline on the pushed commit: see the Build done comment.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.

@@ -83,6 +83,11 @@ describe('AC3 the adult check', () => {
 		expect(check('2030-01-01')).toEqual({ future: true });
 	});
 
+	it('AC3 a date of birth one day ahead is in the future, and today is a minor of age 0', () => {
+		expect(check('2026-12-17')).toEqual({ future: true });
+		expect(check('2026-12-16')).toEqual({ minAge: { required: 18, actual: 0 } });
+	});
+
 	it('AC3 a minor is an error that names the age reached', () => {
 		expect(check('2010-01-01')).toEqual({ minAge: { required: 18, actual: 16 } });
 	});
