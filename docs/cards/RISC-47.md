@@ -87,6 +87,89 @@ The case list (`/cases`) and the create page (`/cases/new`) are placeholders wit
 RISC-Q84 answered by rajat.manik, 2026-12-17 16:18: split as proposed. This card is slice A, retitled "Cases: case detail page, read" (8 reference specs, listed above). Slice B is RISC-48, "Cases: case detail actions" (10 specs), created by the person and linked from this card; it follows this one. Main `904b871` merged into the branch (`20881d0`: RISC-16's alerts page; nothing in this card's change map moved). Every Assess exit criterion holds.
 
 
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-17
+
+### In one paragraph
+
+Slice A ports the case detail page as the reference shows it, reading only: two service calls (`GET /api/cases/:id`, `GET /api/sars/:id`), the page's rules in a pure module, the stepper, and the page. Every control that writes (transition buttons, summary edit, note form, evidence upload and removal, the two Ownership selects, Draft SAR) is drawn but inactive until RISC-48 wires it (Known differences 1). The 8 reference specs listed in Assess turn on in RISC-29's page-spec run.
+
+### Design
+
+- `src/lib/core/services/cases.ts`: `cases.get(id)` over RISC-11's `api` (`GET /api/cases/${id}`), typed `CaseDetail`. RISC-48 adds update, transition, addNote, uploadDocument, deleteDocument; RISC-36 adds what it needs. Whoever merges second merges the object.
+- `src/lib/core/services/sars.ts`: `sars.get(id)` (`GET /api/sars/${id}`), typed `Sar`. RISC-48 adds `createFromCase`.
+- `src/routes/(app)/cases/[id]/case-detail.ts`, pure, each a copy of the old component's getter:
+  - `reached(timeline)`: furthest of open, investigating, pending review, escalated, SAR filed named in a timeline message (lower case, first `_` read as a space), else open.
+  - `stepIndex(status, reached)`: the stepper's `current`.
+  - `detailTabs(c)`: the five tabs with counts (Overview has none).
+  - `counterparties(transactions)`: grouped by name and country, count and summed amount, largest amount first (the page shows six).
+  - `isActive(c)`: not closed.
+  - `transitionsFor(status, role)`: `CASE_TRANSITIONS[status]`, each with `allowed` from `canTransition`; none without a user.
+  - `investigatorOptions(users)`: active, not analyst, not admin, in the order received.
+- `src/lib/components/WorkflowStepper.svelte`: the old stepper's markup and classes (`stepper`, `stepper--closed`, `is-done`, `is-current`, check icon 12/3, lock icon 12, "Closed" step).
+- `src/routes/(app)/cases/[id]/+page.svelte`, the old template's markup and class names, so RISC-14's global stylesheet styles it:
+  - load on the route's `id` and again when it changes; skeleton (6 rows, 60 high) only when no case or another case is shown; a SAR read that fails leaves the SAR empty; a case read that fails shows `ErrorState` "Could not load case" with the message. "Try again" reloads only when a case was already shown, as the old `reload()` does (kept).
+  - header: ID, title, crumbs Cases > ID, status badge; one button per transition, `btn--secondary` for closing, else `btn--primary`, lock icon and `title="Requires …"` when not allowed.
+  - stepper card; tabs with Overview (key values, summary or "No summary recorded.", resolution banner, linked alerts or the empty state, top six counterparties), Transactions, Notes (RISC-28's `Notes`, read only), Evidence (list or "No evidence attached"), Timeline.
+  - side: Subject (risk score 56, name, ID, country name, PEP, Sanctions and Adverse media badges, Profile link), Ownership (Investigator with "Team queue" and the investigators, Priority), Regulatory filing (the SAR's ID as a link for investigator, compliance officer and admin through `HasRole`, plain for others, jurisdiction and reference number, status badge; or "No suspicious activity report has been drafted for this case." and Draft SAR for those three roles).
+  - `<title>Cases · RiskGuard</title>`, as the old parent route gives this page.
+- e2e: `e2e/cases.spec.ts` copied byte-identical from risc-lab `cba2465`; `playwright.config.ts` adds it to the desktop `testIgnore` only (its `deferredSpecs` lines stay, pinned by RISC-15's test); `playwright.pages.config.ts` gets a list of its own, `caseDetailReadSpecs`, with the 8 titles, added to `grep`, and `**/cases.spec.ts` in the desktop `testMatch`.
+
+### Roadmap
+
+1. Services `cases.get` and `sars.get`.
+2. `case-detail.ts` rules.
+3. `WorkflowStepper.svelte`.
+4. The page: load, error, header, stepper, tabs and side panels, write controls inactive.
+5. Pipeline green with the acceptance tests unchanged; sensitivity check; pull request ready for review.
+
+Test design comes before step 1: the copied spec and both configs, and the tests named by criterion.
+
+### Known differences (the person's to categorise; my proposed category)
+
+1. **Write controls inactive until RISC-48.** Between this card's merge and RISC-48's, every case reads as the old app shows a closed case: transition buttons shown but disabled (the locked ones keep their lock icon and "Requires …" title, the allowed ones have none); no summary Edit, no note form, no evidence drop zone or Remove buttons; the Investigator and Priority selects disabled; Draft SAR shown, disabled. No write request is sent. Proposed: **intended, until RISC-48**.
+2. **Not run until RISC-48:** the 9 other "Case investigation workflow" specs and resilience "confirmation dialogs focus their comment box". Not run until their own cards: "Case list" (5), "Opening a case" (3), auth "the session survives a full page reload". Proposed: **outside the agreed inputs** of this slice.
+
+Nothing else differs as a person sees it: texts, labels, classes, date patterns, the six-counterparty cut, the investigator filter and the "Try again" rule are the old app's.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The reference's `e2e/cases.spec.ts` is in the app, content unchanged from risc-lab `cba2465`. The page-spec run passes its five "Case investigation workflow" specs "shows the case header, stepper, tabs and subject", "QA decisions are locked for investigators (four-eyes)", "a case with a SAR links to the filing", "analysts see the SAR ID but cannot open it" and "an unknown case shows an error state"; the specs in Known differences 2 do not run.
+- AC2: The page-spec run passes the reference's phone spec "/cases/CS-02051 has no horizontal page scroll" (`e2e/ref-mobile.spec.ts`) and, from `e2e/resilience.spec.ts`, the smoke row "/cases/CS-02051" and "a failed detail request can be retried once the backend recovers", all unchanged.
+- AC3: The case and SAR services send the same request as the old ones (method, path, no body) for `cases.get` and `sars.get`, shown by unit tests.
+- AC4: For every case in the seed, the page's rules give what the old component's getters give: the stepper step, the tabs with their counts, the counterparties and their order, active or not, and for each of the four roles the transitions and which are allowed; and the Investigator list is the old one for the seeded users. Shown by a side-by-side golden file made by running the old getters' code over the case details the reference's own mock back end returns.
+- AC5:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`):
+- Type checking (reference `tsconfig.json`, strict, `strictTemplates`): AC5, through `npm run check` and `npm run typecheck:e2e`.
+- Unit and e2e runners as RISC-7 set them (Vitest; `playwright.config.ts` and RISC-29's `playwright.pages.config.ts`): AC1 to AC5.
+- Build budgets (reference `angular.json`: 4 kB of styles per component, 1.5 MB initial): AC5, through `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`.
+- Linting: none in the reference, none here. Coverage thresholds: none in the reference (`karma.conf.js` only reports), none here.
+
+**Proposed consequence:** contained. A read-only client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code; no file matches the consequence paths.
+
+### Decisions I took (SA-3)
+
+- Only the two reads in this slice's services; the writes go with RISC-48, which uses them.
+- Inactive write controls drawn rather than left out, so the layout and the locked-button spec are the old app's from the start and RISC-48 only wires them.
+- No acceptance test pins Known differences 1: RISC-48 removes it, and a test of it would be an existing test RISC-48 had to change.
+- Its own list in `playwright.pages.config.ts`, as RISC-16 did, because RISC-29's and RISC-16's acceptance tests read their own lists.
+- Acceptance test names `RISC-47-ACn-…`.
+
+### Fresh reader (exit criterion)
+
+No specialist is listed in this run's brief, so no fresh agent could be started. I read the design again, cold, against the proposed criteria, the reference's component, template and specs, and main `904b871`. Findings, each resolved:
+
+1. The app has four roles (`analyst`, `investigator`, `compliance_officer`, `admin`), not five: AC4 corrected.
+2. Four tabs carry a count; Overview has none: AC4 now says "the tabs with their counts".
+3. AC4's golden needs a source a checker can rerun: it now names the old getters' code run over what the reference's own mock returns for each seeded case (as RISC-29's date golden ran Angular's own `formatDate`).
+4. The pieces the design leans on exist on main: `Notes` takes `readonly`, `HasRole` takes a `fallback` snippet (the old `else` template), `Tabs` shows a count only when one is given, `CASE_TRANSITIONS` and `canTransition` are in `src/lib/core/utils/workflow.ts`. No change.
+5. The old "Try again" does nothing when no case was ever shown (`reload()` needs `data`). The retry spec reloads the browser page, so it does not depend on it; the port keeps the old rule. No change.
+6. `cases.ts` is touched by this card, RISC-36 and RISC-48, and `sars.ts` by this card and RISC-48: whoever merges second merges the object. Written under Design. No change.
+
 ## Checkpoint
 
 - Stage: Assess done, split agreed (RISC-Q84). Next: Plan for slice A.
