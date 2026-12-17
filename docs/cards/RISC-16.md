@@ -514,3 +514,52 @@ Since the reviewed head `b2ca98d`, the only RISC-16 changes are the new test fil
 ### Reply to the reviewer
 
 Posted on the card as "Reply from the card lead, to the blind reviewer".
+
+
+## Verify, Verify (Tess, first and only verifier), 2026-12-17
+
+Blind check of pull request #15 at `65d06ab`. Briefed from the card's description, the person's two answered questions, `.prime/facts.md`, the README and build files. I read no card file section, builder comment, commit body, PR description or builder folder. Lessons file: none exists. My brief had no `Note:` line.
+
+Source exposure, said plainly: to build mutants I grepped single lines of `alert-list.ts`, `alerts.ts` and `+page.svelte`. One `git diff` I meant to send to a file printed the whole page diff to my screen. I read it only after the side-by-side run below had finished, and that run does not depend on it.
+
+### Criteria, tests and runs
+
+The green run is pipeline [50079470709](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50079470709) on `65d06ab`: acceptance 80/80, build output 2/2, unit 1339/1339 in 88 files, e2e 96 + 23 + 16 passed. The red run is [49998530358](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49998530358) on `e1f3f61`, where the tests went in first. In it the new AC2, AC3 and AC4 unit tests fail.
+
+| Criterion | Tests (pipeline, `65d06ab`) | Result |
+|---|---|---|
+| AC1 | `e2e/alerts.spec.ts` matches risc-lab `cba2465` byte for byte (I compared it with `cmp` against the reference blob). The page-spec run passed all 12 "Alert queue" tests except the one that opens the detail page, plus auth "a token the API rejects…" and mobile "/alerts has no horizontal page scroll". | pass |
+| AC2 | `src/acceptance/risc-16/AC2-AC3-alert-list-rules.spec.ts` (AC2 tests), `e2e/risc-16-queue.spec.ts` AC2 tests, `e2e/risc-16-review.spec.ts` AC2 test, reference "Alert queue" specs | pass |
+| AC3 | AC3 tests in the same unit file, `e2e/risc-16-queue.spec.ts` AC3 tests (including the page-5 address the person accepted in their answer), `e2e/risc-16-review.spec.ts` AC3 test | pass |
+| AC4 | `src/acceptance/risc-16/AC4-alert-requests.svelte.spec.ts` (10 tests). I checked what it expects against the reference `alert.service.ts`: all seven methods, URLs and bodies match. | pass |
+| AC5 | Check, typecheck:e2e and build steps are green. No existing test file is in the PR's changed files. The build budgets (`tests/build`, `e2e/risc-15-budget.spec.ts`) pass. `tests/acceptance/RISC-16-AC1…` and `RISC-16-AC5…` pass. | pass |
+
+### Side by side, reference against head
+
+I built the reference (risc-lab `cba2465`, Node 18, `ng build`) and head (`65d06ab`, Node 24, `vite build`) in fresh clones and served each statically. The analyst signed in on both, and the clock was fixed to the same instant (`scripts/sbs.mjs`).
+- Inputs: 227 `/alerts` addresses. They cover every status (plus an unknown one), every priority, scenario and assignee (unknown ones too), 9 searches, 8 sort keys × asc/desc/invalid, page sizes and pages (0, negative, non-numbers, past the end) and pairwise mixes.
+- Compared: the heading, every filter select's value and options, the range label, the Clear/Try again buttons, the table headers, every row's cell text, title attributes, overdue marking, checkbox disabled state and label, link targets, select-all state, empty state, error text and the address after load.
+- Actions: select 3 rows and bulk assign to Daniel Okafor (bar count, dialog text and options, toast, page after), then select all and unassign. After those, the mock store's alerts (id, status, assignee), sorting by a header twice, and the priority filter through the UI.
+- Environments: UTC/en-US and Pacific/Auckland/de-DE.
+- Result: all 227 inputs are identical in both environments, and so are the actions. Nothing was masked. Text was compared after collapsing whitespace.
+- My own first run read the store too early. Both apps write the mock store a moment after an action, so I added a 3 s wait. The probe `scripts/probe-persist*.mjs` shows both apps behave the same here.
+
+### Sensitivity (my own mutants, `prime-sensitivity`)
+
+| Mutant | Test run | Verdict |
+|---|---|---|
+| Undo: restore main's placeholder `/alerts` page | page-spec "Alert queue" run | KILLED |
+| Selectable loosened (any status but closed_fp) | unit AC3 | KILLED |
+| Overdue for any status | unit AC2 | KILLED |
+| Bulk-assign body keys reordered | unit AC4 bulkAssign | KILLED |
+| setStatus body keys reordered | unit AC4 setStatus | KILLED |
+| Filter count ignores status | unit AC2 | KILLED |
+| Toast without the count | e2e "toasts the count" (unit: survived) | KILLED |
+| Failed bulk assign clears selection and closes dialog | e2e "keeps the selection and the dialog" (unit: survived) | KILLED |
+| Assignee lists include admins | e2e "…not admins" (unit: survived) | KILLED |
+
+Every mutant fails a test that runs in the pipeline. The recipes and verdicts are in my scratch folder, `.prime/tmp/RISC-16/verifier-1/out/`.
+
+### Gaps
+- Inside the criteria: none.
+- Outside them: the detail page and the other five service calls are only reachable from slice 2, so the side-by-side run could not use them through the UI. AC4's unit test covers their requests.
