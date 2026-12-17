@@ -115,7 +115,7 @@ None found in Assess. Any the golden comparison (AC5) finds is listed here, with
 - `src/routes/(app)/customers/[id]/profile.ts`: the component's getters as pure functions (tabs with counts, activity series and labels, last-month volume, volume ratio, review overdue, open alerts, `toUsd`, total USD, review cycle and due-diligence sentence, factor bar width and colour, `DOC_LABEL`), unit-tested.
 - `src/routes/(app)/customers/[id]/+page.svelte`: replaces RISC-15's placeholder. Markup copied from the old template with the components on main (PageHeader, Badge, Icon, Tabs, BarChart, BarList, EmptyState, RiskScore, Modal, HasRole); `formatDate`, `statusLabel`, `money`, `flag`, `countryName` from `src/lib/format.ts`; FX from `referenceData.fx()`. The profile is local state seeded from the load and replaced after each successful action, as the old page did. The active tab is not reset when the id changes, as the old reused component kept it.
 - Actions: `confirm.ask(...)`, then the customer service; toasts with the old texts. The review toast keeps `toLocaleDateString('en-US', { month: 'short', year: 'numeric' })` (browser time zone, as the old one).
-- `playwright.pages.config.ts`: add the AC1 and AC2 titles. The main config's deferred list is pinned by RISC-15's acceptance test, so the global-search test runs here, with `shell-navigation.spec.ts` added to this config's desktop files. `playwright.onboarding.config.ts`: take in the C10141 test. The AC5 golden script and output in `docs/cards/RISC-30-sbs/`.
+- ~~`playwright.pages.config.ts`: add the AC1 and AC2 titles ... `playwright.onboarding.config.ts`: take in the C10141 test.~~ Replaced after the fresh read (below): a run of its own, `playwright.profile.config.ts`, with a `profileSpecs` list holding the AC1 and AC2 titles (the ten "Customer 360" tests, the `/customers/C10001` phone and smoke rows, the C10141 onboarding test, the global-search test), desktop files `customers.spec.ts`, `resilience.spec.ts`, `onboarding.spec.ts`, `shell-navigation.spec.ts`, mobile file `ref-mobile.spec.ts`. `npm run test:e2e` gains `&& playwright test -c playwright.profile.config.ts` at the end. The pages, onboarding and main configs are not touched. The AC5 golden script and output in `docs/cards/RISC-30-sbs/`.
 
 ### Roadmap
 
@@ -137,6 +137,21 @@ None found in Assess. Any the golden comparison (AC5) finds is listed here, with
 - A phone-width profile can scroll sideways if a table is not wrapped as the old `.table-wrap`: AC2's phone test would catch it; noted for Build.
 - AC5 needs the old app built (Node 18, Angular deps). RISC-29's scratch holds a copy of the reference and its dependencies; Build reuses that approach. If it cannot run, that is a gap reported on the card, not a changed criterion.
 
+### Criteria agreed
+
+The person answered the Plan question (RISC-Q82, sandeep.kumar, 2026-12-17) with OK to all three defaults: AC1 to AC7 as written above are the criteria; the two old tests that land on unported pages stay left out by title, and this card proves the links' addresses itself (AC3); the card is contained.
+
+Consequence: contained (one page over the mock back end; no real data, security, money or other teams' code)
+
+### Fresh read of the design (second run, card lead with fresh context)
+
+No specialist is listed in the brief, so the fresh reader is this run's card lead, which had not seen the design before. Findings, each resolved:
+
+1. **The design broke existing tests.** `tests/acceptance/RISC-29-AC1-customer-list-specs.test.mjs` asserts that `playwright.pages.config.ts` selects none of the "Customer 360" titles, and `RISC-29-AC2-phone-and-smoke-specs.test.mjs` asserts that it selects only the `/customers` phone and smoke rows. Adding AC1 and AC2's titles there would fail them, against AC7 (existing tests unchanged, SA-2). Resolved: a profile run of its own (`playwright.profile.config.ts`), as RISC-13 did for onboarding; design bullet updated. The criteria are unchanged.
+2. Appending the profile run to `test:e2e` keeps the script checks of RISC-29 (`e2eRunsBothConfigs`), RISC-13 (`e2eRunsOnboardingConfig`: `&& playwright test -c playwright.onboarding.config.ts`, no `||` or `;`) and the base check (`^playwright test`). Resolved: append with `&&` only.
+3. The C10141 test moves to the profile run rather than the onboarding config, so RISC-13's onboarding list stays as pinned (its test neither requires nor forbids the title). Resolved in the design.
+4. No other finding: the earlier second read's points (global search, case back-navigation, phone tables, AC5's old build) stand.
+
 ### Checkpoint
 
-Parked on the Plan question. Next: adjust the design to any item the person changes, commit, then Test design (roadmap task 1).
+Plan done. Next: Test design (roadmap task 1) with the profile run above; acceptance tests named `RISC-30-AC<n>-...`.
