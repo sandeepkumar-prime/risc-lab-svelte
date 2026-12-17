@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": ", 'CHF']",
+    "replace": "]",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 the documents step offers the old seven currencies, in the old order"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC3 the documents step offers the old seven currencies, in the old order'",
+  "        367|  });\n        368| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

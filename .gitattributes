@@ -14,3 +14,5 @@ e2e/resilience.spec.ts -text
 docs/cards/RISC-29-sbs/golden-dates.json -text
 # RISC-16: the old app's alerts e2e spec, byte-identical (blob hash checked).
 e2e/alerts.spec.ts -text
+# RISC-13: the old app's onboarding e2e spec, byte-identical (blob hash checked).
+e2e/onboarding.spec.ts -text

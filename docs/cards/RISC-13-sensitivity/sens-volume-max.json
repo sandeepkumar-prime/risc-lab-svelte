@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": "max(100_000_000,",
+    "replace": "max(99_999_999,",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 an expected monthly volume of exactly 100,000,000 passes"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC3 an expected monthly volume of exactly 100,000,000 passes'",
+  "        360|   expect(errorsAt('profile.expectedMonthlyVolume', (f) => (f.profile.e\u2026\n        361|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

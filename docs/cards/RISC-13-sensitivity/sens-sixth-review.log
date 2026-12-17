@@ -1,0 +1,13 @@
+== baseline
+      Tests  49 passed (49)
+== age < 0 -> age < -1
+     × AC3 a date of birth one day ahead is in the future, and today is a minor of age 0 5ms
+      Tests  1 failed | 48 passed (49)
+== startOver keeps touched
+     × AC3 "Onboard another" opens a fresh wizard with no errors shown 1471ms
+      Tests  1 failed | 48 passed (49)
+== submit guard removed
+     × AC3 an invalid form is not sent on submit 1497ms
+      Tests  1 failed | 48 passed (49)
+== restored
+      Tests  49 passed (49)

@@ -1,0 +1,7 @@
+caught: s/adverseMedia: profile\.adverseMedia,/adverseMedia: false,/
+caught: s/segment: profile\.segment,/segment: 'retail',/
+caught: s/\(\?=\.\{1,254\}\$\)//
+caught: s/\(\?=\.\{1,64\}@\)//
+caught: s/\{1,254\}/{1,253}/
+caught: s/\{1,64\}@/{1,63}@/
+restored
