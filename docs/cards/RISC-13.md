@@ -200,6 +200,19 @@ RISC-29 merged (PR 13, main `b59a62d`); RISC-28 and RISC-27 merged before. RISC-
 
 **Acceptance tests unchanged.** `git diff --stat bf7a3c5 HEAD` over `tests/`, `src/acceptance/`, the two copied specs and `playwright.onboarding.config.ts` shows only main's new files (RISC-28, RISC-29); no RISC-13 test changed since the tests commit `259fb87`.
 
+## Build after blind review, the card lead, 2026-12-17
+
+The reviewer's send-back had two findings; both fixed in `b6d1382`.
+
+1. **goTo ignored a running e-mail lookup.** `canGoTo` in `src/lib/customers/onboarding.ts` takes a fifth argument, `emailPending`, and refuses every forward step while it is true (the old pending identity group was not valid); going back is still allowed. The page's `goTo` now calls `canGoTo(form, step, i, emailTaken, emailPending)` instead of its own copy of the rule. Tests: AC3 "a running e-mail lookup refuses every step past identity, but not going back" (rule), and a new page test `src/routes/(app)/customers/onboard/page.svelte.spec.ts` (Chromium, customer service stubbed): with identity filled, the "Business profile" tab is refused before and while the lookup runs, and goes to the profile step once it answers. `modules.ts` gains the optional argument in `canGoTo`'s type.
+2. **Address minimum had no boundary test.** AC3 "an address of 7 characters is too short and one of 8 passes".
+
+No existing test changed; AC3 grows from 30 to 32 tests.
+
+**Sensitivity.** Each guard broken in turn in the worktree, then restored: the page's `goTo` without `emailPending` fails the page test on the identity heading (`sens-goto-page.log`); `canGoTo` without the pending check and `minLength(7)` fail the two new AC3 tests (`sens-rules.log`).
+
+**Proof.** Local, Playwright's image: AC3 32 of 32 and the page test pass (`fix-unit.log`); `npm run check` 0 errors (`fix-check.log`); whole unit run 81 of 83 files, the 2 failures RISC-28/29 date files timing out at 5 s under load on this mount, as before (`fix-unit-all.log`). Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/49997753577 on `b6d1382`: every step green, unit 83 of 83 files (the page test and AC3's 32 included), e2e 80, 9 and 16 passed.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
