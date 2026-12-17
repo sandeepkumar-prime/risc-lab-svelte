@@ -223,6 +223,16 @@ The second send-back had one finding: the age limit `fieldErrors` uses was untes
 
 **Proof.** Local, Playwright's image: `npm run check` 0 errors, whole unit run 83 of 83 files, 1,292 tests passed (scratch `age-full.log`). Pipeline on the pushed commit: see the Build done comment.
 
+## Build after third blind review, the card lead (Ripley), 2026-12-17
+
+The third send-back had one finding: `declarations()` (`src/lib/customers/onboarding.ts:249`, the review step's Declarations row) was called by no test, so dropping 'Adverse media' passed everything.
+
+**Fix** (`2773675`). Four new AC3 tests in `describe('AC3 the declarations on the review step')`, each on the clean individual with one flag set: PEP gives `['PEP']`, adverse media `['Adverse media']`, cash intensive `['Cash intensive']`, and no flag gives `[]` (the page shows that as 'None' through `join(' · ') || 'None'`). `modules.ts` gains `declarations` in the module's type. No application code changed and no existing test changed; AC3 grows from 33 to 37 tests.
+
+**Sensitivity** (`prime-sensitivity`, scratch copies, records in `docs/cards/RISC-13-sensitivity/sens-decl-*.json`): dropping the PEP, Adverse media or Cash intensive entry each fails its own test (KILLED); removing the filter of unset flags fails the None test (KILLED). Baseline green on the unmodified copy.
+
+**Proof.** Local (host Linux node): AC3 37 of 37 pass; `svelte-check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
