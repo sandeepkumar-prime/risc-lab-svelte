@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/alerts/+page.svelte",
+    "search": "\t\t\tvalue={filters.priority}\n",
+    "replace": ""
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-16/work/node_modules node_modules && ./node_modules/.bin/vitest --run --project client page-review3 -t 'AC2 a reloaded address shows its priority'",
+  "test_name": "AC2 a reloaded address shows its priority"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC2 a reloaded address shows its priority'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +168ms         -  src/routes/(app)/alerts/page-review3.svelte.spec.ts:109:31\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

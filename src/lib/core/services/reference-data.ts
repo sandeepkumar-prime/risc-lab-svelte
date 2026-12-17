@@ -7,6 +7,9 @@
 // shape or a bad date falls back as catchError did. A timed-out request is not cancelled; its late
 // answer is ignored. `users` has no fallback and is requested again after an error, as rxjs 7's
 // shareReplay resubscribed after an error.
+// No static import of '../http/api' or '../reference': reference.ts loads this file eagerly (RISC-13), and
+// api.ts needs reference.ts evaluated first, so either import made a cycle; a test that mocks reference.ts
+// (RISC-13's onboarding specs) then waited on itself for ever. Pages reach this service through reference.ts.
 import { COUNTRIES } from '../mock/reference-data';
 import type { Country, User } from '../models';
 
@@ -119,5 +122,10 @@ export const fetchJson: GetJson = async <T>(url: string): Promise<T> => {
 	return (await response.json()) as T;
 };
 
-/** The app's one reference-data service. RISC-11 replaces `fetchJson` with its `api.get`. */
-export const referenceData = createReferenceData(fetchJson);
+/**
+ * The app's one reference-data service, over the app's `api.get` (RISC-16), as the reference's went through
+ * HttpClient: `/api/users` reaches the mock back end, with the session's token, instead of the static host.
+ */
+export const referenceData = createReferenceData(<T>(url: string) =>
+	import('../http/api').then(({ api }) => api.get<T>(url))
+);

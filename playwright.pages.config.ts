@@ -19,6 +19,27 @@ export const pageSpecs: RegExp[] = [
 	/Fault tolerance stored data from an older seed version is replaced$/
 ];
 
+// RISC-16, alert queue (slice 1): e2e/alerts.spec.ts's "Alert queue" tests but the one that opens the detail
+// page, auth's rejected-token test (it lands on /alerts) and the /alerts phone check. "Alert investigation", the
+// detail-page phone checks and auth's return-to-page test wait for slice 2. These sit in their own list because
+// RISC-29's AC2 test reads `pageSpecs` as RISC-29's rows only (docs/cards/RISC-16.md, Test design).
+export const alertQueueSpecs: RegExp[] = [
+	/Alert queue defaults to open alerts, 20 per page, newest first$/,
+	/Alert queue filters by priority and reflects the filter in the URL$/,
+	/Alert queue filters by scenario$/,
+	/Alert queue filters by assignee: me and unassigned$/,
+	/Alert queue status "All statuses" includes closed and escalated alerts$/,
+	/Alert queue free-text search narrows results and can be cleared$/,
+	/Alert queue shows an empty state when nothing matches$/,
+	/Alert queue sorting by a column header updates order and URL$/,
+	/Alert queue paginates forwards and backwards and changes page size$/,
+	/Alert queue filters survive a reload because they live in the URL$/,
+	/Alert queue bulk-assigns selected alerts to an analyst$/,
+	/Alert queue select-all selects only open alerts on the current page$/,
+	/Authentication a token the API rejects ends the session and explains why$/,
+	/Mobile layout \/alerts has no horizontal page scroll$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -27,12 +48,12 @@ const project = (name: string) => {
 
 export default defineConfig({
 	...base,
-	grep: pageSpecs,
+	grep: [...pageSpecs, ...alertQueueSpecs],
 	grepInvert: undefined,
 	outputDir: 'test-results/pages',
 	reporter: process.env['CI'] ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report/pages' }]] : 'list',
 	projects: [
-		{ name: 'desktop', testMatch: ['**/customers.spec.ts', '**/resilience.spec.ts'], use: project('desktop').use },
+		{ name: 'desktop', testMatch: ['**/customers.spec.ts', '**/resilience.spec.ts', '**/alerts.spec.ts', '**/auth.spec.ts'], use: project('desktop').use },
 		{ name: 'mobile', testMatch: ['**/ref-mobile.spec.ts'], use: project('mobile').use }
 	]
 });
