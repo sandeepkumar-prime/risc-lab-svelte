@@ -12,3 +12,5 @@ e2e/customers.spec.ts -text
 e2e/resilience.spec.ts -text
 # RISC-29: the recorded old date text.
 docs/cards/RISC-29-sbs/golden-dates.json -text
+# RISC-13: the old app's onboarding e2e spec, byte-identical (blob hash checked).
+e2e/onboarding.spec.ts -text

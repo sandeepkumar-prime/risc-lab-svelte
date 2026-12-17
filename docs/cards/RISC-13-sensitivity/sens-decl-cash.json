@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": ", p.cashIntensive && 'Cash intensive'",
+    "replace": "",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 a cash-intensive business declares Cash intensive alone"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC3 a cash-intensive business declares Cash intensive alone'",
+  "        354|  });\n        355|\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

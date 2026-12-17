@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": "{7,20}",
+    "replace": "{8,20}",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 a phone number of 7 or 20 characters passes; 6 or 21 is refused"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC3 a phone number of 7 or 20 characters passes; 6 or 21 is refused'",
+  "        352|   expect(phone('1'.repeat(20))).toEqual([]);\n        353|   expect(phone('+' + '1'.repeat(20))).toEqual([]);\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

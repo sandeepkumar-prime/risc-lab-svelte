@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": "minLength(3, i.name)",
+    "replace": "minLength(4, i.name)",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 a name of 3 characters passes and one of 2 is too short"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 a name of 3 characters passes and one of 2 is too short'",
+  "        346|   expect(errorsAt('identity.name', (f) => (f.identity.name = 'Al'))).t\u2026\n        347|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

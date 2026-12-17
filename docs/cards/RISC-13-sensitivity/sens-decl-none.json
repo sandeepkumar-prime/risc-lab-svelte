@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/customers/onboarding.ts",
+    "search": ".filter((x): x is string => !!x)",
+    "replace": " as string[]",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /mnt/d/Projects/risc-lab-migration-programme/.prime/tmp/RISC-13/work/node_modules node_modules; node node_modules/vitest/vitest.mjs --run src/acceptance/risc-13",
+  "test_name": "AC3 nothing ticked declares nothing, which the review step shows as None"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC3 nothing ticked declares nothing, which the review step shows as None'",
+  "        358|  });\n        359| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[4/4]\u23af"
+ ]
+}

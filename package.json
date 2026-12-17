@@ -21,7 +21,7 @@
 		"test:unit": "vitest --run",
 		"test:unit:watch": "vitest",
 		"test": "npm run test:unit && npm run test:e2e",
-		"test:e2e": "playwright test && playwright test -c playwright.pages.config.ts"
+		"test:e2e": "playwright test && playwright test -c playwright.pages.config.ts && playwright test -c playwright.onboarding.config.ts"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.65.1",
