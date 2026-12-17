@@ -6,7 +6,7 @@
 // this file: Vite's eager glob imports them as plain static imports, the type checker does not
 // follow a glob, and the shapes below say what the app uses. The reference files' own types are
 // checked by `tsc -p src/lib/core/tsconfig.json`. (RISC-11; docs/cards/RISC-11.md, Build.)
-import type { AlertStatus, CaseStatus, Country, Role, SarStatus, User } from './models';
+import type { AlertStatus, CaseStatus, Country, CustomerType, RiskFactor, RiskLevel, Role, SarStatus, Segment, User } from './models';
 
 /** The mock back end's error: an HTTP status and a message. */
 export interface ApiErrorLike extends Error {
@@ -48,6 +48,32 @@ interface MockDbModule {
 }
 interface ReferenceDataModule {
 	COUNTRIES: Country[];
+	INDUSTRIES: string[];
+	OCCUPATIONS: string[];
+}
+/** calculateRisk's input (utils/risk-scoring.ts, RiskInput). */
+export interface RiskInput {
+	type: CustomerType;
+	segment: Segment;
+	country: string;
+	industry: string;
+	pep: boolean;
+	sanctionsHit: boolean;
+	adverseMedia: boolean;
+	expectedMonthlyVolume: number;
+	cashIntensive?: boolean;
+}
+export interface RiskResult {
+	score: number;
+	level: RiskLevel;
+	factors: RiskFactor[];
+}
+interface ReferenceDataServiceModule {
+	// users: the alert queue's assignee lists (RISC-16).
+	referenceData: { countries(): Promise<Country[]>; users(): Promise<User[]> };
+}
+interface RiskScoringModule {
+	calculateRisk(input: RiskInput): RiskResult;
 }
 interface SeedModule {
 	DEMO_PASSWORD: string;
@@ -60,7 +86,7 @@ interface WorkflowModule {
 	SCENARIO_LABEL: Record<string, string>;
 }
 
-const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './mock/reference-data.ts', './utils/workflow.ts'], {
+const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './mock/reference-data.ts', './utils/workflow.ts', './utils/risk-scoring.ts', './services/reference-data.ts'], {
 	eager: true
 });
 
@@ -72,7 +98,15 @@ function get<T>(path: string): T {
 
 const mockApi = get<MockApiModule>('./mock/mock-api.ts');
 /** The old app's bundled country list (RISC-28: the countryName function). */
-export const COUNTRIES = get<ReferenceDataModule>('./mock/reference-data.ts').COUNTRIES;
+const referenceDataModule = get<ReferenceDataModule>('./mock/reference-data.ts');
+export const COUNTRIES = referenceDataModule.COUNTRIES;
+/** The old onboarding wizard's industry and occupation lists (RISC-13). */
+export const INDUSTRIES = referenceDataModule.INDUSTRIES;
+export const OCCUPATIONS = referenceDataModule.OCCUPATIONS;
+/** The old risk scoring, which the onboarding wizard's preliminary risk panel runs as the form changes (RISC-13). */
+export const calculateRisk = get<RiskScoringModule>('./utils/risk-scoring.ts').calculateRisk;
+/** The app's one reference-data service (RISC-12): the onboarding wizard's country list (RISC-13). */
+export const referenceData = get<ReferenceDataServiceModule>('./services/reference-data.ts').referenceData;
 
 export const ApiError = mockApi.ApiError;
 export const MockApi = mockApi.MockApi;

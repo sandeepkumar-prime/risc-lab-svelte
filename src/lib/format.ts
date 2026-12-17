@@ -95,3 +95,108 @@ export function statusLabel(
 	const text = value.replace(/_/g, ' ');
 	return text.charAt(0).toUpperCase() + text.slice(1);
 }
+
+// The old `date` pipe (Angular 15.2.10 DatePipe and formatDate, en-US, the browser's time zone: the old app sets
+// no LOCALE_ID or DATE_PIPE_DEFAULT_OPTIONS), for the patterns the old templates use. RISC-29 AC4 compares it with
+// Angular's own formatDate over every seeded date in two time zones.
+const DATE_PIPE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DATE_PIPE_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DATE_PIPE_NAMED: Record<string, string> = { medium: 'MMM d, y, h:mm:ss a' };
+// Angular's own patterns: a calendar date (read as local midnight) and its ISO 8601 form.
+const DATE_ONLY = /^(\d{4}(-\d{1,2}(-\d{1,2})?)?)$/;
+const ISO8601 = /^(\d{4,})-?(\d\d)-?(\d\d)(?:T(\d\d)(?::?(\d\d)(?::?(\d\d)(?:\.(\d+))?)?)?(Z|([+-])(\d\d):?(\d\d))?)?$/;
+
+/**
+ * Angular's toDate: the value as a Date, read the way the old pipe read it. Like Angular, only the last step
+ * (a text no rule reads) throws; a number, a number text or an ISO text out of a Date's range gives an invalid
+ * Date, which the old pipe printed as "undefined NaN, NaN" rather than refusing.
+ */
+function oldToDate(value: string | number | Date): Date {
+	if (value instanceof Date && !isNaN(value.valueOf())) return new Date(value.valueOf());
+	if (typeof value === 'number') return new Date(value);
+	if (typeof value === 'string') {
+		const parsed = oldTextToDate(value.trim());
+		if (parsed) return parsed;
+	}
+	const date = new Date(value);
+	if (isNaN(date.valueOf())) throw new Error(`Unable to convert "${String(value)}" into a date`);
+	return date;
+}
+
+/** Angular's createDate: local midnight of the calendar date, years 0 to 99 kept as they are (not 19xx). */
+function oldCreateDate(year: number, month: number, day: number): Date {
+	const date = new Date(0);
+	date.setFullYear(year, month, day);
+	date.setHours(0, 0, 0);
+	return date;
+}
+
+function oldTextToDate(text: string): Date | undefined {
+	if (DATE_ONLY.test(text)) {
+		const [y, m = 1, d = 1] = text.split('-').map(Number);
+		return oldCreateDate(y, m - 1, d);
+	}
+	const number = parseFloat(text);
+	if (!isNaN(Number(text) - number)) return new Date(number);
+	const match = text.match(ISO8601);
+	if (match) {
+		const date = new Date(0);
+		const utc = !!match[8];
+		const tzHour = match[9] ? Number(match[9] + match[10]) : 0;
+		const tzMin = match[9] ? Number(match[9] + match[11]) : 0;
+		const y = Number(match[1]);
+		const mo = Number(match[2]) - 1;
+		const d = Number(match[3]);
+		const h = Number(match[4] || 0) - tzHour;
+		const mi = Number(match[5] || 0) - tzMin;
+		const s = Number(match[6] || 0);
+		const ms = Math.floor(parseFloat('0.' + (match[7] || 0)) * 1000);
+		if (utc) {
+			date.setUTCFullYear(y, mo, d);
+			date.setUTCHours(h, mi, s, ms);
+		} else {
+			date.setFullYear(y, mo, d);
+			date.setHours(h, mi, s, ms);
+		}
+		return date;
+	}
+	return undefined;
+}
+
+/**
+ * The old `date` pipe: `formatDate(v, 'MMM d, y')`; '' where the pipe showed nothing (null, undefined, '', NaN).
+ * As Angular's formatters: a year of 0 or less prints as its era year (0 as 1, -1 as 2), and an invalid Date
+ * (from a number out of range or not finite) prints "undefined" for names and "NaN" for numbers.
+ */
+export function formatDate(value: string | number | Date | null | undefined, pattern: string): string {
+	if (value == null || value === '' || value !== value) return '';
+	const d = oldToDate(value);
+	const format = DATE_PIPE_NAMED[pattern] ?? pattern;
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return format.replace(/EEEE|MMM|HH|mm|ss|[dyha]/g, (token) => {
+		switch (token) {
+			case 'EEEE':
+				return String(DATE_PIPE_DAYS[d.getDay()]);
+			case 'MMM':
+				return String(DATE_PIPE_MONTHS[d.getMonth()]);
+			case 'HH':
+				return pad(d.getHours());
+			case 'mm':
+				return pad(d.getMinutes());
+			case 'ss':
+				return pad(d.getSeconds());
+			case 'd':
+				return String(d.getDate());
+			case 'y': {
+				const year = d.getFullYear();
+				return String(year <= 0 ? 1 - year : year);
+			}
+			case 'h': {
+				const hours = d.getHours();
+				return String(hours > 12 ? hours - 12 : hours === 0 ? 12 : hours);
+			}
+			default:
+				return d.getHours() < 12 ? 'AM' : 'PM';
+		}
+	});
+}

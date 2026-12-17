@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The alert queue's query string after a filter change (RISC-16: shallow routing, routes/(app)/alerts). */
+			alertSearch?: string;
+		}
 		// interface Platform {}
 	}
 }
