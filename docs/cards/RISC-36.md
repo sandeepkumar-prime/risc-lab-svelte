@@ -188,3 +188,51 @@ Fresh reader: this change follows the person's answer word for word and touches 
 - Open items: none beyond the wait.
 - Next step: once #15 is merged, merge main into `card/RISC-36`, recheck the names in "Design change from the answer" against what landed, then roadmap step 1 (Test design).
 - Waits on: RISC-16 (pull request #15 merge).
+
+## Test design, the card lead (tess for ripley), 2026-12-17
+
+RISC-16 is merged (main `904b871`); main was merged into `card/RISC-36` at `da159b9`. The names in "Design change from the answer" match what landed: `alerts.ts` (seven calls), `playwright.pages.config.ts` with `pageSpecs` and `alertQueueSpecs`, `playwright.onboarding.config.ts` (RISC-13, added since Plan; `test:e2e` now runs it third). Tests committed in `0ce8d72` and `0fbce07`, before any build.
+
+### Tests, by criterion
+
+| Criterion | Tests |
+|---|---|
+| AC1 | `playwright.alert-detail.config.ts` (`alertDetailSpecs`, the 19 titles; desktop `alerts`, `auth`, `resilience`; mobile `ref-mobile`), last in `npm run test:e2e`. `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` (7): the alerts spec's blob, every title exists in the spec files, exactly the 19 selected and no neighbour, none of Known differences 1 and 2, `pageSpecs`/`alertQueueSpecs`/`onboardingSpecs` select none and the main run leaves them out, the projects, the `test:e2e` string. |
+| AC2 | `src/acceptance/risc-36/AC2-AC3-alert-detail-rules.spec.ts` (tabs, totals); `e2e/risc-36-investigation.spec.ts` (9 AC2 tests: overview values and "N / 100", SLA due red only when open and past, rule and parameters, inflow/outflow/countries, disposition banner, tab counts, every transaction cell with `+`/`−`, customer card values and links, PEP and sanctions badges). |
+| AC3 | The same rules spec (reasons, `isOpen`, disposition, escalate defaults and payload, both user lists); `AC3-case-requests.svelte.spec.ts` (`cases.list` request, signal); `AC3-failed-writes.svelte.spec.ts` (Chromium, 7: assign to me, assignment panel, close FP and TP, escalate new and existing, note; each write held then rejected); 8 AC3 tests in the e2e file (assignment list and unassign, "Assign to me" hidden when mine, close reasons and "reason – rationale", "Add to existing case (0)" and defaults, investigator list, escalate new with investigator, escalate to an existing case, closed alert read-only). |
+| AC4 | `tests/acceptance/RISC-36-AC4-tests-unchanged.test.mjs` (no test on main changed or removed; the six card files present, every test named `AC1`–`AC4`), plus the pipeline. |
+
+### The contract the tests set for Build
+
+- `src/routes/(app)/alerts/[id]/alert-detail.ts` exports `FP_REASONS`, `TP_REASONS`, `isOpen(alert | null | undefined)`, `detailTabs(alert)` → `{ id, label, count? }[]`, `activityTotals(tx)` → `{ inflow, outflow, countries }`, `disposition(reason, comment)`, `escalateDefaults(alert, customerCases)` → `{ mode, caseId, title, summary, assigneeId: '' }`, `escalatePayload(state)` → `{ caseId }` or `{ title, summary, assigneeId | undefined }`, `assigneeOptions(users)` and `investigatorOptions(users)` → `{ id, label }[]`. Shapes in `src/acceptance/risc-36/modules.ts`.
+- `src/lib/core/services/cases.ts` exports `cases.list(query, signal?)`.
+- The page reads the id from `$app/state` `page.params.id`, navigates with `goto` from `$app/navigation`, and writes through the `alerts` object of `src/lib/core/services/alerts.ts` (the component spec replaces that module).
+- The reference's markup and classes, which the e2e finds: `.kv-grid > div` with a `span` label and `strong` value; `.callout` with `strong`, `p`, `.chip`; `.flag[title]`; `.banner` "Disposition: …"; the Customer `section.card` with `.profile-mini`, `RiskScore` size 56, `dl` `dt`/`dd`; dialog fields as `label` with `.field__label`; `.segmented` buttons with `is-active`; busy labels "Closing…", "Escalating…" and Notes' "Saving…". No sessionStorage hooks.
+
+### Showing each test can pass (step 3)
+
+- Stand-ins of `alert-detail.ts` and `cases.ts`, written from `alert-detail.component.ts` and `case.service.ts`: the 21 rules and request tests pass (`logs/standin-unit.log`). Removed, not committed.
+- AC1 file: a config with one title removed, then one pattern widened to `/Alert investigation/`, fails the selection checks; the real config passes.
+- E2E and component specs: no page to run against; each assertion was read against `alert-detail.component.html` and the mock (`mock-api.ts`, `seed.ts`). Their set-up and data picks ran in the red runs below: sign-in, reading the stored database, and choosing alerts by what they must show (an open past-due one, a closed one with notes, one whose customer has an active case) all resolve.
+
+### Red before the build (worktree at `0fbce07`; logs in `.prime/tmp/RISC-36/logs/` in the programme folder)
+
+- Node acceptance: 89 of 89 pass, the card's AC1 (7) and AC4 (2) included (`red-node-acceptance.log`). `npm run check` and `npm run typecheck:e2e` pass (`red-check.log`, `red-typecheck-e2e.log`).
+- Unit, card specs: 28 of 28 fail: 18 "`alert-detail.ts` is missing", 3 "`cases.ts` is missing", 7 "timed out waiting for the page of AL-…" (the placeholder) (`red-unit-risc36.log`).
+- E2E, `e2e/risc-36-investigation.spec.ts`: 17 of 17 fail, each waiting for the `AL-…` heading or a triage button (`red-e2e-card.log`).
+- E2E, alert-detail run: 18 fail for the placeholder (no heading, no buttons, no h1 on the phone); 1 passes, Persistence "every browser context starts from the same pristine dataset", which needs only RISC-16's queue. It stays as AC1 proof (`red-e2e-alert-detail.log`).
+- Pipeline on `0fbce07` (draft PR https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/17), run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50110312550: acceptance checks, check, type check e2e, build and build output pass; unit tests fail with exactly the 28 card specs, for the reasons above (1339 others pass, 88 files); E2E is skipped after the unit step, so the e2e red is the worktree runs above.
+
+### Decisions I took (SA-3)
+
+- **Field names the Plan left open:** the escalate state is `{ mode, caseId, title, summary, assigneeId }` (the old `escalate*` fields), user options are `{ id, label }`, and `isOpen` accepts no alert, as the old getter did.
+- **"N / 100" and the `−` sign are pinned in the e2e**, on the rendered page, not by extra exports in `alert-detail.ts`, so the module keeps the Plan's list.
+- **No fixed clock** for "SLA due in red": the mock seeds from the current time, so a fixed clock moves the data too. The test picks from the stored database an open alert a day past due, one due in more than a day and a closed past-due one.
+- **The component spec holds each write, then rejects it**, so it sees busy while the request runs and then cleared. The real `api` would also toast "Action failed"; the spec does not check that toast (RISC-12's).
+- **The e2e reads the stored database with polling**, because the mock saves 300 ms after a change. Country names come from the mock's `reference-data.ts` (the reference's own list).
+- `e2e/risc-36-investigation.spec.ts` runs in the main run's desktop project, as RISC-16's own spec does.
+
+### Checkpoint (2026-12-17, after Test design)
+
+- **Next step:** Build, roadmap steps 2 to 5: make these tests pass without changing them; the pipeline green on the last commit; sensitivity check; then Ready for review.
+- **Open:** none.
