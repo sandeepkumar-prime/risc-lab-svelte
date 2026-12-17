@@ -1,0 +1,2578 @@
+{
+ "angularCommon": "15.2.10",
+ "timeZone": "UTC",
+ "locale": "en-US",
+ "toneKeys": [
+  "new",
+  "in_review",
+  "escalated",
+  "closed_fp",
+  "closed_tp",
+  "open",
+  "investigating",
+  "pending_review",
+  "sar_filed",
+  "closed",
+  "draft",
+  "approved",
+  "filed",
+  "rejected",
+  "low",
+  "medium",
+  "high",
+  "critical",
+  "verified",
+  "pending",
+  "expired",
+  "cleared",
+  "true_match",
+  "active",
+  "dormant",
+  "frozen",
+  "inactive"
+ ],
+ "badge": {
+  "alert": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed – false positive"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed – true positive"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Sar filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Rejected"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  },
+  "case": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed fp"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed tp"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "SAR filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Rejected"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  },
+  "sar": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed fp"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed tp"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Sar filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Returned"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  },
+  "role": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed fp"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed tp"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Sar filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Rejected"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "L1 Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance Officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  },
+  "scenario": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed fp"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed tp"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Sar filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Rejected"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  },
+  "plain": {
+   "\"new\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "New"
+   },
+   "\"in_review\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "In review"
+   },
+   "\"escalated\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Escalated"
+   },
+   "\"closed_fp\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed fp"
+   },
+   "\"closed_tp\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Closed tp"
+   },
+   "\"open\"": {
+    "tone": "info",
+    "classes": [
+     "badge",
+     "badge--info"
+    ],
+    "dot": true,
+    "text": "Open"
+   },
+   "\"investigating\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"pending_review\"": {
+    "tone": "violet",
+    "classes": [
+     "badge",
+     "badge--violet"
+    ],
+    "dot": true,
+    "text": "Pending review"
+   },
+   "\"sar_filed\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Sar filed"
+   },
+   "\"closed\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Closed"
+   },
+   "\"draft\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Draft"
+   },
+   "\"approved\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Approved"
+   },
+   "\"filed\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Filed"
+   },
+   "\"rejected\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Rejected"
+   },
+   "\"low\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Low"
+   },
+   "\"medium\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Medium"
+   },
+   "\"high\"": {
+    "tone": "orange",
+    "classes": [
+     "badge",
+     "badge--orange"
+    ],
+    "dot": true,
+    "text": "High"
+   },
+   "\"critical\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Critical"
+   },
+   "\"verified\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Verified"
+   },
+   "\"pending\"": {
+    "tone": "warning",
+    "classes": [
+     "badge",
+     "badge--warning"
+    ],
+    "dot": true,
+    "text": "Pending"
+   },
+   "\"expired\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Expired"
+   },
+   "\"cleared\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Cleared"
+   },
+   "\"true_match\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "True match"
+   },
+   "\"active\"": {
+    "tone": "success",
+    "classes": [
+     "badge",
+     "badge--success"
+    ],
+    "dot": true,
+    "text": "Active"
+   },
+   "\"dormant\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Dormant"
+   },
+   "\"frozen\"": {
+    "tone": "danger",
+    "classes": [
+     "badge",
+     "badge--danger"
+    ],
+    "dot": true,
+    "text": "Frozen"
+   },
+   "\"inactive\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Inactive"
+   },
+   "\"\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "null": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "undefined": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "—"
+   },
+   "\"unknown_value\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Unknown value"
+   },
+   "\"kyc\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "KYC"
+   },
+   "\"SAR\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "SAR"
+   },
+   "\"Investigating\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Investigating"
+   },
+   "\"structuring\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Structuring"
+   },
+   "\"analyst\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Analyst"
+   },
+   "\"compliance_officer\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Compliance officer"
+   },
+   "\"under_review\"": {
+    "tone": "neutral",
+    "classes": [
+     "badge",
+     "badge--neutral"
+    ],
+    "dot": true,
+    "text": "Under review"
+   }
+  }
+ },
+ "badgeSets": {
+  "label set": {
+   "inputs": {
+    "value": "escalated",
+    "kind": "alert",
+    "label": "Needs you"
+   },
+   "tone": "violet",
+   "classes": [
+    "badge",
+    "badge--violet"
+   ],
+   "dot": true,
+   "text": "Needs you"
+  },
+  "label set, empty value": {
+   "inputs": {
+    "value": "",
+    "label": "Custom"
+   },
+   "tone": "neutral",
+   "classes": [
+    "badge",
+    "badge--neutral"
+   ],
+   "dot": true,
+   "text": "Custom"
+  },
+  "tone override": {
+   "inputs": {
+    "value": "closed",
+    "kind": "case",
+    "toneOverride": "success"
+   },
+   "tone": "success",
+   "classes": [
+    "badge",
+    "badge--success"
+   ],
+   "dot": true,
+   "text": "Closed"
+  },
+  "tone override, unknown value": {
+   "inputs": {
+    "value": "whatever",
+    "toneOverride": "orange"
+   },
+   "tone": "orange",
+   "classes": [
+    "badge",
+    "badge--orange"
+   ],
+   "dot": true,
+   "text": "Whatever"
+  },
+  "dot off": {
+   "inputs": {
+    "value": "high",
+    "dot": false
+   },
+   "tone": "orange",
+   "classes": [
+    "badge",
+    "badge--orange"
+   ],
+   "dot": false,
+   "text": "High"
+  },
+  "dot off, label and tone override": {
+   "inputs": {
+    "value": "new",
+    "kind": "alert",
+    "dot": false,
+    "label": "Fresh",
+    "toneOverride": "violet"
+   },
+   "tone": "violet",
+   "classes": [
+    "badge",
+    "badge--violet"
+   ],
+   "dot": false,
+   "text": "Fresh"
+  },
+  "defaults (no inputs)": {
+   "inputs": {},
+   "tone": "neutral",
+   "classes": [
+    "badge",
+    "badge--neutral"
+   ],
+   "dot": true,
+   "text": "—"
+  }
+ },
+ "dateTime": {
+  "2026-12-14T09:05:00.000Z": "Dec 14, 2026, 09:05",
+  "2026-01-01T00:00:00.000Z": "Jan 1, 2026, 00:00",
+  "2026-12-31T23:59:59.999Z": "Dec 31, 2026, 23:59",
+  "2026-03-08T02:30:00-05:00": "Mar 8, 2026, 07:30",
+  "2026-07-04T12:00:00+05:30": "Jul 4, 2026, 06:30",
+  "2025-02-28T13:07:42Z": "Feb 28, 2025, 13:07",
+  "2024-02-29T18:45:00.123Z": "Feb 29, 2024, 18:45",
+  "1999-11-09T05:00:00.000Z": "Nov 9, 1999, 05:00"
+ },
+ "timeline": {
+  "case timeline, every type, out of order": {
+   "events": [
+    {
+     "id": "e1",
+     "at": "2026-12-01T08:00:00.000Z",
+     "type": "created",
+     "actor": "System",
+     "message": "Case opened from alert ALT-1042"
+    },
+    {
+     "id": "e2",
+     "at": "2026-12-03T14:22:00.000Z",
+     "type": "assignment",
+     "actor": "Priya Shah",
+     "message": "Assigned to Daniel Okafor"
+    },
+    {
+     "id": "e3",
+     "at": "2026-12-02T09:15:00.000Z",
+     "type": "alert",
+     "actor": "System",
+     "message": "Alert ALT-1043 linked"
+    },
+    {
+     "id": "e4",
+     "at": "2026-12-05T16:40:00.000Z",
+     "type": "status",
+     "actor": "Daniel Okafor",
+     "message": "Status changed to Investigating"
+    },
+    {
+     "id": "e5",
+     "at": "2026-12-04T11:05:00.000Z",
+     "type": "note",
+     "actor": "Daniel Okafor",
+     "message": "Added a note"
+    },
+    {
+     "id": "e6",
+     "at": "2026-12-06T10:00:00.000Z",
+     "type": "document",
+     "actor": "Daniel Okafor",
+     "message": "Uploaded bank-statement.pdf"
+    },
+    {
+     "id": "e7",
+     "at": "2026-12-08T13:30:00.000Z",
+     "type": "sar",
+     "actor": "Maria Lopez",
+     "message": "SAR-0091 drafted"
+    },
+    {
+     "id": "e8",
+     "at": "2026-12-09T17:59:00.000Z",
+     "type": "disposition",
+     "actor": "Maria Lopez",
+     "message": "Closed: true positive"
+    }
+   ],
+   "drawn": [
+    {
+     "id": "e8",
+     "icon": "check",
+     "message": "Closed: true positive",
+     "meta": "Maria Lopez · Dec 9, 2026, 17:59"
+    },
+    {
+     "id": "e7",
+     "icon": "file",
+     "message": "SAR-0091 drafted",
+     "meta": "Maria Lopez · Dec 8, 2026, 13:30"
+    },
+    {
+     "id": "e6",
+     "icon": "paperclip",
+     "message": "Uploaded bank-statement.pdf",
+     "meta": "Daniel Okafor · Dec 6, 2026, 10:00"
+    },
+    {
+     "id": "e4",
+     "icon": "refresh",
+     "message": "Status changed to Investigating",
+     "meta": "Daniel Okafor · Dec 5, 2026, 16:40"
+    },
+    {
+     "id": "e5",
+     "icon": "message",
+     "message": "Added a note",
+     "meta": "Daniel Okafor · Dec 4, 2026, 11:05"
+    },
+    {
+     "id": "e2",
+     "icon": "user",
+     "message": "Assigned to Daniel Okafor",
+     "meta": "Priya Shah · Dec 3, 2026, 14:22"
+    },
+    {
+     "id": "e3",
+     "icon": "alert",
+     "message": "Alert ALT-1043 linked",
+     "meta": "System · Dec 2, 2026, 09:15"
+    },
+    {
+     "id": "e1",
+     "icon": "plus",
+     "message": "Case opened from alert ALT-1042",
+     "meta": "System · Dec 1, 2026, 08:00"
+    }
+   ]
+  },
+  "unknown type draws the info icon": {
+   "events": [
+    {
+     "id": "u1",
+     "at": "2026-12-10T10:00:00.000Z",
+     "type": "comment",
+     "actor": "Ann Lee",
+     "message": "Something else happened"
+    }
+   ],
+   "drawn": [
+    {
+     "id": "u1",
+     "icon": "info",
+     "message": "Something else happened",
+     "meta": "Ann Lee · Dec 10, 2026, 10:00"
+    }
+   ]
+  },
+  "ties keep input order": {
+   "events": [
+    {
+     "id": "t1",
+     "at": "2026-12-10T10:00:00.000Z",
+     "type": "note",
+     "actor": "A",
+     "message": "first given"
+    },
+    {
+     "id": "t2",
+     "at": "2026-12-11T10:00:00.000Z",
+     "type": "status",
+     "actor": "B",
+     "message": "newest"
+    },
+    {
+     "id": "t3",
+     "at": "2026-12-10T10:00:00.000Z",
+     "type": "note",
+     "actor": "C",
+     "message": "second given"
+    }
+   ],
+   "drawn": [
+    {
+     "id": "t2",
+     "icon": "refresh",
+     "message": "newest",
+     "meta": "B · Dec 11, 2026, 10:00"
+    },
+    {
+     "id": "t1",
+     "icon": "message",
+     "message": "first given",
+     "meta": "A · Dec 10, 2026, 10:00"
+    },
+    {
+     "id": "t3",
+     "icon": "message",
+     "message": "second given",
+     "meta": "C · Dec 10, 2026, 10:00"
+    }
+   ]
+  },
+  "dates across the year and offsets": {
+   "events": [
+    {
+     "id": "d0",
+     "at": "2026-12-14T09:05:00.000Z",
+     "type": "status",
+     "actor": "Actor 0",
+     "message": "Event 0"
+    },
+    {
+     "id": "d1",
+     "at": "2026-01-01T00:00:00.000Z",
+     "type": "status",
+     "actor": "Actor 1",
+     "message": "Event 1"
+    },
+    {
+     "id": "d2",
+     "at": "2026-12-31T23:59:59.999Z",
+     "type": "status",
+     "actor": "Actor 2",
+     "message": "Event 2"
+    },
+    {
+     "id": "d3",
+     "at": "2026-03-08T02:30:00-05:00",
+     "type": "status",
+     "actor": "Actor 3",
+     "message": "Event 3"
+    },
+    {
+     "id": "d4",
+     "at": "2026-07-04T12:00:00+05:30",
+     "type": "status",
+     "actor": "Actor 4",
+     "message": "Event 4"
+    },
+    {
+     "id": "d5",
+     "at": "2025-02-28T13:07:42Z",
+     "type": "status",
+     "actor": "Actor 5",
+     "message": "Event 5"
+    },
+    {
+     "id": "d6",
+     "at": "2024-02-29T18:45:00.123Z",
+     "type": "status",
+     "actor": "Actor 6",
+     "message": "Event 6"
+    },
+    {
+     "id": "d7",
+     "at": "1999-11-09T05:00:00.000Z",
+     "type": "status",
+     "actor": "Actor 7",
+     "message": "Event 7"
+    }
+   ],
+   "drawn": [
+    {
+     "id": "d2",
+     "icon": "refresh",
+     "message": "Event 2",
+     "meta": "Actor 2 · Dec 31, 2026, 23:59"
+    },
+    {
+     "id": "d0",
+     "icon": "refresh",
+     "message": "Event 0",
+     "meta": "Actor 0 · Dec 14, 2026, 09:05"
+    },
+    {
+     "id": "d4",
+     "icon": "refresh",
+     "message": "Event 4",
+     "meta": "Actor 4 · Jul 4, 2026, 06:30"
+    },
+    {
+     "id": "d3",
+     "icon": "refresh",
+     "message": "Event 3",
+     "meta": "Actor 3 · Mar 8, 2026, 07:30"
+    },
+    {
+     "id": "d1",
+     "icon": "refresh",
+     "message": "Event 1",
+     "meta": "Actor 1 · Jan 1, 2026, 00:00"
+    },
+    {
+     "id": "d5",
+     "icon": "refresh",
+     "message": "Event 5",
+     "meta": "Actor 5 · Feb 28, 2025, 13:07"
+    },
+    {
+     "id": "d6",
+     "icon": "refresh",
+     "message": "Event 6",
+     "meta": "Actor 6 · Feb 29, 2024, 18:45"
+    },
+    {
+     "id": "d7",
+     "icon": "refresh",
+     "message": "Event 7",
+     "meta": "Actor 7 · Nov 9, 1999, 05:00"
+    }
+   ]
+  },
+  "empty": {
+   "events": [],
+   "drawn": []
+  }
+ },
+ "notes": {
+  "three notes, out of order": {
+   "notes": [
+    {
+     "id": "n1",
+     "authorId": "u-Daniel Okafor",
+     "authorName": "Daniel Okafor",
+     "createdAt": "2026-12-02T09:00:00.000Z",
+     "text": "Customer called about the wire."
+    },
+    {
+     "id": "n2",
+     "authorId": "u-Priya Shah",
+     "authorName": "Priya Shah",
+     "createdAt": "2026-12-04T15:30:00.000Z",
+     "text": "Requested source of funds."
+    },
+    {
+     "id": "n3",
+     "authorId": "u-Maria Lopez",
+     "authorName": "Maria Lopez",
+     "createdAt": "2026-12-03T07:45:00.000Z",
+     "text": "Counterparty is on the watch list.\nEscalating."
+    }
+   ],
+   "emptyState": false,
+   "drawn": [
+    {
+     "id": "n2",
+     "avatarName": "Priya Shah",
+     "author": "Priya Shah",
+     "date": "Dec 4, 2026, 15:30",
+     "text": "Requested source of funds."
+    },
+    {
+     "id": "n3",
+     "avatarName": "Maria Lopez",
+     "author": "Maria Lopez",
+     "date": "Dec 3, 2026, 07:45",
+     "text": "Counterparty is on the watch list.\nEscalating."
+    },
+    {
+     "id": "n1",
+     "avatarName": "Daniel Okafor",
+     "author": "Daniel Okafor",
+     "date": "Dec 2, 2026, 09:00",
+     "text": "Customer called about the wire."
+    }
+   ]
+  },
+  "one note, single-word name": {
+   "notes": [
+    {
+     "id": "s1",
+     "authorId": "u-Admin",
+     "authorName": "Admin",
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "text": "Hello"
+    }
+   ],
+   "emptyState": false,
+   "drawn": [
+    {
+     "id": "s1",
+     "avatarName": "Admin",
+     "author": "Admin",
+     "date": "Jan 1, 2026, 00:00",
+     "text": "Hello"
+    }
+   ]
+  },
+  "empty": {
+   "notes": [],
+   "emptyState": true,
+   "drawn": []
+  }
+ },
+ "notesDefaults": {
+  "busy": false,
+  "readonly": false,
+  "placeholder": "Add an investigation note…",
+  "draft": ""
+ }
+}

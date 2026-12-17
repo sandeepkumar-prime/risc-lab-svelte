@@ -1,0 +1,115 @@
+== UTC: old env {"zone":"UTC","offsetJan":0} new env {"zone":"UTC","offsetJan":0}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+  counts: countries 55, dates 28, badges 384, timelines 5, note views 8, form steps 13, role cases 12, load states 22
+== Pacific_Kiritimati: old env {"zone":"Pacific/Kiritimati","offsetJan":-840} new env {"zone":"Pacific/Kiritimati","offsetJan":-840}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+== America_New_York: old env {"zone":"America/New_York","offsetJan":300} new env {"zone":"America/New_York","offsetJan":300}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+== Australia_Adelaide: old env {"zone":"Australia/Adelaide","offsetJan":-630} new env {"zone":"Australia/Adelaide","offsetJan":-630}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+== Asia_Kolkata: old env {"zone":"Asia/Calcutta","offsetJan":-330} new env {"zone":"Asia/Calcutta","offsetJan":-330}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+== America_St_Johns: old env {"zone":"America/St_Johns","offsetJan":210} new env {"zone":"America/St_Johns","offsetJan":210}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+== Europe_London: old env {"zone":"Europe/London","offsetJan":0} new env {"zone":"Europe/London","offsetJan":0}; keys old 9 new 12
+  country: same
+  dateTime: same
+  badge: same
+  badge host: 0 cases with no host, host attributes or more than one root
+  timeline: same
+  notesLists: same
+  notesForm: 4 differences
+    notesForm/8/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/9/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/10/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+    notesForm/11/dom/0/a/class: old "ng-submitted notes__form" | new "notes__form"
+  hasRole: same
+  loadState: 1 differences
+    loadState/14/1/error: old "Unknown Error" | new ""
+  masked svelte classes: {"svelteClasses":71}
+accepted masks applied: {"wsText":2065,"ngClass":672,"novalidate":112,"iconName":112,"emptyStateAttrs":315,"buttonTrim":112}
+masked empty text nodes: 2506
