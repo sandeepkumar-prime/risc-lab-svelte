@@ -21,6 +21,7 @@
 		STEPS,
 		applyType,
 		buildRequest,
+		canGoTo,
 		createEmailCheck,
 		declarations,
 		emailCheckable,
@@ -133,8 +134,8 @@
 	}
 
 	function goTo(i: number): void {
-		// Only allow jumping back, or forward over steps that are already valid.
-		if (i <= step || GROUPS.slice(0, i).every((g) => groupValid(form, g, emailTaken))) step = i;
+		// Only allow jumping back, or forward over steps that are already valid and not waiting on the e-mail lookup.
+		if (canGoTo(form, step, i, emailTaken, emailPending)) step = i;
 	}
 
 	function submit(): void {

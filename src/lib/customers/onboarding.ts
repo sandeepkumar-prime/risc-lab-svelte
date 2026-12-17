@@ -170,9 +170,12 @@ export function groupValid(form: OnboardingForm, group: Group, emailTaken = fals
 	return ok && !(group === 'identity' && emailTaken);
 }
 
-/** The old goTo rule: back (or stay) always; forward only when every step group before `target` is valid. */
-export function canGoTo(form: OnboardingForm, current: number, target: number, emailTaken = false): boolean {
+/** The old goTo rule: back (or stay) always; forward only when every step group before `target` is valid.
+ *  A running e-mail lookup leaves the identity group pending, and a pending group was not valid in the old
+ *  form, so no step past identity can be reached until the lookup ends. */
+export function canGoTo(form: OnboardingForm, current: number, target: number, emailTaken = false, emailPending = false): boolean {
 	if (target <= current) return true;
+	if (emailPending) return false;
 	return GROUPS.slice(0, target).every((g) => groupValid(form, g, emailTaken));
 }
 

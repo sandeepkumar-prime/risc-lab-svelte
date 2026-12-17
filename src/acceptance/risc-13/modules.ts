@@ -70,7 +70,7 @@ export interface OnboardingModule {
 	/** Every field's synchronous errors, by path, under the rules of the form's current type. */
 	fieldErrors?: (form: OnboardingForm) => Record<FieldPath, ValidationErrors>;
 	/** The old goTo rule: back (or stay) always; forward only when every step group before `target` is valid. */
-	canGoTo?: (form: OnboardingForm, current: number, target: number, emailTaken?: boolean) => boolean;
+	canGoTo?: (form: OnboardingForm, current: number, target: number, emailTaken?: boolean, emailPending?: boolean) => boolean;
 	/** The old uniqueEmailValidator, with switchMap's "latest wins": each call's promise resolves to the errors,
 	 *  or to undefined when a later call superseded it. */
 	createEmailCheck?: (list: CustomerList, delayMs?: number) => (value: string) => Promise<ValidationErrors | undefined>;

@@ -299,6 +299,26 @@ describe('AC3 moving between steps', () => {
 		expect(canGoTo(form, 0, 3)).toBe(true);
 		expect(canGoTo(need(mod.initialState, 'initialState')(), 0, 1)).toBe(false);
 	});
+
+	it('AC3 a running e-mail lookup refuses every step past identity, but not going back', () => {
+		const canGoTo = need(mod.canGoTo, 'canGoTo');
+		const form = validIndividual();
+		for (const target of [1, 2, 3]) expect(canGoTo(form, 0, target, false, true), `to ${target}`).toBe(false);
+		expect(canGoTo(form, 0, 3, false, false)).toBe(true);
+		expect(canGoTo(form, 2, 0, false, true)).toBe(true);
+	});
+});
+
+describe('AC3 the address boundary', () => {
+	it('AC3 an address of 7 characters is too short and one of 8 passes', () => {
+		const errorsOf = (address: string) => {
+			const form = validIndividual();
+			form.identity.address = address;
+			return codes(need(mod.fieldErrors, 'fieldErrors')(form)['identity.address']);
+		};
+		expect(errorsOf('1 Elm R')).toEqual(['minlength']);
+		expect(errorsOf('1 Elm Rd')).toEqual([]);
+	});
 });
 
 describe('AC3 the request sent on submit', () => {
