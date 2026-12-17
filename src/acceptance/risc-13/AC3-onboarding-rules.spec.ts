@@ -334,6 +334,39 @@ describe('AC3 the age limit on the form', () => {
 	});
 });
 
+describe('AC3 the field limits at their edges', () => {
+	const errorsAt = (path: FieldPath, change: (form: OnboardingForm) => void) => {
+		const form = validIndividual();
+		change(form);
+		return codes(need(mod.fieldErrors, 'fieldErrors')(form)[path]);
+	};
+
+	it('AC3 a name of 3 characters passes and one of 2 is too short', () => {
+		expect(errorsAt('identity.name', (f) => (f.identity.name = 'Ali'))).toEqual([]);
+		expect(errorsAt('identity.name', (f) => (f.identity.name = 'Al'))).toEqual(['minlength']);
+	});
+
+	it('AC3 a phone number of 7 or 20 characters passes; 6 or 21 is refused', () => {
+		const phone = (value: string) => errorsAt('identity.phone', (f) => (f.identity.phone = value));
+		expect(phone('1234567')).toEqual([]);
+		expect(phone('1'.repeat(20))).toEqual([]);
+		expect(phone('+' + '1'.repeat(20))).toEqual([]);
+		expect(phone('123456')).toEqual(['pattern']);
+		expect(phone('1'.repeat(21))).toEqual(['pattern']);
+	});
+
+	it('AC3 an expected monthly volume of exactly 100,000,000 passes', () => {
+		expect(errorsAt('profile.expectedMonthlyVolume', (f) => (f.profile.expectedMonthlyVolume = 100_000_000))).toEqual([]);
+		expect(errorsAt('profile.expectedMonthlyVolume', (f) => (f.profile.expectedMonthlyVolume = 100_000_001))).toEqual(['max']);
+	});
+});
+
+describe('AC3 the currencies offered', () => {
+	it('AC3 the documents step offers the old seven currencies, in the old order', () => {
+		expect(need(mod.CURRENCIES, 'CURRENCIES')).toEqual(['USD', 'EUR', 'GBP', 'INR', 'AED', 'SGD', 'CHF']);
+	});
+});
+
 describe('AC3 the declarations on the review step', () => {
 	const declared = (change: (form: OnboardingForm) => void) => {
 		const form = validIndividual();

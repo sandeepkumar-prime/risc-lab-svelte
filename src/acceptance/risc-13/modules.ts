@@ -80,6 +80,8 @@ export interface OnboardingModule {
 	riskInput?: (form: OnboardingForm) => RiskInput;
 	/** The old `declarations` getter: the review step's Declarations row (the page shows 'None' when empty). */
 	declarations?: (form: OnboardingForm) => string[];
+	/** The old documents step's currency choices, in their order. */
+	CURRENCIES?: string[];
 }
 
 export const ONBOARDING_PATH = '/src/lib/customers/onboarding.ts';

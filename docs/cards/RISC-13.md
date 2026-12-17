@@ -233,6 +233,16 @@ The third send-back had one finding: `declarations()` (`src/lib/customers/onboar
 
 **Proof.** Local (host Linux node): AC3 37 of 37 pass; `svelte-check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
 
+## Build after fourth blind review, the card lead (Ripley), 2026-12-17
+
+The fourth send-back (on `50cdb44`) had four findings, all untested limits in `src/lib/customers/onboarding.ts`: the name minimum (3), the phone length (`{7,20}`), the volume maximum (100,000,000) and the currency list (`CURRENCIES`).
+
+**Fix.** New AC3 tests in `describe('AC3 the field limits at their edges')` and `describe('AC3 the currencies offered')`: a 3-character name passes and 2 is too short; a phone of 7 or 20 characters (and `+` with 20) passes, 6 or 21 is refused; a volume of exactly 100,000,000 passes and 100,000,001 is refused; `CURRENCIES` equals the old wizard's list (`onboarding-wizard.component.html:119`: USD, EUR, GBP, INR, AED, SGD, CHF). `modules.ts` gains `CURRENCIES` in the module's type. No application code changed and no existing test changed; AC3 grows from 37 to 41 tests.
+
+**Sensitivity** (`prime-sensitivity`, scratch copies, records in `docs/cards/RISC-13-sensitivity/`): name `minLength(4)` (`sens-name-min.json`), phone `{8,20}` (`sens-phone-min.json`), phone `{7,25}` (`sens-phone-max.json`), volume max 99,999,999 (`sens-volume-max.json`) and CHF removed (`sens-currency-chf.json`): each KILLED by its new test. Baseline green on the unmodified copy. These are the reviewer's five surviving mutations.
+
+**Proof.** Local (macOS node): AC3 41 of 41 pass; `npm run check` 0 errors. Pipeline on the pushed commit: see the Build done comment.
+
 ## Checkpoint, the card lead, 2026-12-16
 
 Stopped at the Test design boundary because the run's context passed half its budget. Card moved to Ready to build, claim released.
