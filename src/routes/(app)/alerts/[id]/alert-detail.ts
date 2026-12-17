@@ -81,3 +81,14 @@ export const investigatorOptions = (users: User[]): UserOption[] =>
 	users
 		.filter((u) => u.active && u.role !== 'admin' && u.role !== 'analyst')
 		.map((u) => ({ id: u.id, label: `${u.name} · ${u.team}` }));
+
+/** Angular's query encoding (encodeUriQuery): encodeURIComponent with @ : $ , ; kept as they are. */
+const encodeQuery = (s: string): string =>
+	encodeURIComponent(s).replace(/%40/g, '@').replace(/%3A/gi, ':').replace(/%24/g, '$').replace(/%2C/gi, ',').replace(/%3B/gi, ';');
+
+/** The old routerLink="/screening" [queryParams]="{ name, country }". */
+export const screeningLink = (name: string, country: string): string =>
+	`/screening?name=${encodeQuery(name)}&country=${encodeQuery(country)}`;
+
+/** The old `number` pipe (digitsInfo 1.0-3, en-US), for the rule's parameters. */
+export const ruleNumber = (value: number): string => value.toLocaleString('en-US', { maximumFractionDigits: 3 });
