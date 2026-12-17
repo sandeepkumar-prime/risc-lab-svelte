@@ -172,4 +172,5 @@ No specialist is listed in this run's brief, so no fresh agent could be started.
 
 ## Checkpoint
 
-- Stage: Assess done, split agreed (RISC-Q84). Next: Plan for slice A.
+- Stage: Plan, parked on the criteria question (AC1 to AC5, Known differences 1, consequence). Design and roadmap committed (`52c1b71`), self-read done.
+- Next once answered: write the answer and the `Consequence:` line here, then Test design: copy `e2e/cases.spec.ts`, wire both e2e configs, tests `RISC-47-ACn-…`, AC4 golden from the reference, red run in the pipeline, draft pull request.
