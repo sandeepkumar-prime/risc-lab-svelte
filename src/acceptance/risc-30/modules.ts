@@ -50,7 +50,7 @@ export interface LoadModule {
 	load?: (event: { params: { id: string }; url: URL; route: { id: string } }) => Promise<unknown> | unknown;
 }
 
-const modules = import.meta.glob(['/src/routes/(app)/customers/*/+page.{ts,svelte}', '/src/lib/core/http/api.ts', '/src/lib/core/services/*.ts']);
+const modules = import.meta.glob(['/src/routes/\\(app\\)/customers/*/+page.{ts,svelte}', '/src/lib/core/http/api.ts', '/src/lib/core/services/*.ts']);
 
 export async function load<T>(path: string): Promise<T> {
 	const importer = modules[path];
