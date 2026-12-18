@@ -268,3 +268,98 @@ Roadmap tasks on the card's checklist (Relay): 1 to 5 as the Roadmap above.
 
 Fresh reader: Archie's five findings stand resolved; the person's answer changed only Known difference 3 and
 AC3's exclusion, which the design now covers.
+
+## Test design, Tess (tess, lead-rajat.manik), 2026-12-18
+
+Written for the card lead (Ripley), before any build, on `card/RISC-51`. No page, `case-list.ts` or `cases.list` here.
+
+### Finding first: Known difference 3 does not exist under the reference's Angular
+
+The golden below is the old component run under the reference's own Angular (15.2.10, its `package-lock.json`). There,
+`HttpUrlEncodingCodec` sends a typed `+` as `%2B` (Angular 14 dropped `+` from the characters it leaves raw; the
+installed `@angular/common/fesm2020/http.mjs` keeps only `@ : $ , ; = ? /`), and the old mock reads
+`req.params.get('q')` (the `HttpParams` object, `fake-backend.interceptor.ts` line 37), not the URL. So the old
+app searched for `a+b` as typed: the old request is `q=a%2Bb`, decoded `a+b`. That is what the new shared `toQuery`
+already sends. The Plan's premise ("Angular sent `+` raw, the mock read a space") is wrong, and the design change
+"`listQuery` maps `+` to a space" would *break* AC3: the stand-in with that one change fails 3 tests (address
+"q with a plus (%2B)", changes "search with a plus" and "search with a plus and a space"). The person's answer
+(RISC-Q94: "a typed `+` must search as the old app does", no exclusion) and AC3's wording are kept as written: the
+tests compare with what the old code does. For the lead to take to the person: drop the `+`-to-space mapping;
+Known difference 3 is no difference.
+
+### Criterion, test, where it runs
+
+| Criterion | Test | Runs in |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-51-AC1-case-list-specs.test.mjs` (7 tests): `e2e/cases.spec.ts` blob `88a95283…` and its 22 titles; `caseListSpecs` declared, every line ends in `$`; projects `case-list-desktop` and `case-list-phone` select the five "Case list" specs and no "Opening a case", case-detail, `/cases/new` or `/cases/CS-02051` title; no other list (pageSpecs, alertQueueSpecs, caseDetailReadSpecs, onboardingSpecs, deferredSpecs) takes them; `cases.spec.ts` only in the desktop project; the top-level grep, the four existing projects and `test:e2e` stay. That the five pass: the pipeline's E2E step (observed). | `node --test` (pipeline "Acceptance") |
+| AC2 | `tests/acceptance/RISC-51-AC2-auth-smoke-phone-specs.test.mjs` (4 tests): `auth.spec.ts`, `resilience.spec.ts`, `ref-mobile.spec.ts` byte for byte (blobs `6be7e164…`, `8936da6c…`, `23b25e72…`); the case-list projects select exactly the session test, the `/cases` smoke row and the `/cases` phone row out of every title of those three files; auth and resilience on desktop, the phone spec on the phone project; no other list takes them, the main run keeps the two deferred lines. That the three pass: the pipeline's E2E step (observed). | `node --test` |
+| AC3 | `src/acceptance/risc-51/AC3-case-list-requests.spec.ts` (254): golden sanity (1), `DEFAULTS` (1), per address `parseFilters` and `listQuery` (64 + 64), per change the address written and the filters and request on it (62 + 62). `src/acceptance/risc-51/AC3-case-list-service.svelte.spec.ts` (127): `cases.list(listQuery(parseFilters(...)))` is one `GET /api/cases` whose decoded query equals the old request, for all 126 addresses (64 inputs + 62 addresses written), and the `AbortSignal` reaches `api.get`. | Vitest `server` (node); Vitest `client` (Chromium) |
+| AC4 | `src/acceptance/risc-51/AC4-case-list-rules.spec.ts` (43): golden seed tied to this app's seed (1), `isOverdue` over 36 status x due-date rows and all 55 seeded cases (37), `BOARD_COLUMNS` (1), `column` over the seed for 7 statuses and an empty list (1), `assigneeOptions` over the seed users and one user per role active and inactive (2), `NEW_CASE_ROLES` (1). | Vitest `server` |
+| AC5 | `tests/acceptance/RISC-51-AC5-tests-unchanged.test.mjs` (2): no test file changed or removed against main's tip; the six card test files present, every test (including `it.each`) named `AC<n> ...`. `npm run check`, `typecheck:e2e`, `build`, every test and the pipeline: observed on the last commit. | `node --test`; the pipeline |
+
+Not shown by a test (observed instead): the assignee select's three fixed choices ("Anyone", "Assigned to me",
+"Unassigned") before the users, and that the page puts its "New case" link behind `NEW_CASE_ROLES` (AC1's e2e shows
+the analyst side only), and that the Status select shows in the table view only (AC1's "board view" spec reaches it):
+page markup, read in Review and probed by Verify.
+
+### The golden (AC3 and AC4)
+
+`src/acceptance/risc-51/AC3-case-list-golden.json`, written by `docs/cards/RISC-51-sbs/build-golden.mjs`. It runs the
+old `CaseListComponent` itself (transpiled from risc-lab `cba2465`, created with `new` and its real `ngOnInit`,
+`update`, `clearFilters`, `isOverdue`, `column`, `users$`) inside a real Angular 15.2.10 injector: the real `Router`
+(`provideRouter`, location mocks) writes the address, the real `HttpClient` with `HttpClientTestingBackend` records
+the request the old `CaseService.list` / `toParams` / `HttpParams` builds. Nothing of Angular is stubbed. Inputs:
+64 addresses (defaults, each filter and status, board view, `status=all`, empty values, repeated keys, odd `page`,
+`pageSize` and `dir`, and `q` with a space as `%20` and as `+`, `%2B`, `&`, `=`, `@`, `:`, `/?`, `,;`, `$`, `%`, `#`,
+unicode, an emoji), 62 filter changes (every patch the old template makes: view buttons, search, Status, Case type,
+Priority, Assignee, Overdue, sort headers, page, page size; and "Clear filters" in table and board view), 91 overdue
+inputs, 8 seed users and 8 role-table users. Per input: the parsed filters, the request's raw query and decoded
+parameters in order, and for changes the address raw and decoded. The builder checks that the live component's
+request after each change equals a fresh load of the written address.
+
+Rerun (scratch folders only; nothing is installed in either repository):
+
+```
+mkdir -p <scratch>/ng && cd <scratch>/ng && npm init -y && npm i @angular/core@15.2.10 @angular/common@15.2.10 \
+  @angular/router@15.2.10 @angular/compiler@15.2.10 @angular/platform-browser@15.2.10 rxjs@7.8.2 zone.js@0.12.0 typescript@4.9.5
+node docs/cards/RISC-51-sbs/build-golden.mjs <risc-lab at cba2465> <scratch>/ng/node_modules <scratch>/out <golden.json>
+```
+
+Rerun twice into a fresh folder: byte-identical (sha256 `eeb270f3…c7e1db`).
+
+### What the build must export (`src/routes/(app)/cases/case-list.ts`, `src/lib/core/services/cases.ts`)
+
+As the Plan's design names them; the shapes are in `src/acceptance/risc-51/modules.ts`:
+
+- `DEFAULTS: CaseFilters`; `CaseFilters` = `q, status, priority, type, assignee, overdue, sort, dir, page, pageSize, view` (that order; `dir` kept as written).
+- `parseFilters(params: Pick<URLSearchParams, 'get'>): CaseFilters`
+- `filtersToSearch(filters: CaseFilters, patch: Partial<CaseFilters>): string` (`''` or `'?a=b&...'`)
+- `clearSearch(filters: CaseFilters): string`
+- `listQuery(filters: CaseFilters): ListQuery` (its entries, with `undefined`, `null` and `''` left out, are the old request in order)
+- `isOverdue(c: Pick<Case, 'status' | 'dueAt'>, now: number): boolean`
+- `BOARD_COLUMNS: readonly string[]`
+- `column<T extends Pick<Case, 'status'>>(items: readonly T[], status: string): T[]`
+- `assigneeOptions(users: readonly User[]): User[]`
+- `NEW_CASE_ROLES: readonly Role[]`
+- `cases.list(query: ListQuery, signal?: AbortSignal)`: RISC-36's line (`api.get('/api/cases' + toQuery(query), signal ? { signal } : undefined)`).
+- `playwright.pages.config.ts`: `export const caseListSpecs: RegExp[]` (the 8 titles, each ending `$`), projects
+  `case-list-desktop` (`testMatch` `**/cases.spec.ts`, `**/auth.spec.ts`, `**/resilience.spec.ts`; `grep: caseListSpecs,`;
+  `use: project('desktop').use`) and `case-list-phone` (`**/ref-mobile.spec.ts`; `grep: caseListSpecs,`; `use: project('mobile').use`).
+
+### Step 3: each test can pass
+
+A scratch copy of this commit with a stand-in `case-list.ts` (the old component's rules line by line, no `+`
+mapping), RISC-36's `cases.ts` and the two projects above: RISC-51 AC1 and AC2 all pass, and RISC-11, 13, 15, 16, 29
+and 47's acceptance tests still pass beside them (their AC5 diff checks need `.git`, absent from the copy); the three
+Vitest files pass 424 of 424. Mutants of the stand-in (the sensitivity check Build should repeat on its own code):
+`+` to space in `listQuery`: 3 AC3 tests fail; no page reset in `filtersToSearch`: 10; board page size 20: 10;
+`sar_filed` counted as overdue: 3 AC4; inactive users dropped from `assigneeOptions`: 2 AC4; `status=all` sent: 2;
+`page` parsed with `parseInt`: 4; `@` encoded as `%40` in the address: 0 (equivalent at the decoded level AC3 compares).
+
+### Red run (this commit, local)
+
+- `node --test tests/acceptance/RISC-51-*.test.mjs`: 14 tests, 7 pass (AC1 spec bytes and titles, the "no other run" checks, AC2 spec bytes and "no other run", AC5 x2), 7 fail, each with "playwright.pages.config.ts declares caseListSpecs" or "project case-list-desktop is declared".
+- `npx vitest run src/acceptance/risc-51`: 424 tests, 2 pass (the golden's own sanity checks), 422 fail, every one with "/src/routes/(app)/cases/case-list.ts is missing (the RISC-51 port is not built yet)".
+- Everything else: `node --test tests/acceptance/*.test.mjs` 105 tests, the 98 not this card's all pass; `npm run check` 0 errors, 0 warnings.
+- `npm run typecheck:e2e`, `npm run build` and `tests/build` (2 of 2) pass. `npx vitest run` (every project): 1638 pass, 454 fail: the 422 above, and 32 of other cards' tests that timed out (5 s / 15 s) under the load of one full local run on this machine; those nine files rerun alone: 244 of 244 pass. The pipeline's run is the proof.
+- The pipeline on this commit is read when the lead opens the draft pull request.
