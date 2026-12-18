@@ -480,8 +480,8 @@ case service whose answers the test settles by hand (it counts its request on th
 | clearing only when the landed navigation is the pending one | 1 |
 | the search box's `search` listener | 1 |
 
-Each of the eleven is caught; before this round, per the review, the first four (and so presumably the rest) were
-caught by no test. The original file was restored after each (`cmp` checked).
+Each of the eleven is caught. Before this round the review found the first three uncaught by the unit suite and
+the case-list e2e; the other eight were not run against the old tests. The original file was restored after each (`cmp` checked).
 
 ### Runs on the final commit (local; the pipeline is linked from the done comment)
 
