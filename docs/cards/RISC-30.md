@@ -210,3 +210,33 @@ A scratch copy of the test with only those locators loosened (`exact: false`; th
 ### Checkpoint (Build)
 
 Learned: the page and load are done; everything but AC3 passes locally, and AC3 fails only on the two locators above. Decision: page kept as in the old app (badges in the heading and rows). Open: the person's answer on AC3 (question on the card). Next step: if the answer is the default, the person or (with their go-ahead) the lead corrects the two locators in one commit; then run the sensitivity checks in a scratch copy (remove the load's toast: AC4; drop the 10-character rule: AC3; drop `commentRequired`: AC3; change a date pattern: AC5), rerun everything on the final commit, read the pipeline, mark PR #16 ready, update the PR description (Compared: 5 customers x 6 tabs of text; Not compared: nothing masked; Known differences: none), and move to Ready for review. Waits on no card.
+
+### Build resumed (card lead, fresh context, 2026-12-18)
+
+- The person answered RISC-Q88 with OK: correct the two lookups in the AC3 test, page unchanged. Commit `dbb129d` changes exactly three lines of `src/acceptance/risc-30/AC3-profile-links-and-actions.svelte.spec.ts` (heading lookup `exact: false`; alert and case row regexes without `^`), the same as the scratch probe. Every address, request body, confirm text and toast assertion is unchanged. This is the one acceptance-test change after Test design, agreed by the person; no other test file changed.
+- AC3 and AC4 on `dbb129d`: 10 of 10 (log `logs/f-ac3.log`).
+
+Sensitivity checks (`bin/prime-sensitivity`, copies under the scratch folder, records `sens-*.json` beside the logs; dependencies linked into each copy):
+
+| Guard removed | Test that must fail | Verdict |
+|---|---|---|
+| Load failure toast in `+page.ts` | AC4 an unknown customer ... | KILLED |
+| 10-character rule on Save override | AC3 Override rating needs a 10-character justification ... | KILLED |
+| `commentRequired: freeze` set to false | AC3 Freeze asks for a required reason ... | KILLED |
+| Next review date pattern `MMM d, y` to `d MMM y` | AC5 the profile text of five customers on every tab matches the old build | KILLED (baseline passed) |
+
+Mutation testing: the project has none.
+
+Local run of every pipeline step on `dbb129d` (logs `logs/final-*.log`; the next commit changes only this file): acceptance 88 of 88; `npm run check` and `typecheck:e2e` pass (AC6); style budget and build output 2 of 2 (AC6); unit 1,358 of 1,358 in 91 files (AC3 8, AC4 2, `profile.spec.ts` 9); e2e main 97, pages 23, onboarding 16, profile 15 (AC1 10, AC2 4, AC5 1), all pass (AC7 locally).
+
+| Criterion | Proof on the final commit |
+|---|---|
+| AC1 | profile e2e run, the ten "Customer 360" tests; file check `RISC-30-AC1-*` |
+| AC2 | profile e2e run, the four rows; file check `RISC-30-AC2-*` |
+| AC3 | `src/acceptance/risc-30/AC3-*` 8 of 8; sensitivity: override rule and freeze reason KILLED |
+| AC4 | `AC4-profile-load` 2 of 2, `e2e/risc-15-routes.spec.ts` title; sensitivity: toast KILLED |
+| AC5 | `e2e/risc-30-profile-text.spec.ts`: 5 customers x 6 tabs of visible text equal the old build's golden file, nothing masked; sensitivity: date pattern KILLED |
+| AC6 | pipeline Check, Type check e2e, Build output steps |
+| AC7 | pipeline, all steps; `RISC-30-AC7-tests-unchanged` |
+
+Known differences: none. Pipeline on the final commit and the PR made ready: below.
