@@ -224,3 +224,13 @@ Four mutants applied together to `c63b602` (each hits a different test; patch `.
 
 - No mutation-testing tool in this project; the sensitivity checks stand in.
 - The fresh-reader gap from Plan stays recorded there.
+
+## Build again, after the blind review (ripley, lead-sandeep.kumar), 2026-12-18
+
+Review finding (send-back of 13:45): the Investigator select's "Team queue" (empty value, must send `assigneeId: null`) had no test, and AC2 checked the services only, not what the page sends for Priority and Draft SAR.
+
+Fix: a new card test, `src/acceptance/risc-48/AC2-page-requests.svelte.spec.ts` (Chromium, names start "AC2"), drives the rendered page and watches `api`: "Team queue" sends exactly `PATCH /api/cases/CS-02051 { assigneeId: null }`, toasts "Investigator updated" and reloads; a person sends their id; Priority sends `{ priority }` alone, reloads, no toast; Draft SAR posts `/api/sars { caseId }`, toasts "SAR draft created" with the new id and calls `goto('/sar/<id>')`. No page code changed; no existing test file changed (the earlier card tests, AC5's list included, are as they were; the new file is checked by the pipeline's unit run).
+
+Sensitivity (patch `.prime/tmp/RISC-48/sens-review-mutants.patch`, log `sens-review.log` in the programme folder): three mutants together, `assigneeId || null` to `assigneeId` (the reviewer's), Priority also sending `summary`, Draft SAR going to `/sar`: 3 tests failed, each for its own mutant; reverted.
+
+Local run (macOS, this run's machine, native npm): `npm run check` 0 errors; unit 1692 of 1692 in 96 files. Pipeline on the fix commit: see the done comment.
