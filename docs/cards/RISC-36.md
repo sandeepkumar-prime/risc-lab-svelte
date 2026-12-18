@@ -318,3 +318,12 @@ Reference specs `e2e/alerts.spec.ts`, `auth.spec.ts`, `resilience.spec.ts`, `ref
 ### For the builder
 
 Restore the space between counterparty country chips in the activity summary so AL-00006 reads `🇧🇾 BY 🇩🇪 DE` as in the old page, and add a test that would see it (for example the cell's whole text, not each chip trimmed).
+
+## Build after Verify's send-back, the card lead (ripley), 2026-12-18
+
+Verify's group A finding, fixed; group B needs no action (Verify: equivalent). Logs in `.prime/tmp/RISC-36/logs/rebuild-*.log` in the programme folder.
+
+- **Cause.** The old template writes each chip as `{{ c | flag }} {{ c }} ` (`alert-detail.component.html:47`); Angular keeps the trailing space inside the span. Svelte drops whitespace at the end of an element's content, so `{code} </span>` lost it.
+- **Test first** (`6e9e673`): new `e2e/risc-36-investigation.spec.ts` test "AC2 the counterparty countries cell reads as the old one…", which compares the cell's whole `textContent` with `"<flag> <code> "` per country. On `73ba786`: fails, `"🇮🇷 IR🇲🇲 MM"` against `"🇮🇷 IR 🇲🇲 MM "` (`rebuild-new-test-red-head.log`). On the old app (risc-lab `cba2465` build, Verify's `ref/dist`): passes (`rebuild-new-test-old-app.log`). No existing test changed.
+- **Fix** (`ce708e2`): `{code}{' '}</span>` in `src/routes/(app)/alerts/[id]/+page.svelte`, one line.
+- **After the fix**, local: `npm run check`, `npm run typecheck:e2e`, `npm run build` exit 0; node acceptance 89 of 89; card unit specs 28 of 28; card e2e 18 of 18; the 19 AC1 reference specs 19 of 19 (against `vite preview` with `BASE_URL`). The pipeline on the last commit is the record (the done comment and the pull request's checks).
