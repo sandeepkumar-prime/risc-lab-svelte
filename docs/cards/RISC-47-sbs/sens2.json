@@ -1,0 +1,29 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+    "search": "export const FLOW: CaseStatus[] = ['open', 'investigating', 'pending_review', 'escalated', 'sar_filed'];",
+    "replace": "export const FLOW: CaseStatus[] = ['open', 'investigating', 'pending_review', 'escalated', 'sar_filed'];\nconst SEEN = FLOW.slice(0, 4);",
+    "regex": false,
+    "all": false
+   },
+   {
+    "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+    "search": "FLOW.forEach((s, i) => {",
+    "replace": "SEEN.forEach((s, i) => {",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/work/node_modules node_modules && npx vitest run src/acceptance/risc-47/AC4-case-detail-rules.spec.ts",
+  "test_name": "reached step and stepper index"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'reached step and stepper index'",
+  "         46|   expect(need(m.stepIndex, 'stepIndex')(c.input.status as CaseStatus, \u2026\n         47|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/components/WorkflowStepper.svelte",
+    "search": "class:is-done={i < current}",
+    "replace": "class:is-done={i <= current}",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/work/node_modules node_modules && npx vitest run --project client src/lib/components/WorkflowStepper.svelte.spec.ts",
+  "test_name": "done and current steps as the old stepper"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'done and current steps as the old stepper'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +0ms         -  src/lib/components/WorkflowStepper.svelte.spec.ts:47:31\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[5/5]\u23af"
+ ]
+}

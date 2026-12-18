@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/lib/core/services/sars.ts",
+    "search": "/api/sars",
+    "replace": "/api/sar",
+    "regex": true,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/verifier-1/pr/node_modules node_modules; npx vitest --run --project client src/acceptance/risc-47/AC3-case-sar-requests.svelte.spec.ts",
+  "test_name": "sars.get"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'sars.get'",
+  "     \u276f Object.get src/lib/core/services/sars.ts:7:27\n     \u276f src/acceptance/risc-47/AC3-case-sar-requests.svelte.spec.ts:78:45\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
