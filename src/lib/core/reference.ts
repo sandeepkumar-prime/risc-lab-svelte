@@ -68,9 +68,16 @@ export interface RiskResult {
 	level: RiskLevel;
 	factors: RiskFactor[];
 }
+/** The FX rates the reference-data service gives (services/reference-data.ts, FxRates). */
+export interface FxRates {
+	base: string;
+	rates: Record<string, number>;
+	updatedAt: string;
+	source: 'live' | 'fallback';
+}
 interface ReferenceDataServiceModule {
-	// users: the alert queue's assignee lists (RISC-16).
-	referenceData: { countries(): Promise<Country[]>; users(): Promise<User[]> };
+	// users: the alert queue's assignee lists (RISC-16); fx: the customer profile's accounts in USD (RISC-30).
+	referenceData: { countries(): Promise<Country[]>; users(): Promise<User[]>; fx(): Promise<FxRates> };
 }
 interface RiskScoringModule {
 	calculateRisk(input: RiskInput): RiskResult;
