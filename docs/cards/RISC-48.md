@@ -186,3 +186,41 @@ Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/502488885
 Stopped at the stage boundary (context past half its budget). Card in Ready to build, claim released.
 - Learned: the reference is cloned at `.prime/tmp/RISC-48/ref` (cba2465); rxjs for the golden is in `.prime/tmp/RISC-24/sbs/node_modules`; local runs in Playwright's image; push over HTTPS (`git push https://github.com/sandeepkumar-prime/risc-lab-svelte.git card/RISC-48`); commits with `-c user.name/user.email` (no identity configured here).
 - Next (Build): apply `.prime/tmp/RISC-48/logs/build-pages-config.patch`; services (`cases.update/transition/addNote/uploadDocument/deleteDocument`, `sars.createFromCase`); rules `transitionConfirm`, `removeConfirm`, `tooLarge` in `case-detail.ts` (types per `src/acceptance/risc-48/modules.ts`); page handlers per Plan's Design (catch every write's rejection with no change, keep both `preventDefault`s on the drop zone); run the sensitivity checks above; pipeline green; PR 19 ready for review.
+
+## Build, the card lead (ripley, lead-hardayal), 2026-12-18
+
+Build commit `c63b602` (after the tests commit `49bacfc`; no test file changed since: `git diff --stat 49bacfc c63b602` lists only the config, the two services, `case-detail.ts` and the page).
+
+What was built, as Plan's Design: `cases.update/transition/addNote/uploadDocument/deleteDocument` and `sars.createFromCase` over `api`; `transitionConfirm`, `removeConfirm`, `tooLarge` in `case-detail.ts`; the page's transition buttons, summary edit, note form, drop zone and file input (both `preventDefault`s kept), Remove buttons, the two selects and Draft SAR, each as the old handler, every rejection caught with no change on the page; `case-actions-desktop` project in `playwright.pages.config.ts` (the Test design patch). The "inactive until RISC-48" comments are gone; RISC-47's Known difference 1 ends here.
+
+### Exit criteria
+
+| Criterion | Proof on `c63b602` |
+|---|---|
+| AC1 | Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50253006953 (success): acceptance checks 98 of 98 (the two AC1 checks among them); page-spec run 41 passed, the ten `case-actions-desktop` specs and RISC-47's eight among them |
+| AC2 | Same run, unit tests 1688 of 1688 in 95 files (`AC2-case-sar-writes`, 6 tests) |
+| AC3 | Same run (`AC3-confirm-upload`, 4 tests) |
+| AC4 | Same run (`AC4-write-controls`, 10 tests) |
+| AC5 | Same run: check, typecheck e2e, build, build output 2 of 2, unit, e2e 96 + 41 + 16, all pass; `RISC-48-AC5-tests-unchanged` in the acceptance checks |
+
+Local stand-in on the same tree (Playwright image): check 0 errors; card tests 20 of 20; page-spec run 41 passed. Two first-test timeouts in a full local unit run (RISC-16 AC2 and RISC-48 AC3's first test, both a cold import past 5 s on the WSL mount) did not occur in the pipeline. The six "tests unchanged" checks cannot run in the container (the worktree's `.git` points outside it); they pass in the pipeline. Logs: `.prime/tmp/RISC-48/logs/b-*.log` in the programme folder.
+
+### Sensitivity checks
+
+Four mutants applied together to `c63b602` (each hits a different test; patch `.prime/tmp/RISC-48/sens/mutants.patch`, log `mutants.log`), then reverted; 7 tests failed, each for its mutant:
+
+1. `tooLarge` with `>=`: AC3 "10 MB check" fails, "10485760 bytes refused".
+2. `transitionConfirm` with `danger: false`: AC3 "confirm options" fails at "CS-02051 open -> Close (no action)".
+3. `uploadDocument` adding `type`: AC2 "uploadDocument ... { name, size } only" fails.
+4. Remove buttons drawn on a closed case: AC4 fails for all four roles at "CS-02007 (closed) ... Remove buttons".
+5. Transition buttons not disabled while `busy`: not testable at rest (note only, as planned).
+
+### Decisions I took (SA-3)
+
+- Mutants run together rather than one by one: each targets a distinct assertion and the log shows each failing for its own reason.
+- A rejected write is caught in the page (`.then(ok, () => undefined)`) so it raises no unhandled rejection; the request layer's "Action failed" toast still shows, as before.
+
+### Gaps
+
+- No mutation-testing tool in this project; the sensitivity checks stand in.
+- The fresh-reader gap from Plan stays recorded there.
