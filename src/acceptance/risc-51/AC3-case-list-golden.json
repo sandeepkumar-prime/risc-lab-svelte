@@ -1,0 +1,9015 @@
+{
+	"source": "risc-lab cba2465, src/app/features/cases/case-list.component.{ts,html}, run by docs/cards/RISC-51-sbs/build-golden.mjs",
+	"angular": {
+		"core": "15.2.10",
+		"common": "15.2.10",
+		"router": "15.2.10",
+		"rxjs": "7.8.2"
+	},
+	"now": 1796817600000,
+	"addresses": [
+		{
+			"name": "defaults",
+			"search": "",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search by case ID",
+			"search": "?q=CS-02051",
+			"filters": {
+				"q": "CS-02051",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-02051&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"CS-02051"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status open",
+			"search": "?status=open",
+			"filters": {
+				"q": "",
+				"status": "open",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=open&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"open"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status investigating",
+			"search": "?status=investigating",
+			"filters": {
+				"q": "",
+				"status": "investigating",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=investigating&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status pending_review",
+			"search": "?status=pending_review",
+			"filters": {
+				"q": "",
+				"status": "pending_review",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=pending_review&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"pending_review"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status escalated",
+			"search": "?status=escalated",
+			"filters": {
+				"q": "",
+				"status": "escalated",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=escalated&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"escalated"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status sar_filed",
+			"search": "?status=sar_filed",
+			"filters": {
+				"q": "",
+				"status": "sar_filed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=sar_filed&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"sar_filed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status closed",
+			"search": "?status=closed",
+			"filters": {
+				"q": "",
+				"status": "closed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=closed&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"closed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status all (no status sent)",
+			"search": "?status=all",
+			"filters": {
+				"q": "",
+				"status": "all",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status active written out",
+			"search": "?status=active",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status empty",
+			"search": "?status=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status repeated (first wins)",
+			"search": "?status=open&status=closed",
+			"filters": {
+				"q": "",
+				"status": "open",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=open&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"open"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority",
+			"search": "?priority=high",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "high",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&priority=high&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type",
+			"search": "?type=aml",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "aml",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&type=aml&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee me",
+			"search": "?assignee=me",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "me",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=me&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"me"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee unassigned",
+			"search": "?assignee=unassigned",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "unassigned",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=unassigned&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee a user",
+			"search": "?assignee=U004",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "U004",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=U004&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"U004"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "overdue",
+			"search": "?overdue=true",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&overdue=true&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "overdue other value",
+			"search": "?overdue=yes",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "yes",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&overdue=yes&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"overdue",
+						"yes"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort and dir",
+			"search": "?sort=dueAt&dir=asc",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "dueAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=dueAt&dir=asc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"dueAt"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir alone",
+			"search": "?dir=asc",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=asc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir desc written out",
+			"search": "?dir=desc",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir not asc or desc (taken as written)",
+			"search": "?dir=sideways",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "sideways",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=sideways&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"sideways"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort empty",
+			"search": "?sort=",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir empty",
+			"search": "?dir=",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page 3",
+			"search": "?page=3",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=3&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"3"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page 0",
+			"search": "?page=0",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page negative",
+			"search": "?page=-1",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": -1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=-1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"-1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page fraction",
+			"search": "?page=2.5",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2.5,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=2.5&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"2.5"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page not a number",
+			"search": "?page=abc",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page empty",
+			"search": "?page=",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page with spaces",
+			"search": "?page=%204%20",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 4,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=4&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page in hex",
+			"search": "?page=0x10",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 16,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=16&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"16"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 50",
+			"search": "?pageSize=50",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=50&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 0",
+			"search": "?pageSize=0",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize not a number",
+			"search": "?pageSize=abc",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 1e2",
+			"search": "?pageSize=1e2",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 100,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=100&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"100"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "board view",
+			"search": "?view=board",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "board view with a status, page and size (board sends active, 1, 200)",
+			"search": "?view=board&status=closed&page=4&pageSize=10",
+			"filters": {
+				"q": "",
+				"status": "closed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 4,
+				"pageSize": 10,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "board view with status all",
+			"search": "?view=board&status=all",
+			"filters": {
+				"q": "",
+				"status": "all",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "board view with every filter",
+			"search": "?q=fraud&view=board&priority=critical&type=fraud&assignee=me&overdue=true&sort=priority&dir=asc",
+			"filters": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "critical",
+				"type": "fraud",
+				"assignee": "me",
+				"overdue": "true",
+				"sort": "priority",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "q=fraud&status=active&priority=critical&type=fraud&assignee=me&overdue=true&sort=priority&dir=asc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"critical"
+					],
+					[
+						"type",
+						"fraud"
+					],
+					[
+						"assignee",
+						"me"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"priority"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "table view written out",
+			"search": "?view=table",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "view in capitals (not board)",
+			"search": "?view=BOARD",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "view unknown",
+			"search": "?view=list",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a space (%20)",
+			"search": "?q=a%20b",
+			"filters": {
+				"q": "a b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%20b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a space (+ in the address)",
+			"search": "?q=a+b",
+			"filters": {
+				"q": "a b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%20b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a plus (%2B)",
+			"search": "?q=a%2Bb",
+			"filters": {
+				"q": "a+b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%2Bb&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a+b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with an ampersand",
+			"search": "?q=a%26b",
+			"filters": {
+				"q": "a&b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%26b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a&b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with an equals sign",
+			"search": "?q=a%3Db",
+			"filters": {
+				"q": "a=b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a=b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a=b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a raw equals sign",
+			"search": "?q=a=b",
+			"filters": {
+				"q": "a=b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a=b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a=b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with an at sign",
+			"search": "?q=a@b",
+			"filters": {
+				"q": "a@b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a@b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a@b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a colon",
+			"search": "?q=a:b",
+			"filters": {
+				"q": "a:b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a:b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a:b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a slash and a question mark",
+			"search": "?q=a/b?c",
+			"filters": {
+				"q": "a/b?c",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a/b?c&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a/b?c"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a comma and a semicolon",
+			"search": "?q=a,b;c",
+			"filters": {
+				"q": "a,b;c",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a,b;c&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a,b;c"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a dollar sign",
+			"search": "?q=%24100",
+			"filters": {
+				"q": "$100",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=$100&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"$100"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a percent sign",
+			"search": "?q=100%25",
+			"filters": {
+				"q": "100%",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=100%25&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"100%"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with a hash",
+			"search": "?q=a%23b",
+			"filters": {
+				"q": "a#b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%23b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a#b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with unicode",
+			"search": "?q=M%C3%BCller%20%E6%97%A5%E6%9C%AC",
+			"filters": {
+				"q": "Müller 日本",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=M%C3%BCller%20%E6%97%A5%E6%9C%AC&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"Müller 日本"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q with an emoji",
+			"search": "?q=%F0%9F%94%8D",
+			"filters": {
+				"q": "🔍",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=%F0%9F%94%8D&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"🔍"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q only spaces",
+			"search": "?q=%20%20",
+			"filters": {
+				"q": "  ",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=%20%20&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"  "
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "q empty",
+			"search": "?q=",
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "unknown parameter ignored",
+			"search": "?foo=bar&q=x",
+			"filters": {
+				"q": "x",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=x&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"x"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "every filter",
+			"search": "?q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=2&pageSize=50",
+			"filters": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 2,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=2&pageSize=50&view=table",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "every filter in another order",
+			"search": "?pageSize=50&page=2&dir=asc&sort=totalAmount&overdue=true&assignee=unassigned&type=aml&priority=high&status=investigating&q=CS-0",
+			"filters": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 2,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=2&pageSize=50&view=table",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		}
+	],
+	"changes": [
+		{
+			"name": "view board from defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"view": "board"
+			},
+			"address": {
+				"raw": "view=board",
+				"params": [
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "view table from the board",
+			"from": "?view=board",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "update",
+			"patch": {
+				"view": "table"
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "view board keeps filters, page back to 1",
+			"from": "?q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"view": "board"
+			},
+			"address": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&pageSize=50&view=board",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 50,
+				"view": "board"
+			},
+			"request": {
+				"raw": "q=CS-0&status=active&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "view table from a filtered board",
+			"from": "?q=fraud&view=board&priority=critical&type=fraud&assignee=me&overdue=true",
+			"before": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "critical",
+				"type": "fraud",
+				"assignee": "me",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "update",
+			"patch": {
+				"view": "table"
+			},
+			"address": {
+				"raw": "q=fraud&priority=critical&type=fraud&assignee=me&overdue=true",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"priority",
+						"critical"
+					],
+					[
+						"type",
+						"fraud"
+					],
+					[
+						"assignee",
+						"me"
+					],
+					[
+						"overdue",
+						"true"
+					]
+				]
+			},
+			"filters": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "critical",
+				"type": "fraud",
+				"assignee": "me",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=fraud&status=active&priority=critical&type=fraud&assignee=me&overdue=true&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"critical"
+					],
+					[
+						"type",
+						"fraud"
+					],
+					[
+						"assignee",
+						"me"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "view board when already on the board",
+			"from": "?view=board",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "update",
+			"patch": {
+				"view": "board"
+			},
+			"address": {
+				"raw": "view=board",
+				"params": [
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "search a case ID",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "CS-02051"
+			},
+			"address": {
+				"raw": "q=CS-02051",
+				"params": [
+					[
+						"q",
+						"CS-02051"
+					]
+				]
+			},
+			"filters": {
+				"q": "CS-02051",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-02051&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"CS-02051"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a space",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a b"
+			},
+			"address": {
+				"raw": "q=a%20b",
+				"params": [
+					[
+						"q",
+						"a b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%20b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a plus",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a+b"
+			},
+			"address": {
+				"raw": "q=a%2Bb",
+				"params": [
+					[
+						"q",
+						"a+b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a+b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%2Bb&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a+b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a plus and a space",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a+ b"
+			},
+			"address": {
+				"raw": "q=a%2B%20b",
+				"params": [
+					[
+						"q",
+						"a+ b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a+ b",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%2B%20b&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a+ b"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an ampersand and an equals sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a&b=c"
+			},
+			"address": {
+				"raw": "q=a%26b%3Dc",
+				"params": [
+					[
+						"q",
+						"a&b=c"
+					]
+				]
+			},
+			"filters": {
+				"q": "a&b=c",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a%26b=c&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a&b=c"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an at sign and a colon",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "x@y:z"
+			},
+			"address": {
+				"raw": "q=x@y:z",
+				"params": [
+					[
+						"q",
+						"x@y:z"
+					]
+				]
+			},
+			"filters": {
+				"q": "x@y:z",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=x@y:z&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"x@y:z"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a comma, a semicolon and a dollar sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a,b;c$d"
+			},
+			"address": {
+				"raw": "q=a,b;c$d",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					]
+				]
+			},
+			"filters": {
+				"q": "a,b;c$d",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a,b;c$d&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a slash, question mark and hash",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a/b?c#d"
+			},
+			"address": {
+				"raw": "q=a%2Fb%3Fc%23d",
+				"params": [
+					[
+						"q",
+						"a/b?c#d"
+					]
+				]
+			},
+			"filters": {
+				"q": "a/b?c#d",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a/b?c%23d&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a/b?c#d"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a percent sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "100%"
+			},
+			"address": {
+				"raw": "q=100%25",
+				"params": [
+					[
+						"q",
+						"100%"
+					]
+				]
+			},
+			"filters": {
+				"q": "100%",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=100%25&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"100%"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with unicode",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "Müller 日本"
+			},
+			"address": {
+				"raw": "q=M%C3%BCller%20%E6%97%A5%E6%9C%AC",
+				"params": [
+					[
+						"q",
+						"Müller 日本"
+					]
+				]
+			},
+			"filters": {
+				"q": "Müller 日本",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=M%C3%BCller%20%E6%97%A5%E6%9C%AC&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"Müller 日本"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with only spaces",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "  "
+			},
+			"address": {
+				"raw": "q=%20%20",
+				"params": [
+					[
+						"q",
+						"  "
+					]
+				]
+			},
+			"filters": {
+				"q": "  ",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=%20%20&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"  "
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search cleared",
+			"from": "?q=CS-02051&page=2",
+			"before": {
+				"q": "CS-02051",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search from page 3 goes to page 1",
+			"from": "?page=3",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "fraud"
+			},
+			"address": {
+				"raw": "q=fraud",
+				"params": [
+					[
+						"q",
+						"fraud"
+					]
+				]
+			},
+			"filters": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=fraud&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "search on the board",
+			"from": "?view=board",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "update",
+			"patch": {
+				"q": "fraud"
+			},
+			"address": {
+				"raw": "q=fraud&view=board",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "q=fraud&status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"q",
+						"fraud"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "status open",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "open"
+			},
+			"address": {
+				"raw": "status=open",
+				"params": [
+					[
+						"status",
+						"open"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "open",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=open&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"open"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status investigating",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "investigating"
+			},
+			"address": {
+				"raw": "status=investigating",
+				"params": [
+					[
+						"status",
+						"investigating"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "investigating",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=investigating&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status pending_review",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "pending_review"
+			},
+			"address": {
+				"raw": "status=pending_review",
+				"params": [
+					[
+						"status",
+						"pending_review"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "pending_review",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=pending_review&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"pending_review"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status escalated",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "escalated"
+			},
+			"address": {
+				"raw": "status=escalated",
+				"params": [
+					[
+						"status",
+						"escalated"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "escalated",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=escalated&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"escalated"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status sar_filed",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "sar_filed"
+			},
+			"address": {
+				"raw": "status=sar_filed",
+				"params": [
+					[
+						"status",
+						"sar_filed"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "sar_filed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=sar_filed&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"sar_filed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status closed",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "closed"
+			},
+			"address": {
+				"raw": "status=closed",
+				"params": [
+					[
+						"status",
+						"closed"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "closed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=closed&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"closed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status all",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "all"
+			},
+			"address": {
+				"raw": "status=all",
+				"params": [
+					[
+						"status",
+						"all"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "all",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status back to active",
+			"from": "?status=closed",
+			"before": {
+				"q": "",
+				"status": "closed",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "active"
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "status from an empty status",
+			"from": "?status=",
+			"before": {
+				"q": "",
+				"status": "",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"status": "open"
+			},
+			"address": {
+				"raw": "status=open",
+				"params": [
+					[
+						"status",
+						"open"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "open",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=open&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"open"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type aml",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"type": "aml"
+			},
+			"address": {
+				"raw": "type=aml",
+				"params": [
+					[
+						"type",
+						"aml"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "aml",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&type=aml&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type fraud",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"type": "fraud"
+			},
+			"address": {
+				"raw": "type=fraud",
+				"params": [
+					[
+						"type",
+						"fraud"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "fraud",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&type=fraud&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"type",
+						"fraud"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type sanctions",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"type": "sanctions"
+			},
+			"address": {
+				"raw": "type=sanctions",
+				"params": [
+					[
+						"type",
+						"sanctions"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "sanctions",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&type=sanctions&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"type",
+						"sanctions"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type kyc",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"type": "kyc"
+			},
+			"address": {
+				"raw": "type=kyc",
+				"params": [
+					[
+						"type",
+						"kyc"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "kyc",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&type=kyc&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"type",
+						"kyc"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "type back to all",
+			"from": "?type=kyc",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "kyc",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"type": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority critical",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"priority": "critical"
+			},
+			"address": {
+				"raw": "priority=critical",
+				"params": [
+					[
+						"priority",
+						"critical"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "critical",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&priority=critical&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"critical"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority high",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"priority": "high"
+			},
+			"address": {
+				"raw": "priority=high",
+				"params": [
+					[
+						"priority",
+						"high"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "high",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&priority=high&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority medium",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"priority": "medium"
+			},
+			"address": {
+				"raw": "priority=medium",
+				"params": [
+					[
+						"priority",
+						"medium"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "medium",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&priority=medium&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"medium"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority low",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"priority": "low"
+			},
+			"address": {
+				"raw": "priority=low",
+				"params": [
+					[
+						"priority",
+						"low"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "low",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&priority=low&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"priority",
+						"low"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "priority back to any",
+			"from": "?priority=low",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "low",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"priority": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee me",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"assignee": "me"
+			},
+			"address": {
+				"raw": "assignee=me",
+				"params": [
+					[
+						"assignee",
+						"me"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "me",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=me&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"me"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee unassigned",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"assignee": "unassigned"
+			},
+			"address": {
+				"raw": "assignee=unassigned",
+				"params": [
+					[
+						"assignee",
+						"unassigned"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "unassigned",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=unassigned&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee a user",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"assignee": "U004"
+			},
+			"address": {
+				"raw": "assignee=U004",
+				"params": [
+					[
+						"assignee",
+						"U004"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "U004",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&assignee=U004&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"assignee",
+						"U004"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "assignee back to anyone",
+			"from": "?assignee=me",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "me",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"assignee": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "overdue on",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"overdue": "true"
+			},
+			"address": {
+				"raw": "overdue=true",
+				"params": [
+					[
+						"overdue",
+						"true"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&overdue=true&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "overdue off",
+			"from": "?overdue=true",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"overdue": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "overdue on from another value",
+			"from": "?overdue=yes",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "yes",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"overdue": "true"
+			},
+			"address": {
+				"raw": "overdue=true",
+				"params": [
+					[
+						"overdue",
+						"true"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&overdue=true&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort a new column (desc first)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"sort": "id",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "sort=id",
+				"params": [
+					[
+						"sort",
+						"id"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "id",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=id&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"id"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort the active column again (asc)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"sort": "updatedAt",
+				"dir": "asc"
+			},
+			"address": {
+				"raw": "dir=asc",
+				"params": [
+					[
+						"dir",
+						"asc"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=asc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort back to the defaults",
+			"from": "?sort=dueAt&dir=asc",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "dueAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"sort": "updatedAt",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort keeps other filters, page back to 1",
+			"from": "?q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"sort": "priority",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=priority&pageSize=50",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"priority"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "priority",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=priority&dir=desc&page=1&pageSize=50&view=table",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"priority"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort with a dir not asc or desc in the address",
+			"from": "?dir=sideways",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "sideways",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"sort": "customerName",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "sort=customerName",
+				"params": [
+					[
+						"sort",
+						"customerName"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "customerName",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=customerName&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"customerName"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "next page",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"page": 2
+			},
+			"address": {
+				"raw": "page=2",
+				"params": [
+					[
+						"page",
+						"2"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=2&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "previous page back to 1",
+			"from": "?page=2",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"page": 1
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "next page from 3 with filters",
+			"from": "?q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"page": 4
+			},
+			"address": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=4&pageSize=50",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 4,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=4&pageSize=50&view=table",
+				"params": [
+					[
+						"q",
+						"CS-0"
+					],
+					[
+						"status",
+						"investigating"
+					],
+					[
+						"priority",
+						"high"
+					],
+					[
+						"type",
+						"aml"
+					],
+					[
+						"assignee",
+						"unassigned"
+					],
+					[
+						"overdue",
+						"true"
+					],
+					[
+						"sort",
+						"totalAmount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "next page keeps a dir not asc or desc",
+			"from": "?dir=sideways&page=2",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "sideways",
+				"page": 2,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"page": 3
+			},
+			"address": {
+				"raw": "dir=sideways&page=3",
+				"params": [
+					[
+						"dir",
+						"sideways"
+					],
+					[
+						"page",
+						"3"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "sideways",
+				"page": 3,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=sideways&page=3&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"sideways"
+					],
+					[
+						"page",
+						"3"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size 50",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 50
+			},
+			"address": {
+				"raw": "pageSize=50",
+				"params": [
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=50&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size 10 from page 3 goes to page 1",
+			"from": "?page=3",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 10
+			},
+			"address": {
+				"raw": "pageSize=10",
+				"params": [
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 10,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=10&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"10"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size back to 20",
+			"from": "?pageSize=50",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 20
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "an update that changes nothing",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"page": 1
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear filters in the table view",
+			"from": "?q=CS-0&status=investigating&priority=high&type=aml&assignee=unassigned&overdue=true&sort=totalAmount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "CS-0",
+				"status": "investigating",
+				"priority": "high",
+				"type": "aml",
+				"assignee": "unassigned",
+				"overdue": "true",
+				"sort": "totalAmount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50,
+				"view": "table"
+			},
+			"action": "clearFilters",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear filters in the board view",
+			"from": "?q=fraud&view=board&priority=critical&type=fraud&assignee=me&overdue=true",
+			"before": {
+				"q": "fraud",
+				"status": "active",
+				"priority": "critical",
+				"type": "fraud",
+				"assignee": "me",
+				"overdue": "true",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "clearFilters",
+			"address": {
+				"raw": "view=board",
+				"params": [
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear filters on the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "clearFilters",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear filters on the board alone",
+			"from": "?view=board",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"action": "clearFilters",
+			"address": {
+				"raw": "view=board",
+				"params": [
+					[
+						"view",
+						"board"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "board"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=200&view=board",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"200"
+					],
+					[
+						"view",
+						"board"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear filters with status all",
+			"from": "?status=all&q=zzz",
+			"before": {
+				"q": "zzz",
+				"status": "all",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "clearFilters",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		}
+	],
+	"rules": {
+		"boardColumns": [
+			"open",
+			"investigating",
+			"pending_review",
+			"escalated"
+		],
+		"newCaseRoles": [
+			"investigator",
+			"compliance_officer",
+			"admin"
+		],
+		"overdue": {
+			"table": [
+				{
+					"name": "open, due a day before now",
+					"input": {
+						"status": "open",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "open, due a millisecond before now",
+					"input": {
+						"status": "open",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "open, due now",
+					"input": {
+						"status": "open",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "open, due a millisecond after now",
+					"input": {
+						"status": "open",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "open, due a day after now",
+					"input": {
+						"status": "open",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "open, due not a date",
+					"input": {
+						"status": "open",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				},
+				{
+					"name": "investigating, due a day before now",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "investigating, due a millisecond before now",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "investigating, due now",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "investigating, due a millisecond after now",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "investigating, due a day after now",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "investigating, due not a date",
+					"input": {
+						"status": "investigating",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				},
+				{
+					"name": "pending_review, due a day before now",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "pending_review, due a millisecond before now",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "pending_review, due now",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "pending_review, due a millisecond after now",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "pending_review, due a day after now",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "pending_review, due not a date",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				},
+				{
+					"name": "escalated, due a day before now",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "escalated, due a millisecond before now",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": true
+				},
+				{
+					"name": "escalated, due now",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "escalated, due a millisecond after now",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "escalated, due a day after now",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "escalated, due not a date",
+					"input": {
+						"status": "escalated",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due a day before now",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due a millisecond before now",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due now",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due a millisecond after now",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due a day after now",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "sar_filed, due not a date",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due a day before now",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-12-08T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due a millisecond before now",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-12-09T11:59:59.999Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due now",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-12-09T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due a millisecond after now",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-12-09T12:00:00.001Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due a day after now",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-12-10T12:00:00.000Z"
+					},
+					"overdue": false
+				},
+				{
+					"name": "closed, due not a date",
+					"input": {
+						"status": "closed",
+						"dueAt": "not a date"
+					},
+					"overdue": false
+				}
+			],
+			"seed": [
+				{
+					"id": "CS-02053",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2027-01-03T09:25:07.982Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02051",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2027-01-03T02:18:07.021Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02052",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-13T10:27:46.959Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02001",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-12T21:01:47.514Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02002",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-06T03:22:25.449Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02055",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-25T18:25:08.183Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02045",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-02T22:07:52.905Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02042",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-12-22T00:31:01.458Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02003",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-11T09:40:47.205Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02004",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-07T21:43:57.106Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02006",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-06T22:38:40.816Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02007",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-26T17:53:18.278Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02005",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-11-26T16:35:18.101Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02047",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-11-26T08:05:02.312Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02008",
+					"input": {
+						"status": "investigating",
+						"dueAt": "2026-12-05T18:14:20.017Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02009",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-24T08:57:40.100Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02050",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-10T20:26:19.290Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02010",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-20T19:01:48.444Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02011",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-18T23:44:42.235Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02012",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-11-28T06:54:30.215Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02013",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-28T02:17:34.431Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02014",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-26T12:16:50.562Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02015",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-26T04:53:18.830Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02043",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-12-20T10:38:38.718Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02016",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-15T07:30:59.752Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02017",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-13T21:41:43.349Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02018",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-09T19:42:05.419Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02019",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-19T01:20:40.276Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02020",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-17T07:57:36.721Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02054",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-12-11T00:26:56.554Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02021",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-14T07:10:24.988Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02023",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-12T09:32:54.825Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02022",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-12T00:16:09.724Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02025",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-01T22:07:01.992Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02027",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-10-31T13:18:00.740Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02024",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-31T12:53:37.602Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02026",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-10-31T10:18:23.219Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02028",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-07T00:15:25.349Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02029",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-27T16:44:00.672Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02032",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-10-26T05:42:45.241Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02031",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-11-04T21:46:34.051Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02030",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-25T14:26:56.866Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02033",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-11-03T16:34:49.507Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02049",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-10-23T06:06:11.483Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02034",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-10-22T16:48:15.684Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02035",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-10-22T01:09:19.913Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02036",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-10-31T16:33:08.665Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02048",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-11-25T07:43:53.464Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02038",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-17T19:26:41.543Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02037",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-10-17T05:12:52.873Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02039",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-16T00:09:20.325Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02046",
+					"input": {
+						"status": "pending_review",
+						"dueAt": "2026-11-18T02:22:19.628Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02040",
+					"input": {
+						"status": "escalated",
+						"dueAt": "2026-10-23T16:40:47.216Z"
+					},
+					"overdue": true
+				},
+				{
+					"id": "CS-02044",
+					"input": {
+						"status": "sar_filed",
+						"dueAt": "2026-11-15T15:03:01.743Z"
+					},
+					"overdue": false
+				},
+				{
+					"id": "CS-02041",
+					"input": {
+						"status": "closed",
+						"dueAt": "2026-10-19T14:51:01.718Z"
+					},
+					"overdue": false
+				}
+			]
+		},
+		"columns": {
+			"items": [
+				{
+					"id": "CS-02053",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02051",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02052",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02001",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02002",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02055",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02045",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02042",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02003",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02004",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02006",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02007",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02005",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02047",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02008",
+					"status": "investigating"
+				},
+				{
+					"id": "CS-02009",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02050",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02010",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02011",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02012",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02013",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02014",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02015",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02043",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02016",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02017",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02018",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02019",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02020",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02054",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02021",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02023",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02022",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02025",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02027",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02024",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02026",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02028",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02029",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02032",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02031",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02030",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02033",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02049",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02034",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02035",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02036",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02048",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02038",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02037",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02039",
+					"status": "closed"
+				},
+				{
+					"id": "CS-02046",
+					"status": "pending_review"
+				},
+				{
+					"id": "CS-02040",
+					"status": "escalated"
+				},
+				{
+					"id": "CS-02044",
+					"status": "sar_filed"
+				},
+				{
+					"id": "CS-02041",
+					"status": "closed"
+				}
+			],
+			"byStatus": {
+				"open": [],
+				"investigating": [
+					"CS-02051",
+					"CS-02001",
+					"CS-02002",
+					"CS-02003",
+					"CS-02047",
+					"CS-02008"
+				],
+				"pending_review": [
+					"CS-02053",
+					"CS-02052",
+					"CS-02055",
+					"CS-02045",
+					"CS-02004",
+					"CS-02006",
+					"CS-02050",
+					"CS-02012",
+					"CS-02054",
+					"CS-02026",
+					"CS-02033",
+					"CS-02046"
+				],
+				"escalated": [
+					"CS-02042",
+					"CS-02005",
+					"CS-02035",
+					"CS-02036",
+					"CS-02048",
+					"CS-02037",
+					"CS-02040"
+				],
+				"sar_filed": [
+					"CS-02010",
+					"CS-02014",
+					"CS-02015",
+					"CS-02043",
+					"CS-02016",
+					"CS-02017",
+					"CS-02018",
+					"CS-02019",
+					"CS-02020",
+					"CS-02023",
+					"CS-02022",
+					"CS-02025",
+					"CS-02027",
+					"CS-02028",
+					"CS-02032",
+					"CS-02049",
+					"CS-02034",
+					"CS-02044"
+				],
+				"closed": [
+					"CS-02007",
+					"CS-02009",
+					"CS-02011",
+					"CS-02013",
+					"CS-02021",
+					"CS-02024",
+					"CS-02029",
+					"CS-02031",
+					"CS-02030",
+					"CS-02038",
+					"CS-02039",
+					"CS-02041"
+				],
+				"unknown": []
+			},
+			"empty": []
+		},
+		"users": [
+			{
+				"id": "U001",
+				"role": "analyst",
+				"active": true
+			},
+			{
+				"id": "U002",
+				"role": "analyst",
+				"active": true
+			},
+			{
+				"id": "U003",
+				"role": "analyst",
+				"active": true
+			},
+			{
+				"id": "U004",
+				"role": "investigator",
+				"active": true
+			},
+			{
+				"id": "U005",
+				"role": "investigator",
+				"active": true
+			},
+			{
+				"id": "U006",
+				"role": "investigator",
+				"active": false
+			},
+			{
+				"id": "U007",
+				"role": "compliance_officer",
+				"active": true
+			},
+			{
+				"id": "U008",
+				"role": "admin",
+				"active": true
+			}
+		],
+		"assigneeOptions": [
+			"U004",
+			"U005",
+			"U006",
+			"U007"
+		],
+		"roleTable": [
+			{
+				"id": "analyst-active",
+				"name": "analyst true",
+				"email": "analyst.true@example.test",
+				"role": "analyst",
+				"active": true
+			},
+			{
+				"id": "analyst-inactive",
+				"name": "analyst false",
+				"email": "analyst.false@example.test",
+				"role": "analyst",
+				"active": false
+			},
+			{
+				"id": "investigator-active",
+				"name": "investigator true",
+				"email": "investigator.true@example.test",
+				"role": "investigator",
+				"active": true
+			},
+			{
+				"id": "investigator-inactive",
+				"name": "investigator false",
+				"email": "investigator.false@example.test",
+				"role": "investigator",
+				"active": false
+			},
+			{
+				"id": "compliance_officer-active",
+				"name": "compliance_officer true",
+				"email": "compliance_officer.true@example.test",
+				"role": "compliance_officer",
+				"active": true
+			},
+			{
+				"id": "compliance_officer-inactive",
+				"name": "compliance_officer false",
+				"email": "compliance_officer.false@example.test",
+				"role": "compliance_officer",
+				"active": false
+			},
+			{
+				"id": "admin-active",
+				"name": "admin true",
+				"email": "admin.true@example.test",
+				"role": "admin",
+				"active": true
+			},
+			{
+				"id": "admin-inactive",
+				"name": "admin false",
+				"email": "admin.false@example.test",
+				"role": "admin",
+				"active": false
+			}
+		],
+		"roleTableOptions": [
+			"investigator-active",
+			"investigator-inactive",
+			"compliance_officer-active",
+			"compliance_officer-inactive"
+		]
+	}
+}
