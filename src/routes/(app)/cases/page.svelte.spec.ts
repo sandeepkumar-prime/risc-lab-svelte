@@ -20,6 +20,8 @@ type Nav = { url: string; land: () => void };
 
 const calls = vi.hoisted(() => [] as Call[]);
 const navs = vi.hoisted(() => [] as Nav[]);
+// What the reference users read answers; a test sets it before it renders the page.
+const refUsers = vi.hoisted(() => ({ list: [] as unknown[] }));
 
 vi.mock('$app/navigation', () => ({
 	goto: (url: string) =>
@@ -45,7 +47,7 @@ vi.mock('../../../lib/core/services/cases', async () => {
 });
 vi.mock('../../../lib/core/reference', async (importOriginal) => ({
 	...(await importOriginal<object>()),
-	referenceData: { users: () => Promise.resolve([]) }
+	referenceData: { users: () => Promise.resolve(refUsers.list) }
 }));
 
 import Page from './+page.svelte';
@@ -100,6 +102,7 @@ describe('case list page', () => {
 		navs.length = 0;
 		page.url = new URL('http://localhost/cases');
 		page.state = {};
+		refUsers.list = [];
 	});
 
 	afterEach(() => {
@@ -260,5 +263,164 @@ describe('case list page', () => {
 		box.dispatchEvent(new Event('search'));
 		await settle();
 		expect(navs.map((n) => n.url)).toEqual(['/cases?q=CS-02051']);
+	});
+});
+
+// RISC-51, after the second review (32ab86f): what the page shows while loading and after a failure, the search
+// form, the assignee choices, and the controls a person operates (the person's decision, round 3: the overdue
+// checkbox, the sort headers and the page size). Static display is Verify's side-by-side, not tests here.
+describe('case list page: loading, failure and the controls', () => {
+	beforeEach(() => {
+		calls.length = 0;
+		navs.length = 0;
+		page.url = new URL('http://localhost/cases');
+		page.state = {};
+		refUsers.list = [];
+	});
+
+	afterEach(() => {
+		document.body.innerHTML = '';
+	});
+
+	const skeleton = (container: HTMLElement) => container.querySelector('app-skeleton');
+
+	async function shown(...caseIds: string[]): Promise<HTMLElement> {
+		const { container } = await render(Page);
+		await settle();
+		calls[0].resolve(paged(...caseIds));
+		await settle();
+		return container;
+	}
+
+	it('the first load shows the skeleton; a reload over a shown table does not', async () => {
+		const { container } = await render(Page);
+		await settle();
+		expect(skeleton(container)).not.toBeNull();
+		calls[0].resolve(paged('CS-FIRST'));
+		await settle();
+		expect(skeleton(container)).toBeNull();
+
+		page.state = { caseSearch: '?type=fraud' };
+		flushSync();
+		await settle();
+		expect(calls).toHaveLength(2);
+		expect(skeleton(container)).toBeNull();
+		expect(ids(container)).toEqual(['CS-FIRST']);
+	});
+
+	it('a failed first load shows the error and no skeleton', async () => {
+		const { container } = await render(Page);
+		await settle();
+		calls[0].reject(new Error('The back end is down'));
+		await settle();
+		expect(alert(container)?.textContent).toContain('The back end is down');
+		expect(skeleton(container)).toBeNull();
+	});
+
+	it('a failed reload over a shown table hides the table and shows only the error', async () => {
+		const container = await shown('CS-FIRST');
+		expect(container.querySelector('table')).not.toBeNull();
+
+		page.state = { caseSearch: '?priority=low' };
+		flushSync();
+		await settle();
+		calls[1].reject(new Error('The back end is down'));
+		await settle();
+		expect(alert(container)?.textContent).toContain('The back end is down');
+		expect(container.querySelector('table')).toBeNull();
+		expect(container.querySelector('.board')).toBeNull();
+		expect(skeleton(container)).toBeNull();
+	});
+
+	it('submitting the search form stays on the page (default prevented) and searches for what the box holds', async () => {
+		const { container } = await render(Page);
+		await settle();
+		const box = container.querySelector<HTMLInputElement>('input[type="search"]')!;
+		box.value = 'Acme';
+		const form = container.querySelector('form')!;
+		const submit = new SubmitEvent('submit', { bubbles: true, cancelable: true });
+		form.dispatchEvent(submit);
+		await settle();
+		expect(submit.defaultPrevented).toBe(true);
+		expect(navs.map((n) => n.url)).toEqual(['/cases?q=Acme']);
+	});
+
+	it('the assignee select offers every user but analysts and admins, in the order given', async () => {
+		refUsers.list = [
+			{ id: 'U1', name: 'Ana Analyst', role: 'analyst' },
+			{ id: 'U2', name: 'Ivan Investigator', role: 'investigator' },
+			{ id: 'U3', name: 'Adam Admin', role: 'admin' },
+			{ id: 'U4', name: 'Cora Compliance', role: 'compliance_officer', active: false },
+			{ id: 'U5', name: 'Sam Supervisor', role: 'supervisor' }
+		];
+		const { container } = await render(Page);
+		await settle();
+		const options = [...container.querySelectorAll<HTMLOptionElement>('select[name="assignee"] option')].map((o) => [
+			o.value,
+			o.textContent?.trim()
+		]);
+		expect(options).toEqual([
+			['', 'Anyone'],
+			['me', 'Assigned to me'],
+			['unassigned', 'Unassigned'],
+			['U2', 'Ivan Investigator'],
+			['U4', 'Cora Compliance'],
+			['U5', 'Sam Supervisor']
+		]);
+	});
+
+	it('the overdue checkbox turns the filter on, and off again when the address has it', async () => {
+		const { container } = await render(Page);
+		await settle();
+		const box = () => container.querySelector<HTMLInputElement>('label.checkbox input[type="checkbox"]')!;
+		expect(box().checked).toBe(false);
+		box().click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?overdue=true']);
+		await land(navs[0]);
+		expect(box().checked).toBe(true);
+
+		box().click();
+		await settle();
+		expect(navs[1].url).toBe('/cases');
+	});
+
+	it('each sort header sorts by its column: descending first, and the active column the other way', async () => {
+		const container = await shown('CS-FIRST');
+		const header = (label: string) =>
+			[...container.querySelectorAll<HTMLButtonElement>('thead button.sort-header')].find((b) => b.textContent?.trim() === label)!;
+		for (const label of ['Case', 'Subject', 'Priority', 'Status', 'Exposure', 'Updated', 'Due']) {
+			header(label).click();
+			await settle();
+		}
+		expect(navs.map((n) => n.url)).toEqual([
+			'/cases?sort=id',
+			'/cases?sort=customerName',
+			'/cases?sort=priority',
+			'/cases?sort=status',
+			'/cases?sort=totalAmount',
+			'/cases?dir=asc',
+			'/cases?sort=dueAt'
+		]);
+	});
+
+	it('a sort header on a page past the first sorts from page 1, keeping the other filters', async () => {
+		page.state = { caseSearch: '?type=aml&sort=priority&dir=asc&page=3' };
+		const container = await shown('CS-FIRST');
+		[...container.querySelectorAll<HTMLButtonElement>('thead button.sort-header')].find((b) => b.textContent?.trim() === 'Priority')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?type=aml&sort=priority']);
+	});
+
+	it('the rows-per-page select sets the page size and goes back to page 1', async () => {
+		page.state = { caseSearch: '?page=2' };
+		const container = await shown('CS-FIRST');
+		const size = container.querySelector<HTMLSelectElement>('select[aria-label="Rows per page"]')!;
+		expect(size.value).toBe('20');
+		size.value = '50';
+		size.dispatchEvent(new Event('change', { bubbles: true }));
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?pageSize=50']);
+		expect(calls[0].query.pageSize).toBe(20);
 	});
 });

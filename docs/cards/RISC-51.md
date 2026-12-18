@@ -487,3 +487,32 @@ the case-list e2e; the other eight were not run against the old tests. The origi
 
 `npm run check` 0 errors; `typecheck:e2e`, `build` pass; `node --test tests/acceptance/*.test.mjs` 113 of 113;
 Vitest `src/acceptance/risc-51` and `src/routes/(app)/cases` 539 of 539; the case-list e2e projects 8 of 8.
+
+## Build, round 3 after review, the card lead (ripley, lead-rajat.manik), 2026-12-18
+
+Review of 32ab86f (Scully, send back) and the person's decision (rajat.manik, board note: fix groups 1 and 2 in
+full; in group 3 add tests only for controls a person operates, the overdue checkbox, the sort headers and the page
+size; static display, the customer link, board column count, "Due " prefix and due-date format, is left to Verify's
+side-by-side and is not sent back for). No app code changed; tests only, in `src/routes/(app)/cases/page.svelte.spec.ts`
+(9 tests added, 19 in all; the reference users read is now set per test).
+
+| Fault (reviewer's line in `+page.svelte` at 32ab86f) | Test that catches it | Page tests failing |
+|---|---|---|
+| :214 `loading && !result` made `loading` | the first load shows the skeleton; a reload over a shown table does not | 1 |
+| :218 `!error && result` made `result` | a failed reload over a shown table hides the table and shows only the error | 1 |
+| :81 no `loading = false` on error | a failed first load shows the error and no skeleton | 1 |
+| :114 no `preventDefault` | submitting the search form stays on the page (default prevented) | 1 |
+| :58 `users = list` without `assigneeOptions` | the assignee select offers every user but analysts and admins, in order | 1 |
+| :206 overdue toggle always `'true'` | the overdue checkbox turns the filter on, and off again | 1 |
+| :230-238 each of the 7 sort headers' `onsortchange` removed (7 faults, one at a time) | each sort header sorts by its column | 1 each (2 for Priority) |
+| :269 page size sent as `page` | the rows-per-page select sets the page size and goes back to page 1 | 1 |
+
+All 14 faults, applied one at a time to the page and the original restored after each (`cmp` checked), are caught.
+Not tested, by the person's decision: the customer link path (:245), board column count (:278), "Due " (:286) and
+the due-date format (:258).
+
+### Runs on the final commit (local; the pipeline is linked from the done comment)
+
+`npm run check` 0 errors; `node --test tests/acceptance/*.test.mjs` 113 of 113; Vitest `src/acceptance/risc-51`
+and `src/routes/(app)/cases` 548 of 548. No app code changed in this round, so the e2e specs are the pipeline's
+run on this commit (its E2E step runs the eight case-list specs).
