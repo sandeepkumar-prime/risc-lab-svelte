@@ -438,3 +438,52 @@ on the card and shown on the pull request's checks. No acceptance test runs outs
 Local runs on c982410: `node --test tests/acceptance/*.test.mjs` 113 of 113; `npm run check` 0 errors;
 `typecheck:e2e`, `build`, `tests/build` 2 of 2 pass; Vitest `src/acceptance/risc-51` 424 of 424; the case-list
 projects 8 of 8.
+
+## Build, round 2 after review, the card lead (ripley, lead-rajat.manik), 2026-12-18
+
+Review of 800e4ad (Scully, send back) and the person's board note (rajat.manik, 10:26 UTC: fix both findings, then
+remove each guard of `cases/+page.svelte` one at a time and add a test for any removal nothing catches). No app
+code changed; tests and the golden only.
+
+### Finding 1: AC3 compared the address decoded only (080daac)
+
+- `AC3-case-list-requests.spec.ts` now also asserts the address string itself: `?` + the golden's `address.raw`
+  (or `''`). A `URLSearchParams` encoder in `toSearch` now fails 5 tests (it passed all before).
+- The golden had no `,` `;` or `$` in a search, so dropping those lines of `encodeQuery` still passed. One change
+  is added to `build-golden.mjs` ("search with a comma, a semicolon and a dollar sign", `a,b;c$d`) and the golden
+  re-recorded from the old component under Angular 15.2.10: 63 changes; every earlier entry byte for byte the same
+  (the JSON diff is additions only). The golden's own sanity test counts 63 and checks the new input.
+- Sensitivity: each of the five `encodeQuery` replacements removed, one at a time: each fails 1 test.
+- Not changed, said here: the list request's raw query string (`toQuery`, RISC-24's shared helper, URLSearchParams)
+  differs from Angular's HttpParams encoding (space as `+`, `=` as `%3D`); 19 of the golden's requests differ raw
+  and none decoded. The request never leaves the browser and the mock back end reads it decoded, so it is not
+  observable; AC3's request check stays decoded. Changing `toQuery` belongs to its own card (RISC-24 / RISC-36).
+
+### Finding 2 and the guard sweep (eb5e09c, 647f1bc)
+
+`src/routes/(app)/cases/page.svelte.spec.ts` (10 tests, Chromium; the pattern of RISC-29's customer list page
+test) renders the page over a stand-in `$app/state` (`page-state.svelte.ts`: reactive `url` and `state`), a stub
+case service whose answers the test settles by hand (it counts its request on the app's loading counter as
+`api.ts` does), and a `goto` whose navigations the test lands by hand.
+
+| Guard removed from `+page.svelte` (one at a time) | Page tests failing |
+|---|---|
+| `if (controller.signal.aborted) return` on an answer | 2 |
+| the same on a failure | 1 |
+| `return () => controller.abort()` | 3 |
+| the signal passed to `cases.list` | 1 |
+| `untrack` around the request | 10 |
+| `loading = true` at each load | 1 |
+| `error = ''` at each load | 1 |
+| `current()` building on the pending address | 2 |
+| `pending` cleared when its navigation lands | 1 |
+| clearing only when the landed navigation is the pending one | 1 |
+| the search box's `search` listener | 1 |
+
+Each of the eleven is caught; before this round, per the review, the first four (and so presumably the rest) were
+caught by no test. The original file was restored after each (`cmp` checked).
+
+### Runs on the final commit (local; the pipeline is linked from the done comment)
+
+`npm run check` 0 errors; `typecheck:e2e`, `build` pass; `node --test tests/acceptance/*.test.mjs` 113 of 113;
+Vitest `src/acceptance/risc-51` and `src/routes/(app)/cases` 539 of 539; the case-list e2e projects 8 of 8.
