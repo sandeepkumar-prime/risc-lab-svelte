@@ -339,3 +339,30 @@ Finding: the id-change reload and the stale-response guard in `src/routes/(app)/
 - **Local after the change:** `npm run check` 0 errors (`final-check.log`); card unit specs 30 of 30 (28 + 2) (`final-card-unit.log`). The pipeline on the last commit is the record.
 - The new file is not in AC4's `CARD_TESTS` list; that list is an existing card test and stays unchanged (SA-2). Its names start with `AC2`.
 - **Merge of main** (`dd626e4`, main `f8d8224`): after the push the pull request was in conflict (RISC-47 merged its case detail page), so GitHub started no pipeline. One conflict, `src/lib/core/services/cases.ts`, both sides added the file: resolved by keeping both calls, this card's `list` and RISC-47's `get`, unchanged. No other file needed a hand. Local on the merge: `npm run check` and `npm run typecheck:e2e` exit 0; `vitest --run` 1692 of 1698, the 6 failures 5-second timeouts in three server files under load, which pass when run alone (`merge-unit.log`, `merge-unit-rerun-timeouts.log`). Node acceptance needs `git ls-remote origin`, which this host cannot reach by SSH; the pipeline runs it.
+
+## Verify, Verify (Tess, one verifier), 2026-12-18
+
+Source-blind: I read the criteria (the Plan's "Proposed criteria" lines only, as the person agreed them in RISC-Q65) and the person's answers, not this file's other sections, the builder's comments, commit bodies or the pull request description. No `Note:` line was in my brief. No lessons file for me exists.
+
+**Pipeline.** Pull request 17, head `6e77c28` (contains main `f8d8224`). Green run on the head: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50242012006 (acceptance checks, check, typecheck, build, build tests, unit 96 files / 1698 tests, e2e main 114, pages 31, onboarding 16, alert-detail 19, all passed). Red run with the tests first: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50110312550 on `0fbce07` (the RISC-36 unit specs fail: AC2 tabs, AC3 close and escalate rules).
+
+| Criterion | Test(s) | Run on head | Result |
+|---|---|---|---|
+| AC1 | `playwright.alert-detail.config.ts` run (19 reference specs); `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` | 50242012006 | 19 of 19 passed; selection test passes. I compared `e2e/alerts.spec.ts`, `auth.spec.ts`, `resilience.spec.ts` and `ref-mobile.spec.ts` with risc-lab `cba2465` (`mobile.spec.ts`) with `cmp`: identical bytes. Known differences 1 and 2 not run, as agreed. |
+| AC2 | `src/acceptance/risc-36/AC2-*.spec.ts`, AC2 tests in `e2e/risc-36-investigation.spec.ts` | 50242012006 | passed |
+| AC3 | `src/acceptance/risc-36/AC3-*.spec.ts`, `AC2-AC3-alert-detail-rules.spec.ts`, AC3 tests in `e2e/risc-36-investigation.spec.ts` | 50242012006 | passed |
+| AC4 | `tests/acceptance/RISC-36-AC4-tests-unchanged.test.mjs`; pipeline steps check, typecheck:e2e, build, build tests | 50242012006 | passed |
+
+**Side-by-side, reference against head.** Fresh clones in my scratch folder: risc-lab `cba2465` (built with `ng build`) and card/RISC-36 `6e77c28` (`npm run build`), each served statically; my own Playwright scripts, clock fixed at 2026-12-18T09:00Z, mock latency 0.
+- Read sweep: every alert AL-00001 to AL-00249 plus AL-99999, AL-00000 and `al-00051` (252 inputs). For each: page title, the `main` region's text and accessibility tree, each tab (Transactions, Notes, History), and the three action dialogs where offered (108 open alerts). Two environments: analyst, UTC, en-US; and compliance officer, Pacific/Kiritimati, ar-EG. Result: 0 of 252 differ in each, raw strings, no mask. Instrument check: the same reference run under the two environments differs on 249 of 252, and a first trial without the fixed clock showed a one-minute "Generated" difference, so the comparison sees changes.
+- Write flows, fresh browser each (16): assign to me, reassign, unassign, close as false positive with reason and rationale, close as true positive without rationale, escalate to a new case (padded title, summary, investigator), escalate to an existing case (AL-00005), add a note, notes on a closed alert, failed assign, failed reassign, failed close, failed escalation, failed note (failure injection through the mock's own failure rate), officer view, "Try again" on an unknown alert. Compared: URL, toasts, heading, open dialog, `main` accessibility tree, and the alert's record in the mock database. 0 of 16 differ.
+- Main (`f8d8224`) at `/alerts/:id` shows the placeholder "Alerts arrives with its own card (RISC-16)."; the head replaces it with the page above.
+
+**Sensitivity check** (`prime-sensitivity` on fresh copies of the head; the tests: RISC-36 unit specs, the alert-detail run, `e2e/risc-36-investigation.spec.ts`; baseline green):
+- M1 page undone to main's placeholder: KILLED.
+- M2 "Assignment updated" toast text changed: KILLED. M3 "Alert closed": KILLED. M4 "Alert escalated": KILLED. M5 score "/ 100" to "/100": KILLED.
+- M6 "Action failed" renamed: SURVIVED, equivalent (the text is only in a comment; the toast comes from the request layer). Replaced by M6b, busy left set after a failed assignment: KILLED.
+- M7 rationale no longer trimmed in the disposition: KILLED. M8 escalate dialog always opens on "Create new case": KILLED. M9 empty investigator sent instead of none: KILLED.
+Recipes and verdicts: `.prime/tmp/RISC-36/verifier-1/r2/sens/*.result.json`.
+
+**Verdict.** Every criterion holds on the head; no difference from the reference over the inputs above. Not tested by me: escalating to a new case's landing on the case page beyond its heading (Known difference 1, outside this card), the admin specs (Known difference 2), mobile beyond the two reference phone specs.
