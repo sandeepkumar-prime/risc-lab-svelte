@@ -363,3 +363,11 @@ Vitest files pass 424 of 424. Mutants of the stand-in (the sensitivity check Bui
 - Everything else: `node --test tests/acceptance/*.test.mjs` 105 tests, the 98 not this card's all pass; `npm run check` 0 errors, 0 warnings.
 - `npm run typecheck:e2e`, `npm run build` and `tests/build` (2 of 2) pass. `npx vitest run` (every project): 1638 pass, 454 fail: the 422 above, and 32 of other cards' tests that timed out (5 s / 15 s) under the load of one full local run on this machine; those nine files rerun alone: 244 of 244 pass. The pipeline's run is the proof.
 - The pipeline on this commit is read when the lead opens the draft pull request.
+
+### The person's instruction (board note, rajat.manik, 2026-12-18 09:09 UTC), ripley
+
+"A typed + is searched exactly as typed, as the old app does (Angular sends it as %2B). Follow Tess's AC3 tests at
+30cb7f3; do NOT add any +-to-space mapping." This settles Tess's finding: the Plan's design line "`listQuery` maps
+`+` in `q` to a space" and the matching text under Known difference 3 and Answer and outcome are **superseded**.
+`listQuery` passes `q` as typed and the shared `toQuery` sends it as `%2B`; Known difference 3 is no difference.
+AC3 is unchanged (no exclusion; compared with the old code's golden). Acked on the card.
