@@ -212,7 +212,17 @@ Stand-ins in the worktree, never committed (copies in `.prime/tmp/RISC-47/standi
 
 AC1, AC2 are new behaviour (red now). For AC4: in a copy, sort counterparties ascending, then let `reached` ignore `sar_filed`: AC4 must fail each time. For AC3: send `/api/case/<id>`: AC3 must fail.
 
+### Pipeline on the tests commit
+
+Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/18, linked from the card. Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50209130241 on `ce05763`: acceptance checks, check, e2e type check, build and build output pass; unit tests fail, 170 of 1510, all in the two RISC-47 files (the other 88 files pass), each failure "… is missing (the RISC-47 port is not built yet)", the same 170 as locally. E2E tests were skipped because the unit step failed, so the pipeline does not show the 8 e2e specs red; Assess's side-by-side did (all 8 fail on the placeholder, `sbs-new.log`), and the page is not built since, so they are red for the missing page. Build's pipeline is their first run here.
+
+Risk posted (risk_note): RISC-36's AC1 test pins the whole `test:e2e` script.
+
 ## Checkpoint
 
-- Stage: Test design. Tests committed and pushed; the pipeline on that commit and the draft pull request are recorded below once read.
-- Next: Build (roadmap tasks 2 to 6). Merge note: RISC-36 adds `src/lib/core/services/cases.ts` with `list`; whichever merges second keeps both.
+- Stage: Test design done, card moved to Ready to build and released (context budget past half; the charter's checkpoint rule).
+- Learned: SvelteKit 3 here wants `#lib`, not `$lib`; importing core files statically from `src/acceptance` makes `svelte-check` type-check core under the app tsconfig (use `load` by path). The pages run's top-level grep is pinned by RISC-16; new e2e titles go in projects with their own `grep`.
+- Decisions: see Test design, "Decisions I took".
+- Open items: none for a person. Merge note: RISC-36 adds `src/lib/core/services/cases.ts` with `list`; whichever merges second keeps both, and `cases.get` goes beside `list`.
+- Next step: Build, roadmap tasks 2 to 6 on the card's checklist: services, `case-detail.ts` (the stand-in in `.prime/tmp/RISC-47/standin/` is the old getters transcribed, with `#lib` imports), `WorkflowStepper.svelte`, the page per Design, then the sensitivity checks above, the pipeline green with the tests unchanged, and the pull request ready for review.
+- Waits on: no card.
