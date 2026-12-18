@@ -239,4 +239,8 @@ Local run of every pipeline step on `dbb129d` (logs `logs/final-*.log`; the next
 | AC6 | pipeline Check, Type check e2e, Build output steps |
 | AC7 | pipeline, all steps; `RISC-30-AC7-tests-unchanged` |
 
-Known differences: none. Pipeline on the final commit and the PR made ready: below.
+Known differences: none.
+
+Pipeline on `eb3728a`: run [50219313467](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50219313467), success, every step green (Acceptance checks, Check, Type check e2e, Build, Build output, Unit tests, E2E tests). The commit after it changes only this file; its own run is the final proof and is linked in the Build done comment. PR #16 description updated (compared, not compared, known differences) and marked ready for review.
+
+Exit criteria: the pipeline on the latest commit passes, with the acceptance tests unchanged except the AC3 lookups the person agreed (RISC-Q88); the pull request is ready for review. Roadmap tasks 1 to 5 done.
