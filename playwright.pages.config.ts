@@ -40,6 +40,22 @@ export const alertQueueSpecs: RegExp[] = [
 	/Mobile layout \/alerts has no horizontal page scroll$/
 ];
 
+// RISC-47, case detail page, read (slice A): e2e/cases.spec.ts's five read specs, the /cases/CS-02051 phone and
+// smoke rows and the detail-retry test. They run in the two case-detail projects below, each with this list as its
+// own grep, because RISC-16's AC1 test pins the run's top-level grep to the two lists above and RISC-36's pins the
+// test:e2e script (docs/cards/RISC-47.md, Test design). The case list, "Opening a case" and the actions (RISC-48)
+// are not run here.
+export const caseDetailReadSpecs: RegExp[] = [
+	/Case investigation workflow shows the case header, stepper, tabs and subject$/,
+	/Case investigation workflow QA decisions are locked for investigators \(four-eyes\)$/,
+	/Case investigation workflow a case with a SAR links to the filing$/,
+	/Case investigation workflow analysts see the SAR ID but cannot open it$/,
+	/Case investigation workflow an unknown case shows an error state$/,
+	/Mobile layout \/cases\/CS-02051 has no horizontal page scroll$/,
+	/Smoke: every route renders without errors \/cases\/CS-02051$/,
+	/Fault tolerance a failed detail request can be retried once the backend recovers$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -54,6 +70,8 @@ export default defineConfig({
 	reporter: process.env['CI'] ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report/pages' }]] : 'list',
 	projects: [
 		{ name: 'desktop', testMatch: ['**/customers.spec.ts', '**/resilience.spec.ts', '**/alerts.spec.ts', '**/auth.spec.ts'], use: project('desktop').use },
-		{ name: 'mobile', testMatch: ['**/ref-mobile.spec.ts'], use: project('mobile').use }
+		{ name: 'mobile', testMatch: ['**/ref-mobile.spec.ts'], use: project('mobile').use },
+		{ name: 'case-detail-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailReadSpecs, use: project('desktop').use },
+		{ name: 'case-detail-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseDetailReadSpecs, use: project('mobile').use }
 	]
 });

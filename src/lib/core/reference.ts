@@ -84,6 +84,16 @@ interface WorkflowModule {
 	CASE_STATUS_LABEL: Record<CaseStatus, string>;
 	SAR_STATUS_LABEL: Record<SarStatus, string>;
 	SCENARIO_LABEL: Record<string, string>;
+	// The case workflow's transitions and their role check (RISC-47, the case detail page).
+	CASE_TRANSITIONS: Record<CaseStatus, CaseTransition[]>;
+	canTransition(t: CaseTransition, role: Role): boolean;
+}
+/** The old CaseTransition (utils/workflow.ts). */
+export interface CaseTransition {
+	to: CaseStatus;
+	label: string;
+	roles?: Role[];
+	requiresComment?: boolean;
 }
 
 const modules = import.meta.glob(['./mock/mock-api.ts', './mock/mock-db.service.ts', './mock/seed.ts', './mock/reference-data.ts', './utils/workflow.ts', './utils/risk-scoring.ts', './services/reference-data.ts'], {
@@ -118,3 +128,5 @@ export const ALERT_STATUS_LABEL = workflow.ALERT_STATUS_LABEL;
 export const CASE_STATUS_LABEL = workflow.CASE_STATUS_LABEL;
 export const SAR_STATUS_LABEL = workflow.SAR_STATUS_LABEL;
 export const SCENARIO_LABEL = workflow.SCENARIO_LABEL;
+export const CASE_TRANSITIONS = workflow.CASE_TRANSITIONS;
+export const canTransition = workflow.canTransition;

@@ -1,0 +1,8685 @@
+{
+	"source": "risc-lab cba2465: features/cases/case-detail.component.ts getters, workflow-stepper.component.ts current, over core/mock/mock-api.ts GET /api/cases/:id and GET /api/users, seed built at 2026-12-09T12:00:00Z",
+	"roles": [
+		"analyst",
+		"investigator",
+		"compliance_officer",
+		"admin"
+	],
+	"users": [
+		{
+			"id": "U001",
+			"name": "Priya Sharma",
+			"role": "analyst",
+			"active": true
+		},
+		{
+			"id": "U002",
+			"name": "Daniel Okafor",
+			"role": "analyst",
+			"active": true
+		},
+		{
+			"id": "U003",
+			"name": "Elena Petrova",
+			"role": "analyst",
+			"active": true
+		},
+		{
+			"id": "U004",
+			"name": "Mei Lin",
+			"role": "investigator",
+			"active": true
+		},
+		{
+			"id": "U005",
+			"name": "Carlos Mendes",
+			"role": "investigator",
+			"active": true
+		},
+		{
+			"id": "U006",
+			"name": "Tom Becker",
+			"role": "investigator",
+			"active": false
+		},
+		{
+			"id": "U007",
+			"name": "Sarah Whitfield",
+			"role": "compliance_officer",
+			"active": true
+		},
+		{
+			"id": "U008",
+			"name": "Arjun Mehta",
+			"role": "admin",
+			"active": true
+		}
+	],
+	"investigators": [
+		"U004",
+		"U005",
+		"U007"
+	],
+	"cases": [
+		{
+			"id": "CS-02053",
+			"input": {
+				"id": "CS-02053",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from AML referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02053-N1"
+					},
+					{
+						"id": "CS-02053-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02051",
+			"input": {
+				"id": "CS-02051",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case opened from AML referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [],
+				"notes": [],
+				"documents": []
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02052",
+			"input": {
+				"id": "CS-02052",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from SANCTIONS referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02052-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02052-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02001",
+			"input": {
+				"id": "CS-02001",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case created from AL-00007, AL-00192"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000947",
+						"counterparty": "Al Noor Exchange",
+						"counterpartyCountry": "SG",
+						"amount": 93836.83
+					},
+					{
+						"id": "T000940",
+						"counterparty": "Delta Shipping",
+						"counterpartyCountry": "NG",
+						"amount": 61261.48
+					},
+					{
+						"id": "T000942",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "PH",
+						"amount": 50129.65
+					},
+					{
+						"id": "T000938",
+						"counterparty": "Global Gold Bullion",
+						"counterpartyCountry": "NG",
+						"amount": 78081.2
+					},
+					{
+						"id": "T000934",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "NG",
+						"amount": 53236.89
+					},
+					{
+						"id": "T000945",
+						"counterparty": "Insurance Premium",
+						"counterpartyCountry": "NG",
+						"amount": 33947.71
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02001-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02001-F1"
+					}
+				]
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 6
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Al Noor Exchange",
+					"country": "SG",
+					"count": 1,
+					"amount": 93836.83
+				},
+				{
+					"name": "Global Gold Bullion",
+					"country": "NG",
+					"count": 1,
+					"amount": 78081.2
+				},
+				{
+					"name": "Delta Shipping",
+					"country": "NG",
+					"count": 1,
+					"amount": 61261.48
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "NG",
+					"count": 1,
+					"amount": 53236.89
+				},
+				{
+					"name": "Tuition Payment",
+					"country": "PH",
+					"count": 1,
+					"amount": 50129.65
+				},
+				{
+					"name": "Insurance Premium",
+					"country": "NG",
+					"count": 1,
+					"amount": 33947.71
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02002",
+			"input": {
+				"id": "CS-02002",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case created from AL-00169, AL-00224"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001436",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "CA",
+						"amount": 96162.52
+					},
+					{
+						"id": "T001435",
+						"counterparty": "Shell Fuel",
+						"counterpartyCountry": "CA",
+						"amount": 115531.9
+					},
+					{
+						"id": "T001445",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "CA",
+						"amount": 125625.55
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02002-F1"
+					}
+				]
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Tuition Payment",
+					"country": "CA",
+					"count": 1,
+					"amount": 125625.55
+				},
+				{
+					"name": "Shell Fuel",
+					"country": "CA",
+					"count": 1,
+					"amount": 115531.9
+				},
+				{
+					"name": "Consulting Fees",
+					"country": "CA",
+					"count": 1,
+					"amount": 96162.52
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02055",
+			"input": {
+				"id": "CS-02055",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from AML referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02055-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02055-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02045",
+			"input": {
+				"id": "CS-02045",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from SANCTIONS referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02045-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02042",
+			"input": {
+				"id": "CS-02042",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case opened from AML referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02042-N1"
+					},
+					{
+						"id": "CS-02042-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02003",
+			"input": {
+				"id": "CS-02003",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case created from AL-00042"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001941",
+						"counterparty": "Delta Shipping",
+						"counterpartyCountry": "AE",
+						"amount": 52590.86
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02003-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02003-F1"
+					}
+				]
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Delta Shipping",
+					"country": "AE",
+					"count": 1,
+					"amount": 52590.86
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02004",
+			"input": {
+				"id": "CS-02004",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case created from AL-00048"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000164",
+						"counterparty": "Global Gold Bullion",
+						"counterpartyCountry": "PK",
+						"amount": 22782.37
+					},
+					{
+						"id": "T000156",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "PK",
+						"amount": 18138.33
+					}
+				],
+				"notes": [],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Global Gold Bullion",
+					"country": "PK",
+					"count": 1,
+					"amount": 22782.37
+				},
+				{
+					"name": "Family Transfer",
+					"country": "PK",
+					"count": 1,
+					"amount": 18138.33
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02006",
+			"input": {
+				"id": "CS-02006",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case created from AL-00055"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001534",
+						"counterparty": "Branch counter",
+						"counterpartyCountry": "AU",
+						"amount": 34283.41
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02006-N1"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Branch counter",
+					"country": "AU",
+					"count": 1,
+					"amount": 34283.41
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02007",
+			"input": {
+				"id": "CS-02007",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00190"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001777",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "GB",
+						"amount": 61247.29
+					},
+					{
+						"id": "T001774",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "AE",
+						"amount": 30582.7
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02007-N2"
+					},
+					{
+						"id": "CS-02007-N3"
+					},
+					{
+						"id": "CS-02007-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02007-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Consulting Fees",
+					"country": "GB",
+					"count": 1,
+					"amount": 61247.29
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "AE",
+					"count": 1,
+					"amount": 30582.7
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02005",
+			"input": {
+				"id": "CS-02005",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case created from AL-00249, AL-00082, AL-00067"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002229",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8816.32
+					},
+					{
+						"id": "T002231",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8921.78
+					},
+					{
+						"id": "T002230",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8907.38
+					},
+					{
+						"id": "T002228",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8985.58
+					},
+					{
+						"id": "T002227",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8390.63
+					},
+					{
+						"id": "T002218",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "IN",
+						"amount": 12932.69
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02005-F1"
+					}
+				]
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 6
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Branch deposit",
+					"country": "IN",
+					"count": 5,
+					"amount": 44021.689999999995
+				},
+				{
+					"name": "BTC OTC Desk",
+					"country": "IN",
+					"count": 1,
+					"amount": 12932.69
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02047",
+			"input": {
+				"id": "CS-02047",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case opened from SANCTIONS referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02047-N2"
+					},
+					{
+						"id": "CS-02047-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02047-F1"
+					}
+				]
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02008",
+			"input": {
+				"id": "CS-02008",
+				"status": "investigating",
+				"timeline": [
+					{
+						"message": "Case created from AL-00212, AL-00010"
+					},
+					{
+						"message": "Status changed to investigating"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001596",
+						"counterparty": "Supplier Invoice",
+						"counterpartyCountry": "US",
+						"amount": 282920.46
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02008-N1"
+					}
+				],
+				"documents": []
+			},
+			"reached": "investigating",
+			"stepIndex": 1,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 2
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Supplier Invoice",
+					"country": "US",
+					"count": 1,
+					"amount": 282920.46
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"investigator": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "pending_review",
+						"label": "Submit for QA review",
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close (no action)",
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02009",
+			"input": {
+				"id": "CS-02009",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00245, AL-00072"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000089",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 9913.27
+					},
+					{
+						"id": "T000088",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8250.46
+					},
+					{
+						"id": "T000090",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 9691.95
+					},
+					{
+						"id": "T000087",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 8666.63
+					},
+					{
+						"id": "T000086",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "IN",
+						"amount": 9782.37
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02009-N1"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 5
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Branch deposit",
+					"country": "IN",
+					"count": 5,
+					"amount": 46304.68
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02050",
+			"input": {
+				"id": "CS-02050",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from AML referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02050-N3"
+					},
+					{
+						"id": "CS-02050-N1"
+					},
+					{
+						"id": "CS-02050-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02010",
+			"input": {
+				"id": "CS-02010",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00069, AL-00125"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002506",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "BR",
+						"amount": 9278.05
+					},
+					{
+						"id": "T002505",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "BR",
+						"amount": 9642.76
+					},
+					{
+						"id": "T002504",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "BR",
+						"amount": 9592.72
+					},
+					{
+						"id": "T002500",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "KP",
+						"amount": 28951.4
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02010-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 4
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Unknown Beneficiary",
+					"country": "KP",
+					"count": 1,
+					"amount": 28951.4
+				},
+				{
+					"name": "Branch deposit",
+					"country": "BR",
+					"count": 3,
+					"amount": 28513.53
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02011",
+			"input": {
+				"id": "CS-02011",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00161, AL-00089"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001765",
+						"counterparty": "Global Gold Bullion",
+						"counterpartyCountry": "PK",
+						"amount": 102099.51
+					},
+					{
+						"id": "T001764",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "IN",
+						"amount": 110666.64
+					},
+					{
+						"id": "T001763",
+						"counterparty": "Car Showroom",
+						"counterpartyCountry": "VE",
+						"amount": 234725.04
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02011-N1"
+					},
+					{
+						"id": "CS-02011-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Car Showroom",
+					"country": "VE",
+					"count": 1,
+					"amount": 234725.04
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "IN",
+					"count": 1,
+					"amount": 110666.64
+				},
+				{
+					"name": "Global Gold Bullion",
+					"country": "PK",
+					"count": 1,
+					"amount": 102099.51
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02012",
+			"input": {
+				"id": "CS-02012",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case created from AL-00231, AL-00036"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002412",
+						"counterparty": "Delta Shipping",
+						"counterpartyCountry": "US",
+						"amount": 69901.82
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02012-N1"
+					},
+					{
+						"id": "CS-02012-N2"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02012-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Delta Shipping",
+					"country": "US",
+					"count": 1,
+					"amount": 69901.82
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02013",
+			"input": {
+				"id": "CS-02013",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00132"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001633",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "AF",
+						"amount": 19446.06
+					}
+				],
+				"notes": [],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "BTC OTC Desk",
+					"country": "AF",
+					"count": 1,
+					"amount": 19446.06
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02014",
+			"input": {
+				"id": "CS-02014",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00031"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002142",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "AE",
+						"amount": 49919.2
+					},
+					{
+						"id": "T002145",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "AE",
+						"amount": 42384.76
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02014-N1"
+					}
+				],
+				"documents": []
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Tuition Payment",
+					"country": "AE",
+					"count": 1,
+					"amount": 49919.2
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "AE",
+					"count": 1,
+					"amount": 42384.76
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02015",
+			"input": {
+				"id": "CS-02015",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00206, AL-00003"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002007",
+						"counterparty": "Landlord Properties",
+						"counterpartyCountry": "DE",
+						"amount": 242858.31
+					},
+					{
+						"id": "T002004",
+						"counterparty": "Landlord Properties",
+						"counterpartyCountry": "DE",
+						"amount": 346261.39
+					},
+					{
+						"id": "T002016",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "DE",
+						"amount": 156113.97
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02015-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02015-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Landlord Properties",
+					"country": "DE",
+					"count": 2,
+					"amount": 589119.7
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "DE",
+					"count": 1,
+					"amount": 156113.97
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02043",
+			"input": {
+				"id": "CS-02043",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case opened from KYC referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02043-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02043-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02016",
+			"input": {
+				"id": "CS-02016",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00221"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001177",
+						"counterparty": "Offshore Trust Co",
+						"counterpartyCountry": "US",
+						"amount": 83918.11
+					},
+					{
+						"id": "T001167",
+						"counterparty": "Car Showroom",
+						"counterpartyCountry": "US",
+						"amount": 67274.22
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02016-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02016-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Offshore Trust Co",
+					"country": "US",
+					"count": 1,
+					"amount": 83918.11
+				},
+				{
+					"name": "Car Showroom",
+					"country": "US",
+					"count": 1,
+					"amount": 67274.22
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02017",
+			"input": {
+				"id": "CS-02017",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00090, AL-00074"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002258",
+						"counterparty": "Payroll - ADP",
+						"counterpartyCountry": "IR",
+						"amount": 139718.67
+					},
+					{
+						"id": "T002280",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "US",
+						"amount": 8850.08
+					},
+					{
+						"id": "T002279",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "US",
+						"amount": 9612.11
+					},
+					{
+						"id": "T002278",
+						"counterparty": "Branch deposit",
+						"counterpartyCountry": "US",
+						"amount": 9267.07
+					},
+					{
+						"id": "T002261",
+						"counterparty": "Landlord Properties",
+						"counterpartyCountry": "IR",
+						"amount": 64031.55
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02017-N1"
+					},
+					{
+						"id": "CS-02017-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 5
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Payroll - ADP",
+					"country": "IR",
+					"count": 1,
+					"amount": 139718.67
+				},
+				{
+					"name": "Landlord Properties",
+					"country": "IR",
+					"count": 1,
+					"amount": 64031.55
+				},
+				{
+					"name": "Branch deposit",
+					"country": "US",
+					"count": 3,
+					"amount": 27729.260000000002
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02018",
+			"input": {
+				"id": "CS-02018",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00063, AL-00175"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001396",
+						"counterparty": "Global Gold Bullion",
+						"counterpartyCountry": "CH",
+						"amount": 14992.41
+					},
+					{
+						"id": "T001388",
+						"counterparty": "Supplier Invoice",
+						"counterpartyCountry": "GB",
+						"amount": 82970.14
+					},
+					{
+						"id": "T001400",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "GB",
+						"amount": 51146.81
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02018-N1"
+					},
+					{
+						"id": "CS-02018-N2"
+					},
+					{
+						"id": "CS-02018-N3"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02018-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Supplier Invoice",
+					"country": "GB",
+					"count": 1,
+					"amount": 82970.14
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "GB",
+					"count": 1,
+					"amount": 51146.81
+				},
+				{
+					"name": "Global Gold Bullion",
+					"country": "CH",
+					"count": 1,
+					"amount": 14992.41
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02019",
+			"input": {
+				"id": "CS-02019",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00142"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000535",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "NG",
+						"amount": 803.59
+					},
+					{
+						"id": "T000531",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "NG",
+						"amount": 1308.32
+					},
+					{
+						"id": "T000538",
+						"counterparty": "Shell Fuel",
+						"counterpartyCountry": "NG",
+						"amount": 1239.59
+					},
+					{
+						"id": "T000539",
+						"counterparty": "Shell Fuel",
+						"counterpartyCountry": "NG",
+						"amount": 2536.42
+					},
+					{
+						"id": "T000534",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "NG",
+						"amount": 1243.8
+					},
+					{
+						"id": "T000541",
+						"counterparty": "Shell Fuel",
+						"counterpartyCountry": "NG",
+						"amount": 3060.09
+					},
+					{
+						"id": "T000524",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "NG",
+						"amount": 815.26
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02019-N1"
+					},
+					{
+						"id": "CS-02019-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 7
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Shell Fuel",
+					"country": "NG",
+					"count": 3,
+					"amount": 6836.1
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "NG",
+					"count": 2,
+					"amount": 2123.58
+				},
+				{
+					"name": "Family Transfer",
+					"country": "NG",
+					"count": 2,
+					"amount": 2047.3899999999999
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02020",
+			"input": {
+				"id": "CS-02020",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00028, AL-00226"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002398",
+						"counterparty": "Shell Fuel",
+						"counterpartyCountry": "US",
+						"amount": 57100.58
+					},
+					{
+						"id": "T002406",
+						"counterparty": "Supplier Invoice",
+						"counterpartyCountry": "US",
+						"amount": 49860
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02020-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02020-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Shell Fuel",
+					"country": "US",
+					"count": 1,
+					"amount": 57100.58
+				},
+				{
+					"name": "Supplier Invoice",
+					"country": "US",
+					"count": 1,
+					"amount": 49860
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02054",
+			"input": {
+				"id": "CS-02054",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from KYC referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02021",
+			"input": {
+				"id": "CS-02021",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00037"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001728",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "US",
+						"amount": 35245.43
+					},
+					{
+						"id": "T001729",
+						"counterparty": "Insurance Premium",
+						"counterpartyCountry": "US",
+						"amount": 31172.02
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02021-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02021-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Family Transfer",
+					"country": "US",
+					"count": 1,
+					"amount": 35245.43
+				},
+				{
+					"name": "Insurance Premium",
+					"country": "US",
+					"count": 1,
+					"amount": 31172.02
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02023",
+			"input": {
+				"id": "CS-02023",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00052"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002025",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "FR",
+						"amount": 11854.78
+					},
+					{
+						"id": "T002034",
+						"counterparty": "Delta Shipping",
+						"counterpartyCountry": "FR",
+						"amount": 24436.81
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02023-N2"
+					},
+					{
+						"id": "CS-02023-N1"
+					},
+					{
+						"id": "CS-02023-N3"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02023-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Delta Shipping",
+					"country": "FR",
+					"count": 1,
+					"amount": 24436.81
+				},
+				{
+					"name": "Tuition Payment",
+					"country": "FR",
+					"count": 1,
+					"amount": 11854.78
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02022",
+			"input": {
+				"id": "CS-02022",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00002"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000961",
+						"counterparty": "Amazon Marketplace",
+						"counterpartyCountry": "NG",
+						"amount": 461754.95
+					},
+					{
+						"id": "T000964",
+						"counterparty": "Supplier Invoice",
+						"counterpartyCountry": "NG",
+						"amount": 370509.74
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02022-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Amazon Marketplace",
+					"country": "NG",
+					"count": 1,
+					"amount": 461754.95
+				},
+				{
+					"name": "Supplier Invoice",
+					"country": "NG",
+					"count": 1,
+					"amount": 370509.74
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02025",
+			"input": {
+				"id": "CS-02025",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00204"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002288",
+						"counterparty": "Global Gold Bullion",
+						"counterpartyCountry": "PA",
+						"amount": 290824.97
+					},
+					{
+						"id": "T002291",
+						"counterparty": "City Utilities",
+						"counterpartyCountry": "PA",
+						"amount": 89840.17
+					},
+					{
+						"id": "T002289",
+						"counterparty": "Pacific Rim Traders",
+						"counterpartyCountry": "PA",
+						"amount": 216214.14
+					},
+					{
+						"id": "T002300",
+						"counterparty": "Car Showroom",
+						"counterpartyCountry": "PA",
+						"amount": 239921.76
+					},
+					{
+						"id": "T002287",
+						"counterparty": "Car Showroom",
+						"counterpartyCountry": "PA",
+						"amount": 148034.3
+					}
+				],
+				"notes": [],
+				"documents": []
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 5
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Car Showroom",
+					"country": "PA",
+					"count": 2,
+					"amount": 387956.06
+				},
+				{
+					"name": "Global Gold Bullion",
+					"country": "PA",
+					"count": 1,
+					"amount": 290824.97
+				},
+				{
+					"name": "Pacific Rim Traders",
+					"country": "PA",
+					"count": 1,
+					"amount": 216214.14
+				},
+				{
+					"name": "City Utilities",
+					"country": "PA",
+					"count": 1,
+					"amount": 89840.17
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02027",
+			"input": {
+				"id": "CS-02027",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00223, AL-00020"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002043",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "US",
+						"amount": 69543.5
+					},
+					{
+						"id": "T002035",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "CY",
+						"amount": 68651.21
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02027-N3"
+					},
+					{
+						"id": "CS-02027-N1"
+					},
+					{
+						"id": "CS-02027-N2"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02027-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "BTC OTC Desk",
+					"country": "US",
+					"count": 1,
+					"amount": 69543.5
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "CY",
+					"count": 1,
+					"amount": 68651.21
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02024",
+			"input": {
+				"id": "CS-02024",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00168"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000762",
+						"counterparty": "Pacific Rim Traders",
+						"counterpartyCountry": "SG",
+						"amount": 125309.12
+					},
+					{
+						"id": "T000775",
+						"counterparty": "Al Noor Exchange",
+						"counterpartyCountry": "SG",
+						"amount": 137115.8
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02024-N1"
+					},
+					{
+						"id": "CS-02024-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Al Noor Exchange",
+					"country": "SG",
+					"count": 1,
+					"amount": 137115.8
+				},
+				{
+					"name": "Pacific Rim Traders",
+					"country": "SG",
+					"count": 1,
+					"amount": 125309.12
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02026",
+			"input": {
+				"id": "CS-02026",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case created from AL-00210"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000391",
+						"counterparty": "Al Noor Exchange",
+						"counterpartyCountry": "IR",
+						"amount": 85960.55
+					},
+					{
+						"id": "T000379",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "IR",
+						"amount": 103380.36
+					},
+					{
+						"id": "T000388",
+						"counterparty": "Payroll - ADP",
+						"counterpartyCountry": "IR",
+						"amount": 107246.91
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02026-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Payroll - ADP",
+					"country": "IR",
+					"count": 1,
+					"amount": 107246.91
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "IR",
+					"count": 1,
+					"amount": 103380.36
+				},
+				{
+					"name": "Al Noor Exchange",
+					"country": "IR",
+					"count": 1,
+					"amount": 85960.55
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02028",
+			"input": {
+				"id": "CS-02028",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00006"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002058",
+						"counterparty": "Amazon Marketplace",
+						"counterpartyCountry": "BY",
+						"amount": 151479.29
+					},
+					{
+						"id": "T002069",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "DE",
+						"amount": 141470.07
+					},
+					{
+						"id": "T002062",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "DE",
+						"amount": 64601.37
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02028-N1"
+					},
+					{
+						"id": "CS-02028-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Amazon Marketplace",
+					"country": "BY",
+					"count": 1,
+					"amount": 151479.29
+				},
+				{
+					"name": "BTC OTC Desk",
+					"country": "DE",
+					"count": 1,
+					"amount": 141470.07
+				},
+				{
+					"name": "Family Transfer",
+					"country": "DE",
+					"count": 1,
+					"amount": 64601.37
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02029",
+			"input": {
+				"id": "CS-02029",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00129"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000516",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "BY",
+						"amount": 24000
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02029-N2"
+					},
+					{
+						"id": "CS-02029-N3"
+					},
+					{
+						"id": "CS-02029-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02029-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "BTC OTC Desk",
+					"country": "BY",
+					"count": 1,
+					"amount": 24000
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02032",
+			"input": {
+				"id": "CS-02032",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00035, AL-00176"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000718",
+						"counterparty": "Insurance Premium",
+						"counterpartyCountry": "HK",
+						"amount": 31530.18
+					},
+					{
+						"id": "T000704",
+						"counterparty": "Pacific Rim Traders",
+						"counterpartyCountry": "HK",
+						"amount": 69570.44
+					},
+					{
+						"id": "T000706",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "HK",
+						"amount": 62517.97
+					},
+					{
+						"id": "T000725",
+						"counterparty": "City Utilities",
+						"counterpartyCountry": "HK",
+						"amount": 41329.7
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02032-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02032-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 4
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Pacific Rim Traders",
+					"country": "HK",
+					"count": 1,
+					"amount": 69570.44
+				},
+				{
+					"name": "Consulting Fees",
+					"country": "HK",
+					"count": 1,
+					"amount": 62517.97
+				},
+				{
+					"name": "City Utilities",
+					"country": "HK",
+					"count": 1,
+					"amount": 41329.7
+				},
+				{
+					"name": "Insurance Premium",
+					"country": "HK",
+					"count": 1,
+					"amount": 31530.18
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02031",
+			"input": {
+				"id": "CS-02031",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00008"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002128",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "IN",
+						"amount": 68029.33
+					},
+					{
+						"id": "T002127",
+						"counterparty": "Tuition Payment",
+						"counterpartyCountry": "IN",
+						"amount": 239807.96
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02031-N2"
+					},
+					{
+						"id": "CS-02031-N1"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Tuition Payment",
+					"country": "IN",
+					"count": 2,
+					"amount": 307837.29
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02030",
+			"input": {
+				"id": "CS-02030",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00203"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000295",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "ZW",
+						"amount": 15168.77
+					},
+					{
+						"id": "T000296",
+						"counterparty": "Offshore Trust Co",
+						"counterpartyCountry": "ZW",
+						"amount": 14199.6
+					},
+					{
+						"id": "T000294",
+						"counterparty": "Pacific Rim Traders",
+						"counterpartyCountry": "RU",
+						"amount": 33343.15
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02030-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Pacific Rim Traders",
+					"country": "RU",
+					"count": 1,
+					"amount": 33343.15
+				},
+				{
+					"name": "Unknown Beneficiary",
+					"country": "ZW",
+					"count": 1,
+					"amount": 15168.77
+				},
+				{
+					"name": "Offshore Trust Co",
+					"country": "ZW",
+					"count": 1,
+					"amount": 14199.6
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02033",
+			"input": {
+				"id": "CS-02033",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case created from AL-00018"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002560",
+						"counterparty": "BTC OTC Desk",
+						"counterpartyCountry": "US",
+						"amount": 59804.81
+					},
+					{
+						"id": "T002568",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "US",
+						"amount": 50498.53
+					},
+					{
+						"id": "T002546",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "US",
+						"amount": 64431.15
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02033-N1"
+					},
+					{
+						"id": "CS-02033-N3"
+					},
+					{
+						"id": "CS-02033-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Consulting Fees",
+					"country": "US",
+					"count": 2,
+					"amount": 114929.68
+				},
+				{
+					"name": "BTC OTC Desk",
+					"country": "US",
+					"count": 1,
+					"amount": 59804.81
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02049",
+			"input": {
+				"id": "CS-02049",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case opened from SANCTIONS referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02049-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02049-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 1
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02034",
+			"input": {
+				"id": "CS-02034",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00054"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000366",
+						"counterparty": "Branch counter",
+						"counterpartyCountry": "US",
+						"amount": 34902.53
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02034-N1"
+					},
+					{
+						"id": "CS-02034-N2"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02034-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Branch counter",
+					"country": "US",
+					"count": 1,
+					"amount": 34902.53
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02035",
+			"input": {
+				"id": "CS-02035",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case created from AL-00188"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001065",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "GB",
+						"amount": 45559.09
+					},
+					{
+						"id": "T001070",
+						"counterparty": "City Utilities",
+						"counterpartyCountry": "PA",
+						"amount": 50674.71
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02035-N1"
+					},
+					{
+						"id": "CS-02035-N3"
+					},
+					{
+						"id": "CS-02035-N2"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02035-F1"
+					}
+				]
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 2
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "City Utilities",
+					"country": "PA",
+					"count": 1,
+					"amount": 50674.71
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "GB",
+					"count": 1,
+					"amount": 45559.09
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02036",
+			"input": {
+				"id": "CS-02036",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case created from AL-00133"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002194",
+						"counterparty": "Consulting Fees",
+						"counterpartyCountry": "CU",
+						"amount": 13515.65
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02036-N3"
+					},
+					{
+						"id": "CS-02036-N1"
+					},
+					{
+						"id": "CS-02036-N2"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02036-F1"
+					}
+				]
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Consulting Fees",
+					"country": "CU",
+					"count": 1,
+					"amount": 13515.65
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02048",
+			"input": {
+				"id": "CS-02048",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case opened from KYC referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02048-N1"
+					},
+					{
+						"id": "CS-02048-N2"
+					}
+				],
+				"documents": []
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02038",
+			"input": {
+				"id": "CS-02038",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00117"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000434",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "AF",
+						"amount": 39000
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02038-N2"
+					},
+					{
+						"id": "CS-02038-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02038-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Sunrise Jewellers",
+					"country": "AF",
+					"count": 1,
+					"amount": 39000
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02037",
+			"input": {
+				"id": "CS-02037",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case created from AL-00128"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T002343",
+						"counterparty": "Family Transfer",
+						"counterpartyCountry": "KP",
+						"amount": 24357.6
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02037-N2"
+					},
+					{
+						"id": "CS-02037-N1"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02037-F1"
+					}
+				]
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 2
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Family Transfer",
+					"country": "KP",
+					"count": 1,
+					"amount": 24357.6
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02039",
+			"input": {
+				"id": "CS-02039",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00191"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T000832",
+						"counterparty": "Sunrise Jewellers",
+						"counterpartyCountry": "MX",
+						"amount": 36657.11
+					},
+					{
+						"id": "T000837",
+						"counterparty": "Al Noor Exchange",
+						"counterpartyCountry": "MX",
+						"amount": 3817.53
+					},
+					{
+						"id": "T000843",
+						"counterparty": "Car Showroom",
+						"counterpartyCountry": "MX",
+						"amount": 49078.29
+					}
+				],
+				"notes": [
+					{
+						"id": "CS-02039-N1"
+					},
+					{
+						"id": "CS-02039-N2"
+					},
+					{
+						"id": "CS-02039-N3"
+					}
+				],
+				"documents": []
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 3
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 0
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Car Showroom",
+					"country": "MX",
+					"count": 1,
+					"amount": 49078.29
+				},
+				{
+					"name": "Sunrise Jewellers",
+					"country": "MX",
+					"count": 1,
+					"amount": 36657.11
+				},
+				{
+					"name": "Al Noor Exchange",
+					"country": "MX",
+					"count": 1,
+					"amount": 3817.53
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02046",
+			"input": {
+				"id": "CS-02046",
+				"status": "pending_review",
+				"timeline": [
+					{
+						"message": "Case opened from KYC referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					}
+				],
+				"transactions": [],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02046-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 2,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 3
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Return to investigator",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					},
+					{
+						"to": "escalated",
+						"label": "Escalate for SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Approve closure",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02040",
+			"input": {
+				"id": "CS-02040",
+				"status": "escalated",
+				"timeline": [
+					{
+						"message": "Case created from AL-00050"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001842",
+						"counterparty": "Branch counter",
+						"counterpartyCountry": "TR",
+						"amount": 37723.56
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02040-F1"
+					}
+				]
+			},
+			"reached": "escalated",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Branch counter",
+					"country": "TR",
+					"count": 1,
+					"amount": 37723.56
+				}
+			],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": false
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "sar_filed",
+						"label": "Mark SAR filed",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"allowed": true
+					},
+					{
+						"to": "closed",
+						"label": "Close without SAR",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02044",
+			"input": {
+				"id": "CS-02044",
+				"status": "sar_filed",
+				"timeline": [
+					{
+						"message": "Case opened from KYC referral"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Status changed to escalated"
+					},
+					{
+						"message": "Status changed to sar filed"
+					}
+				],
+				"transactions": [],
+				"notes": [
+					{
+						"id": "CS-02044-N2"
+					},
+					{
+						"id": "CS-02044-N1"
+					},
+					{
+						"id": "CS-02044-N3"
+					}
+				],
+				"documents": [
+					{
+						"id": "CS-02044-F1"
+					}
+				]
+			},
+			"reached": "sar_filed",
+			"stepIndex": 4,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 0
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 3
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 5
+				}
+			],
+			"counterparties": [],
+			"isActive": true,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "closed",
+						"label": "Close case",
+						"roles": [
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		},
+		{
+			"id": "CS-02041",
+			"input": {
+				"id": "CS-02041",
+				"status": "closed",
+				"timeline": [
+					{
+						"message": "Case created from AL-00096"
+					},
+					{
+						"message": "Status changed to investigating"
+					},
+					{
+						"message": "Status changed to pending review"
+					},
+					{
+						"message": "Case closed – no further action"
+					}
+				],
+				"transactions": [
+					{
+						"id": "T001813",
+						"counterparty": "Unknown Beneficiary",
+						"counterpartyCountry": "AF",
+						"amount": 165734.43
+					}
+				],
+				"notes": [],
+				"documents": [
+					{
+						"id": "CS-02041-F1"
+					}
+				]
+			},
+			"reached": "pending_review",
+			"stepIndex": 3,
+			"tabs": [
+				{
+					"id": "overview",
+					"label": "Overview"
+				},
+				{
+					"id": "transactions",
+					"label": "Transactions",
+					"count": 1
+				},
+				{
+					"id": "notes",
+					"label": "Notes",
+					"count": 0
+				},
+				{
+					"id": "documents",
+					"label": "Evidence",
+					"count": 1
+				},
+				{
+					"id": "timeline",
+					"label": "Timeline",
+					"count": 4
+				}
+			],
+			"counterparties": [
+				{
+					"name": "Unknown Beneficiary",
+					"country": "AF",
+					"count": 1,
+					"amount": 165734.43
+				}
+			],
+			"isActive": false,
+			"transitions": {
+				"analyst": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": false
+					}
+				],
+				"investigator": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"compliance_officer": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"admin": [
+					{
+						"to": "investigating",
+						"label": "Reopen case",
+						"roles": [
+							"investigator",
+							"compliance_officer",
+							"admin"
+						],
+						"requiresComment": true,
+						"allowed": true
+					}
+				],
+				"none": []
+			}
+		}
+	]
+}

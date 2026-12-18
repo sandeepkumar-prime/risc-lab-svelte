@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+    "search": "b\\.amount\\s*-\\s*a\\.amount",
+    "replace": "a.amount - b.amount",
+    "regex": true,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/verifier-1/pr/node_modules node_modules; npx vitest --run --project server src/acceptance/risc-47/AC4-case-detail-rules.spec.ts",
+  "test_name": "counterparties"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'counterparties'",
+  "         53|   expect(need(m.isActive, 'isActive')(asDetail(c))).toBe(c.isActive);\n         54|  });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[27/27]\u23af"
+ ]
+}
