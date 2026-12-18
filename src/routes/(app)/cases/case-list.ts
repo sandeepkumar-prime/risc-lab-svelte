@@ -92,7 +92,9 @@ export function listQuery(f: CaseFilters): ListQuery {
 		...f,
 		status: f.view === 'board' ? 'active' : f.status === 'all' ? undefined : f.status,
 		pageSize: f.view === 'board' ? 200 : f.pageSize,
-		page: f.view === 'board' ? 1 : f.page
+		page: f.view === 'board' ? 1 : f.page,
+		// Sent as the address has it, as the old cast did; the back end takes anything but 'asc' as descending.
+		dir: f.dir as ListQuery['dir']
 	};
 }
 
