@@ -226,6 +226,7 @@ const CHANGES = [
 	['search with a plus and a space', '', { q: 'a+ b' }],
 	['search with an ampersand and an equals sign', '', { q: 'a&b=c' }],
 	['search with an at sign and a colon', '', { q: 'x@y:z' }],
+	['search with a comma, a semicolon and a dollar sign', '', { q: 'a,b;c$d' }],
 	['search with a slash, question mark and hash', '', { q: 'a/b?c#d' }],
 	['search with a percent sign', '', { q: '100%' }],
 	['search with unicode', '', { q: 'Müller 日本' }],

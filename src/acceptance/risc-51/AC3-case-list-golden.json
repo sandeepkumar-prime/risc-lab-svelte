@@ -4002,6 +4002,82 @@
 			}
 		},
 		{
+			"name": "search with a comma, a semicolon and a dollar sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"action": "update",
+			"patch": {
+				"q": "a,b;c$d"
+			},
+			"address": {
+				"raw": "q=a,b;c$d",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					]
+				]
+			},
+			"filters": {
+				"q": "a,b;c$d",
+				"status": "active",
+				"priority": "",
+				"type": "",
+				"assignee": "",
+				"overdue": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20,
+				"view": "table"
+			},
+			"request": {
+				"raw": "q=a,b;c$d&status=active&sort=updatedAt&dir=desc&page=1&pageSize=20&view=table",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					],
+					[
+						"status",
+						"active"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					],
+					[
+						"view",
+						"table"
+					]
+				]
+			}
+		},
+		{
 			"name": "search with a slash, question mark and hash",
 			"from": "",
 			"before": {

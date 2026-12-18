@@ -1,6 +1,7 @@
 // RISC-51 AC3: for the same address and the same filter change, the new page's rules read the same filters, ask
 // for the same list request and write the same address as the old CaseListComponent (risc-lab cba2465). Compared as
-// decoded parameter names and values, in order. The expected values are AC3-case-list-golden.json, recorded by
+// decoded parameter names and values, in order; the address also as the raw string the old Router wrote. The
+// expected values are AC3-case-list-golden.json, recorded by
 // docs/cards/RISC-51-sbs/build-golden.mjs running the old component itself under the reference's Angular 15.2.10
 // (its real Router and DefaultUrlSerializer for the address, its real HttpClient, HttpParams and the old toParams
 // for the request). The rules are src/routes/(app)/cases/case-list.ts: parseFilters, filtersToSearch, clearSearch
@@ -20,13 +21,14 @@ const rules = () => load<CaseListModule>(CASE_LIST_PATH);
 const pairs = (list: string[][]) => list as [string, string][];
 
 describe('AC3 the golden file', () => {
-	it('AC3 was recorded from the old component under the reference\'s Angular, with a space and a + in the search', () => {
+	it('AC3 was recorded from the old component under the reference\'s Angular, with a space, a +, and , ; $ in the search', () => {
 		expect(golden.angular).toEqual({ core: '15.2.10', common: '15.2.10', router: '15.2.10', rxjs: '7.8.2' });
 		expect(golden.addresses.length).toBe(64);
-		expect(golden.changes.length).toBe(62);
+		expect(golden.changes.length).toBe(63);
 		const typed = golden.changes.filter((c) => c.action === 'update').map((c) => (c.patch as { q?: string }).q);
 		expect(typed).toContain('a b');
 		expect(typed).toContain('a+b');
+		expect(typed).toContain('a,b;c$d');
 		expect(golden.addresses.map((a) => a.search)).toEqual(expect.arrayContaining(['?q=a%20b', '?q=a+b', '?q=a%2Bb']));
 		const clears = golden.changes.filter((c) => c.action === 'clearFilters').map((c) => c.before.view);
 		expect(clears).toEqual(expect.arrayContaining(['table', 'board']));
@@ -64,8 +66,9 @@ describe('AC3 for the same filter change, the same address, filters and list req
 
 	it.each(golden.changes.map((c) => [c.name, c] as const))('AC3 change "%s": the address the old component wrote', async (_name, c: Change) => {
 		const search = await after(c);
-		if (c.address.raw === '') expect(search).toBe('');
-		else expect(search.startsWith('?'), search).toBe(true);
+		// The address itself, as the old Router's DefaultUrlSerializer wrote it (a space as %20, a typed + as %2B, and
+		// @ : , left as typed), so another encoding of the same values fails here (review of 800e4ad).
+		expect(search).toBe(c.address.raw === '' ? '' : `?${c.address.raw}`);
 		expect(decoded(search)).toEqual(pairs(c.address.params));
 	});
 
