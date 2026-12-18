@@ -216,6 +216,16 @@ test.describe('RISC-36 alert investigation', () => {
 		for (let i = 0; i < countries.length; i++) await expect(flags.nth(i)).toHaveAttribute('title', countryName(countries[i]));
 	});
 
+	test('AC2 the counterparty countries cell reads as the old one, a space after each country so one never touches the next flag', async ({ page, app }) => {
+		// Verify's send-back (docs/cards/RISC-36.md, Verify, group A): the old template draws each chip as
+		// "{{ c | flag }} {{ c }} " (alert-detail.component.html:47), so the cell's whole text is "🇧🇾 BY 🇩🇪 DE ".
+		const { d, alert } = await openPicked(page, app, 'has transactions in two or more counterparty countries', (a, x) => new Set(transactionsOf(x, a).map((t) => t.counterpartyCountry)).size >= 2);
+		const countries = [...new Set(transactionsOf(d, alert).map((t) => t.counterpartyCountry))];
+		const cell = kv(page, 'Counterparty countries').locator('strong');
+		await expect(cell.locator('.flag')).toHaveCount(countries.length);
+		expect(await cell.evaluate((el) => el.textContent)).toBe(countries.map((c) => `${flag(c)} ${c} `).join(''));
+	});
+
 	test('AC2 a closed alert shows its disposition; an alert without one shows none', async ({ page, app }) => {
 		const { alert } = await openPicked(page, app, 'is closed with a disposition', (a) => a.status.startsWith('closed') && !!a.disposition);
 		await expect(page.locator('.banner').filter({ hasText: 'Disposition:' })).toHaveText(`Disposition: ${alert.disposition}`);
