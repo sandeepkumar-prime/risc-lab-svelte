@@ -233,4 +233,8 @@ Fix: a new card test, `src/acceptance/risc-48/AC2-page-requests.svelte.spec.ts` 
 
 Sensitivity (patch `.prime/tmp/RISC-48/sens-review-mutants.patch`, log `sens-review.log` in the programme folder): three mutants together, `assigneeId || null` to `assigneeId` (the reviewer's), Priority also sending `summary`, Draft SAR going to `/sar`: 3 tests failed, each for its own mutant; reverted.
 
-Local run (macOS, this run's machine, native npm): `npm run check` 0 errors; unit 1692 of 1692 in 96 files. Pipeline on the fix commit: see the done comment.
+Local run (macOS, this run's machine, native npm): `npm run check` 0 errors; unit 1692 of 1692 in 96 files.
+
+Main moved (RISC-36 merged, `7ad137e`) and PR 19 conflicted in `cases.ts`, so no pipeline ran. Merged main into the branch (`d2d750b`): `cases.ts` keeps RISC-36's `list` and this card's writes, as Assess foresaw. The local clone was shallow (an earlier `fetch --depth=1`); unshallowed to merge.
+
+Pipeline on `d2d750b`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50311571250 (success): acceptance checks 115 of 115 (RISC-48 AC1 and AC5 among them), build output 2 of 2, unit 1741 of 1741 in 103 files (`AC2-page-requests` 4 tests), e2e 115 + 41 + 16 + 19 + 15, all pass. PR 19 mergeable, ready for review. The acceptance tests from Test design are unchanged; the one file added is the review's.
