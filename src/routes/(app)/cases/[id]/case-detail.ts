@@ -1,7 +1,8 @@
 // The old case detail page's rules (risc-lab cba2465, features/cases/case-detail.component.ts getters and
 // workflow-stepper.component.ts `current`), RISC-47, as pure functions beside the page so they are tested
 // without a browser. Each keeps the old getter's behaviour, quirks included.
-import type { CaseDetail, CaseStatus, Role, User } from '../../../../lib/core/models';
+import type { CaseDetail, CaseDocument, CaseStatus, Role, User } from '../../../../lib/core/models';
+import type { ConfirmOptions } from '../../../../lib/core/services/confirm.svelte';
 // Through the app's door into the reference code (RISC-11), as every page reaches utils/workflow.ts.
 import { CASE_TRANSITIONS, canTransition, type CaseTransition } from '../../../../lib/core/reference';
 import { FLOW } from '../../../../lib/case-flow';
@@ -74,4 +75,26 @@ export function investigatorOptions(users: User[]): User[] {
 /** The old `title` attribute of a locked transition button. */
 export function lockTitle(t: AllowedTransition): string | undefined {
 	return t.allowed ? undefined : `Requires ${(t.roles ?? []).join(' / ')}`;
+}
+
+/** The old `runTransition`'s confirm options (RISC-48): the target's first `_` read as a space, danger to close. */
+export function transitionConfirm(caseId: string, t: CaseTransition): ConfirmOptions {
+	return {
+		title: t.label,
+		message: `Move ${caseId} to “${t.to.replace('_', ' ')}”. This is recorded in the case timeline and audit trail.`,
+		confirmLabel: t.label,
+		commentLabel: t.requiresComment ? 'Comment' : 'Comment (optional)',
+		commentRequired: t.requiresComment,
+		danger: t.to === 'closed'
+	};
+}
+
+/** The old `removeDocument`'s confirm options (RISC-48). */
+export function removeConfirm(caseId: string, doc: Pick<CaseDocument, 'name'>): ConfirmOptions {
+	return { title: 'Remove evidence?', message: `${doc.name} will be removed from ${caseId}.`, confirmLabel: 'Remove', danger: true };
+}
+
+/** The old `onFiles` size check (RISC-48): a file over 10 MB (strictly) is refused with this toast; else null. */
+export function tooLarge(file: { name: string; size: number }): { title: string; message: string } | null {
+	return file.size > MAX_UPLOAD ? { title: 'File too large', message: `${file.name} exceeds the 10 MB limit.` } : null;
 }
