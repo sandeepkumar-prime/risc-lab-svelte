@@ -4,9 +4,10 @@
 import type { CaseDetail, CaseStatus, Role, User } from '../../../../lib/core/models';
 // Through the app's door into the reference code (RISC-11), as every page reaches utils/workflow.ts.
 import { CASE_TRANSITIONS, canTransition, type CaseTransition } from '../../../../lib/core/reference';
+import { FLOW } from '../../../../lib/case-flow';
 
-/** The old stepper's five steps, in order; "closed" is drawn after them as a step of its own. */
-export const FLOW: CaseStatus[] = ['open', 'investigating', 'pending_review', 'escalated', 'sar_filed'];
+// The stepper's steps and `current` live with the stepper, which draws from them; they are the page's rules too.
+export { FLOW, stepIndex } from '../../../../lib/case-flow';
 
 /** The old MAX_UPLOAD: 10 MB per evidence file (RISC-48 uses it). */
 export const MAX_UPLOAD = 10 * 1024 * 1024;
@@ -26,12 +27,6 @@ export function reached(timeline: Pick<CaseDetail['timeline'][number], 'message'
 		if (msgs.some((m) => m.includes(s.replace('_', ' ')))) best = Math.max(best, i);
 	});
 	return FLOW[best];
-}
-
-/** The old stepper's `current`: for a closed case, the step after the furthest one reached. */
-export function stepIndex(status: CaseStatus, furthest: CaseStatus): number {
-	if (status === 'closed') return FLOW.indexOf(furthest) + 1;
-	return FLOW.indexOf(status);
 }
 
 /** The old `tabs` getter: five tabs, every one but Overview with its count. */

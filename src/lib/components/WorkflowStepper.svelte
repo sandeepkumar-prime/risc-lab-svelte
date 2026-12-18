@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The old workflow stepper (risc-lab cba2465, features/cases/workflow-stepper.component.ts), RISC-47: the five
 	// case steps, done ones ticked, the current one marked, and a locked "Closed" step after them for a closed case.
+	import { FLOW, stepIndex } from '../case-flow';
 	import type { CaseStatus } from '../core/models';
 	import { CASE_STATUS_LABEL } from '../core/reference';
 	import Icon from './Icon.svelte';
@@ -13,8 +14,7 @@
 
 	let { status = 'open', reached = 'open' }: Props = $props();
 
-	const FLOW: CaseStatus[] = ['open', 'investigating', 'pending_review', 'escalated', 'sar_filed'];
-	const current = $derived(status === 'closed' ? FLOW.indexOf(reached) + 1 : FLOW.indexOf(status));
+	const current = $derived(stepIndex(status, reached));
 </script>
 
 <app-workflow-stepper>
