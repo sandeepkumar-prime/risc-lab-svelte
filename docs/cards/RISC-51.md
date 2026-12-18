@@ -176,7 +176,9 @@ page as thin markup over them. The reference's eight specs then run unchanged in
 3. A `+` in the search box: the old app sent it unencoded (Angular's `HttpUrlEncodingCodec`) and its mock read
    it as a space, so "a+b" searched for "a b"; the new `toQuery` (RISC-24, shared with the alert and customer
    lists) sends `%2B` and the mock searches for "a+b". No case ID, title or customer name holds a `+` in the
-   seed. **Intended** (the new app searches for what was typed); keeping the old would change the shared helper.
+   seed. Proposed: intended. **Answered (RISC-Q94): not intended; keep the old behaviour.** The page's `listQuery`
+   sends the search with each `+` as a space, so the request reads as the old one did (raw `q=a+b`, decoded
+   `a b`) and the shared `toQuery` is untouched; the address keeps the `+` as typed, as the old router did.
 
 Found by the fresh reader (2 and 3); none other.
 
@@ -194,7 +196,8 @@ Found by the fresh reader (2 and 3); none other.
   (active, page 1, 200 per page), "All statuses" (no status), "Clear filters" and the return to page 1. Compared
   as the decoded parameter names and values, in order, of the request and of the address; the inputs include a
   space and a `+` in the search. Shown by a unit test against a golden made by running the old component's code
-  (risc-lab `cba2465`) over the same inputs; the comparison leaves out only the `+` of Known difference 3.
+  (risc-lab `cba2465`) over the same inputs. (As answered in RISC-Q94: no exclusion; a typed `+` searches as the
+  old app does.)
 - AC4: The page's rules give what the old ones give: overdue (not closed, not SAR filed, due before now), the
   board's four columns and the cases in each, the assignee choices (every user but analysts and admins, an
   inactive one included, after "Anyone", "Assigned to me" and "Unassigned") and the "New case" link for investigators, compliance officers and
@@ -246,3 +249,22 @@ all resolved above:
 5. Assignee choices filter on role only (AC4 now names an inactive user); Status select in the table view only: in
    the design. Also: the new projects' names and grep must not collide with RISC-47's pinned ones (design), and
    AC2 names `ref-mobile.spec.ts` as byte-identical to the reference's `mobile.spec.ts`.
+
+### Answer and outcome (Plan), ripley (lead-rajat.manik), 2026-12-18
+
+RISC-Q94, answered by rajat.manik on 2026-12-18 08:26 UTC:
+
+1. Criteria AC1 to AC5: **agreed**, with AC3 as revised above (no exclusion for `+`). They are the person's
+   criteria from here on; this section is their record (the card's description is not edited). Known differences
+   1 and 2: **intended, until their pages land**. Known difference 3: **not intended**: a typed `+` must search as
+   the old app does. Design change: `listQuery` maps `+` in `q` to a space (old request decoded as `a b`); the
+   address and the search box keep the `+`. The AC3 golden includes `a+b` with no exclusion.
+2. Separate card "Cases: open a new case page": **yes**; it exists as RISC-52 (created by the person, in Ready).
+3. Consequence: **contained, one verifier**.
+
+Consequence: contained (read-only client-side page over the in-browser mock back end; no real data, security, money or other teams' code)
+
+Roadmap tasks on the card's checklist (Relay): 1 to 5 as the Roadmap above.
+
+Fresh reader: Archie's five findings stand resolved; the person's answer changed only Known difference 3 and
+AC3's exclusion, which the design now covers.
