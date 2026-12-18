@@ -327,3 +327,14 @@ Verify's group A finding, fixed; group B needs no action (Verify: equivalent). L
 - **Test first** (`6e9e673`): new `e2e/risc-36-investigation.spec.ts` test "AC2 the counterparty countries cell reads as the old one…", which compares the cell's whole `textContent` with `"<flag> <code> "` per country. On `73ba786`: fails, `"🇮🇷 IR🇲🇲 MM"` against `"🇮🇷 IR 🇲🇲 MM "` (`rebuild-new-test-red-head.log`). On the old app (risc-lab `cba2465` build, Verify's `ref/dist`): passes (`rebuild-new-test-old-app.log`). No existing test changed.
 - **Fix** (`ce708e2`): `{code}{' '}</span>` in `src/routes/(app)/alerts/[id]/+page.svelte`, one line.
 - **After the fix**, local: `npm run check`, `npm run typecheck:e2e`, `npm run build` exit 0; node acceptance 89 of 89; card unit specs 28 of 28; card e2e 18 of 18; the 19 AC1 reference specs 19 of 19 (against `vite preview` with `BASE_URL`). The pipeline on the last commit is the record (the done comment and the pull request's checks).
+
+## Build after the blind reviewer's send-back, the card lead (ripley), 2026-12-18
+
+Finding: the id-change reload and the stale-response guard in `src/routes/(app)/alerts/[id]/+page.svelte` (`fetchAlert`, the `$effect` on `page.params.id`) had no test. Fixed with a test only, as the brief's note asked: no application code changed, no existing test changed. Logs in `.prime/tmp/RISC-36/logs/` in the programme folder; runs in Playwright's image `v1.65.2-noble` (this host lacks Chromium's libraries).
+
+- **New test** `src/acceptance/risc-36/AC2-id-change.svelte.spec.ts` (browser project `client`, AC2: at `/alerts/:id` a person sees that alert; the old component's `paramMap.pipe(switchMap(...))`). The alert service's `get` is wrapped so the test can hold a read by id. Test 1 holds the read of AL-00051, changes `page.params.id` to AL-00006, waits for AL-00006's heading, then lets AL-00051's response through and checks the heading is still AL-00006 and AL-00051 appears nowhere. Test 2 changes the id after the first alert has shown. Both pass on the page as it is (`idchange-head.log`).
+- **Sensitivity, both mutations by hand** in a scratch worktree at `e3d3baf` plus the new test (`.prime/tmp/RISC-36/sens`):
+  - guard removed (`if (controller.signal.aborted) return;` before `alert = a;` deleted): test 1 fails, heading "AL-00051 New" after AL-00051 answered (`sens-no-aborted-guard.log`). Killed.
+  - id dependency removed (`const id = untrack(() => page.params.id ?? '');` in the `$effect`): both tests fail, AL-00006 never loads (`sens-no-id-dependency.log`). Killed.
+- **Local after the change:** `npm run check` 0 errors (`final-check.log`); card unit specs 30 of 30 (28 + 2) (`final-card-unit.log`). The pipeline on the last commit is the record.
+- The new file is not in AC4's `CARD_TESTS` list; that list is an existing card test and stays unchanged (SA-2). Its names start with `AC2`.
