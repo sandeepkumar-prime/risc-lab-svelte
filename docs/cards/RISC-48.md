@@ -68,3 +68,71 @@ One slice. Size: the reference's write half is about 110 lines of component and 
 
 - Local runs in Playwright's image (no Linux npm on this machine).
 - Card branch pushed over HTTPS: this machine's SSH to GitHub fails host-key verification.
+
+## Plan, the card lead (ripley, lead-hardayal), 2026-12-18
+
+### In one paragraph
+
+Turn on, exactly as the old component does them, the writes RISC-47 drew inactive. Six service calls, two pure rules (confirm options, upload check), and the page's handlers. The 10 reference specs join the case-detail projects of the page-spec run. RISC-47's Known difference 1 ends here; no new difference is expected.
+
+### Design
+
+- `src/lib/core/services/cases.ts`: `update`, `transition`, `addNote`, `uploadDocument`, `deleteDocument` beside `get`, over RISC-11's `api`; `src/lib/core/services/sars.ts`: `createFromCase` beside `get`. URLs, methods and bodies as in Assess's change map.
+- `src/routes/(app)/cases/[id]/case-detail.ts`, pure, copies of the old code:
+  - `transitionConfirm(caseId, t)`: the old `runTransition`'s `confirm.ask` options (title, message with the target's first `_` as a space and the curly quotes, confirmLabel, commentLabel "Comment" or "Comment (optional)", commentRequired, danger when the target is `closed`).
+  - `removeConfirm(caseId, doc)`: "Remove evidence?", "<name> will be removed from <id>.", Remove, danger.
+  - `tooLarge(file)`: over `MAX_UPLOAD` (strictly greater), with the old toast's title and message.
+- `src/routes/(app)/cases/[id]/+page.svelte`, the old template's bindings:
+  - transition buttons: disabled when not allowed or `busy`; click asks `confirm` and, when confirmed, `cases.transition`; on an answer toasts "Case updated", "<id> is now <status, first `_` as a space>." and reloads; cancelled or failed: nothing (the old `catchError` to null).
+  - summary: Edit (`edit` icon) only while active and not editing; textarea (5 rows), Cancel, "Save summary"; save sets the summary from the answer, leaves edit mode, toasts "Summary saved".
+  - Notes: `readonly` when not active, `busy` while adding; add pushes the returned note.
+  - Evidence: the drop zone (`dropzone`, `is-over` while dragging, "Drop evidence files here or click to browse", hidden `input type=file multiple`) and the Remove buttons (`aria-label="Remove <name>"`, trash icon) only while active; each file over 10 MB toasts "File too large" and is skipped, the others upload metadata only and toast "Evidence uploaded" with the name; Remove asks, then deletes and drops the row.
+  - Investigator and Priority: enabled while active; Investigator updates `assigneeId` (empty as null), toasts "Investigator updated", reloads; Priority updates and reloads with no toast.
+  - Draft SAR: disabled when not active or `busy`; sets `busy`, `sars.createFromCase`, toasts "SAR draft created" with the id and goes to `/sar/<id>`; failure clears `busy`.
+  - The "inactive until RISC-48" comments go.
+- e2e: `playwright.pages.config.ts` gets `caseDetailActionSpecs` (the 10 titles) and one new project, `case-actions-desktop` (`testMatch` `cases.spec.ts` and `resilience.spec.ts`, `grep: caseDetailActionSpecs`, the main desktop project's `use`). Not in RISC-47's two projects: RISC-47's AC1 test (`tests/acceptance/risc47-case-detail.mjs`) pins their grep to `caseDetailReadSpecs` alone and checks that list selects none of these 10; a project of its own leaves that test unchanged and green (SA-2). All 10 are desktop specs, so no phone project.
+
+### Roadmap
+
+1. Test design: config lists, acceptance tests named by criterion, a golden of the old confirm options.
+2. Services.
+3. Rules in `case-detail.ts`.
+4. The page's handlers and forms.
+5. Pipeline green with the acceptance tests unchanged; sensitivity check; pull request ready for review.
+
+### Known differences (the person's to categorise; my proposed category)
+
+None proposed. RISC-47's Known difference 1 (write controls inactive) ends with this card, as agreed. Kept as the old app does, quirks included: a transition's busy flag is never set (only Draft SAR's is), an evidence upload sends the file's name and size only, a failed write leaves the page as it was.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The page-spec run passes, unchanged from risc-lab `cba2465`, the nine "Case investigation workflow" specs of `e2e/cases.spec.ts` "investigator submits for QA review; officer escalates; status and timeline update", "closing requires a comment", "cancelling a transition changes nothing", "officer returns a case to the investigator with a mandatory comment", "notes are added to the case", "evidence can be uploaded and removed", "rejects evidence over 10 MB", "reassigns the investigator and changes priority", "drafting a SAR from a case opens the new draft", and from `e2e/resilience.spec.ts` "confirmation dialogs focus their comment box"; RISC-47's eight specs still pass.
+- AC2: The six new calls (`cases.update`, `transition`, `addNote`, `uploadDocument`, `deleteDocument`, `sars.createFromCase`) send the old requests (method, path, body), shown by unit tests.
+- AC3: For every transition of every status, the confirm dialog's options equal the old component's, shown by a golden file made by running the old code; the 10 MB check matches the old one at the limit and one byte over.
+- AC4: On the rendered page, for the seeded cases and each role: which write controls are shown and enabled (transitions, summary Edit, note form, drop zone, Remove, the two selects, Draft SAR) is the old template's rule; saving a summary shows the new summary and "Summary saved"; a failed write leaves the page as it was. Shown by component tests.
+- AC5:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`): type checking (reference `tsconfig.json`, strict): AC5 through `npm run check` and `npm run typecheck:e2e`; unit and e2e runners (Vitest; `playwright.config.ts`, `playwright.pages.config.ts`): AC1 to AC5; build budgets (reference `angular.json`): AC5 through `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`; linting and coverage thresholds: none in the reference, none here.
+
+**Proposed consequence:** contained. Client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code.
+
+### Decisions I took (SA-3)
+
+- The writes' rules in the pure module, as RISC-47 did, so AC3 runs without a browser.
+- Summary editing has no reference spec; AC4 covers it by a component test rather than leave it untested.
+- Acceptance test names `RISC-48-ACn-…`.
+
+### Fresh reader (exit criterion)
+
+No specialist is listed in this run's brief, so no fresh agent could be started. I read the design again against the proposed criteria and the old component and template. Findings, each resolved:
+
+1. The old Investigator and Priority selects are disabled while not active (`[disabled]="!isActive"`), not always enabled: Design says "enabled while active". Resolved.
+2. Draft SAR is disabled by `!isActive || busy`, transitions by `!allowed || busy`: both in Design. Resolved.
+3. The note form hides when not active (`[readonly]="!isActive"`), so a closed case has none: AC4 lists the note form. Resolved.
+4. AC1's specs change state in the mock database; each Playwright test gets a fresh browser context and the seed is rebuilt per context, so the specs do not leak into each other (as on the reference). No change.
+5. `cases.ts` is also changed by RISC-36 (Ready for review): whoever merges second keeps both. Written in Assess. No change.
+6. RISC-47's AC1 test pins the case-detail projects' grep to `caseDetailReadSpecs` and asserts these 10 specs are not in it. Adding them to that list or those projects would break an existing test. Design now puts them in a project of their own. Resolved.
