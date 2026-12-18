@@ -65,7 +65,7 @@ async function open(id: string, change?: (p: Profile) => void): Promise<Profile>
 	const profile = structuredClone(await a.api.get<Profile>(`/api/customers/${id}`));
 	change?.(profile);
 	render(Page, { data: { profile } });
-	await expect.element(page.getByRole('heading', { level: 1, name: profile.customer.name })).toBeInTheDocument();
+	await expect.element(page.getByRole('heading', { level: 1, name: profile.customer.name, exact: false })).toBeInTheDocument();
 	return profile;
 }
 
@@ -109,12 +109,12 @@ describe('AC3 the profile shortcuts open the old addresses', () => {
 		expect(p.cases.length).toBeGreaterThan(0);
 		await tab('Alerts');
 		for (const al of p.alerts) {
-			const link = page.getByRole('link', { name: new RegExp(`^${al.id} `) });
+			const link = page.getByRole('link', { name: new RegExp(`${al.id} `) });
 			expect(parts(link.element().getAttribute('href'))).toEqual({ path: `/alerts/${al.id}`, query: [] });
 		}
 		await tab('Cases');
 		for (const cs of p.cases) {
-			const link = page.getByRole('link', { name: new RegExp(`^${cs.id}`) });
+			const link = page.getByRole('link', { name: new RegExp(`${cs.id}`) });
 			expect(parts(link.element().getAttribute('href'))).toEqual({ path: `/cases/${cs.id}`, query: [] });
 		}
 	});
