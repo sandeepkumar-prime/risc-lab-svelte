@@ -516,3 +516,48 @@ the due-date format (:258).
 `npm run check` 0 errors; `node --test tests/acceptance/*.test.mjs` 113 of 113; Vitest `src/acceptance/risc-51`
 and `src/routes/(app)/cases` 548 of 548. No app code changed in this round, so the e2e specs are the pipeline's
 run on this commit (its E2E step runs the eight case-list specs).
+
+## Build, round 4 after review, the card lead (ripley, lead-rajat.manik), 2026-12-18
+
+Review of 8e7f1c1 (Scully, send back: the pager's next and previous at :268, Clear filters at :221) and the person's
+instruction (rajat.manik, board note and the run's Note: fix both, then list every control a person operates on
+`cases/+page.svelte` and make sure each has a test that fails when it is broken; static display stays out of scope).
+No app code changed; tests only, 9 added to `src/routes/(app)/cases/page.svelte.spec.ts` (28 in all), in ac41418.
+
+### Every control on the page, and the test that catches it broken
+
+Each fault was applied to `+page.svelte` alone, the page tests run, and the file restored from git after each.
+
+| Control | Fault | Test that catches it |
+|---|---|---|
+| View: Board | onclick made a no-op | the view switch (new) |
+| View: Table | onclick made a no-op | the view switch (new) |
+| New case | href `/cases`; shown to every role | New case links to /cases/new by role (new) |
+| Search form | onsubmit removed (preventDefault: round 3) | submitting the search form |
+| Search box's own search event | listener removed | the search box's own "search" event |
+| Status select | onchange no-op | the selects (two new tests) |
+| Case type select | onchange no-op | the selects (new) |
+| Priority select | onchange no-op | the selects (new) |
+| Assignee select | onchange no-op (options: round 3) | the selects (new) |
+| Overdue only | always 'true' | the overdue checkbox |
+| Try again | onretry removed | a failed load ... Try again loads the same filters |
+| Clear filters | onclick removed; board not kept | Clear filters, two tests (new) |
+| Sort headers (7) | onsortchange removed (round 3, Due re-run) | each sort header |
+| Pager Previous / Next | onpagechange no-op; page off by one | the pager's Next and Previous (new) |
+| Rows per page | onpagesizechange no-op | the rows-per-page select |
+| Case link in a row; card on the board | href `/cases` | a case opens from its row; from its card (new) |
+
+All 20 faults caught. Out of scope, by the person's decision: the customer link, board column count, "Due " and the
+date format (static display, Verify's side-by-side).
+
+### Main merged in (6592484)
+
+Main gained RISC-36 after round 3, so AC5 (no existing test changed or removed, against main's tip) counted RISC-36's
+tests as removed. Merged main in; one text conflict in `src/lib/core/services/cases.ts`, as Assess foresaw: both
+sides held the same `list`, so main's version is kept with a line that this page reads it.
+
+### Runs on the final commit (local; the pipeline is linked from the done comment)
+
+`npm run check` 0 errors; `node --test tests/acceptance/*.test.mjs` 122 of 122; Vitest `src/acceptance/risc-51`,
+`src/routes/(app)/cases` and `src/acceptance/risc-36` 586 of 587 together, the one a 5 s timeout loading the seed
+module under this host's load (AC4 seed inputs); `src/acceptance/risc-51` alone 427 of 427, twice. E2E: the pipeline.
