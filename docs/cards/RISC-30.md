@@ -172,6 +172,41 @@ Sensitivity checks Build must run: remove the load's toast (AC4 fails); send `ri
 
 Pipeline on `fbf3e09`: run [50100289598](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50100289598), failure as intended. Acceptance checks, Check, Type check e2e, Build and Build output pass; Unit tests: 88 files pass, the 2 new files fail, all 10 tests on the missing page (no profile heading) or the missing `+page.ts`. Gap: the E2E step is skipped after a failed step, so the pipeline does not show the profile run (AC1, AC2, AC5) failing on the placeholder; it was not run locally against the new build either. The old-build run above shows those tests can pass; Build's pipeline is their proof.
 
-### Checkpoint
+### Checkpoint (Test design)
 
 Test design done (context past half its budget, so this run stops at the stage boundary). Next: Build, roadmap tasks 2 to 5, on this branch. Scripts in the scratch folder: `profile-run.sh <label> <url>`, `ac5.sh`, `step.sh`, `serve-old.mjs` (old build in `old/dist/riskguard`).
+
+## Build, the card lead, 2026-12-18
+
+Commit `2505239`: `+page.ts` (the old resolver; awaits the (app) layout's sign-in guard first, so a signed-out visit shows no toast), `profile.ts` with `profile.spec.ts` (9 unit tests), `+page.svelte` (the old template on the shared components), and `FxRates` plus `fx()` added to the reference-data shape in `src/lib/core/reference.ts`. No test file changed.
+
+Local runs on `2505239` (logs `.prime/tmp/RISC-30/logs/b-*.log` in the programme folder):
+
+| Step | Result |
+|---|---|
+| acceptance (`node --test tests/acceptance/*.test.mjs`) | 88 of 88 |
+| `npm run check`, `npm run typecheck:e2e` | pass (AC6) |
+| `npm run build` | pass |
+| unit (`npm run test:unit`) | 1,350 of 1,358: the 8 failures are all AC3, see below; AC4 2 of 2, `profile.spec.ts` 9 of 9 |
+| e2e main / pages / onboarding / profile | 97 / 23 / 16 / 15, all pass; the profile run holds AC1 (10), AC2 (4) and AC5 |
+
+AC5: the five profiles' text on all six tabs matches the old build's golden file, nothing masked. The first run found one difference of ours (Svelte dropped the space before "· expires" on KYC documents); fixed before the commit.
+
+### AC3: two locators in the test disagree with the old page (question to the person)
+
+All 8 AC3 tests fail on one line each, not on behaviour:
+
+1. `open()` finds the heading with `getByRole('heading', { level: 1, name })`. This Vitest matches names exactly by default (`browser.locators.exact` is true), and the old page header puts the risk badge inside the `<h1>`, so its name is "Arash Fernandez Low risk", in the old app as in ours.
+2. The alert and case rows are found by `name: /^AL-00148 /` and `/^CS-…/`. The old rows start with the priority badge, so their names start with "High …".
+
+A scratch copy of the test with only those locators loosened (`exact: false`; the regexes without `^`) passes 8 of 8 on `2505239`, with every address, request, confirm text and toast checked unchanged (`.prime/tmp/RISC-30/zz-probe-ac3.svelte.spec.ts.txt`, log `b-probe.log`). The alternative is to hide the badges from the accessible names (`aria-hidden`), which keeps the test but changes what a screen reader hears from the old app. Asked the person; recommended default: correct the two locators in the AC3 test, page unchanged.
+
+### Not yet done
+
+- Sensitivity checks (Test design's list): not run yet.
+- Pipeline on `2505239`: pushed; not read yet. It will show AC3 red until the answer.
+- Pull request #16 is still a draft.
+
+### Checkpoint (Build)
+
+Learned: the page and load are done; everything but AC3 passes locally, and AC3 fails only on the two locators above. Decision: page kept as in the old app (badges in the heading and rows). Open: the person's answer on AC3 (question on the card). Next step: if the answer is the default, the person or (with their go-ahead) the lead corrects the two locators in one commit; then run the sensitivity checks in a scratch copy (remove the load's toast: AC4; drop the 10-character rule: AC3; drop `commentRequired`: AC3; change a date pattern: AC5), rerun everything on the final commit, read the pipeline, mark PR #16 ready, update the PR description (Compared: 5 customers x 6 tabs of text; Not compared: nothing masked; Known differences: none), and move to Ready for review. Waits on no card.
