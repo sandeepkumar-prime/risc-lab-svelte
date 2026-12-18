@@ -1,12 +1,18 @@
-// The reference's CaseService (core/services/case.service.ts), ported for RISC-47 (get) and RISC-48 (the writes):
-// one request each through RISC-11's `api`, with the old method, path and body.
+// The reference's CaseService (core/services/case.service.ts): `list` ported for RISC-36, the one case call the
+// alert investigation page makes ("Add to existing case"), with the old toParams rules (toQuery); `get` ported for
+// RISC-47, its read; RISC-48 the writes (update, transition, addNote, uploadDocument, deleteDocument). One request
+// each through RISC-11's `api`, with the old method, path and body.
 import { api } from '../http/api';
-import type { Case, CaseDetail, CaseDocument, CaseStatus, Note } from '../models';
+import type { Case, CaseDetail, CaseDocument, CaseStatus, ListQuery, Note, Paged } from '../models';
+import { toQuery } from './http-params';
 
 /** The old update's patch: priority, summary or title, and the assignee (null for the team queue). */
 export type CasePatch = Partial<Pick<Case, 'priority' | 'summary' | 'title'>> & { assigneeId?: string | null };
 
 export const cases = {
+	/** A newer load cancels an older one through `signal`, as the old page's switchMap did. */
+	list: (query: ListQuery, signal?: AbortSignal) =>
+		api.get<Paged<Case>>(`/api/cases${toQuery(query as Record<string, unknown>)}`, signal ? { signal } : undefined),
 	get: (id: string) => api.get<CaseDetail>(`/api/cases/${id}`),
 	update: (id: string, patch: CasePatch) => api.patch<Case>(`/api/cases/${id}`, patch),
 	transition: (id: string, to: CaseStatus, comment?: string) => api.post<Case>(`/api/cases/${id}/transition`, { to, comment }),

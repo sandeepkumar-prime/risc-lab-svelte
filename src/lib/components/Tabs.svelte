@@ -22,8 +22,8 @@
 				aria-selected={t.id === active ? 'true' : 'false'}
 				onclick={() => onactivechange?.(t.id)}
 			>
-				{t.label}
-				{#if t.count !== undefined}<span class="tabs__count">{t.count}</span>{/if}
+				<!-- The space before the count only when there is one, so a tab without a count reads its label alone. -->
+				{t.label}{#if t.count !== undefined}{' '}<span class="tabs__count">{t.count}</span>{/if}
 			</button>
 		{/each}
 	</div>
