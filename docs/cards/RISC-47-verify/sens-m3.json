@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+    "search": "(['\"])admin\\1",
+    "replace": "'nobody'",
+    "regex": true,
+    "all": true
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/verifier-1/pr/node_modules node_modules; npx vitest --run --project server src/acceptance/risc-47/AC4-case-detail-rules.spec.ts",
+  "test_name": "Investigator list"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'Investigator list'",
+  "         72|  });\n         73| });\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
