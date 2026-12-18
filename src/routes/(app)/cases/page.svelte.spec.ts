@@ -9,6 +9,7 @@ import { render } from 'vitest-browser-svelte';
 import { flushSync, tick } from 'svelte';
 import type { Case, ListQuery, Paged } from '../../../lib/core/models';
 import { page } from './page-state.svelte';
+import { auth } from '../../../lib/core/services/auth.svelte';
 
 type Call = {
 	query: ListQuery;
@@ -422,5 +423,159 @@ describe('case list page: loading, failure and the controls', () => {
 		await settle();
 		expect(navs.map((n) => n.url)).toEqual(['/cases?pageSize=50']);
 		expect(calls[0].query.pageSize).toBe(20);
+	});
+});
+
+// Round 4 (the person's instruction, after the review of 8e7f1c1): every control a person operates on the page has a
+// test that fails when its binding is broken. Covered above: the search form and the search box's own event, Try
+// again, the overdue checkbox, the sort headers, rows per page. Here: the view switch, New case, the status, type,
+// priority and assignee selects, Clear filters, the pager's previous and next, and the links that open a case.
+describe('case list page: every other control a person operates', () => {
+	type Session = { token: string; user: { id: string; name: string; role: string }; expiresAt: string } | null;
+	const signIn = (role: string | null) =>
+		(auth as unknown as { setSession(s: Session): void }).setSession(
+			role === null
+				? null
+				: { token: 't', user: { id: 'U9', name: 'Test User', role }, expiresAt: '2099-01-01T00:00:00.000Z' }
+		);
+
+	beforeEach(() => {
+		calls.length = 0;
+		navs.length = 0;
+		page.url = new URL('http://localhost/cases');
+		page.state = {};
+		refUsers.list = [];
+		signIn(null);
+	});
+
+	afterEach(() => {
+		signIn(null);
+		document.body.innerHTML = '';
+	});
+
+	async function shownWith(answer: Paged<Case>): Promise<HTMLElement> {
+		const { container } = await render(Page);
+		await settle();
+		calls[0].resolve(answer);
+		await settle();
+		return container;
+	}
+
+	const button = (container: HTMLElement, label: string) =>
+		[...container.querySelectorAll<HTMLButtonElement>('button')].find(
+			(b) => b.textContent?.trim() === label || b.getAttribute('aria-label') === label
+		);
+
+	it('the view switch: Board shows the board, Table goes back to the table, each from page 1', async () => {
+		page.state = { caseSearch: '?type=aml&page=2' };
+		const { container } = await render(Page);
+		await settle();
+		button(container, 'Board')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?type=aml&view=board']);
+
+		await land(navs[0]);
+		expect(button(container, 'Board')!.classList.contains('is-active')).toBe(true);
+		button(container, 'Table')!.click();
+		await settle();
+		expect(navs[1].url).toBe('/cases?type=aml');
+	});
+
+	it('New case links to /cases/new for an investigator, a compliance officer and an admin, and is not there for an analyst', async () => {
+		for (const role of ['investigator', 'compliance_officer', 'admin']) {
+			signIn(role);
+			const { container, unmount } = await render(Page);
+			await settle();
+			const link = [...container.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'New case');
+			expect(link?.getAttribute('href'), role).toBe('/cases/new');
+			unmount();
+		}
+		signIn('analyst');
+		const { container } = await render(Page);
+		await settle();
+		expect([...container.querySelectorAll('a')].some((a) => a.textContent?.trim() === 'New case')).toBe(false);
+	});
+
+	it('the status, type, priority and assignee selects each set their filter and go back to page 1', async () => {
+		refUsers.list = [{ id: 'U2', name: 'Ivan Investigator', role: 'investigator' }];
+		page.state = { caseSearch: '?page=3' };
+		const { container } = await render(Page);
+		await settle();
+		await select(container, 'status', 'closed');
+		await select(container, 'type', 'fraud');
+		await select(container, 'priority', 'critical');
+		await select(container, 'assignee', 'U2');
+		// No navigation lands here, so each change builds on the one before (the pending address).
+		expect(navs.map((n) => n.url)).toEqual([
+			'/cases?status=closed',
+			'/cases?status=closed&type=fraud',
+			'/cases?status=closed&priority=critical&type=fraud',
+			'/cases?status=closed&priority=critical&type=fraud&assignee=U2'
+		]);
+	});
+
+	it('each select, changed on its own, sends only its own filter', async () => {
+		refUsers.list = [{ id: 'U2', name: 'Ivan Investigator', role: 'investigator' }];
+		const changes: [string, string, string][] = [
+			['status', 'all', '/cases?status=all'],
+			['type', 'kyc', '/cases?type=kyc'],
+			['priority', 'low', '/cases?priority=low'],
+			['assignee', 'unassigned', '/cases?assignee=unassigned']
+		];
+		for (const [name, value, url] of changes) {
+			navs.length = 0;
+			const { container, unmount } = await render(Page);
+			await settle();
+			await select(container, name, value);
+			expect(navs.map((n) => n.url), name).toEqual([url]);
+			unmount();
+		}
+	});
+
+	it('Clear filters, on an empty list, drops every filter', async () => {
+		page.state = { caseSearch: '?q=zzz&type=fraud&priority=low&overdue=true&page=2' };
+		const container = await shownWith(paged());
+		button(container, 'Clear filters')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases']);
+	});
+
+	it('Clear filters, on an empty board, keeps the board', async () => {
+		page.state = { caseSearch: '?view=board&type=fraud' };
+		const container = await shownWith(paged());
+		button(container, 'Clear filters')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?view=board']);
+	});
+
+	it("the pager's Next and Previous go one page on and back, keeping the other filters", async () => {
+		page.state = { caseSearch: '?type=aml&page=2' };
+		const container = await shownWith({ ...paged('CS-1'), total: 60, page: 2 });
+		expect(container.querySelector('.pagination__page')?.textContent).toContain('Page 2 / 3');
+		button(container, 'Next page')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/cases?type=aml&page=3']);
+
+		await land(navs[0]);
+		calls.at(-1)!.resolve({ ...paged('CS-1'), total: 60, page: 3 });
+		await settle();
+		expect(button(container, 'Next page')!.disabled).toBe(true);
+		button(container, 'Previous page')!.click();
+		await settle();
+		expect(navs[1].url).toBe('/cases?type=aml&page=2');
+	});
+
+	it('a case opens from its row in the table', async () => {
+		const container = await shownWith(paged('CS-11', 'CS-12'));
+		expect([...container.querySelectorAll('tbody a.link-strong')].map((a) => a.getAttribute('href'))).toEqual([
+			'/cases/CS-11',
+			'/cases/CS-12'
+		]);
+	});
+
+	it('a case opens from its card on the board', async () => {
+		page.state = { caseSearch: '?view=board' };
+		const container = await shownWith(paged('CS-21'));
+		expect([...container.querySelectorAll('a.board__card')].map((a) => a.getAttribute('href'))).toEqual(['/cases/CS-21']);
 	});
 });
