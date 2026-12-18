@@ -116,3 +116,108 @@ Until it lands the list's "New case" link opens the `/cases/new` placeholder (a 
 4. Consequence: contained (client-side page over the mock back end; reads only).
 
 Budget: $40 on the card; estimate $15 to $25 to Ready for review.
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-18
+
+### In one paragraph
+
+Port the old `CaseListComponent` as RISC-16 and RISC-29 ported their lists: the logic as pure functions in
+`case-list.ts` beside the page, checked against a golden made by running the old component's own code, and the
+page as thin markup over them. The reference's eight specs then run unchanged in the page-spec run.
+
+### Design
+
+- `case-list.ts`, from `case-list.component.ts` line by line:
+  - `CaseFilters`, `DEFAULTS` (status `active`, sort `updatedAt` `desc`, page 1, pageSize 20, view `table`).
+  - `parseFilters(params)`: as the old `parse`: `dir` is taken as written (the old code casts, it does not check),
+    `page` and `pageSize` are `Number(v) || default`, `view` is `board` or `table`.
+  - `filtersToSearch(filters, patch)`: the old `update`: page back to 1 unless the patch sets it, defaults left
+    out, keys in `DEFAULTS` order, Angular's query encoding (the same `encodeQuery` as `alert-list.ts`).
+  - `clearSearch(filters)`: `?view=board` in the board view, else ``.
+  - `listQuery(filters)`: `{ ...filters, status, pageSize, page }` with the board's `active` / 200 / 1 and "all"
+    sending no status; `view` stays in the request as the old code sends it (the mock ignores it).
+  - `isOverdue(c, now)`, `column(items, status)`, `BOARD_COLUMNS`, `assigneeOptions(users)`, `STATUS_OPTIONS`
+    (Active, the six statuses in `CASE_STATUS_ORDER` with their labels, All statuses), type and priority options.
+- `cases.ts`: `list(query, signal?)`, identical to RISC-36's line.
+- `+page.svelte`: reads `page.url.searchParams` through `parseFilters`; an effect loads on every URL change or
+  retry, aborting the older request (the old `switchMap`); `goto(search)` for each change (a new history entry,
+  as `router.navigate`); the old markup and classes (`segmented segmented--inline`, `toolbar`, `input-icon`,
+  `table-wrap is-loading`, `board__*`, `hide-sm`, `hide-md`, `text-danger`), the "New case" link inside
+  `HasRole` for investigator, compliance officer and admin. Search submits on Enter and on the `search` event.
+  Skeleton (8 rows) only while there is no result; the error state replaces the list; empty state "No cases
+  found" with "Clear filters".
+- `playwright.pages.config.ts`: `caseListSpecs` (the eight titles) in a desktop project over `cases.spec.ts`,
+  `auth.spec.ts` and `resilience.spec.ts` and a phone project over `ref-mobile.spec.ts`, each with its own grep,
+  as RISC-47 did. `playwright.config.ts` is not changed (its deferred lines are pinned by RISC-11's and RISC-15's
+  tests).
+- Old code for the golden: a script under `docs/cards/RISC-51-sbs/` runs the old `parse`, `update`, `clearFilters`,
+  list-argument and `isOverdue` code (copied verbatim from `cba2465`, Angular's router replaced by recording the
+  `queryParams` it is given, serialised with Angular's own `DefaultUrlSerializer` rules) over a table of inputs,
+  and writes the golden JSON the unit test compares with.
+
+### Roadmap (also the card's tasks)
+
+1. Acceptance tests, one per criterion, committed first and failing (Test design).
+2. `cases.list` and `case-list.ts` with the old rules; the golden from the old code; AC3 and AC4's unit tests pass.
+3. The page: table, filters, sorting, paging, error, empty and loading states.
+4. The board view and the "New case" link; the page-spec projects; AC1 and AC2 pass.
+5. Full pipeline green; sensitivity check (break one rule, see a test fail); move to Ready for review.
+
+### Known differences (the person's to categorise; my proposed category)
+
+1. "New case" opens the `/cases/new` placeholder until a card ports the create page: **intended, until then**.
+
+None other found: the page reads only, the request and the URL are pinned to the old ones by AC3.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The reference's `e2e/cases.spec.ts` stays byte-identical to risc-lab `cba2465`, and the page-spec run
+  passes its five "Case list" specs: "defaults to active cases in a table", "status filter covers every workflow
+  state", "search by case ID finds a single case", "board view groups cases into workflow columns" and "analysts
+  cannot open new cases from the list".
+- AC2: The page-spec run passes, unchanged from the reference, "Authentication the session survives a full page
+  reload" (`e2e/auth.spec.ts`), the smoke row "/cases" (`e2e/resilience.spec.ts`) and the phone spec "/cases has
+  no horizontal page scroll" (`e2e/ref-mobile.spec.ts`).
+- AC3: For the same address and the same filter change, the new page reads the same filters, sends the same list
+  request (parameters and values) and writes the same address as the old component, including the board view
+  (active, page 1, 200 per page), "All statuses" (no status), "Clear filters" and the return to page 1. Shown by
+  a unit test against a golden made by running the old component's code (risc-lab `cba2465`) over the same
+  inputs; the golden leaves out nothing.
+- AC4: The page's rules give what the old ones give: overdue (not closed, not SAR filed, due before now), the
+  board's four columns and the cases in each, the assignee choices (every user but analysts and admins, after
+  "Anyone", "Assigned to me" and "Unassigned") and the "New case" link for investigators, compliance officers and
+  admins only. Shown by unit tests.
+- AC5:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`):
+- Type checking (reference `tsconfig.json`, strict, `strictTemplates`): AC5, through `npm run check` and
+  `npm run typecheck:e2e`.
+- Unit and e2e runners as RISC-7 set them (Vitest; `playwright.config.ts` and RISC-29's
+  `playwright.pages.config.ts`): AC1 to AC5.
+- Build budgets (reference `angular.json`: 4 kB of styles per component, 1.5 MB initial): AC5, through
+  `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`.
+- Linting: none in the reference, none here. Coverage thresholds: none in the reference (`karma.conf.js` only
+  reports), none here.
+
+**Proposed consequence:** contained. A read-only client-side page over the mock back end in `localStorage`: no
+real data, money, security or other teams' code; no file matches the consequence paths.
+
+### Separate card proposed
+
+"Cases: open a new case page" (risc-lab-svelte): the reference's `case-create.component` at `/cases/new`; passes
+`e2e/cases.spec.ts`'s three "Opening a case" specs and the `/cases/new` smoke row. Link: none (`follows` in the
+sense of independent: neither waits on the other). Backlog is a person's stage, so the person makes it:
+`relay card create RISC --title "Cases: open a new case page" --description "Port the reference's /cases/new page (case-create.component), keeping every user flow and UI: e2e/cases.spec.ts 'Opening a case' (3 specs) and the /cases/new smoke row."`
+
+### Decisions I took (SA-3)
+
+- `cases.list` is written as RISC-36's line, not imported from its branch: the card does not wait on RISC-36,
+  and the merge keeps one copy.
+- The golden is made from the old code run under Node with Angular's router replaced by a recorder, as RISC-29's
+  date golden ran Angular's own `formatDate`: a checker can rerun it.
+- The page-spec projects get their own grep, as RISC-47's, because RISC-16's and RISC-36's acceptance tests pin
+  the top-level grep and the `test:e2e` script.
