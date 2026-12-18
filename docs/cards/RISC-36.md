@@ -280,3 +280,41 @@ Roadmap steps 2 to 5 built on `card/RISC-36`, the tests unchanged. Code commits:
 **Not compared.** No mask. Outputs the specs do not read: pixel layout, and the toasts' wording beyond their titles and the disposition and "Linked to case" lines.
 
 **Known differences.** 1: "escalating to a new case creates it and navigates there" does not run (it checks the case detail page, no card yet). 2: Admin "Audit trail" and "System reset" do not run (admin pages). Both outside the agreed inputs (RISC-Q65).
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-18
+
+Verdict: **SEND BACK to Ready to build.** One user-visible difference from the old page that no answer accepts.
+
+Checked source-blind: I did not read the change, this file's earlier sections, the builder's comments, the PR description or the journal. Sources: the card's description, the person's answers to the Plan question (criteria AC1 to AC4 agreed; Known differences 1 and 2 outside the agreed inputs; no exception to SA-2, the card adds its own run and config), `.prime/facts.md`, the repository's tests and configs, the built artifacts, and my own runs in `.prime/tmp/RISC-36/verifier-1/`. No `Note:` line was in my brief.
+
+### Pipeline on the latest commit (73ba786)
+
+| Criterion | Tests | Run | Result |
+|---|---|---|---|
+| AC1 the 19 reference specs pass | `playwright.alert-detail.config.ts` (alerts, auth, resilience, phone), `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` | [50126954607](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50126954607) | 19/19 passed; 7/7 AC1 checks passed |
+| AC2 the page shows what the old one shows | `e2e/risc-36-investigation.spec.ts` AC2 (9), `src/acceptance/risc-36/AC2-AC3-alert-detail-rules.spec.ts` | same run | passed (main e2e 113/113, unit 1367/1367) |
+| AC3 the actions behave as the old ones | `e2e/risc-36-investigation.spec.ts` AC3 (8), `AC3-failed-writes.svelte.spec.ts` (7), `AC3-case-requests.svelte.spec.ts` (3) | same run | passed |
+| AC4 no existing test changed | `tests/acceptance/RISC-36-AC4-tests-unchanged.test.mjs` | same run | 2/2 passed |
+
+Red runs: [50110312550](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50110312550) (0fbce07) and [50111964897](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50111964897) (5089cac): the card's unit tests 28 failed (AC2, AC3). The e2e step never ran red in the pipeline because the unit step stopped it first; my own undo run (below) shows the e2e tests red without the page.
+
+Reference specs `e2e/alerts.spec.ts`, `auth.spec.ts`, `resilience.spec.ts`, `ref-mobile.spec.ts` are byte-identical to risc-lab cba2465 (`cmp`). The 19 selected titles exclude exactly "escalating to a new case creates it and navigates there" (Known difference 1).
+
+### Side-by-side (old risc-lab cba2465 production build against this head's build)
+
+- The 19 reference specs and the card's 17 e2e tests run against the **old** app: 19/19 and 16/17. The one failure is the card's own "AC2 the tabs carry the counts" test: the old tabs' text content has leading and trailing spaces; tab boxes are identical in size and position on both, so the difference is not visible (group B).
+- Sweep: every alert of the seed (249) plus three unknown ids, as four personas (analyst, investigator, compliance officer, admin), 1,008 page loads per environment, in two environments: UTC/en-US and Pacific/Kiritimati/ar-EG, clock fixed at 2026-12-18T12:00Z. Compared per page: the visible text of `<main>`, its accessibility snapshot, the tabs' text content, the document title, the URL and page errors. No mask beyond removing trailing spaces before a line break in the visible text. Not compared: the content of the Transactions, Notes and History tabs (only the Overview tab is open on load) and the actions; those are covered by the reference specs and the card's tests, run against both apps above.
+- Result, both environments the same: 12 records identical on every field (the unknown ids); 996 differ only in group B; 240 (60 alerts with two or more counterparty countries, times four personas) also differ in group A. No other difference.
+
+**Group A (finding, not accepted by any answer):** in "Counterparty countries" the old page shows a space between one country and the next flag; the new page has none, so the country code touches the next flag. Example AL-00006: old `🇧🇾 BY 🇩🇪 DE`, new `🇧🇾 BY🇩🇪 DE`; old first chip 38 px wide, new 34 px. Screenshots `shot-ref-countries.png`, `shot-head-countries.png` in my scratch folder. Direction: different; source: the change; reach: user-visible, 60 of 249 alerts. Inside AC2 (the activity summary). The card's AC2 test compares each chip's trimmed text, so it cannot see the gap.
+
+**Group B (equivalent, no action):** tab buttons' text content lacks the old leading and trailing spaces; rendered size and position are identical.
+
+### Sensitivity check
+
+- Undo mutant (head with the page and `Tabs.svelte` back to main's): 18/19 reference specs fail; "Persistence every browser context starts from the same pristine dataset" passes, as it does not depend on the page (equivalent). The card's 17 e2e tests: 17/17 fail.
+- Mutants of the built page bundle (`_app/immutable/nodes/12.*.js`), run with both e2e sets: score shown as "N/100" - killed by AC2 overview; SLA never red - killed by AC2 SLA; rationale joined without the blank check - killed by AC3 close dialogs; escalate always opens on "new case" - killed by AC3 existing case; counterparty countries sorted - survived the e2e tests (the picked alert's countries are already in order) but killed by the unit test `AC2-AC3-alert-detail-rules.spec.ts` with the same edit in the source (`prime-sensitivity`, record `sens-countries-order.json`).
+
+### For the builder
+
+Restore the space between counterparty country chips in the activity summary so AL-00006 reads `🇧🇾 BY 🇩🇪 DE` as in the old page, and add a test that would see it (for example the cell's whole text, not each chip trimmed).
