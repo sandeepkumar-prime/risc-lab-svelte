@@ -394,3 +394,10 @@ Verdict: SEND BACK to Ready to build. The exit criterion "every criterion's test
 - Open: the person's answer on changing that assertion.
 - Next step: on "OK", edit line 148-151 of `RISC-36-AC1-alert-detail-specs.test.mjs` to an ordered regex check, commit, push, wait for a green pipeline on the head, rerun node acceptance locally, record the run, then `prime-done` to Ready for review with `--release`.
 - Waits on: no card.
+
+## Build after RISC-Q96's answer, the card lead (ripley), 2026-12-18
+
+- sandeep.kumar answered RISC-Q96 item 1: "Loosen this card's AC1 check (default accepted)".
+- Changed only the assertion of `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` test "AC1 npm run test:e2e runs the main, pages, onboarding and alert-detail configs in that order, each required" (name unchanged): `test:e2e` must equal the four runs or start with them followed by ` && `, and contain no `||` or `;`. Dropping, reordering or making optional any of the four still fails it. No other test and no application code changed.
+- Node acceptance on the worktree (`node --test tests/acceptance/*.test.mjs`, log `.prime/tmp/RISC-36/logs/ac1-loosened-acceptance.log` in the programme folder): 108 of 108 pass.
+- Pipeline on the pushed head: see the stage-done comment.

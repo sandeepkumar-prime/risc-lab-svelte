@@ -145,9 +145,14 @@ test('AC1 the alert-detail run takes alerts, auth and resilience on desktop and 
 
 test('AC1 npm run test:e2e runs the main, pages, onboarding and alert-detail configs in that order, each required', () => {
 	const script = packageJson().scripts?.['test:e2e'] ?? '';
-	assert.equal(
-		script,
-		'playwright test && playwright test -c playwright.pages.config.ts && playwright test -c playwright.onboarding.config.ts && playwright test -c playwright.alert-detail.config.ts'
+	// These four runs in this order, joined by &&; later runs may follow (RISC-Q96: loosened so that RISC-30's
+	// profile run can follow), and no run may be optional (no || or ;).
+	const fourRuns =
+		'playwright test && playwright test -c playwright.pages.config.ts && playwright test -c playwright.onboarding.config.ts && playwright test -c playwright.alert-detail.config.ts';
+	assert.ok(
+		script === fourRuns || script.startsWith(`${fourRuns} && `),
+		`test:e2e starts with the four runs in order, joined by &&: ${script}`
 	);
+	assert.doesNotMatch(script, /\|\||;/, 'every run is required');
 	assert.ok(ONBOARDING_CONFIG && PAGES_CONFIG);
 });
