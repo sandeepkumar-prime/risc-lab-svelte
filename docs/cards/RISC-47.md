@@ -271,3 +271,40 @@ Decision (SA-3): the steps and `current` live in `src/lib` beside the stepper, n
 - Open items: none for a person. Merge note: RISC-36 adds `src/lib/core/services/cases.ts` with `list`; whichever merges second keeps both, and `cases.get` goes beside `list`.
 - Next step: Build, roadmap tasks 2 to 6 on the card's checklist: services, `case-detail.ts` (the stand-in in `.prime/tmp/RISC-47/standin/` is the old getters transcribed, with `#lib` imports), `WorkflowStepper.svelte`, the page per Design, then the sensitivity checks above, the pipeline green with the tests unchanged, and the pull request ready for review.
 - Waits on: no card.
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-18
+
+Blind check: I read the card's description and the person's two answered questions (split; AC1 to AC5 agreed, Known difference 1 intended until RISC-48, contained), `.prime/facts.md`, the build files, the tests and the reference. I did not read this file's earlier sections, the change's source, the pull request text or the builder's notes. The pipeline log names test files; that is all it told me. No `Note:` line was in my brief.
+
+Pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/18, head `8f6f001` (contains main `904b871`).
+
+### Criteria
+
+| Criterion | Test | Green run on `8f6f001` | Red run |
+|---|---|---|---|
+| AC1 five read specs of `cases.spec.ts` | e2e/cases.spec.ts (byte-identical to risc-lab cba2465): header/stepper/tabs/subject, four-eyes lock, SAR link, analyst SAR ID, unknown case; tests/acceptance RISC-47-AC1 (selection) | [50226445135](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50226445135): 5/5 passed (case-detail-desktop) | not in the pipeline (e2e skipped while unit was red); my run against main's build: 5/5 fail |
+| AC2 phone, smoke and retry specs | ref-mobile `/cases/CS-02051` no horizontal scroll, smoke `/cases/CS-02051`, "a failed detail request can be retried"; tests/acceptance RISC-47-AC2 | 50226445135: 3/3 passed | as AC1: my run against main: 3/3 fail |
+| AC3 two service reads | src/acceptance/risc-47/AC3-case-sar-requests.svelte.spec.ts | 50226445135: 3/3 passed | [50209130241](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50209130241) on `ce05763`: 3/3 failed |
+| AC4 golden side-by-side of the page rules | src/acceptance/risc-47/AC4-case-detail-rules.spec.ts (168) | 50226445135: 168/168 passed | 50209130241: 167/168 failed (the golden-coverage check passed, as it should with no port) |
+| AC5 check, build, existing tests unchanged | pipeline steps Check, Type check e2e, Build, Build output, Unit, E2E; tests/acceptance RISC-47-AC5 | 50226445135: every step green | n/a (kept behaviour) |
+
+AC5 by my own look: against main the change modifies no existing test file; it adds files and edits two Playwright configs (adds `cases.spec.ts`, new on this branch, to the main run's ignore list and two case-detail projects to the pages run). No existing spec is dropped.
+
+### Side-by-side (reference risc-lab cba2465 on Node 18 against `8f6f001` on Node 24, static builds)
+
+- Reference e2e: the 8 card specs pass on the reference build, on `8f6f001`, and fail 8/8 on main `904b871`.
+- Page sweep (`RISC-47-verify/sweep.cjs`): 63 ids (CS-02001 to CS-02060, CS-99999, `cs-02051`, `CS-2051`) x 4 roles (analyst, investigator, officer, admin) = 252 pages, every tab clicked; desktop 1440x900 and Pixel 7; en-US, UTC. Compared: title, h1, headings, tabs, buttons (name, disabled, title), links (name, href), selects (label, value, options, disabled), the main area's visible text, horizontal scroll, page errors.
+- Result, both viewports: 252/252 pages agree once two things are set aside: (1) Known difference 1, accepted: on the new page the transition buttons, Draft SAR and the Investigator and Priority selects are shown disabled, and the summary Edit, the note form and the evidence drop zone are absent, which is what the old app shows on a closed case (checked: the old app shows none of the three on its 12 closed cases); same direction as the answer, no wider. (2) Clock: 30 desktop and 25 phone panels differ only in an HH:MM one minute apart, because the mock seed is built from the load time; the old app against itself at another time shows 544 such panels. Whitespace between text nodes was removed before comparing (Angular and Svelte lay it out differently); nothing else was masked. No page errors, no horizontal scroll on either side.
+- Instrument: I regenerated the rules from the old getters over the old seed at 2026-12-09T12:00Z by my own script (`RISC-47-verify/regen-golden.ts`) and compared field by field with `AC4-case-detail-golden.json`: 55 cases, reached step, stepper index, tabs and counts, counterparties and order, active, transitions per role and with no user, Investigator list: 0 differences. Compared as parsed values, not raw bytes (the file's layout is its writer's).
+
+### Sensitivity (`prime-sensitivity`, records in `RISC-47-verify/sens-m*.json`)
+
+- Undo the change (main's build): AC1/AC2 e2e 8/8 fail. KILLED.
+- Counterparties sorted ascending: AC4 fails. KILLED.
+- Reached step without `_` to space: AC4 fails. KILLED.
+- Admins let into the Investigator list: AC4 fails. KILLED.
+- SAR read sent to `/api/sar/`: AC3 fails. KILLED.
+
+### Verdict
+
+Every criterion holds on the latest commit; side-by-side agrees within the one accepted difference; sensitivity done. Gap outside the criteria, for the accept question: the write actions (RISC-48) are untested here by design; AC1/AC2 have no red run in the pipeline, only mine against main.
