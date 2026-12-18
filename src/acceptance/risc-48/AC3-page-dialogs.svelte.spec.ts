@@ -10,7 +10,7 @@ import { render } from 'vitest-browser-svelte';
 import { tick } from 'svelte';
 import golden from './AC3-confirm-upload-golden.json';
 import { api, mockDb } from '../../lib/core/http/api';
-import type { CaseStatus } from '../../lib/core/models';
+import type { Case, CaseStatus } from '../../lib/core/models';
 import { auth } from '../../lib/core/services/auth.svelte';
 import { confirm } from '../../lib/core/services/confirm.svelte';
 import { text } from '../../test-helpers/ui';
@@ -57,13 +57,15 @@ afterEach(() => {
 afterAll(() => auth.logout(false));
 
 /** The case in the mock back end; the golden's second id (CS-00007, not seeded) is a copy of CS-02051 under that id. */
-function caseFor(caseId: string) {
-	let c = mockDb.state.cases.find((x) => x.id === caseId);
+function caseFor(caseId: string): Case {
+	// The mock back end is the reference's own code and is typed loosely here.
+	const all = (mockDb.state as unknown as { cases: Case[] }).cases;
+	let c = all.find((x) => x.id === caseId);
 	if (!c) {
-		const base = mockDb.state.cases.find((x) => x.id === 'CS-02051');
+		const base = all.find((x) => x.id === 'CS-02051');
 		if (!base) throw new Error('no seeded case CS-02051');
 		c = { ...$state.snapshot(base), id: caseId };
-		mockDb.state.cases.push(c);
+		all.push(c);
 	}
 	return c;
 }

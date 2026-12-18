@@ -238,3 +238,16 @@ Local run (macOS, this run's machine, native npm): `npm run check` 0 errors; uni
 Main moved (RISC-36 merged, `7ad137e`) and PR 19 conflicted in `cases.ts`, so no pipeline ran. Merged main into the branch (`d2d750b`): `cases.ts` keeps RISC-36's `list` and this card's writes, as Assess foresaw. The local clone was shallow (an earlier `fetch --depth=1`); unshallowed to merge.
 
 Pipeline on `d2d750b`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50311571250 (success): acceptance checks 115 of 115 (RISC-48 AC1 and AC5 among them), build output 2 of 2, unit 1741 of 1741 in 103 files (`AC2-page-requests` 4 tests), e2e 115 + 41 + 16 + 19 + 15, all pass. PR 19 mergeable, ready for review. The acceptance tests from Test design are unchanged; the one file added is the review's.
+
+## Build again, after the second blind review (ripley, lead-sandeep.kumar), 2026-12-18
+
+Review finding (send-back of 14:27): AC3 pinned the helpers `transitionConfirm` and `removeConfirm`, not what the page hands to `confirm.ask` (`+page.svelte` lines 116 and 193); a page with another title or message, or a transition sent without its confirmed comment, passed every spec.
+
+Fix: a new card test, `src/acceptance/risc-48/AC3-page-dialogs.svelte.spec.ts` (Chromium, names start "AC3"). For each of the 22 transitions in the AC3 golden (recorded from the old `runTransition`, ids CS-02051 and CS-00007; CS-00007 is not seeded, so the test copies CS-02051 under that id), it puts the case in the status, signs in as a role allowed to make the move, clicks the button on the rendered page, and checks that `confirm.ask` received exactly the golden's options (title, message, confirmLabel, commentLabel, commentRequired, danger). It then confirms with a comment and checks `POST /api/cases/<id>/transition { to, comment }`. Each golden removal (old `removeDocument`) gets the same check through the Evidence tab's Remove button, then `DELETE /api/cases/<id>/documents/<doc id>`. A cancelled dialog sends no request. No page code changed; no earlier test file changed.
+
+Sensitivity (`bin/prime-sensitivity`, one copy per mutant in `.prime/tmp/RISC-48/sens`, records in `docs/cards/RISC-48-sens/ac3-page-*.json`), all KILLED:
+1. transition dialog title changed to "Are you sure?": "AC3 CS-02051 open ..." and the other 19 transition tests fail;
+2. transition sent without `r.comment` (the reviewer's): the 10 transitions' "posts the comment" tests fail;
+3. Remove dialog message changed: both "AC3 Remove ..." tests fail.
+
+Local run (macOS, native npm): `npm run check` 0 errors; unit 1767 of 1767 in 104 files before the type fix; RISC-48 acceptance specs 50 of 50 after it. Pipeline on the last commit: see the Build done comment.
