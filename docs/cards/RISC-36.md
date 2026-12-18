@@ -409,3 +409,53 @@ Verdict: SEND BACK to Ready to build. The exit criterion "every criterion's test
 - Open: only the move; Ready for review was full when I tried.
 - Next step: when Ready for review has room, move RISC-36 there (no further code). If main moves first, merge it in and check the pipeline again.
 - Waits on: no card; a free slot in Ready for review.
+
+## Verify (Tess, third run): every criterion holds
+
+Source-blind, one verifier. Checked commit `234de20` (PR #17 head) against main `001a3ed` and the reference risc-lab `cba2465`. The criteria were read from the person's answers (RISC-Q65 item 1, RISC-Q96) and the test names, not from this file. No `Note:` line was in the brief.
+
+### Pipeline
+
+- Run on `234de20`: [50281712801](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50281712801), success. Acceptance 108/108, build output 2/2, unit 1717/1717 (99 files), e2e: main 115, pages 31, onboarding 16, alert-detail 19, profile 15, all passed, no flaky or skipped.
+- Red run (tests committed before the code): [50110312550](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50110312550) on `0fbce07`, unit step failed on the card's AC2/AC3 specs (3 files failed). Its e2e step was skipped, so the e2e red is my own run below (M0).
+
+| Criterion | Test | Run on `234de20` | Result |
+|---|---|---|---|
+| AC1 19 reference specs pass | `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` (7 checks); the 19 titles in `playwright.alert-detail.config.ts` | 50281712801, Acceptance checks and E2E tests (19 passed) | pass |
+| AC2 page shows what the old one showed | `src/acceptance/risc-36/AC2-AC3-alert-detail-rules.spec.ts`, `AC2-id-change.svelte.spec.ts`, `e2e/risc-36-investigation.spec.ts` AC2 rows | 50281712801, Unit tests and E2E tests | pass |
+| AC3 user flows (assign, close, escalate, notes, failed writes) | `AC2-AC3-alert-detail-rules.spec.ts`, `AC3-case-requests.svelte.spec.ts`, `AC3-failed-writes.svelte.spec.ts`, e2e AC3 rows | 50281712801, Unit tests and E2E tests | pass |
+| AC4 existing tests unchanged, pipeline green | `tests/acceptance/RISC-36-AC4-tests-unchanged.test.mjs` and the whole run | 50281712801 | pass |
+
+The AC1 check of `test:e2e` matches the person's RISC-Q96 answer: the four runs in order joined by `&&`, more may follow, no `||` or `;`.
+
+### Side-by-side (reference production build in node:18 against this head's build, each served statically)
+
+- Inputs: all 249 seeded alerts plus 5 edge ids (`AL-99999`, `AL-00000`, `al-00051`, `AL-00051%20`, `garbage`), every tab of each: 255 inputs. Captured: the page text (raw, whitespace not collapsed), h1, title, buttons with disabled state, selects with options and values, links with targets, inputs, dialogs, toasts, tabs with selection.
+- Environments: en-US/UTC and ar-EG/America/New_York. 0 of 255 differ in each.
+- Flows, each in a fresh browser: assign to me, reassign, unassign, close false positive (last reason, rationale with spaces), close true positive (blank rationale), cancel, add note (blank, then multi-line with spaces) on 8 alerts of every status and assignee kind: 80 runs, 0 differ, mock database state after each included.
+- Escalation: open, new case, new case with investigator, existing case, blank title, on 7 alerts (no case, active case in pending_review, investigating and escalated, closed and SAR-filed cases): 35 runs, 0 differ, cases created and alert state included.
+- Load under failure injection (failureRate 1): same error state in both.
+- Masks and normalisations: none. Same fixed clock (2026-12-18T10:00Z) on both sides; the two public APIs aborted on both sides.
+- Instrument check: the same comparer on the reference against itself across the two environments reports 250 of 255 differing (the time zone), so it sees differences.
+- Not compared side by side: failed writes (the mock reads its failure setting at start-up, so a write cannot fail after a good load from outside the app; the admin page that toggles it is outside this card). They are covered by `AC3-failed-writes.svelte.spec.ts`, which M0 kills.
+- Main against head: main has no investigation page; M0 runs the card's tests on main's page.
+
+### Sensitivity (my own mutants, in a scratch copy)
+
+| Mutant | Test that failed | Verdict |
+|---|---|---|
+| M0 page, Tabs and cases service back to main's | alert-detail run 18 of 19 failed; `risc-36-investigation.spec.ts` 18 of 18 failed; unit 12 of 30 failed (id-change, case-requests, failed-writes) | killed |
+| M1 `in_review` no longer open for triage | AC3 new and in_review are open... | killed |
+| M2 admins kept in the assignment list | AC3 the assignment list offers every active user but admins... | killed |
+| M3 analysts kept in the investigator list | AC3 the investigator list offers active users who are neither admins nor analysts... | killed |
+| M4 rationale not trimmed in the disposition | AC3 the disposition is "reason – rationale" with the rationale trimmed... | killed |
+| M5 alert-detail run dropped from `test:e2e` | AC1 npm run test:e2e runs the main, pages, onboarding and alert-detail configs... | killed |
+| M6 alert-detail run made optional (`|| true`) | same AC1 check | killed |
+| M7 an existing test file changed and committed | AC4 no existing test is changed or removed | killed |
+
+
+### Outside the criteria
+
+- With failure injection set after the page loaded, escalation then opens the case detail page (main's, not this change), where the reference shows an Edit button and "Start investigation" enabled and this build disables it. Not caused by this card; the case page has no card yet.
+
+Verdict: every criterion holds; to Offered.
