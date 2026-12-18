@@ -400,4 +400,12 @@ Verdict: SEND BACK to Ready to build. The exit criterion "every criterion's test
 - sandeep.kumar answered RISC-Q96 item 1: "Loosen this card's AC1 check (default accepted)".
 - Changed only the assertion of `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs` test "AC1 npm run test:e2e runs the main, pages, onboarding and alert-detail configs in that order, each required" (name unchanged): `test:e2e` must equal the four runs or start with them followed by ` && `, and contain no `||` or `;`. Dropping, reordering or making optional any of the four still fails it. No other test and no application code changed.
 - Node acceptance on the worktree (`node --test tests/acceptance/*.test.mjs`, log `.prime/tmp/RISC-36/logs/ac1-loosened-acceptance.log` in the programme folder): 108 of 108 pass.
-- Pipeline on the pushed head: see the stage-done comment.
+- Pipeline on the pushed head `6227aaf`: run 50280635885, success, every step. PR #17 ready (not draft), mergeable.
+- Build's exit criteria hold. The move to Ready for review was refused: that stage is full (2 of 2, RISC-48 and RISC-51).
+
+## Checkpoint, the card lead (ripley), 2026-12-18, after RISC-Q96
+
+- Learned: Build is finished on `6227aaf` (pipeline green, 108 of 108 node acceptance checks locally).
+- Open: only the move; Ready for review was full when I tried.
+- Next step: when Ready for review has room, move RISC-36 there (no further code). If main moves first, merge it in and check the pipeline again.
+- Waits on: no card; a free slot in Ready for review.
