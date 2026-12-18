@@ -184,7 +184,35 @@ Roadmap tasks on the card's checklist (Relay): 1 Test design, 2 Services, 3 Rule
 
 Fresh reader: no specialist could be started in this run either; the self-read findings 1 to 6 above stand resolved, and the person's agreement to AC1 to AC5 came after them.
 
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-18
+
+### Tests, one or more per criterion
+
+| Criterion | Test | Runs in |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-47-AC1-case-detail-read-specs.test.mjs`: `e2e/cases.spec.ts` byte for byte (blob `88a9528…`, risc-lab `cba2465`); its 22 titles; the case-detail projects select exactly the 5 read specs and none of Known differences 2; no other run selects them; main run leaves the file out. The 5 specs themselves: `e2e/cases.spec.ts` in the pages run, project `case-detail-desktop` | acceptance checks; E2E tests |
+| AC2 | `tests/acceptance/RISC-47-AC2-phone-smoke-retry-specs.test.mjs`: resilience and phone specs still byte for byte; exactly the `/cases/CS-02051` phone and smoke rows and the retry test selected, each on the reference device. The 3 specs: pages run, projects `case-detail-desktop` and `case-detail-phone` | acceptance checks; E2E tests |
+| AC3 | `src/acceptance/risc-47/AC3-case-sar-requests.svelte.spec.ts`: `cases.get` and `sars.get` each one GET, path, no query, no body, answer equals the mock's; unknown case rejects | unit, Chromium |
+| AC4 | `src/acceptance/risc-47/AC4-case-detail-rules.spec.ts` over `AC4-case-detail-golden.json` (55 cases, 4 roles and no user, 8 users): step, stepper index, tabs and counts, counterparties and order, active, transitions and `allowed`, Investigator list. A first test ties the golden inputs to this app's seed | unit, Node |
+| AC5 | `tests/acceptance/RISC-47-AC5-tests-unchanged.test.mjs` (no existing test file changed against main's tip; card tests named by criterion). Check, e2e type check, build and every test: the pipeline on the last commit, observed | acceptance checks; pipeline |
+
+**Golden (AC4).** `docs/cards/RISC-47-sbs/build-golden.mjs <risc-lab> <node_modules with typescript 4.9.5 and rxjs 7.8.1> <out dir> <golden.json>` transpiles the old component, stepper, mock API, mock DB and seed (and what they import) with TypeScript's `transpileModule`; `@angular/*` become no-op stand-ins (decorators that do nothing), rxjs is real. It builds the old seed at 2026-12-09 12:00 UTC, asks the old `MockApi` for `GET /api/cases/:id` per case, sets it as the old component's `data` and reads the getters; stepper `current` from the old stepper class; `investigators$` over the old `GET /api/users`. Two runs gave byte-identical output. Statuses covered: sar_filed 18, pending_review 12, closed 12 (all reached pending review), escalated 7, investigating 6; at most 6 counterparties in any case.
+
+### Decisions I took (SA-3)
+
+- **The 8 e2e titles run in two projects of their own inside the pages run** (`case-detail-desktop`, `case-detail-phone`, each with `grep: caseDetailReadSpecs`), not in the run's top-level grep as Plan said: RISC-16's AC1 test pins that grep to `[...pageSpecs, ...alertQueueSpecs]`. Not a config of its own as RISC-36 did: RISC-36's AC1 test (not yet on main) pins the `test:e2e` script to an exact string, so any new config would break it when both merge. `npm run test:e2e` is unchanged. Playwright's project `grep` replaces the config's (checked with `--list`: 8 tests in the two projects, the other 23 as before).
+- `playwright.config.ts`: `**/cases.spec.ts` added to the desktop `testIgnore` (union, as RISC-16 did); `deferredSpecs` unchanged. `.gitattributes`: `e2e/cases.spec.ts -text`.
+- The seed is loaded by path in the AC4 test (`import.meta.glob`), as the port's modules are: a static import made `svelte-check` type-check core under the app's tsconfig (30 errors).
+
+### Step 3: each test can pass
+
+Stand-ins in the worktree, never committed (copies in `.prime/tmp/RISC-47/standin/`): the old getters transcribed as `case-detail.ts`, and two one-line services. With them the 171 unit tests pass (`td-unit-standin.log`; the first try failed on the stand-in's own `$lib` import, SvelteKit 3 wants `#lib`). Without them: 170 fail, 1 passes (the golden check), each failure "… is missing (the RISC-47 port is not built yet)" (`td-unit-risc47.log`). Acceptance checks 91 of 91 pass locally (AC1 and AC2 check wiring; their e2e specs are the proof). `npm run check` 0 errors, `npm run typecheck:e2e` passes. Logs in `.prime/tmp/RISC-47/logs/` in the programme folder.
+
+### Sensitivity Build must run
+
+AC1, AC2 are new behaviour (red now). For AC4: in a copy, sort counterparties ascending, then let `reached` ignore `sar_filed`: AC4 must fail each time. For AC3: send `/api/case/<id>`: AC3 must fail.
+
 ## Checkpoint
 
-- Stage: Plan done; criteria agreed (RISC-Q85), consequence contained.
-- Next: Test design: copy `e2e/cases.spec.ts`, wire both e2e configs, tests `RISC-47-ACn-…`, AC4 golden from the reference, red run in the pipeline, draft pull request.
+- Stage: Test design. Tests committed and pushed; the pipeline on that commit and the draft pull request are recorded below once read.
+- Next: Build (roadmap tasks 2 to 6). Merge note: RISC-36 adds `src/lib/core/services/cases.ts` with `list`; whichever merges second keeps both.
