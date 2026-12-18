@@ -118,7 +118,7 @@ describe('case list page', () => {
 		await settle();
 		expect(calls).toHaveLength(2);
 		const newer = calls[1];
-		expect(newer.query.type).toBe('fraud');
+		expect(newer.query['type']).toBe('fraud');
 		expect(older.signal?.aborted).toBe(true);
 		expect(newer.signal?.aborted).toBe(false);
 
