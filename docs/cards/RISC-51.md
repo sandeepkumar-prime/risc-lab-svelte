@@ -371,3 +371,11 @@ Vitest files pass 424 of 424. Mutants of the stand-in (the sensitivity check Bui
 `+` in `q` to a space" and the matching text under Known difference 3 and Answer and outcome are **superseded**.
 `listQuery` passes `q` as typed and the shared `toQuery` sends it as `%2B`; Known difference 3 is no difference.
 AC3 is unchanged (no exclusion; compared with the old code's golden). Acked on the card.
+
+### Red run in the pipeline, ripley
+
+Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/20. Pipeline on 3fec601 (tests as
+30cb7f3, plus this card file): https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50263728483,
+**failed** at "Acceptance checks": 113 tests, 106 pass, 7 fail, the 7 being RISC-51 AC1 (5) and AC2 (2), each for
+the missing `caseListSpecs` and case-list projects. The pipeline stops at that step, so the AC3 and AC4 Vitest files
+are not reached there; their red is Tess's local run above (422 of 424 fail, each for the missing `case-list.ts`).
