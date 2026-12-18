@@ -139,16 +139,21 @@ page as thin markup over them. The reference's eight specs then run unchanged in
   - `isOverdue(c, now)`, `column(items, status)`, `BOARD_COLUMNS`, `assigneeOptions(users)`, `STATUS_OPTIONS`
     (Active, the six statuses in `CASE_STATUS_ORDER` with their labels, All statuses), type and priority options.
 - `cases.ts`: `list(query, signal?)`, identical to RISC-36's line.
-- `+page.svelte`: reads `page.url.searchParams` through `parseFilters`; an effect loads on every URL change or
-  retry, aborting the older request (the old `switchMap`); `goto(search)` for each change (a new history entry,
-  as `router.navigate`); the old markup and classes (`segmented segmented--inline`, `toolbar`, `input-icon`,
+- `+page.svelte`: the alert queue's URL pattern (`alerts/+page.svelte` lines 40 and 96 to 110), not a plain
+  `goto`: filters from `page.state.caseSearch ?? page.url.search`, each change a shallow `goto` with
+  `state: { caseSearch }` and a `pending` address so a second quick change builds on the first (a full `goto`
+  re-runs the route and can lose a change made just before a reload); `caseSearch` added to `App.PageState` in
+  `src/app.d.ts`. An effect loads on every filter change or retry, aborting the older request (the old
+  `switchMap`). The Status select only in the table view (old html line 15; `cases.spec.ts` line 37 checks it).
+  The assignee choices filter on role only (old line 36), not on `active` as the alert queue does; the old markup and classes (`segmented segmented--inline`, `toolbar`, `input-icon`,
   `table-wrap is-loading`, `board__*`, `hide-sm`, `hide-md`, `text-danger`), the "New case" link inside
   `HasRole` for investigator, compliance officer and admin. Search submits on Enter and on the `search` event.
   Skeleton (8 rows) only while there is no result; the error state replaces the list; empty state "No cases
   found" with "Clear filters".
-- `playwright.pages.config.ts`: `caseListSpecs` (the eight titles) in a desktop project over `cases.spec.ts`,
+- `playwright.pages.config.ts`: `caseListSpecs` (the eight titles, `/cases$` anchored) in a desktop project over `cases.spec.ts`,
   `auth.spec.ts` and `resilience.spec.ts` and a phone project over `ref-mobile.spec.ts`, each with its own grep,
-  as RISC-47 did. `playwright.config.ts` is not changed (its deferred lines are pinned by RISC-11's and RISC-15's
+  as RISC-47 did, named `case-list-desktop` and `case-list-phone` (not `desktop`, `mobile` or `case-detail-*`,
+  which RISC-47's AC1 test pins). `playwright.config.ts` is not changed (its deferred lines are pinned by RISC-11's and RISC-15's
   tests).
 - Old code for the golden: a script under `docs/cards/RISC-51-sbs/` runs the old `parse`, `update`, `clearFilters`,
   list-argument and `isOverdue` code (copied verbatim from `cba2465`, Angular's router replaced by recording the
@@ -166,8 +171,14 @@ page as thin markup over them. The reference's eight specs then run unchanged in
 ### Known differences (the person's to categorise; my proposed category)
 
 1. "New case" opens the `/cases/new` placeholder until a card ports the create page: **intended, until then**.
+2. Each row's Subject link opens `/customers/<id>`, still the placeholder on main until Customer 360 (RISC-30,
+   Offered) merges: **intended, until then**.
+3. A `+` in the search box: the old app sent it unencoded (Angular's `HttpUrlEncodingCodec`) and its mock read
+   it as a space, so "a+b" searched for "a b"; the new `toQuery` (RISC-24, shared with the alert and customer
+   lists) sends `%2B` and the mock searches for "a+b". No case ID, title or customer name holds a `+` in the
+   seed. **Intended** (the new app searches for what was typed); keeping the old would change the shared helper.
 
-None other found: the page reads only, the request and the URL are pinned to the old ones by AC3.
+Found by the fresh reader (2 and 3); none other.
 
 ### Proposed criteria (a person's to agree; not criteria until then)
 
@@ -177,15 +188,16 @@ None other found: the page reads only, the request and the URL are pinned to the
   cannot open new cases from the list".
 - AC2: The page-spec run passes, unchanged from the reference, "Authentication the session survives a full page
   reload" (`e2e/auth.spec.ts`), the smoke row "/cases" (`e2e/resilience.spec.ts`) and the phone spec "/cases has
-  no horizontal page scroll" (`e2e/ref-mobile.spec.ts`).
+  no horizontal page scroll" (`e2e/ref-mobile.spec.ts`, byte-identical to the reference's `e2e/mobile.spec.ts`).
 - AC3: For the same address and the same filter change, the new page reads the same filters, sends the same list
   request (parameters and values) and writes the same address as the old component, including the board view
-  (active, page 1, 200 per page), "All statuses" (no status), "Clear filters" and the return to page 1. Shown by
-  a unit test against a golden made by running the old component's code (risc-lab `cba2465`) over the same
-  inputs; the golden leaves out nothing.
+  (active, page 1, 200 per page), "All statuses" (no status), "Clear filters" and the return to page 1. Compared
+  as the decoded parameter names and values, in order, of the request and of the address; the inputs include a
+  space and a `+` in the search. Shown by a unit test against a golden made by running the old component's code
+  (risc-lab `cba2465`) over the same inputs; the comparison leaves out only the `+` of Known difference 3.
 - AC4: The page's rules give what the old ones give: overdue (not closed, not SAR filed, due before now), the
-  board's four columns and the cases in each, the assignee choices (every user but analysts and admins, after
-  "Anyone", "Assigned to me" and "Unassigned") and the "New case" link for investigators, compliance officers and
+  board's four columns and the cases in each, the assignee choices (every user but analysts and admins, an
+  inactive one included, after "Anyone", "Assigned to me" and "Unassigned") and the "New case" link for investigators, compliance officers and
   admins only. Shown by unit tests.
 - AC5:
   - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
@@ -221,3 +233,16 @@ sense of independent: neither waits on the other). Backlog is a person's stage, 
   date golden ran Angular's own `formatDate`: a checker can rerun it.
 - The page-spec projects get their own grep, as RISC-47's, because RISC-16's and RISC-36's acceptance tests pin
   the top-level grep and the `test:e2e` script.
+
+### Fresh reader (exit criterion)
+
+Archie (fresh context, started by the card lead) read the design and criteria against the old code; five findings,
+all resolved above:
+1. Subject link opens the customer placeholder: Known difference 2.
+2. `+` in a search decodes differently: Known difference 3.
+3. AC3 did not say at which level it compares: now the decoded names and values, in order, with a space and a `+`
+   in the inputs and the one exclusion named.
+4. The page must use the alert queue's shallow-routing pattern (`caseSearch` in `App.PageState`): in the design.
+5. Assignee choices filter on role only (AC4 now names an inactive user); Status select in the table view only: in
+   the design. Also: the new projects' names and grep must not collide with RISC-47's pinned ones (design), and
+   AC2 names `ref-mobile.spec.ts` as byte-identical to the reference's `mobile.spec.ts`.
