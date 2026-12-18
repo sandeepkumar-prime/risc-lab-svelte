@@ -368,3 +368,14 @@ Recipes and verdicts: `.prime/tmp/RISC-36/verifier-1/r2/sens/*.result.json`.
 **Verdict.** Every criterion holds on the head; no difference from the reference over the inputs above. Not tested by me: escalating to a new case's landing on the case page beyond its heading (Known difference 1, outside this card), the admin specs (Known difference 2), mobile beyond the two reference phone specs.
 
 **Verdict, final: SEND BACK to Ready to build.** While I verified, main moved to `001a3ed` (RISC-30's pull request 16 merged), and pull request 17 now conflicts with it in `package.json` (`git merge-tree --write-tree origin/main HEAD`: CONFLICT (content) in package.json). GitHub runs no pipeline on a conflicting pull request, so my commit `77d07e0` has no run and the exit criterion "every criterion's test passed in the pipeline on the latest commit" cannot hold. The criteria themselves held on `6e77c28` (above). Builder: merge main, keep both cards' `test:e2e` runs, push, and the pipeline must be green on the merge; the next Verify reruns the pipeline read and the side-by-side on that head.
+
+## Verify, Verify (Tess, verifier 1, rerun), 2026-12-18
+
+Verdict: SEND BACK to Ready to build. The exit criterion "every criterion's test passed in the pipeline on the latest commit" does not hold.
+
+- Pull request #17 (https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/17) head is `3d95eba`; GitHub reports it CONFLICTING with `main` (`001a3ed`), and it has no check run on the head. The last pipeline run on the branch is https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50242012006 on `6e77c28`, an earlier commit, so it is not proof for the head.
+- Reproduction, in a fresh clone: `git merge --no-commit --no-ff origin/main` on `card/RISC-36` gives `CONFLICT (content): Merge conflict in package.json`. The `test:e2e` script on the branch appends `playwright test -c playwright.alert-detail.config.ts`; `main` appends `playwright test -c playwright.profile.config.ts` to the same line.
+- Builder: merge `main` into `card/RISC-36`, keep both config runs in `test:e2e` (no existing test or config changed, per SA-2), push, and let the pipeline run on the new head.
+- Per-criterion table (AC1 to AC4): not judged. With no pipeline result on the head and an unknown merged state, a side-by-side run and mutants on this head would be spent on a commit that cannot merge; they belong to the next Verify.
+- Not read: the builder's sections of this file, commit bodies, PR description, builder comments. Commit subject lines seen in `git log` named a previous Verify verdict; this verdict rests only on the PR state, the run list and the trial merge above. No `Note:` line was in the brief.
+- Scratch: `.prime/tmp/RISC-36/verifier-1/run2-head`.
