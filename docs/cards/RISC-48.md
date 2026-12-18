@@ -136,3 +136,16 @@ No specialist is listed in this run's brief, so no fresh agent could be started.
 4. AC1's specs change state in the mock database; each Playwright test gets a fresh browser context and the seed is rebuilt per context, so the specs do not leak into each other (as on the reference). No change.
 5. `cases.ts` is also changed by RISC-36 (Ready for review): whoever merges second keeps both. Written in Assess. No change.
 6. RISC-47's AC1 test pins the case-detail projects' grep to `caseDetailReadSpecs` and asserts these 10 specs are not in it. Adding them to that list or those projects would break an existing test. Design now puts them in a project of their own. Resolved.
+
+Second reading, in a later run (ripley, after the person's answer), against risc-lab `cba2465` `case-detail.component.{ts,html}` cloned to the scratch folder (`.prime/tmp/RISC-48/ref`). Still no specialist in the brief, so no fresh agent: the gap stays, recorded here.
+
+7. The old `removeDocument`, `assign`, `setPriority` and `saveSummary` have no error handler: on a failure nothing changes on the page (the api's "Action failed" toast only). Design's "failed: nothing changes" holds for them. No change.
+8. Draft SAR is drawn only in the "no SAR" branch and only for investigator, compliance officer and admin (`*appHasRole`); RISC-47 already draws it so. AC4's "which write controls are shown" covers it. No change.
+9. Each uploaded file toasts "Evidence uploaded" with the returned document's name, files over the limit are skipped one by one (the rest still upload). In Design. No change.
+10. `dragOver` is cleared by `onFiles` and by `dragleave`; the drop zone prevents the default on `dragover` and `drop`. Added to the builder's notes: keep both `preventDefault`s, or the browser opens the dropped file.
+
+### Criteria (agreed by a person)
+
+hardayal answered RISC-Q93 on 2026-12-18 07:15 with the defaults: AC1 to AC5 as written under "Proposed criteria" above are the card's criteria; Known differences: none, keep the old behaviour (quirks included); consequence contained.
+
+Consequence: contained (client-side page over the in-browser mock back end; no real data, security, money or other teams' code)
