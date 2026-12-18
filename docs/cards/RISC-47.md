@@ -247,7 +247,22 @@ Local logs: `.prime/tmp/RISC-47/logs/build-*.log` in the programme folder. Main 
 - Sensitivity copies link the worktree's `node_modules` (the tool copies the tree without it).
 - The skeleton shows while `loading` alone, as the old template (`*ngIf="loading"`); the error state can show beside an older case, as the old one did.
 
+## Build after blind review, the card lead (ripley, lead-sandeep.kumar), 2026-12-18
+
+The blind reviewer sent the card back with two findings (comment 01a28768). Both fixed in commit `7fafec2`; the acceptance tests are unchanged.
+
+| Finding | What I did | Proof |
+|---|---|---|
+| 1. The stepper recomputed `FLOW` and `current` itself, so AC4's `stepIndex` was not what drew the steps | `FLOW` and `stepIndex` moved to `src/lib/case-flow.ts`; `WorkflowStepper.svelte` draws from `stepIndex`, and `case-detail.ts` re-exports both (AC4 loads them there, unchanged). New `src/lib/components/WorkflowStepper.svelte.spec.ts` draws the stepper for each of the 55 seeded cases and checks the ticked, current and closed steps and labels against the golden `stepIndex` recorded from the old code, plus an open case at step 1 | 56 tests pass; sensitivity `sens4.json` (done mark `i <= current`) KILLED |
+| 2. Overdue Due colour, six-row Top counterparties cut, in/out sign and colour untested | New `src/routes/(app)/cases/[id]/page.svelte.spec.ts` renders the page (case service stubbed with the mock back end's own answer, `$app/state` faked by `page-state.svelte.ts`): Top counterparties rows equal the golden's first six with the old cells for all 55 cases (no table when none); a crafted case with eight counterparties shows the six largest in order; every seeded transaction row's sign and colour follow its direction, plus a crafted in/out pair; Due is red only for an active case past due (four combinations) | 102 tests pass; sensitivity KILLED: `sens5.json` (Due without `isActive`), `sens6.json` (cut at 7), `sens7.json` (sign swapped), `sens8.json` (colours swapped) |
+
+Local, on the fix commit: `npm run check` 0 errors; `npm run test:unit` 1668 of 1668 in 92 files (was 1510 in 90). Acceptance and e2e runs: the pipeline on the branch's last commit, linked from pull request #18 and the Build done comment. Sensitivity recipes rerunnable from `docs/cards/RISC-47-sbs/sens4.json` to `sens8.json` (they link the worktree's `node_modules`, as before).
+
+Decision (SA-3): the steps and `current` live in `src/lib` beside the stepper, not in the route folder, so a shared component does not import from a route; the rules module re-exports them so AC4 is unchanged.
+
 ## Checkpoint
+
+- Stage (2026-12-18, Build after blind review): both findings fixed, see the section above; pull request #18 ready for review, card moved to Ready for review and released.
 
 - Stage (2026-12-18, Build): Build done, pull request #18 ready for review, card moved to Ready for review and released. The older notes below are from Test design.
 - Stage: Test design done, card moved to Ready to build and released (context budget past half; the charter's checkpoint rule).

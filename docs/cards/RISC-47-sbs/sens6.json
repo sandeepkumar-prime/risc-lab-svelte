@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/+page.svelte",
+    "search": "topCounterparties.slice(0, 6)",
+    "replace": "topCounterparties.slice(0, 7)",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-47/work/node_modules node_modules && npx vitest run --project client \"src/routes/(app)/cases\"",
+  "test_name": "a case with eight counterparties shows the six largest"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'a case with eight counterparties shows the six largest'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +0ms         -  src/routes/(app)/cases/[id]/page.svelte.spec.ts:62:30\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
