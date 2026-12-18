@@ -379,3 +379,62 @@ Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/20
 **failed** at "Acceptance checks": 113 tests, 106 pass, 7 fail, the 7 being RISC-51 AC1 (5) and AC2 (2), each for
 the missing `caseListSpecs` and case-list projects. The pipeline stops at that step, so the AC3 and AC4 Vitest files
 are not reached there; their red is Tess's local run above (422 of 424 fail, each for the missing `case-list.ts`).
+
+## Build, the card lead (ripley, lead-rajat.manik), 2026-12-18
+
+### In one paragraph
+
+The `/cases` placeholder is replaced by the old case list: `case-list.ts` holds the old component's rules line by
+line (no `+` mapping, per the person's note), `cases.list` is RISC-36's line, and `+page.svelte` is the old template
+on the shared components with the alert queue's shallow-routing pattern (`caseSearch` in `App.PageState`).
+`playwright.pages.config.ts` adds `caseListSpecs` and the `case-list-desktop` / `case-list-phone` projects. No test
+was changed. Main (RISC-30) was merged in at f7d24dc so the branch is current; the merge was clean.
+
+### Roadmap (tasks; Relay here has no `card task`, so they are kept here)
+
+1. Acceptance tests first: done in Test design (30cb7f3).
+2. `cases.list`, `case-list.ts`, AC3 and AC4: done, 4a18dd2 and c982410 (`dir` typed for `ListQuery`, value unchanged).
+   Vitest `src/acceptance/risc-51`: 424 of 424 pass locally.
+3. The page (table, filters, sorting, paging, error, empty, loading): done, 4a18dd2.
+4. Board view, "New case" behind `NEW_CASE_ROLES`, the page-spec projects: done, 4a18dd2. The eight specs pass
+   locally (`playwright test -c playwright.pages.config.ts --project case-list-desktop --project case-list-phone`).
+5. Pipeline and sensitivity: below.
+
+### Decisions I took (SA-3)
+
+- `CASE_STATUS_ORDER` is repeated in `case-list.ts` (the six statuses of the old `utils/workflow.ts`) rather than
+  added to `reference.ts`'s door, to keep the change to this page's files.
+- The New case link is `href="/cases/new"` (the old relative `routerLink="new"`, same address).
+
+### Sensitivity check (scratch copy of c982410, Vitest `server` project over `src/acceptance/risc-51`)
+
+| Mutant in `case-list.ts` | Tests failing |
+|---|---|
+| `sar_filed` counted as overdue | 3 |
+| board page size 20 | 10 |
+| no page reset in `filtersToSearch` | 10 |
+| `status=all` sent | 2 |
+| analysts kept in `assigneeOptions` | 2 |
+
+Each mutant is caught, with Tess's counts; the original was restored and the copy left in the scratch folder.
+
+### Compared, Not compared, Known differences
+
+- Compared: 64 addresses and 62 filter changes against the old component run under Angular 15.2.10 (filters read,
+  request parameters and values in order, address written, decoded); 91 overdue inputs, the board columns over the
+  55 seeded cases, the assignee choices over the seed users and a role table; plus the reference's 8 e2e specs.
+- Not compared: the assignee select's three fixed choices, the Status select only in the table view and the "New
+  case" link for the three roles are page markup, read in Review (AC1's e2e covers the analyst side). Encoding of
+  `@` in the address is compared at the decoded level only (equivalent).
+- Known differences (agreed, RISC-Q94): 1. "New case" opens the `/cases/new` placeholder until RISC-52; 2. the
+  Subject link opens the customer page (RISC-30 has now merged, so it is the real Customer 360). Difference 3 does
+  not exist: a typed `+` is searched as typed, as the old app did.
+
+### Runs on the final commit
+
+The commit that adds this section is the card's last; its pipeline run (every acceptance test: the node checks,
+Vitest with AC3 and AC4, and the E2E step with the eight case-list specs) is linked from the Build done comment
+on the card and shown on the pull request's checks. No acceptance test runs outside the pipeline.
+Local runs on c982410: `node --test tests/acceptance/*.test.mjs` 113 of 113; `npm run check` 0 errors;
+`typecheck:e2e`, `build`, `tests/build` 2 of 2 pass; Vitest `src/acceptance/risc-51` 424 of 424; the case-list
+projects 8 of 8.
