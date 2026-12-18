@@ -239,7 +239,7 @@
 						<div><span>Outflow</span><strong class="text-danger">{money(totals.outflow)}</strong></div>
 						<div>
 							<span>Counterparty countries</span><strong
-								>{#each totals.countries as code (code)}<span class="flag" title={countryName(code)}>{flag(code)} {code} </span>{/each}</strong
+								>{#each totals.countries as code (code)}<span class="flag" title={countryName(code)}>{flag(code)} {code}{' '}</span>{/each}</strong
 							>
 						</div>
 					</div>
