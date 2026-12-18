@@ -149,3 +149,40 @@ Second reading, in a later run (ripley, after the person's answer), against risc
 hardayal answered RISC-Q93 on 2026-12-18 07:15 with the defaults: AC1 to AC5 as written under "Proposed criteria" above are the card's criteria; Known differences: none, keep the old behaviour (quirks included); consequence contained.
 
 Consequence: contained (client-side page over the in-browser mock back end; no real data, security, money or other teams' code)
+
+## Test design, the card lead (ripley, lead-hardayal), 2026-12-18
+
+Tests commit `49bacfc` (tests only, no build). Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/19, linked from the card.
+
+| Criterion | Test | What it checks |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-48-AC1-case-detail-action-specs.test.mjs` | `e2e/cases.spec.ts` and `e2e/resilience.spec.ts` are risc-lab `cba2465`'s (git blobs `88a9528…`, `8936da6…`); project `case-actions-desktop` greps `caseDetailActionSpecs` alone, desktop `use`, `cases.spec.ts` and `resilience.spec.ts` only; the list selects exactly the ten and none of eleven neighbours; no other list or run selects them; `test:e2e` runs the pages config. The ten passing is the pipeline's "E2E tests" step |
+| AC2 | `src/acceptance/risc-48/AC2-case-sar-writes.svelte.spec.ts` (Chromium) | each of the six calls makes one request on `api` with the old method, path, body (delete: none), no query, and returns `api`'s answer |
+| AC3 | `src/acceptance/risc-48/AC3-confirm-upload.spec.ts` (Node) over `AC3-confirm-upload-golden.json` | `transitionConfirm`, `removeConfirm`, `tooLarge` equal the old `runTransition`, `removeDocument`, `onFiles`: 11 transitions x 2 case ids, 2 removals, sizes 0, 1, 10 MB - 1, 10 MB, 10 MB + 1, 11 MB, 50 MB; the app's `CASE_TRANSITIONS` equal the golden's |
+| AC4 | `src/acceptance/risc-48/AC4-write-controls.svelte.spec.ts` (Chromium) | for 55 seeded cases x 4 roles: transition buttons and enabled = RISC-47 golden's `transitions`/`allowed`; Edit, note form, drop zone (hidden multiple file input), Remove per file (`aria-label`) only while active; selects disabled when not active; Draft SAR shown with no SAR for filing roles, disabled when not active. Summary save; cancelled transition sends nothing; failed transition, summary save, note, Draft SAR leave the page as it was |
+| AC5 | `tests/acceptance/RISC-48-AC5-tests-unchanged.test.mjs` + the pipeline | no existing test changed or removed against main's tip; card tests named `ACn …`; check, typecheck, build, all tests: the pipeline on the last commit |
+
+Golden: `docs/cards/RISC-48-sbs/build-golden.mjs` transpiles the old `case-detail.component.ts` and `workflow.ts` (as RISC-47's golden) and runs them with recording stand-ins. Rerun: `node docs/cards/RISC-48-sbs/build-golden.mjs <risc-lab at cba2465> <node_modules with rxjs 7.8> <node_modules with typescript> <out dir> src/acceptance/risc-48/AC3-confirm-upload-golden.json`.
+
+### Can each test pass (step 3)
+
+- AC1 and the other file checks: with Plan's config change applied in the worktree (kept as `.prime/tmp/RISC-48/logs/build-pages-config.patch` in the programme folder), all acceptance checks passed but the six "tests unchanged" checks that need `git ls-remote origin` (this machine's SSH to GitHub fails; they pass in the pipeline). RISC-47's AC1 test stayed green with the new project. Then the config was restored and the tests committed alone.
+- AC2 to AC4: run in Playwright's image on `49bacfc`: `npm run check` 0 errors; every test fails for the missing behaviour: AC2 "cases.update is not exported yet" and so on for all six; AC3 "transitionConfirm / removeConfirm / tooLarge is not exported yet" (its golden-coverage test passes, as it should); AC4 role loops "summary Edit: expected false to be true" (analyst, investigator) and "transition buttons enabled: expected [false,false,false] to deeply equal [true,true,true]" (officer, admin), the rest "property transition / update / addNote / createFromCase is not defined" and no Edit button. Logs: `.prime/tmp/RISC-48/logs/td-vitest*.log`.
+
+### Pipeline on the tests commit
+
+Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50248888571 (pull request, `49bacfc`): failure at "Acceptance checks", 96 pass, 2 fail, both RISC-48 AC1 ("project case-actions-desktop is declared", "declares caseDetailActionSpecs"). Gap: the pipeline stops at the first failing step, so unit and e2e are skipped there; AC2 to AC4 failing for the missing behaviour is shown by the local run above, and the ten e2e specs failing on main by Assess's side-by-side.
+
+### Sensitivity checks Build must run
+
+1. `tooLarge` with `>=` instead of `>`: AC3 must fail (10 MB exactly).
+2. `transitionConfirm` without `danger` for `closed`: AC3 must fail.
+3. `uploadDocument` sending the whole File or `{ name, size, type }`: AC2 must fail.
+4. Remove buttons drawn on a closed case: AC4 must fail.
+5. Transition buttons not disabled while `busy` is not testable at rest: note only.
+
+## Checkpoint, the card lead (ripley), 2026-12-18
+
+Stopped at the stage boundary (context past half its budget). Card in Ready to build, claim released.
+- Learned: the reference is cloned at `.prime/tmp/RISC-48/ref` (cba2465); rxjs for the golden is in `.prime/tmp/RISC-24/sbs/node_modules`; local runs in Playwright's image; push over HTTPS (`git push https://github.com/sandeepkumar-prime/risc-lab-svelte.git card/RISC-48`); commits with `-c user.name/user.email` (no identity configured here).
+- Next (Build): apply `.prime/tmp/RISC-48/logs/build-pages-config.patch`; services (`cases.update/transition/addNote/uploadDocument/deleteDocument`, `sars.createFromCase`); rules `transitionConfirm`, `removeConfirm`, `tooLarge` in `case-detail.ts` (types per `src/acceptance/risc-48/modules.ts`); page handlers per Plan's Design (catch every write's rejection with no change, keep both `preventDefault`s on the drop zone); run the sensitivity checks above; pipeline green; PR 19 ready for review.
