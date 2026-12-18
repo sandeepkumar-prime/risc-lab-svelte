@@ -218,8 +218,38 @@ Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/18
 
 Risk posted (risk_note): RISC-36's AC1 test pins the whole `test:e2e` script.
 
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-18
+
+### What was built (commit 13b0106)
+
+- `src/lib/core/services/cases.ts` (`cases.get`) and `src/lib/core/services/sars.ts` (`sars.get`), one GET each through `api`.
+- `src/routes/(app)/cases/[id]/case-detail.ts`: the old getters (`reached`, `stepIndex`, `detailTabs`, `counterparties`, `isActive`, `transitionsFor`, `investigatorOptions`) and `lockTitle`, `MAX_UPLOAD` for RISC-48.
+- `src/lib/components/WorkflowStepper.svelte`: the old stepper's markup and classes.
+- `src/routes/(app)/cases/[id]/+page.svelte`: the old template, read only. Transition buttons, Investigator and Priority selects and Draft SAR drawn and disabled; no summary Edit, no note form, no drop zone, no Remove buttons (known difference 1, agreed). A newer load (another id) makes an older one's answers go unseen, as the old `switchMap`.
+- `src/lib/core/reference.ts`: `CASE_TRANSITIONS`, `canTransition` and the `CaseTransition` shape added to RISC-11's door into the reference code. A direct import of `utils/workflow.ts` made `svelte-check` report its type imports (5 errors); every page reaches those files through this door.
+
+### Proof
+
+| Criterion | Evidence |
+|---|---|
+| AC1 | Pages run, project `case-detail-desktop`: the 5 read specs pass locally (`build-e2e-pages.log`, 31 of 31) and in the pipeline (below). Wiring checks pass (acceptance checks 93 of 93 locally, with build output) |
+| AC2 | Same run: `/cases/CS-02051` smoke, retry, and phone (`case-detail-phone`) pass |
+| AC3 | `AC3-case-sar-requests.svelte.spec.ts` passes; sensitivity: `/api/case/` instead of `/api/cases/` KILLED (`RISC-47-sbs/sens3.json`) |
+| AC4 | `AC4-case-detail-rules.spec.ts` passes over the golden (55 cases); sensitivity: counterparties ascending KILLED (`sens1.json`), `reached` blind to `sar_filed` KILLED (`sens2.json`) |
+| AC5 | `npm run check` 0 errors, `npm run typecheck:e2e` passes, unit 1510 of 1510 in 90 files, acceptance tests unchanged since ce05763 (`git diff --stat ce05763 HEAD` touches no test file); pipeline on the last commit: see below |
+
+Pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50222087253 on `13b0106`: success. Acceptance checks 91 pass, build output 2 pass, check, e2e type check and build pass, unit 1510 of 1510 in 90 files, E2E main 96, pages 31 (the 8 case-detail specs among them, first run in the pipeline), onboarding 16, none failed. The docs-only commit after it has its own run, linked from the pull request.
+
+Local logs: `.prime/tmp/RISC-47/logs/build-*.log` in the programme folder. Main had not moved since the branch's last merge (`904b871`), checked by fetch before the push.
+
+### Decisions I took (SA-3)
+
+- Sensitivity copies link the worktree's `node_modules` (the tool copies the tree without it).
+- The skeleton shows while `loading` alone, as the old template (`*ngIf="loading"`); the error state can show beside an older case, as the old one did.
+
 ## Checkpoint
 
+- Stage (2026-12-18, Build): Build done, pull request #18 ready for review, card moved to Ready for review and released. The older notes below are from Test design.
 - Stage: Test design done, card moved to Ready to build and released (context budget past half; the charter's checkpoint rule).
 - Learned: SvelteKit 3 here wants `#lib`, not `$lib`; importing core files statically from `src/acceptance` makes `svelte-check` type-check core under the app tsconfig (use `load` by path). The pages run's top-level grep is pinned by RISC-16; new e2e titles go in projects with their own `grep`.
 - Decisions: see Test design, "Decisions I took".
