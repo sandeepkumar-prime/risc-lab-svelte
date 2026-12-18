@@ -379,3 +379,18 @@ Verdict: SEND BACK to Ready to build. The exit criterion "every criterion's test
 - Per-criterion table (AC1 to AC4): not judged. With no pipeline result on the head and an unknown merged state, a side-by-side run and mutants on this head would be spent on a commit that cannot merge; they belong to the next Verify.
 - Not read: the builder's sections of this file, commit bodies, PR description, builder comments. Commit subject lines seen in `git log` named a previous Verify verdict; this verdict rests only on the PR state, the run list and the trial merge above. No `Note:` line was in the brief.
 - Scratch: `.prime/tmp/RISC-36/verifier-1/run2-head`.
+
+## Build after Verify's second send-back, the card lead (ripley), 2026-12-18
+
+- Merged `origin/main` (`001a3ed`, RISC-30's profile page) into `card/RISC-36` as `e2719c9`. One conflict, `package.json` `test:e2e`: resolved by keeping both runs, `... && playwright test -c playwright.onboarding.config.ts && playwright test -c playwright.alert-detail.config.ts && playwright test -c playwright.profile.config.ts`. `src/lib/core/reference.ts` merged by itself. No test file touched.
+- Node acceptance on `e2719c9` (`node --test tests/acceptance/*.test.mjs`, log `.prime/tmp/RISC-36/logs/merge-main-acceptance.log`): 107 of 108 pass. The one failure is this card's own test `tests/acceptance/RISC-36-AC1-alert-detail-specs.test.mjs:146` ("AC1 npm run test:e2e runs the main, pages, onboarding and alert-detail configs in that order, each required"), which asserts the whole `test:e2e` string with `assert.equal`.
+- **Why it cannot be built round:** RISC-30's existing helper (`tests/acceptance/risc30-profile.mjs:23-26`, on main, SA-2) requires `test:e2e` to contain `&& playwright test -c playwright.profile.config.ts`; this card's AC1 test requires the string to be exactly the four runs. No `test:e2e` satisfies both, so one test file must change. `stage-build.md` step 3: a test that looks wrong goes to the person, not edited.
+- **Proposed (default):** change only that one assertion in this card's test to check order and `&&` (main first, then pages, onboarding, alert-detail, each joined by `&&`, no `||` or `;`), allowing runs after it, as RISC-30's and RISC-13's checks do. Its name stays. RISC-30's tests stay unchanged.
+- Pushed `e2719c9` so the pull request no longer conflicts; its pipeline is expected to fail at "Acceptance checks" on that one test. Card parked in Build with the question.
+
+## Checkpoint, the card lead (ripley), 2026-12-18
+
+- Learned: the merge is done and pushed (`e2719c9`); only the AC1 `test:e2e` equality fails.
+- Open: the person's answer on changing that assertion.
+- Next step: on "OK", edit line 148-151 of `RISC-36-AC1-alert-detail-specs.test.mjs` to an ordered regex check, commit, push, wait for a green pipeline on the head, rerun node acceptance locally, record the run, then `prime-done` to Ready for review with `--release`.
+- Waits on: no card.
