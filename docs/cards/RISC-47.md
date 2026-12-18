@@ -170,7 +170,21 @@ No specialist is listed in this run's brief, so no fresh agent could be started.
 5. The old "Try again" does nothing when no case was ever shown (`reload()` needs `data`). The retry spec reloads the browser page, so it does not depend on it; the port keeps the old rule. No change.
 6. `cases.ts` is touched by this card, RISC-36 and RISC-48, and `sars.ts` by this card and RISC-48: whoever merges second merges the object. Written under Design. No change.
 
+### Answer and outcome (Plan), ripley (lead-sandeep.kumar), 2026-12-18
+
+RISC-Q85, answered by rajat.manik on 2026-12-17 16:31 UTC, defaults accepted:
+
+1. Criteria AC1 to AC5 under "Proposed criteria": **agreed as written**. They are the person's criteria from here on; this section is their record (the card's description is not edited).
+2. Known difference 1 (write controls inactive): **intended, until RISC-48**. Known difference 2 is covered by AC1's last clause ("the specs in Known differences 2 do not run"), agreed with it.
+3. Consequence: **contained**.
+
+Consequence: contained (read-only client-side page over the in-browser mock back end; no real data, security, money or other teams' code)
+
+Roadmap tasks on the card's checklist (Relay): 1 Test design, 2 Services, 3 Rules, 4 Stepper, 5 Page, 6 Pipeline green and ready for review.
+
+Fresh reader: no specialist could be started in this run either; the self-read findings 1 to 6 above stand resolved, and the person's agreement to AC1 to AC5 came after them.
+
 ## Checkpoint
 
-- Stage: Plan, parked on the criteria question (AC1 to AC5, Known differences 1, consequence). Design and roadmap committed (`52c1b71`), self-read done.
-- Next once answered: write the answer and the `Consequence:` line here, then Test design: copy `e2e/cases.spec.ts`, wire both e2e configs, tests `RISC-47-ACn-…`, AC4 golden from the reference, red run in the pipeline, draft pull request.
+- Stage: Plan done; criteria agreed (RISC-Q85), consequence contained.
+- Next: Test design: copy `e2e/cases.spec.ts`, wire both e2e configs, tests `RISC-47-ACn-…`, AC4 golden from the reference, red run in the pipeline, draft pull request.
