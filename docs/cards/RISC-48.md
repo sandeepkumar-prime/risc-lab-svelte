@@ -251,3 +251,34 @@ Sensitivity (`bin/prime-sensitivity`, one copy per mutant in `.prime/tmp/RISC-48
 3. Remove dialog message changed: both "AC3 Remove ..." tests fail.
 
 Local run (macOS, native npm): `npm run check` 0 errors; unit 1767 of 1767 in 104 files before the type fix; RISC-48 acceptance specs 50 of 50 after it. Pipeline on the last commit: see the Build done comment.
+
+## Verify, Verify (Tess), 2026-12-20
+
+Verdict: **SEND BACK** to Ready to build. Head `ecf9e03` (PR #19). One verifier, source-blind: I read the card's description and the person's answers (RISC-Q93: criteria AC1 to AC5 as written, no known differences, old quirks kept, consequence contained), `.prime/facts.md`, the tests, build files and the reference app; not the change's account. No `Note:` line was in my brief. My scratch folder held files from an earlier run; I neither read nor used them and worked in a fresh subfolder `r2/`.
+
+### Pipeline
+- Head `ecf9e03`: run 50317599608, success (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50317599608). Acceptance checks 115/115, unit 1767/1767 (104 files), e2e all projects passed.
+- Red run: 50248888571 on `49bacfc` (tests before the build), failure (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50248888571). It stopped at the acceptance step on the two AC1 config checks; the AC2 to AC4 unit specs and the e2e step did not run there. I showed the AC1 specs red myself (below).
+
+| Criterion | Test (pipeline, head run) | Result |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-48-AC1-*` (5) and the ten reference specs in project `case-actions-desktop` | pass, 10/10 |
+| AC2 | `AC2-case-sar-writes.svelte.spec.ts` (6), `AC2-page-requests.svelte.spec.ts` (4) | pass |
+| AC3 | `AC3-confirm-upload.spec.ts` (4), `AC3-page-dialogs.svelte.spec.ts` (26) | pass |
+| AC4 | `AC4-write-controls.svelte.spec.ts` (10) | pass, but see the finding |
+| AC5 | `RISC-48-AC5-*` (2) and the whole pipeline | pass |
+
+### Side-by-side (reference risc-lab `cba2465` against head, both production builds, my own harness `docs/cards/RISC-48-verify/sbs.mjs`)
+- The ten reference specs: reference 10/10, head 10/10, main `7ad137e` 0/10 (the change undone fails them all).
+- 91 user-level scenarios, compared on the page's controls (name, enabled, title, button class), dialog text and focus, toasts, URL, and the mock DB's case record, new audit rows and new SARs after the action: 4 roles x every status with and without a SAR (write controls), every transition with comment / blank / spaces / Cancel / Escape, summary save / empty / cancel, notes text / spaces / empty, uploads of 0, 1, 10485760, 10485761 bytes, three files mixed, a Unicode name, evidence removal confirm and cancel, Team queue, a person, two priorities, with reload, Draft SAR as three roles. Result: 91 of 91 the same.
+- Masks: ISO timestamps and the random suffix of document ids in the DB; all whitespace in text values (textContent joins differ); dialog focus read after 300 ms (read at once, 37 scenarios differed by timing only; settled, 47 of 47 the same).
+- Environment: the upload scenarios again in locale ar-EG and zone Pacific/Kiritimati: 6 of 6 the same.
+- Not covered by the sweep: no seeded case is `open`, so "Start investigation" was compared only through the golden below.
+- Instrument: I regenerated the AC3 golden from the old component's own source (`regen-golden.mjs`, class cut from `case-detail.component.ts`, minimal stand-ins): 22 transitions, 2 removals, 7 uploads, all equal to the committed golden as parsed JSON (transition order differs; the test does not depend on it).
+
+### Sensitivity (my own mutants, `mutants.mjs`, card's unit specs; `mutants.json`)
+Killed: 10 MB `>` to `>=`; close not danger; comment never required; Team queue sends `""`; Investigator select enabled when closed; Draft SAR enabled when closed; locked transitions enabled; upload sends an extra field; removal not danger; message keeps the underscore. 10 of 11.
+
+**Survived (the finding): Draft SAR no longer sets busy.** In the old page, while Draft SAR is in flight, Draft SAR and every transition button are disabled (`[disabled]="!isActive || busy"`); the person kept this quirk in RISC-Q93 item 2. Head does it (probe `busy-probe.mjs`, 1.5 s latency: reference and head both disabled during the request). With `busy = true` turned off in `draftSar`, the card's 50 specs, the full unit suite (1767) and the 15 reference case specs all still pass, while the page leaves the buttons enabled during the request (probe on that build: enabled). A test for AC4's busy rule is missing.
+
+Builder: add a test that, with the SAR request held open, Draft SAR and the transition buttons are disabled, and that it fails with `busy` not set.

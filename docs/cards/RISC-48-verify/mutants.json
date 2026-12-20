@@ -1,0 +1,179 @@
+[
+ {
+  "id": "M2",
+  "what": "10 MB check loosened by one byte (> to >=)",
+  "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+  "search": "file.size > MAX_UPLOAD",
+  "replace": "file.size >= MAX_UPLOAD",
+  "exit": 1,
+  "summary": "Tests  1 failed | 49 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC3 the 10 MB check matches the old one at the limit, one byte over and around it",
+   "AC3 the confirm dialogs and the 10 MB check are the old ones > AC3 the 10 MB check matches the old one at the limit, one byte over and around it"
+  ]
+ },
+ {
+  "id": "M3",
+  "what": "close dialogs lose danger",
+  "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+  "search": "danger: t.to === 'closed'",
+  "replace": "danger: false",
+  "exit": 1,
+  "summary": "Tests  11 failed | 39 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC3 for every transition of every status, the transition's confirm options equal the old runTransition's",
+   "AC3 CS-02051 open: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-00007 open: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-02051 investigating: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-00007 investigating: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-02051 pending_review: \"Approve closure\" asks with the old options and posts the comment"
+  ]
+ },
+ {
+  "id": "M4",
+  "what": "comment never required",
+  "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+  "search": "commentRequired: t.requiresComment,",
+  "replace": "commentRequired: false,",
+  "exit": 1,
+  "summary": "Tests  23 failed | 27 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC3 for every transition of every status, the transition's confirm options equal the old runTransition's",
+   "AC3 CS-02051 open: \"Start investigation\" asks with the old options and posts the comment",
+   "AC3 CS-02051 open: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-00007 open: \"Start investigation\" asks with the old options and posts the comment",
+   "AC3 CS-00007 open: \"Close (no action)\" asks with the old options and posts the comment",
+   "AC3 CS-02051 investigating: \"Submit for QA review\" asks with the old options and posts the comment"
+  ]
+ },
+ {
+  "id": "M5",
+  "what": "Team queue sends \"\" not null",
+  "file": "src/routes/(app)/cases/[id]/+page.svelte",
+  "search": "assigneeId: assigneeId || null",
+  "replace": "assigneeId: assigneeId",
+  "exit": 1,
+  "summary": "Tests  1 failed | 49 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC2 Investigator \"Team queue\" sends PATCH { assigneeId: null }, toasts and reloads",
+   "AC2 the page sends the old requests > AC2 Investigator \"Team queue\" sends PATCH { assigneeId: null }, toasts and reloads"
+  ]
+ },
+ {
+  "id": "M6",
+  "what": "Investigator select enabled on closed cases",
+  "file": "src/routes/(app)/cases/[id]/+page.svelte",
+  "search": "value={data.assigneeId || ''} disabled={!isActive}",
+  "replace": "value={data.assigneeId || ''} disabled={false}",
+  "exit": 1,
+  "summary": "Tests  4 failed | 46 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR"
+  ]
+ },
+ {
+  "id": "M7",
+  "what": "Draft SAR enabled on closed cases",
+  "file": "src/routes/(app)/cases/[id]/+page.svelte",
+  "search": "disabled={!isActive || busy} onclick={draftSar}",
+  "replace": "disabled={busy} onclick={draftSar}",
+  "exit": 1,
+  "summary": "Tests  3 failed | 47 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR"
+  ]
+ },
+ {
+  "id": "M8",
+  "what": "locked transitions enabled",
+  "file": "src/routes/(app)/cases/[id]/+page.svelte",
+  "search": "disabled={!t.allowed || busy}",
+  "replace": "disabled={busy}",
+  "exit": 1,
+  "summary": "Tests  2 failed | 48 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR",
+   "AC4 the page's write controls follow the old template's rules > AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR"
+  ]
+ },
+ {
+  "id": "M9",
+  "what": "upload sends an extra field",
+  "file": "src/lib/core/services/cases.ts",
+  "search": "`/api/cases/${id}/documents`, file)",
+  "replace": "`/api/cases/${id}/documents`, { ...file, type: \"x\" })",
+  "exit": 1,
+  "summary": "Tests  1 failed | 49 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC2 cases.uploadDocument(id, file) is POST /api/cases/<id>/documents with { name, size } only",
+   "AC2 the case and SAR services send the old writes > AC2 cases.uploadDocument(id, file) is POST /api/cases/<id>/documents with { name, size } only"
+  ]
+ },
+ {
+  "id": "M10",
+  "what": "Draft SAR does not set busy",
+  "file": "src/routes/(app)/cases/[id]/+page.svelte",
+  "search": "\t\tbusy = true;",
+  "replace": "\t\tbusy = false;",
+  "exit": 0,
+  "summary": "Tests  50 passed (50)",
+  "verdict": "SURVIVED",
+  "failed": []
+ },
+ {
+  "id": "M11",
+  "what": "removal dialog not danger",
+  "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+  "search": "confirmLabel: 'Remove', danger: true",
+  "replace": "confirmLabel: 'Remove', danger: false",
+  "exit": 1,
+  "summary": "Tests  3 failed | 47 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC3 the evidence removal's confirm options equal the old removeDocument's",
+   "AC3 Remove \"kyc-pack.pdf\" asks with the old options and deletes the document",
+   "AC3 Remove \"Bank statement “March”.xlsx\" asks with the old options and deletes the document",
+   "AC3 the confirm dialogs and the 10 MB check are the old ones > AC3 the evidence removal's confirm options equal the old removeDocument's",
+   "AC3 the page hands the old options to the confirm dialog and sends the confirmed comment > AC3 Remove \"kyc-pack.pdf\" asks with the old options and deletes the document",
+   "AC3 the page hands the old options to the confirm dialog and sends the confirmed comment > AC3 Remove \"Bank statement “March”.xlsx\" asks with the old options and deletes the document"
+  ]
+ },
+ {
+  "id": "M12",
+  "what": "transition message keeps the underscore",
+  "file": "src/routes/(app)/cases/[id]/case-detail.ts",
+  "search": "t.to.replace('_', ' ')",
+  "replace": "t.to",
+  "exit": 1,
+  "summary": "Tests  5 failed | 45 passed (50)",
+  "verdict": "KILLED",
+  "failed": [
+   "AC3 for every transition of every status, the transition's confirm options equal the old runTransition's",
+   "AC3 CS-02051 investigating: \"Submit for QA review\" asks with the old options and posts the comment",
+   "AC3 CS-00007 investigating: \"Submit for QA review\" asks with the old options and posts the comment",
+   "AC3 CS-02051 escalated: \"Mark SAR filed\" asks with the old options and posts the comment",
+   "AC3 CS-00007 escalated: \"Mark SAR filed\" asks with the old options and posts the comment",
+   "AC3 the confirm dialogs and the 10 MB check are the old ones > AC3 for every transition of every status, the transition's confirm options equal the old runTransition's"
+  ]
+ }
+]
