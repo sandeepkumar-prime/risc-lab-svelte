@@ -87,3 +87,32 @@ Split as proposed (default accepted). This card is now slice A, retitled "Transa
 1. Criteria (slice A): the 9 explorer specs, smoke and phone rows pass unchanged in the page-spec run; the rules module's parse, update, CSV text and toast text equal the old component's (unit, from the old code); existing tests unchanged, check, build and pipeline green. Default: as listed.
 2. Known differences: slice A only, rows do not open and no More filters until slice B. Default: intended, until slice B.
 3. Consequence: contained (a read-only page over the in-browser mock back end; the export is a local download). Default: contained.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 covers the existing tests (unchanged, they pass). No standing answer covers the criteria, the known differences or the consequence mark, so they are one question (RISC-Q, three items), below.
+
+### Known differences (slice A, proposed category for each)
+
+1. Rows do not open: no row click, no Enter, no details modal and its three links (Screen counterparty, All activity for customer, Related alerts). Proposed: intended, until RISC-54.
+2. No "More filters" button or panel (From, To, Min and Max amount, Counterparty country). A bookmark carrying `from`, `to`, `minAmount`, `maxAmount` or `country` still filters the list (the URL is parsed in full) but shows no control to change them, and they count in "Clear (n)". Proposed: intended, until RISC-54.
+3. Not run here, and outside this card: "details link to screening the counterparty" and "Customer 360 › header shortcuts open screening and transactions" need a Screening page, which has no card (risk note on this card). Proposed: outside the agreed inputs.
+
+The comparison leaves nothing else out: the CSV text and the toast text are compared whole; the file name carries today's UTC date in both apps.
+
+### Proposed criteria (the default of the question)
+
+- AC1 The old app's nine "Transaction explorer" end-to-end tests for this slice (`e2e/transactions.spec.ts`, copied byte-identical: shows totals for the full ledger and 25 rows per page; channel chips filter and combine; direction and monitoring-flag selects filter the ledger; the flagged KPI card toggles a flagged-only view; quick date ranges narrow the period; sorting by amount puts the largest transaction first; customer deep link scopes the ledger and can be cleared; searching for nonsense shows an empty state with a reset; exports the current view as CSV) pass on the new app; its other three stay deferred by title for RISC-54 or the Screening page.
+- AC2 The old app's `/transactions` smoke row (`resilience.spec.ts`) and phone-layout test (`mobile.spec.ts`) pass unchanged.
+- AC3 The page's rules (reading filters from the URL, writing them back with defaults dropped and the page reset to 1, the channel toggle, the quick ranges, the active filter count, the CSV text and the export toast text) give the same results as the old component's code for the same inputs, shown by unit tests written from the old code.
+- AC4 Reference gates: `npm run check` (strict TypeScript, `tsconfig.json`, as the old app's `tsconfig.json`) and the component style budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`, as `angular.json`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC5 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence (proposed): contained, a read-only page over the in-browser mock back end; the export is a local download.
+
+### Checkpoint
+
+- Learned: Assess holds (baseline 2,096 of 2,096 on main `b1d8136`, change map, side-by-side 15 of 15 differ); split agreed (RISC-Q101), RISC-54 is slice B, `RISC-53 blocks RISC-54`.
+- Open: the Plan question (criteria, known differences, consequence). The design and roadmap follow the answer.
+- Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about four tasks (rules module with unit tests; list, stat cards and states; filters, chips, ranges and URL; export and the page-spec config), add the tasks to the card, have the design read fresh, then Test design.
+- Waits on: no card.
