@@ -191,3 +191,24 @@ Local on the same commit: acceptance 154 of 154, build output 2 of 2, unit 2,258
 
 - Pull request #24 ready for review; card to Ready for review.
 - Waits on: no card. The Screening page (last step of the old "details link to screening" and the Customer 360 test) still has no card.
+
+## Verify (Tess, 2026-12-21)
+
+Verdict: ACCEPT. Checked main 8907ffd against head ef3013a, source-blind, from the criteria and the answered question on the tracker. No Note line was in the brief.
+
+| AC | Test | Run | Result |
+|---|---|---|---|
+| AC1 | reference e2e "advanced filters: amount range and counterparty country", "clicking a row opens the transaction details", "table rows open with Enter and dialogs close with Escape" (byte-identical to risc-lab), project transactions-details-desktop | [50796442180](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50796442180) | pass; they fail on main |
+| AC2 | e2e/risc-54-screening-link.spec.ts "AC2 details link to screening the counterparty, up to the URL /screening?name=" | 50796442180 | pass; the old spec fails on head only at the "Results for" heading, as agreed |
+| AC3 | src/acceptance/risc-54/AC3-panel-and-links.spec.ts (4), AC3-panel-and-modal.svelte.spec.ts (8) | 50796442180; red [50790071972](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50790071972) (12 failed) | pass |
+| AC4 | npm run check (svelte-check 0 errors, 0 warnings); tests/build "AC7 no component has more than 4 kB of its own styles"; RISC-54-AC4-reference-gates | 50796442180 | pass |
+| AC5 | RISC-54-AC5-tests-unchanged; the PR changes no existing test file (playwright.pages.config.ts gains a list and a project, removes nothing) | 50796442180 | pass |
+
+Side by side (reference risc-lab built in a Node 18 container, main and head, each served from its own build):
+- The reference's transactions.spec.ts and resilience.spec.ts, whole (44 tests): reference 44 pass, head 30, main 27. Head's 14 failures: 13 routes not built yet (same on main) and "details link to screening" at its last line (agreed). The three AC1 specs move from fail to pass.
+- My own probe, reference against head: 24 URLs (each advanced parameter; empty, zero, negative, non-numeric, exponent, decimal, min above max, unknown country, future and bad dates, mixed with other filters), 17 panel steps (toggle, fill and Tab, Enter, emptied, Clear, opened by URL then closed by hand then another filter, back), 32 modals over 8 views, 12 behaviours (Enter, Space, focus, row customer link, each footer link and the customer link close the modal and their URLs). 2,150 values, clock fixed at 2026-12-21T12:00Z, in en-US/UTC and ar-EG/Asia/Kolkata.
+- Differences: none beyond 32 whitespace-only differences in the hero's textContent (rendered innerText identical). One mask: Angular's runtime class "ng-star-inserted". 
+
+Sensitivity, my own mutants with prime-sensitivity on fresh copies: undo the change (KILLED by AC1, AC2 and AC3); high-risk suffix shortened, "Received from" swapped, row link propagation, Enter key changed, flagged condition always true, 'from' dropped from the advanced list (each KILLED by AC3). Not run: a style-budget mutant (that test is an earlier card's, unchanged).
+
+Not tested: the Screening page heading (/screening not built, agreed); the panel and modal on a phone (no criterion names them).
