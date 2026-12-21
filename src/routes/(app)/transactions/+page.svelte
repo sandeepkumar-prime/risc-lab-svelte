@@ -94,13 +94,21 @@
 		};
 	});
 
+	// The search of a navigation still in flight: a change made before the URL catches up (Clear, then a
+	// filter at once) builds on it, not on the URL it replaces.
+	let pendingSearch: string | null = null;
+
 	function navigate(search: string): void {
+		pendingSearch = search;
 		// The old router.navigate([], { queryParams }) left scroll and focus where they were.
-		void goto(`${page.url.pathname}${search}`, { reset: false });
+		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
+			if (pendingSearch === search) pendingSearch = null;
+		});
 	}
 
 	function update(patch: Partial<TransactionFilters>): void {
-		navigate(updateSearch(filters, patch));
+		const current = pendingSearch === null ? filters : parse(new URLSearchParams(pendingSearch));
+		navigate(updateSearch(current, patch));
 	}
 
 	function clearFilters(): void {
