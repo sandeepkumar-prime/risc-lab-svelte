@@ -156,6 +156,23 @@ touched / dirty pattern and `confirmLeave`. The reference's five specs then run 
   and shows nothing, as the old unhandled error did. On submit with errors: every field touched, nothing sent. On
   success `saved`, toast success "Case created" / "<id> has been opened.", `goto('/cases/<id>')`; on failure the
   button comes back (the error toast is `api`'s). The button reads "Creating…" and is disabled while sending.
+- What sets `dirty` (fresh reader, finding 2; old ts lines 20, 77-91): typing in the search box (it is a form
+  control, `customerSearch`), the title, the summary, the three selects and ticking an alert. Choosing a suggestion,
+  "Change", the `?customerId=` preset and the title prefill are the page's own patches and do not. So preset, then
+  "Change", then leaving asks nothing, as in the old app. The search input and the checkboxes carry a `name` so the
+  onboarding page's catch-all `oninput`/`onchange` counts them.
+- When the customer message shows (finding 1): `customerId` has no input, so it is never dirty and only "Create
+  case" touches it (old ts 106). The message shows after "Create case" with no customer, and again after "Change"
+  until a customer is chosen. Leaving the search box touches nothing. Title and summary messages show once the
+  field is touched (blurred) or edited, or after "Create case".
+- Open alerts (finding 3; old ts 79, 84, html 32): on each choice of customer, the preset included,
+  `alerts.list({ customerId, status: 'open', pageSize: 50 })`; "Change" empties the list; a failed load shows "This
+  customer has no open alerts." and no toast (reads do not toast, `api.ts` line 69).
+- Markup the design keeps (finding 4): the title input's `maxlength="120"` (so the 120 limit's message cannot
+  show by typing); the summary hint "N characters (min 20)", counting every character; the label "Link open alerts
+  (N selected · <amount>)" (`money`); the chosen customer's `RiskScore`, name, id, industry and country by name
+  (`countryName`); each suggestion's risk badge, name, id and country code. `+page.ts` (role guard) and the
+  document title `New case · RiskGuard` stay as on main.
 - `playwright.pages.config.ts`: `caseCreateSpecs` (the three "Opening a case" titles, the `/cases\/new$` smoke row,
   the profile's "investigators can open a case directly from the profile") in one project `case-create-desktop`
   over `cases.spec.ts`, `resilience.spec.ts` and `customers.spec.ts`, with its own grep, as RISC-47, -48 and -51
@@ -188,18 +205,28 @@ None other found: the list, detail and profile pages it links to are all on main
   and "Customer 360 investigators can open a case directly from the profile" (`e2e/customers.spec.ts`).
 - AC3: For the same choices, the page sends the same create request as the old component: `POST /api/cases` with
   the same fields and values (`customerId`, `title`, `type`, `priority`, `summary`, `alertIds`, and `assigneeId`
-  only when an investigator is chosen; never the search text), and sends nothing while a validation message
-  shows. Shown by unit tests with expected values from the old component's code (risc-lab `cba2465`).
-- AC4: The page's rules give what the old ones give: choosing a customer sets the priority to its risk level and
-  the type to Sanctions on a sanctions hit (else AML), empties the linked alerts and prefills the title
-  "<name> – " only when it is empty; "Change" clears the customer and its alerts; the investigator choices are the
-  active investigators and compliance officers after "Team queue"; the linked count and amount; the three
-  validation messages and when they show (field touched or edited, or "Create case" pressed); the customer search
-  asks nothing under two characters and asks for at most six; `?customerId=` preselects that customer. Shown by
-  unit tests.
-- AC5: Leaving the page after any edit asks "Discard unsaved changes?" ("Cancel" stays with the form as typed,
-  "Discard changes" leaves); leaving with no edit, after only the `?customerId=` preset, or after the case is
-  created asks nothing. Shown by component tests (the e2e spec in AC1 covers one path).
+  only when an investigator is chosen; never the search text), and sends nothing while any rule fails; pressing
+  "Create case" then shows every failing message. Shown by unit tests with expected values from the old
+  component's code (risc-lab `cba2465`).
+- AC4: The page's rules give what the old ones give:
+  - choosing a customer sets the priority to its risk level and the type to Sanctions on a sanctions hit (else
+    AML), empties the linked alerts, prefills the title "<name> – " only when it is empty, and loads that
+    customer's open alerts (up to 50); "Change" clears the customer and its alerts; a failed alert load shows "This
+    customer has no open alerts.";
+  - the investigator choices are the active investigators and compliance officers after "Team queue"; the linked
+    count and amount;
+  - the three validation messages and when they show: title and summary once touched or edited; the customer once
+    "Create case" is pressed, and again after "Change" until a customer is chosen;
+  - the customer search: nothing asked under two characters or when the text is the chosen customer's name; at
+    most six asked for; asked 250 ms after the last keystroke, not again for an unchanged text; only the newest
+    answer shown; a failed search shows no suggestions;
+  - `?customerId=` preselects that customer.
+  Shown by unit or component tests (fake timers for the search).
+- AC5: Leaving the page asks "Discard unsaved changes?" ("Cancel" stays with the form as typed, "Discard changes"
+  leaves) after the person typed in any field (the customer search included), changed a select or ticked an
+  alert. It asks nothing with no such edit (choosing a suggestion, "Change", the `?customerId=` preset and the
+  title prefill are not edits), and nothing after the case is created. Shown by component tests (the e2e spec in
+  AC1 covers one path).
 - AC6:
   - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
   - The existing tests are unchanged and pass, the build budgets among them.
@@ -228,3 +255,17 @@ consequence paths.
 - The e2e specs get their own project and grep, because RISC-16's, -36's, -47's, -48's and -51's acceptance tests
   pin the other projects' greps and the `test:e2e` script. RISC-30's profile run keeps leaving out the profile spec
   (its AC1 test pins that); this card's project runs it.
+
+### Fresh reader (exit criterion)
+
+Archie (fresh context, started by the card lead) read the design and criteria against the old code; six findings,
+all resolved above, none a new known difference:
+1. The customer message shows only after "Create case" (and after "Change"): design and AC4.
+2. What sets `dirty` listed exactly (the search box and checkboxes count; patches do not): design and AC5.
+3. Loading the open alerts, "Change" emptying them, a failed load: design and AC4.
+4. Markup kept: `maxlength`, the summary hint, the alerts label, the chosen customer's details, `+page.ts` and the
+   title: design.
+5. AC3 reworded: nothing is sent while any rule fails, not only while a message shows.
+6. The search timing (250 ms, unchanged text, newest wins, chosen name, failure): AC4.
+Checked with no finding: validators, the request body, after-save, prefill and preset, the leave guard's wording,
+Known difference 1, and the config change against every pinned acceptance test (SA-2).
