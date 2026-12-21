@@ -282,7 +282,7 @@
 									{t.counterparty}
 									<div class="small" class:text-danger={isHighRisk(t.counterpartyCountry)} class:muted={!isHighRisk(t.counterpartyCountry)}>
 										{flag(t.counterpartyCountry)}
-										{countryName(t.counterpartyCountry)}{#if isHighRisk(t.counterpartyCountry)}<span> · high-risk</span>{/if}
+										{countryName(t.counterpartyCountry)}{#if isHighRisk(t.counterpartyCountry)}<span>{' · high-risk'}</span>{/if}
 									</div>
 								</td>
 								<td class="num"
