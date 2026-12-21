@@ -1,0 +1,228 @@
+ids equal: true {"pending_review|nosar|a":"CS-02053","investigating|nosar|a":"CS-02051","pending_review|sar|a":"CS-02055","escalated|sar|a":"CS-02042","closed|nosar|a":"CS-02007","sar_filed|sar|a":"CS-02010"}
+
+## transitions: investigator investigating|nosar|a CS-02051 Close (no action) cancel
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer investigating|nosar|a CS-02051 Close (no action) cancel
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer pending_review|sar|a CS-02055 Escalate for SAR cancel
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer escalated|sar|a CS-02042 Mark SAR filed blank
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer escalated|sar|a CS-02042 Close without SAR confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## writes: upload a.pdf:0 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6325"
+    new: "CS-02051-F1-3579"
+
+## writes: upload b.pdf:1 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-8288"
+    new: "CS-02051-F1-5440"
+
+## writes: upload c.pdf:10485760 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-951"
+    new: "CS-02051-F1-8120"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6301"
+    new: "CS-02051-F1-3314"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-6302"
+    new: "CS-02051-F2-3314"
+
+## writes: in flight note analyst
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition analyst
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload analyst
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6828"
+    new: "CS-02051-F1-1481"
+
+## writes: in flight summary analyst
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+## writes: upload a.pdf:0 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6077"
+    new: "CS-02051-F1-9601"
+
+## writes: upload b.pdf:1 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-8159"
+    new: "CS-02051-F1-1509"
+
+## writes: upload c.pdf:10485760 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-926"
+    new: "CS-02051-F1-4128"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6305"
+    new: "CS-02051-F1-9388"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-6307"
+    new: "CS-02051-F2-9388"
+
+## writes: in flight draft SAR investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight note investigator
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-420"
+    new: "CS-02051-F1-928"
+
+## writes: in flight summary investigator
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+## writes: note "Requested bank statements." officer
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,18:10Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCritica
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,18:09Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCritica
+
+## writes: note "  padded note  " officer
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,18:10paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLow
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,18:09paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLow
+
+## writes: upload a.pdf:0 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-9037"
+    new: "CS-02051-F1-8816"
+
+## writes: upload b.pdf:1 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-996"
+    new: "CS-02051-F1-720"
+
+## writes: upload c.pdf:10485760 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-3634"
+    new: "CS-02051-F1-3293"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-8932"
+    new: "CS-02051-F1-8385"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-8933"
+    new: "CS-02051-F2-8385"
+
+## writes: in flight draft SAR officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight note officer
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-3035"
+    new: "CS-02051-F1-9820"
+
+## writes: in flight summary officer
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+cases 136, differing 33

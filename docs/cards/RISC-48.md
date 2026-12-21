@@ -382,3 +382,44 @@ Sensitivity (`bin/prime-sensitivity`, copies in `.prime/tmp/RISC-48/sens-upload`
 4. `noteBusy` not reset on failure: AC4 note test 2 fails (`ac4-note-busy-reset.json`).
 
 Local run (macOS, native npm): `npm run check` 0 errors; unit 1773 of 1773 in 107 files; card specs 56 of 56; `node --test tests/acceptance/*.test.mjs` 115 of 115. The Playwright e2e run is left to the pipeline. Pipeline on the last commit: see the Build done comment.
+
+## Verify, Verify (Tess), 2026-12-21
+
+Source-blind check of PR #19 at `622de16` (the head when I started). I worked from the card description, the person's answers to the Plan question (criteria AC1 to AC5 as written; no known differences; keep the old quirks; contained), `.prime/facts.md`, the README and the tests. I did not read the card file, the builder's comments, commit bodies, the PR description or the builder's scratch folder. Earlier verifiers' files in my scratch folder were left unread. My brief had no `Note:` line. One unavoidable look at the change: to write mutants I grepped `+page.svelte` and `case-detail.ts` for the guard lines only (a few lines, including one code comment).
+
+### Pipeline, per criterion (run 50719913680 on `622de16`, green)
+
+| Criterion | Test | Result |
+|---|---|---|
+| AC1 the 10 old action specs pass unchanged | `RISC-48-AC1-case-detail-action-specs.test.mjs` (5 tests); E2E project `case-actions-desktop`: 9 "Case investigation workflow" specs and "confirmation dialogs focus their comment box" | 5/5 pass; 10/10 pass |
+| AC2 the new calls send the old requests | `AC2-case-sar-writes` (6), `AC2-page-requests` (4), `AC2-page-upload` (2) | pass |
+| AC3 confirm options and 10 MB check equal the old code's | `AC3-confirm-upload` (4, golden), `AC3-page-dialogs` (26) | pass |
+| AC4 write controls follow the old rules | `AC4-write-controls` (10), `AC4-note-busy` (2), `AC4-sar-busy` (2) | pass |
+| AC5 existing tests unchanged, pipeline green | `RISC-48-AC5-tests-unchanged.test.mjs` (2); whole pipeline: acceptance 115/115, build output 2/2, unit 107 files, every E2E run passes | pass |
+
+Run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50719913680
+Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50249142861 on `49bacfc` (the tests commit). AC1 failed there ("greps caseDetailActionSpecs alone", "selects exactly the ten"). The step stopped at the acceptance checks, so the pipeline never showed AC2 to AC4 red. My mutant M0 below shows them failing without the change instead.
+
+### Side-by-side: the reference (risc-lab `cba2465`, `ng serve`) against the head build (static, SPA fallback)
+
+Harness: `docs/cards/RISC-48-verify-4/sbs.mjs`. The same Playwright script drives both apps, reads the rendered controls and toasts, then reads `riskguard.mockdb` from localStorage (the old app's own store).
+- Inputs (136 cases): controls of 4 roles × 6 cases (every status, with and without a SAR) on 3 tabs. Every transition from every status for analyst, investigator and officer: dialog text, label, required flag, focus, danger, spaces-only comment, then confirm, cancel or blank. Notes (text, empty, spaces, padded). Uploads of 0 B, 1 B, exactly 10 MB, 10 MB + 1, and three files at once with one too large. Evidence removal (confirm and cancel). Investigator (U005 and Team queue). Priority (critical and low). Summary (save, empty save, cancel). Draft SAR. In-flight state of six writes at 1.5 s latency.
+- Environment axis: en-US/UTC, then ar-EG/Pacific/Kiritimati.
+- Masks: every ISO timestamp is replaced by `<ts>`, because the seed is built from the run's clock. Whitespace inside strings is removed, because Angular and Svelte space text nodes differently.
+- Result: in both environments, every request's stored effect, toast, dialog option and control state is equal. What remains is noise, in 33 to 40 entries:
+  - the evidence id's `Date.now() % 10000` suffix (the old mock's own id) and the note's clock minute;
+  - `document.activeElement` on the dialog's first frame (old BODY, new BUTTON; both are on the comment box by 50 ms, probed 20 times each in `focus.mjs`);
+  - Investigator list timing. While a slow back end loads the page, the old page shows an empty list for one more round trip, and the new one shows the investigators with the case. `main` does the same as head (probed on a `main` build), so this comes from the earlier read card, not this change.
+- Instrument: `regen-golden.mjs` evaluates the old component's own option expressions and the old `CASE_TRANSITIONS` literal. Its output equals `AC3-confirm-upload-golden.json` byte for byte (12,531 bytes, no mask).
+- Not tested side by side: failed writes (the old mock reads its failure rate only at start-up; AC4's failed-write tests cover them) and drag-and-drop upload.
+
+### Sensitivity (my own mutants; log `docs/cards/RISC-48-verify-4/mutants.log`)
+
+- M0, undo the change (main's `+page.svelte`, `case-detail.ts`, `cases.ts`, `sars.ts`): 54/56 card unit tests fail, and all 10 AC1 E2E specs fail.
+- M1 to M16, one old rule each, undone or loosened: all KILLED. They cover the 10 MB boundary (`>=`), the danger flag, commentRequired, transitions ignoring busy, Draft SAR not setting busy, Team queue sending "", an upload sending the type, notes, summary Edit, Draft SAR or selects writable on a closed case, a failed Draft SAR or note leaving busy, every role allowed, and the note busy never set.
+- AC1 config: one spec dropped from `caseDetailActionSpecs`, KILLED (`sens-ac1.json`).
+- AC5: an existing test's name changed and committed, KILLED (run by hand). `prime-sensitivity` reported SURVIVED for the same edit because its copy did not commit it, and AC5 compares commits. That was the instrument, not the test.
+
+### Verdict
+
+Every criterion holds, the side-by-side shows no difference from the old behaviour, and no mutant survived. Outside the criteria, for the accept question: the Investigator list fills one back-end round trip earlier than the old page, and that comes from the earlier read card.

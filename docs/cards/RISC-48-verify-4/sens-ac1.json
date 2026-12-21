@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "playwright.pages.config.ts",
+    "search": "\t/Case investigation workflow rejects evidence over 10 MB$/,\n",
+    "replace": "",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "node --test tests/acceptance/RISC-48-AC1-case-detail-action-specs.test.mjs",
+  "test_name": "AC1 caseDetailActionSpecs selects exactly the ten action specs"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC1 caseDetailActionSpecs selects exactly the ten action specs'",
+  "        expected: [ 'Case investigation workflow investigator submits for QA review; officer escalates; status and timeline update', 'Case investigation workflow closing requires a comment', 'Case investi\n        operator: 'deepStrictEqual',\n        diff: 'simple'\n      }"
+ ]
+}
