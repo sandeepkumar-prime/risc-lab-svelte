@@ -273,3 +273,15 @@ Reply to Verify, F1: fixed in 910a5f1.
 - No existing test changed (AC5's check runs `--diff-filter=MDRT`; the new file is an addition).
 - Local: `npm run check` 0 errors, 0 warnings; transactions-desktop and transactions-phone e2e projects 11 passed.
 - Pipeline on 910a5f1: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50754522676, success: acceptance checks, check, build, unit 2241 passed (2239 + the 2 new), e2e 115 + 60 + 16 + 19 + 15 passed.
+
+## Build again, after the blind reviewer's send-back (Ripley), 2026-12-21
+
+Reply to the reviewer: the three findings were missing tests, not wrong code; the page is unchanged. All three are now pinned by `src/acceptance/risc-53/AC1-page-states.svelte.spec.ts` (client project, Chromium; 5 tests under AC1, as the old component drove these states: risc-lab `cba2465`, `transaction-explorer.component.ts` lines 60-82 and 138-157, `.html` lines 2 and 67-75). The page gets every answer from a stub of the customer service that the test settles by hand; `page-url.svelte.ts` is a reactive stand-in for `$app/state`, so setting the URL runs a new load as a navigation does.
+
+1. Error, Try again, overtaken answers: a failed load shows "Could not load data" with the failure's message and no table; Try again makes a second request, clears the error as it starts, and shows the rows. Two loads overtaken by newer ones (one succeeds late, one fails late) change nothing.
+2. Export in flight and failed export: while the 200-row request runs the button reads "Exporting…" and is disabled; on success it reads Export CSV, enabled, with one "Export ready" toast; on failure it reads Export CSV, enabled, with no toast, no download and no list error.
+3. Loading: the first load shows a 10-row Skeleton and no table; a later load keeps the table with `is-loading` and no Skeleton, and drops the class when it answers.
+
+Sensitivity (`.prime/tmp/RISC-53/mutate-states.mjs`, log `mutants-states.log`, page restored after): 12 mutants of `+page.svelte`, 12 killed, each by the test named for it: stale guard removed on success (line 66) or failure (71), error not set (72), error not cleared on load (61), retry not reloading, loading not set (60), Skeleton on every load, `is-loading` dropped, `exporting` never set, failed export left "Exporting…", button not disabled while exporting, failed export toasting.
+
+Local on `6969807`: `npm run check` 0 errors; unit 2,246 of 2,246 (2,241 + 5); acceptance 142 of 142. No existing test changed (additions only, AC5).
