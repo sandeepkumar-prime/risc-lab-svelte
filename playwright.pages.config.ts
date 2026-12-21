@@ -104,6 +104,30 @@ export const transactionListSpecs: RegExp[] = [
 	/Mobile layout \/transactions has no horizontal page scroll$/
 ];
 
+// RISC-56, screening search: e2e/screening.spec.ts's fourteen "Name screening" specs, the /screening smoke and
+// phone rows, and Customer 360's "header shortcuts…" (its Screen link lands here), in two projects of their own
+// (each with this list as its grep), because the lists above are pinned by earlier cards' acceptance tests.
+// "Screening history" and "Watchlists" wait for RISC-57; "details link to screening…" for RISC-54.
+export const screeningSearchSpecs: RegExp[] = [
+	/Name screening starts with an explanatory empty state and section tabs$/,
+	/Name screening requires at least two characters$/,
+	/Name screening an exact listed name is a strong match ranked first$/,
+	/Name screening word order does not matter$/,
+	/Name screening expanding a hit shows the list record$/,
+	/Name screening an unlisted name is cleared automatically$/,
+	/Name screening restricting to OFAC excludes PEP matches$/,
+	/Name screening deselecting every list is flagged$/,
+	/Name screening confirming a true match requires a rationale and records the decision$/,
+	/Name screening escalating does not require a rationale$/,
+	/Name screening example chips run a screening$/,
+	/Name screening deep link with \?name= screens immediately$/,
+	/Name screening reset clears the form and results$/,
+	/Name screening country list comes from the public countries API$/,
+	/Smoke: every route renders without errors \/screening$/,
+	/Mobile layout \/screening has no horizontal page scroll$/,
+	/Customer 360 header shortcuts open screening and transactions for this customer$/
+];
+
 // RISC-54, transactions explorer more filters and details (slice B): e2e/transactions.spec.ts's "advanced filters…"
 // and "clicking a row opens…", and resilience's "table rows open with Enter…", in a project of their own because
 // RISC-53's AC1 test requires `transactionListSpecs` to select none of them (docs/cards/RISC-54.md, Plan).
@@ -136,6 +160,8 @@ export default defineConfig({
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
 		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
 		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
-		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use }
+		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use },
+		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
+		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use }
 	]
 });
