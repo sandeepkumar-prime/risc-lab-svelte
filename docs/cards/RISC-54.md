@@ -74,3 +74,12 @@ Budget: RISC-53 (about 430 lines, two send-backs) cost $26.61; this card is abou
 - Learned: baseline 2,615 of 2,615 on main `8907ffd`; 5 of 5 left-out tests differ, 4 for this card, the Screening page for the rest; one slice.
 - Next step: Plan, ask the question above (criteria, known differences, consequence) in one batch.
 - Waits on: no card.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 covers the existing tests; nothing covers the criteria, known differences or consequence, so they went to the person as one question (criteria, three items, the defaults above). Card parked in Plan, claim released by the question.
+
+### Checkpoint (Plan, waiting on the answer)
+
+- Next step: on the answer, write the `Consequence:` line, the design (page additions, an `ADVANCED` helper in `transaction-list.ts`, a list of this card's own in `playwright.pages.config.ts`, desktop `testIgnore` unchanged) and a roadmap of about three tasks (Test design; panel; modal), have the design read fresh, then Test design.
+- Waits on: the person's answer; no card.
