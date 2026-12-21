@@ -107,3 +107,51 @@ Consequence (proposed): contained, a page over the in-browser mock back end; its
 - Open: the Plan question (criteria, known differences, consequence). The design and roadmap follow the answer.
 - Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about five tasks (Test design: spec copy, acceptance tests, unit tests from the old code, config lists; service and pure module; layout and search form; results, hit list and decisions; side cards, pipeline green), add the tasks to the card, have the design read fresh, then Test design.
 - Waits on: no card.
+
+### Answer (RISC-Q111, sandeep.kumar, 2026-12-21)
+
+All three defaults accepted: the criteria AC1 to AC6 above are the person's, as written; known difference 1 is intended until RISC-57 and 2 is outside the agreed inputs; the consequence mark is contained. Recorded here only; the card's description is the person's and is not edited.
+
+Consequence: contained (a page over the in-browser mock back end; its writes stay in the browser)
+
+### Design
+
+The transaction list's shape (RISC-53), which a reviewer already knows, with one area layout:
+
+- `src/lib/core/services/screening.ts`: `screening = { search(req), history(query), decide(id, decision, comment?), watchlist(query) }`, the old `ScreeningService`'s four requests through `api` (POST `/api/screening/search` with the request as body; GET `/api/screening/history` and `/api/watchlist` with `toQuery(query)`; PATCH `/api/screening/history/<id>` with `{ decision, comment }`). Types from `core/models` (`ScreeningRequest`, `ScreeningRun`, `WatchlistEntry`, `ListQuery`, `Paged`). RISC-57 reuses `history`, `decide`, `watchlist`.
+- `src/routes/(app)/screening/screening.ts`, pure, no Svelte, each written from the old lines: `ALL_SOURCES`; `DEFAULT_REQUEST`; `decisionPrompt(run, decision)` (the old `screening-decision.ts`, word for word); `band(score)`; `examples(entries)` (first three individuals and first entity, the old three variants and the filter); `toggleSource`; `canScreen(model)` (trimmed name at least 2, at least one list); `resultsLine(run)` (singular "match", `—` for a top score of 0, `MMM d, HH:mm` through the shared `formatDate`); `bannerKind(run)` (`danger` at 95+, `warning` with hits, else `success`) and `bannerText(run, threshold)`; `decisionToast(run, updated)` (title "Decision recorded", body `<id>: <decision with the first _ as a space>`).
+- `src/routes/(app)/screening/+layout.svelte`: PageHeader "Sanctions & PEP screening" with the old subtitle; `nav.tabs` "Screening sections" with Screen a name (active only on exactly `/screening`), Screening history, Watchlists (active on their prefix), each with the old icon; then the child. No `<title>`: each child keeps its own (RISC-15's titles hold). `/screening/foo` still falls to `(app)/[...rest]`, outside this layout (RISC-15's routes test).
+- `src/routes/(app)/screening/HitList.svelte`: the old hit list, `hits` prop, local `open = -1`, `aria-expanded`, the record `dl` (Date of birth only when set), styles from `app.css` (no component styles, so the 4 kB budget is not touched).
+- `src/routes/(app)/screening/+page.svelte`: `<title>Screening · RiskGuard</title>`; `$state` model, run, running, deciding, error, recent, examples, submitted. On mount: read `name` and `country` from the URL once and screen when `name` is set (the old snapshot, not a live subscription); load recent (`history({ pageSize: 6 })`, `[]` on failure); load examples (`watchlist({ pageSize: 40, sort: 'id', dir: 'asc' })`). `screen()`: guard `canScreen`, else mark submitted and stop; then `search({ ...model, name: trimmed })`, error through `errorMessage`. `decide()`: `confirm.ask(decisionPrompt(...))`, on confirm `decide(run.id, decision, comment)`; failure clears `deciding` only; success updates the badge, toasts, reloads recent. `reset()`: the old defaults, all lists, no run, no error, submitted false. Markup is the old template's on the shared components (Icon, Skeleton, EmptyState, Badge, `statusLabel`, `flag`, `relativeTime`, `autofocus`). Countries from `referenceData.countries()`.
+- `playwright.pages.config.ts`: a list `screeningSearchSpecs` (AC1's 14 titles, the `/screening` smoke and phone rows, the Customer 360 "header shortcuts" row) and projects of this card's own (desktop: `screening.spec.ts`, `resilience.spec.ts`, `customers.spec.ts`; phone: `ref-mobile.spec.ts`), each with that list as its grep. `playwright.config.ts`: desktop `testIgnore` gets `'**/screening.spec.ts'`. The `deferredSpecs` line for the `/screening` phone row and `playwright.profile.config.ts`'s "header shortcuts" exclusion stay as they are (earlier cards' acceptance tests pin those lists); the rows run in this card's projects instead.
+- `e2e/screening.spec.ts`: the reference's, byte-identical (blob hash checked).
+
+Size: service about 20, module about 90, layout about 25, hit list about 45, page about 220, config about 25 lines: about 425 with tests excluded.
+
+### Roadmap (tasks, also on the card)
+
+1. Test design: `e2e/screening.spec.ts` copied; config list and projects; acceptance tests `tests/acceptance/RISC-56-AC1..AC6-*.test.mjs` (spec byte-identical, the 14 titles selected and the 7 deferred not; the smoke, phone and Customer 360 rows selected; AC3 and AC4 unit specs exist and name their criterion; check and style steps in the pipeline; no existing test changed); `src/acceptance/risc-56/AC3-screening-rules.spec.ts` (the port against the old lines) and `AC4-page-requests.svelte.spec.ts` (the page's requests, bodies and failure handling, spies on `api`; finding 1); committed and pushed failing; draft pull request.
+2. Service `screening.ts` and rules module `screening.ts` until the AC3 and AC4 unit tests pass.
+3. Area layout and the search form (input, chips, selects, threshold, list toggles, reset, deep link).
+4. Results card, hit list, banner and the decision bar with its confirm and toast; Recent screenings and How scores work.
+5. Sensitivity check; full pipeline green on the last commit; tick each task with its proof; pull request ready.
+
+### Fresh read of the design
+
+No specialists in this run's brief, so no fresh reader could be started; I read the design again myself against AC1 to AC6 in a later turn (findings below).
+
+Findings (each resolved in the design or the roadmap):
+
+1. AC4 says "the page sends", so stubbing `api` under the service alone would not show it (RISC-48's blind review found exactly that gap). Resolved: task 1's AC4 test is a page test, `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts` (Vitest browser, `+page.svelte` rendered, spies on RISC-11's `api` calling through to the mock back end, as RISC-48's `AC2-page-requests`): the trimmed name and the rest of the request; the PATCH body with the rationale; `history` with `pageSize: 6`; `watchlist` with `pageSize: 40, sort: 'id', dir: 'asc'`; a failed search shows its message and keeps the name; a failed decision clears the busy state with no toast; a cancelled confirm sends nothing.
+2. The `/screening` phone row sits in `deferredSpecs` of `playwright.config.ts`, and Customer 360's "header shortcuts" in `playwright.profile.config.ts`'s exclusions; earlier cards' acceptance tests pin both lists. Resolved: both stay; the rows run in this card's projects (as RISC-53 finding 2). Test design runs all of `tests/acceptance` after the config change to prove no pinned list moved.
+3. A layout at `screening/+layout.svelte` must not set a `<title>`, or the history and watchlists placeholders lose "Screening history · RiskGuard" and "Watchlists · RiskGuard" (RISC-15's routes test). Resolved in the design: no title in the layout. `/screening/foo` is matched by `(app)/[...rest]`, not under the layout, so "Page not found" holds.
+4. RISC-15's shell test needs `/screening` titled "Screening · RiskGuard" and `main#main` not empty: the page sets that title. The placeholder text "Screening arrives with its own card" goes; no existing test reads it (grep of `e2e/` and `tests/`).
+5. The deep link reads the URL once on mount, as the old `snapshot` did, so Customer 360's "Screen" and the alert detail's screen link run one search; a later in-page change of `?name=` does not re-screen (same as the old). Not a known difference.
+6. The results line uses the old `date: 'MMM d, HH:mm'` in UTC (the specs run with `timezoneId: 'UTC'`); `formatDate` is the shared formatter RISC-53 used for the same pattern; AC3's test pins the text for fixed dates.
+7. AC5: the new page and components carry no `<style>`, so the 4 kB budget test passes unchanged; `npm run check` covers the new files. AC6: AC5-style "no existing test changed" check against main's tip, as RISC-53's.
+
+### Checkpoint (Plan)
+
+- Done: criteria agreed (RISC-Q111), consequence contained, design and roadmap above, tasks on the card, design re-read.
+- Next: Test design, task 1.
+- Waits on: no card.
