@@ -1,0 +1,109 @@
+# RISC-56: Screening, search, hit list and decision
+
+Port the reference's Screening search (`/screening`: `screening-search.component.{ts,html}`, `hit-list.component.ts`, `screening-decision.ts`, and the area's layout in `screening.module.ts`) to `src/routes/(app)/screening/`, today RISC-15's placeholder. Slice of RISC-1, split by a person from the screening area; history and watchlists are RISC-57. Branch `card/RISC-56`.
+
+## Assess, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+### In one paragraph
+
+The mock back end for screening is on main (`POST /api/screening/search`, `GET /api/screening/history`, `PATCH /api/screening/history/:id`, `GET /api/watchlist`, with the reference's unit specs in `mock-api.compliance.spec.ts`), as are the confirm dialog with a comment field, toast, Badge colours for every decision, the formatters and the hit-list styles in `app.css`. Missing: a client screening service (four calls), the area layout (page header "Sanctions & PEP screening" and the three section tabs) and the search page with its hit list and decision prompt. The side-by-side finds all 15 tests of this slice fail on main, for one reason: the page is a placeholder.
+
+Change readiness (`prime:change-readiness`, `--intent` with `--files`): **proceed with review**. Not "proceed" only because there is no codebase assessment for `risc-lab-svelte`, the head is not built yet and no mutation canary was measured; nothing points at a risk. Card: `~/.readiness/risc-lab-svelte/changes/Port-the-old-Screening-search-hit-li-2026-12-21.md` on the runner's machine; log `.prime/tmp/RISC-56/logs/change-readiness.log` in the programme folder.
+
+### Where the application sits
+
+- New app: `risc-lab-svelte`, repository root; worktree `.prime/tmp/RISC-56/work` in the programme folder, branch `card/RISC-56` from origin main `8907ffd` (pushed, linked from the card).
+- Reference (read only): `risc-lab` at `cba2465`: `src/app/features/screening/screening-search.component.ts` (123 lines), `.html` (110), `hit-list.component.ts` (43), `screening-decision.ts` (19), `screening.module.ts` (layout, 21 of 40); `ScreeningService` in `core/services/compliance.service.ts` (four calls).
+
+### Baseline (before the change)
+
+Main `8907ffd`, pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50780433846 (success): acceptance checks 142 of 142, build output 2 of 2, unit 2,246 of 2,246 in 114 files, e2e 115 (main config) + 60 (page specs) + 16 (onboarding) + 19 (alert detail) + 15 (profile), none failed. **2,615 of 2,615 pass.** Log: `.prime/tmp/RISC-56/logs/main-ci.log` in the programme folder.
+
+### Commands (the new app's own)
+
+`npm ci`; `node --test tests/acceptance/*.test.mjs`; `npm run check`; `npm run typecheck:e2e`; `npm run build`; `node --test tests/build/*.test.mjs`; `npm run test:unit`; `npm run test:e2e` (five Playwright configs; builds and previews on 4317 itself, or `BASE_URL`). Pipeline: `.github/workflows/ci.yml`. Already in `.prime/facts.md` ("Target build and test"). This machine (macOS) has Node 24 itself, so local runs need no container.
+
+### Change map
+
+- Lands in:
+  - `src/routes/(app)/screening/+layout.svelte` (new): PageHeader "Sanctions & PEP screening" with its subtitle; `nav` "Screening sections" with links Screen a name (`/screening`, active only when exact), Screening history, Watchlists. Wraps the history and watchlists placeholders too (their own content is RISC-57's).
+  - `src/routes/(app)/screening/+page.svelte` (placeholder now): name input (placeholder "Full name of a person or entity…", autofocus, at least 2 characters, "Enter at least 2 characters." after a submit), Screen button ("Screening…" while running), example chips, Party type and Country selects (countries from `referenceData.countries()`, flag and name), threshold range 70 to 100 (85), five list toggles (`aria-pressed`, "Select at least one list."), Reset form; error banner; skeleton; results card (heading "Results for “<query>”", line "<id> · <n> potential match(es) · top score <n or —> · <MMM d, HH:mm>", decision badge, banner by top score and count, hit list, decision bar No match, Escalate, Confirm true match while pending with hits); empty state; side cards Recent screenings (six, links to history with `q`) and How scores work. `?name=` and `?country=` screen at once.
+  - Hit list (component or markup beside the page): empty state "No potential matches"; one row per hit (score band strong 95+, possible 90+, weak), button with `aria-expanded`, expands to a record (List entry ID, Source list, Programme, Aliases, Date of birth when set, Listed since).
+  - Pure module beside the page: `decisionPrompt` (the old file, title, message, confirm label, "Rationale", rationale required except Escalate, danger for true match), band, example names from the watchlist (reversed first person, letter dropped from the second, NFD upper-case third, first entity), results line text, banner choice, toast text.
+  - `src/lib/core/services/screening.ts` (new): `search`, `history`, `decide`, `watchlist`, the old `ScreeningService`'s requests through `api` (RISC-11). RISC-57 reuses `history`, `decide`, `watchlist`.
+  - `playwright.pages.config.ts`: this card's titles in a list and projects of their own (as RISC-47, RISC-48, RISC-53 did); `playwright.config.ts`: desktop `testIgnore` gets `**/screening.spec.ts`.
+  - `e2e/screening.spec.ts`: the reference's file copied byte-identical (not on the target yet).
+- Uses, on main: `api` and `errorMessage` (RISC-11), `confirm` with `commentLabel` and `commentRequired` (RISC-12), `toast`, `referenceData.countries()`, PageHeader, EmptyState, Skeleton, Badge, Icon, `autofocus`, `statusLabel`, `flag`, `countryName`, `formatDate`, `relativeTime`.
+- Entry points: the sidebar link; Customer 360's "Screen" (`/screening?name=&country=`, RISC-30); the alert detail's screen link (`alert-detail.ts` line 91, RISC-36); the transaction details' "Screen counterparty" (RISC-54, not on main); the notification "Watchlist updated" (`/screening`); a bookmark.
+- What runs it: the static build served by `vite preview` (pipeline) or any static host; no job or scheduler. On success a search writes one run to the in-browser mock database (id `SCR-<n>`, decision `pending`, or `cleared` with no hits, plus an audit line `SCREENING_RUN`), and a decision updates it (audit `SCREENING_DECISION` with the rationale) and toasts "Decision recorded". On failure a search shows the error banner and keeps the form; a failed decision only clears the busy state, no toast; Recent screenings shows nothing on failure; a rejected token sends the person to `/login?expired=1` (RISC-11).
+
+### The old app's gates
+
+In `.prime/facts.md` (Reference gates); nothing new to add.
+
+### Side-by-side
+
+The reference's `e2e/screening.spec.ts` (21 tests, a scratch copy written from the reference working copy) and the screening rows of the smoke, Customer 360, transactions and phone specs, run against the new app's main build (`8907ffd`, local Node 24, `vite preview` on 4356, retries 0) with a scratch config (`.prime/tmp/RISC-56/sbs/sbs-risc56.config.ts`, with the spec copy beside it; neither committed). The reference side is RISC-6's baseline (`docs/cards/RISC-6-e2e-baseline.txt`), where all pass.
+
+| Spec | Reference `cba2465` | New app `8907ffd` | Whose |
+|---|---|---|---|
+| "Name screening" (14) | 14 pass | 14 fail | this card |
+| Smoke `/screening` | pass | fail | this card |
+| Phone "/screening has no horizontal page scroll" | pass | fail | this card |
+| Customer 360 "header shortcuts open screening and transactions" | pass | fail | this card (its transactions half passes since RISC-53) |
+| "Screening history" (4), "Watchlists" (3) | 7 pass | 7 fail | RISC-57 |
+| Smoke `/screening/history`, `/screening/watchlists` | pass | fail | RISC-57 (the layout here may turn them green; they are proved there) |
+| Transactions "details link to screening the counterparty" | pass | fail | needs RISC-54 and this card |
+
+Input count 27, differences 27, one group: the area is RISC-15's placeholder, with no "Sanctions & PEP screening" heading, so each spec stops at its first look (for example `getByRole('heading', { name: 'Sanctions & PEP screening', level: 1 })` not found; Customer 360: no heading "Results for “Arash Fernandez”"; transactions: no details dialog, RISC-54's). Log: `.prime/tmp/RISC-56/logs/sbs-new.log` in the programme folder.
+
+### Other repositories
+
+`risc-lab` is the reference (read only), read above. No other repository is in the programme; the shared contract is the in-browser mock API on main, which this card only calls.
+
+### INVEST and slice (`prime:slicing`)
+
+- Independent: yes, needs only what is on main. RISC-57 depends on this card (the layout and the service); the person's link from this card to RISC-57 says so ("second half waits on search"); it is not a `blocks` link (Plan item below, no question needed: the person made the split and its order).
+- Negotiable, Estimable, Valuable, Testable: yes; "screen a name, read the hits, record a decision" is one flow a person can try.
+- Small: about 480 lines at the 1.6x the earlier page ports grew (315 reference lines), against the 400 the person wrote on the card when they made the split. I keep it as one card: the person already agreed this slice, its parts serve one outcome (a search without its hit list or decision is not something a person accepts), and the alert queue went in at 442. Roadmap of five steps or fewer (below).
+
+### Decisions I took (SA-3)
+
+- Local runs with this machine's Node 24, no container; side-by-side on port 4356 so as not to touch 4317, which the reference app uses.
+- The spec file is a scratch copy written from the reference working copy; committed byte-identical in Test design and checked against `risc-lab` then.
+- A pure module beside the page and a service of its own, as RISC-16, RISC-29, RISC-36 and RISC-53 did.
+- History and watchlists smoke rows are left to RISC-57, even if this card's layout makes them pass, so each card's criteria name only its own page.
+
+### Decisions for Plan (each with my proposed default)
+
+1. Criteria: see Plan below. Default: as proposed there.
+2. Known differences until RISC-57: the History and Watchlists tabs, "View all" and the Recent screenings links open placeholders. Default: intended, until RISC-57.
+3. Consequence: contained (a page over the in-browser mock back end; its writes stay in the browser). Default: contained.
+4. Budget: $40 should cover it (RISC-53, a page of this size, went through on one budget). No raise asked.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 covers the existing tests. No standing answer covers the criteria, the known differences or the consequence mark, so they are one question with three items.
+
+### Known differences (proposed category for each)
+
+1. The History and Watchlists tabs, "View all" and each Recent screenings link open RISC-57's placeholders (under this card's header and tabs). Proposed: intended, until RISC-57.
+2. Not run here: "Screening history" (4) and "Watchlists" (3) tests and their two smoke rows (RISC-57); transactions "details link to screening the counterparty" (needs RISC-54 too). Proposed: outside the agreed inputs, each proved by its own card.
+
+### Proposed criteria (the default of the question)
+
+- AC1 The old app's 14 "Name screening" end-to-end tests (`e2e/screening.spec.ts`, copied byte-identical) pass on the new app; its "Screening history" and "Watchlists" tests stay deferred by title for RISC-57.
+- AC2 The old app's `/screening` smoke row (`resilience.spec.ts`), its `/screening` phone-layout test (`mobile.spec.ts`) and Customer 360's "header shortcuts open screening and transactions for this customer" (`customers.spec.ts`) pass unchanged.
+- AC3 The page's rules (the decision prompt for each decision, the score band, the example names from the watchlist, the results line, the banner and the "Decision recorded" toast text) give the same results as the old code for the same inputs, shown by unit tests written from the old code.
+- AC4 The page sends the old component's requests: search with the trimmed name, country, type, threshold and lists; the decision with its rationale; Recent screenings as history of six; the examples as watchlist of 40 sorted by id; and a failed search shows its error and keeps the form, a failed decision only clears the busy state.
+- AC5 Reference gates: `npm run check` (strict TypeScript) and the component style budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC6 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence (proposed): contained, a page over the in-browser mock back end; its writes stay in the browser.
+
+### Checkpoint
+
+- Learned: Assess holds (baseline 2,615 of 2,615 on main `8907ffd`, change map, side-by-side 27 of 27 differ, 17 of them this card's); the slice is the person's split.
+- Open: the Plan question (criteria, known differences, consequence). The design and roadmap follow the answer.
+- Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about five tasks (Test design: spec copy, acceptance tests, unit tests from the old code, config lists; service and pure module; layout and search form; results, hit list and decisions; side cards, pipeline green), add the tasks to the card, have the design read fresh, then Test design.
+- Waits on: no card.
