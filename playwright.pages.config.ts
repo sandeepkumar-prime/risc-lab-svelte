@@ -104,6 +104,16 @@ export const transactionListSpecs: RegExp[] = [
 	/Mobile layout \/transactions has no horizontal page scroll$/
 ];
 
+// RISC-54, transactions explorer more filters and details (slice B): e2e/transactions.spec.ts's "advanced filters…"
+// and "clicking a row opens…", and resilience's "table rows open with Enter…", in a project of their own because
+// RISC-53's AC1 test requires `transactionListSpecs` to select none of them (docs/cards/RISC-54.md, Plan).
+// "details link to screening…" waits for a Screening page; RISC-54's own AC2 spec runs its steps up to the URL.
+export const transactionDetailSpecs: RegExp[] = [
+	/Transaction explorer advanced filters: amount range and counterparty country$/,
+	/Transaction explorer clicking a row opens the transaction details$/,
+	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -125,6 +135,7 @@ export default defineConfig({
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
 		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
-		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use }
+		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
+		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use }
 	]
 });
