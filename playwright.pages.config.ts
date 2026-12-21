@@ -56,6 +56,20 @@ export const caseDetailReadSpecs: RegExp[] = [
 	/Fault tolerance a failed detail request can be retried once the backend recovers$/
 ];
 
+// RISC-51, case list page: e2e/cases.spec.ts's five "Case list" specs, auth's session-survives-reload test (it lands
+// on /cases), the /cases smoke row and the /cases phone row. They run in the two case-list projects below, each with
+// this list as its own grep, as RISC-47's do. "Opening a case" (/cases/new) waits for RISC-52.
+export const caseListSpecs: RegExp[] = [
+	/Case list defaults to active cases in a table$/,
+	/Case list status filter covers every workflow state$/,
+	/Case list search by case ID finds a single case$/,
+	/Case list board view groups cases into workflow columns$/,
+	/Case list analysts cannot open new cases from the list$/,
+	/Authentication the session survives a full page reload$/,
+	/Smoke: every route renders without errors \/cases$/,
+	/Mobile layout \/cases has no horizontal page scroll$/
+];
+
 // RISC-48, case detail actions (slice B): e2e/cases.spec.ts's nine action specs and resilience's dialog-focus
 // spec. They run in a project of their own because RISC-47's AC1 test pins the case-detail projects' grep to
 // `caseDetailReadSpecs` alone (docs/cards/RISC-48.md, Plan).
@@ -89,6 +103,8 @@ export default defineConfig({
 		{ name: 'mobile', testMatch: ['**/ref-mobile.spec.ts'], use: project('mobile').use },
 		{ name: 'case-detail-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailReadSpecs, use: project('desktop').use },
 		{ name: 'case-detail-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseDetailReadSpecs, use: project('mobile').use },
-		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use }
+		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
+		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
+		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use }
 	]
 });

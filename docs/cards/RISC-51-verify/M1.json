@@ -1,0 +1,14 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": "/Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-51/verifier-1/sens/M1-undo.diff",
+  "edits": [],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-51/verifier-1/new/node_modules node_modules && npx svelte-kit sync && npx playwright test -c playwright.pages.config.ts --project=case-list-desktop --project=case-list-phone --reporter=list 2>&1",
+  "test_name": "defaults to active cases in a table"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'defaults to active cases in a table'",
+  "        [case-list-desktop] \u203a e2e/cases.spec.ts:30:3 \u203a Case list \u203a board view groups cases into workflow columns \n        [case-list-desktop] \u203a e2e/cases.spec.ts:42:3 \u203a Case list \u203a analysts cannot open new cases from the list \n        [case-list-desktop] \u203a e2e/resilience.spec.ts:28:5 \u203a Smoke: every route renders without errors \u203a /cases \n        [case-list-phone] \u203a e2e/ref-mobile.spec.ts:28:5 \u203a Mobile layout \u203a /cases has no horizontal page scroll"
+ ]
+}
