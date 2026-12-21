@@ -139,3 +139,34 @@ Second read, by a lead with fresh context (this run did not write the design), 2
 3. Consequence: contained.
 
 Consequence: contained (a read-only client-side page over the in-browser mock back end: no real data, money, security or other teams' code)
+
+## Test design, the card lead (ripley, lead-hardayal), 2026-12-21
+
+Tests committed before any build: `7557e57`, then `9db174b` (main `8907ffd` merged in: RISC-53's transaction projects and RISC-55's dashboard projects side by side in `playwright.pages.config.ts`, `transactions.spec.ts` and `dashboard.spec.ts` both in the main desktop `testIgnore`; the AC1 helper also counts `transactionListSpecs` as an "other list"; two `it.each` tables put on one line so AC4's name check reads them). Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23 (linked).
+
+### Criterion, test, where it runs
+
+| Criterion | Test | Runs in |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-55-AC1-dashboard-specs.test.mjs` (7): `dashboard.spec.ts` blob `d7dd8c4e…` and its 11 titles; auth, resilience, ref-mobile blobs unchanged; `dashboardSpecs` anchored; projects `dashboard-desktop` and `dashboard-phone` select exactly the 15 titles out of every title of the four files; no other list or run takes them; the main run leaves `dashboard.spec.ts` out and keeps the two landing tests and the phone row deferred; pinned lines kept. That the 15 pass: the pipeline's E2E step (observed). | `node --test` |
+| AC2 | `src/acceptance/risc-55/AC2-greeting.spec.ts` (7): `greeting(hour, name)` at 11, 12, 17, 18, 0, 23; one-word, two-word, no name; every hour for four names against the old `buildGreeting` (copied into `modules.ts` as `oldGreeting`). `AC2-page-greeting.svelte.spec.ts` (2): the rendered h1 is the old greeting for this hour, as analyst and admin. | Vitest `server`; `client` |
+| AC3 | `AC3-dashboard-page.svelte.spec.ts` (14): skeletons while loading; error message and "Try again" that loads again; four stat cards (label, value, hint, tone, link); Active cases violet at 0 overdue, red at 3; Alert volume chip and chart; Customer risk legend, total, caption, colours in order; bar lists; Top rules with FP 70 plain, 71 marked; SLA items (link, badge, customer, id · rule, Overdue marked / Due plain) and View all; SLA empty state; Recent activity; Refresh shows skeletons, aborts the superseded request's signal, only the latest answer shows; a retry's load is aborted by a later Refresh. `AC3-dashboard-roles.svelte.spec.ts` (4): officer and admin see rule links to `/rules/<id>` and Audit trail; analyst and investigator see plain codes and no Audit trail. | Vitest `client` |
+| AC4 | `tests/acceptance/RISC-55-AC4-tests-unchanged.test.mjs` (2): no test file changed or removed against main's tip; the six card test files present, every name `AC<n> …`. Check, typecheck:e2e, build, all tests and the pipeline: observed on the last commit. | `node --test`; the pipeline |
+
+### How step 3 was done (each test can pass)
+
+No recorded outputs of the old page exist beyond the reference e2e (Assess's side-by-side: 15 pass on the reference). A stand-in implementation following the Plan's design (`dashboard.ts`, `+page.svelte`, `dashboard.summary(signal)`) was written in the worktree, not committed, and saved at `.prime/tmp/RISC-55/standin/` in the programme folder (`+page.svelte`, `dashboard.ts`, `service-dashboard.ts`). Against it, in the Playwright image: the four Vitest files 27 of 27 pass, RISC-24's tests pass (log `td-standin.log`, `td-standin2.log`); `npm run check` 0 errors (`td-check.log`). One test fault found and fixed: the error-state check read the whole alert's text; it now reads the message paragraph. The node checks: RISC-55 AC1 7 of 7 and AC4's name check pass; every "no existing test changed" check fails only locally (`git ls-remote origin` over SSH has no key here) and runs in the pipeline.
+
+### Pipeline on the test commit
+
+Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50785133269 on `9db174b` (failure, as expected). Acceptance checks, Check, Type check e2e, Build and Build output pass (so RISC-55 AC1's 7 and AC4's 2 node checks pass, and every earlier card's "tests unchanged" check). Unit tests: 4 files failed, 114 passed; the 20 failing tests are exactly the new ones, each for the missing page: `AC2-greeting` "dashboard.ts is missing (RISC-55 is not built yet)"; `AC2-page-greeting` the h1 reads the placeholder's "Dashboard"; every AC3 page and roles test times out waiting for the panels or skeletons the placeholder does not draw. No earlier test failed. E2E skipped after the unit step, so AC1's 15 e2e specs did not run here; Assess's side-by-side (`ead3dc0`) showed 14 of 15 fail on the placeholder and the `/dashboard` phone row passes on it. Log: `.prime/tmp/RISC-55/td-ci.log` in the programme folder.
+
+## Checkpoint (ripley, 2026-12-21, context past half its budget)
+
+- Done: Plan finished (criteria agreed in RISC-Q106; consequence contained); Test design finished (tests above, draft PR #23 linked, pipeline read). Card moved to Ready to build and released.
+- Next (Build): copy the stand-in from `.prime/tmp/RISC-55/standin/` in the programme folder (`+page.svelte` and `dashboard.ts` to `src/routes/(app)/dashboard/`, `service-dashboard.ts` to `src/lib/core/services/dashboard.ts`); it passed all 27 card unit tests and `npm run check` locally. Then the full pipeline (E2E included: AC1's 15), the four sensitivity checks above, mark PR #23 ready, move to Ready for review.
+- Notes: commits as in `.prime/facts.md`, push over HTTPS (`https://github.com/sandeepkumar-prime/risc-lab-svelte.git`; SSH has no host key here). Main moves fast: merge main before pushing (PR #23 was conflicting once, and a conflicting PR runs no pipeline). Locally, every "no existing test changed" check fails only on `git ls-remote` over SSH.
+
+### Sensitivity check Build must run
+
+Behaviour is new on this app (the page is a placeholder), so the tests must fail first. Build also runs, on the finished page: (1) make `greeting` use `<= 12`: AC2 "hour edges" must fail; (2) drop `controller?.abort()` from `load()`: AC3 "Refresh … cancels" must fail; (3) make `casesTone` always `violet`: AC3 "3 overdue … red" must fail; (4) drop the `HasRole` around Audit trail: AC3 roles "analyst … no Audit trail" must fail.
