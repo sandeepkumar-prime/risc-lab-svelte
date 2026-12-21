@@ -29,7 +29,9 @@ test('AC4 the component style budget measures every .svelte file under src/, a p
 	assert.match(text(CI), /- name: Build output\s+run: node --test tests\/build\/\*\.test\.mjs/, 'the pipeline runs the build-output tests');
 });
 
-test('AC4 the page and its rules are where both gates reach them', () => {
+// No "the rules module exists" check here: it would stop the pipeline at its first step, before the unit and e2e
+// steps that show AC1 to AC3 failing for the missing page (as RISC-11's style test explains). The module is under
+// src/routes, which both gates reach; AC3's unit tests fail while it is missing.
+test('AC4 the page is under src/routes, where both gates reach it', () => {
 	assert.ok(exists('src/routes/(app)/transactions/+page.svelte'), 'the page is under src/routes');
-	assert.ok(exists('src/routes/(app)/transactions/transaction-list.ts'), 'the rules module is beside it (built in task 2)');
 });
