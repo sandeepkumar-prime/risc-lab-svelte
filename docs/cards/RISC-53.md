@@ -72,6 +72,10 @@ Until B, A would show rows that do not open and no More filters button (a known 
 
 The split, one item, default: split as above; the other choice is one card of about 500 lines, as the alert queue went in at 442. A split is a person's act; the exit criterion "one slice, or a person agreed its slices" waits on it.
 
+### Answer (RISC-Q101, sandeep.kumar, 2026-12-21)
+
+Split as proposed (default accepted). This card is now slice A, retitled "Transactions: explorer list". The person created RISC-54 "Transactions: more filters and transaction details" (slice B) and linked it; I added `RISC-53 blocks RISC-54`, as the agreed order was B after A. The exit criterion "one slice, or a person agreed its slices" now holds. Baseline, branch and commands above stand (branch re-used from origin `d07af68`).
+
 ### Decisions I took (SA-3)
 
 - Local runs in Playwright's image (no Linux npm on this machine); card branch pushed over HTTPS (SSH host key fails here).
