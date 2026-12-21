@@ -1,0 +1,17 @@
+normalisations: N1 "More filters" button absent in new (accepted: no More filters until RISC-54); N2 space before the middle dot after a country name
+scenarios 121, identical after normalisation 106, differ 15
+quick Last 7 days: selects, main, reloadMain
+quick Last 7 days twice: selects, main, reloadMain
+quick Last 30 days: selects, main, reloadMain
+quick Last 30 days twice: selects, main, reloadMain
+quick Last 90 days: selects, main, reloadMain
+quick Last 90 days twice: selects, main, reloadMain
+quick 7 then 90: selects, main, reloadMain
+last page: selects, main, reloadMain
+page size 100 + last: selects, main, reloadMain
+url from=notadate: selects, main, reloadMain
+url from=2030-01-01: selects, main, reloadMain
+url to=2000-01-01: selects, main, reloadMain
+url from>to: selects, main, reloadMain
+url minAmount=100000: selects, main, reloadMain
+url country=IR: selects, main, reloadMain

@@ -1,0 +1,4 @@
+[
+ {"id":"M6","what":"'(first 200)' from 200 rather than over 200","file":"src/routes/(app)/transactions/transaction-list.ts","search":"> EXPORT_LIMIT","replace":">= EXPORT_LIMIT"},
+ {"id":"M7","what":"net as inflow plus outflow","file":"src/routes/(app)/transactions/transaction-list.ts","search":"?? 0) - (totals","replace":"?? 0) + (totals"}
+]

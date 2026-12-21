@@ -55,6 +55,7 @@ export function otherLists() {
 		caseDetailReadSpecs: patterns(PAGES_CONFIG, 'caseDetailReadSpecs'),
 		caseListSpecs: patterns(PAGES_CONFIG, 'caseListSpecs'),
 		caseDetailActionSpecs: patterns(PAGES_CONFIG, 'caseDetailActionSpecs'),
+		transactionListSpecs: patterns(PAGES_CONFIG, 'transactionListSpecs'),
 		onboardingSpecs: patterns(ONBOARDING_CONFIG, 'onboardingSpecs')
 	};
 }

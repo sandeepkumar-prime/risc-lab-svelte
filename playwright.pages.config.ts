@@ -86,6 +86,7 @@ export const caseDetailActionSpecs: RegExp[] = [
 	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
 ];
 
+<<<<<<< HEAD
 // RISC-55, dashboard page: e2e/dashboard.spec.ts's eleven "Dashboard" specs, auth's two tests that land on the
 // dashboard, the /dashboard smoke row and the /dashboard phone row. They run in the two dashboard projects below,
 // each with this list as its own grep, as RISC-47's and RISC-51's do, so no earlier card's pinned list changes.
@@ -105,6 +106,24 @@ export const dashboardSpecs: RegExp[] = [
 	/Authentication a persona button signs in with one click$/,
 	/Smoke: every route renders without errors \/dashboard$/,
 	/Mobile layout \/dashboard has no horizontal page scroll$/
+];
+
+// RISC-53, transactions explorer list (slice A): e2e/transactions.spec.ts's nine list specs and the /transactions
+// smoke and phone rows, in two projects of their own (each with this list as its grep), because the lists above
+// are pinned by earlier cards' acceptance tests. "advanced filters…", "clicking a row opens…" and the keyboard
+// spec's "table rows open with Enter…" wait for RISC-54; "details link to screening…" for a Screening page.
+export const transactionListSpecs: RegExp[] = [
+	/Transaction explorer shows totals for the full ledger and 25 rows per page$/,
+	/Transaction explorer channel chips filter and combine$/,
+	/Transaction explorer direction and monitoring-flag selects filter the ledger$/,
+	/Transaction explorer the flagged KPI card toggles a flagged-only view$/,
+	/Transaction explorer quick date ranges narrow the period$/,
+	/Transaction explorer sorting by amount puts the largest transaction first$/,
+	/Transaction explorer customer deep link scopes the ledger and can be cleared$/,
+	/Transaction explorer searching for nonsense shows an empty state with a reset$/,
+	/Transaction explorer exports the current view as CSV$/,
+	/Smoke: every route renders without errors \/transactions$/,
+	/Mobile layout \/transactions has no horizontal page scroll$/
 ];
 
 const project = (name: string) => {
@@ -127,6 +146,8 @@ export default defineConfig({
 		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
+		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
+		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
 		{ name: 'dashboard-desktop', testMatch: ['**/dashboard.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: dashboardSpecs, use: project('desktop').use },
 		{ name: 'dashboard-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: dashboardSpecs, use: project('mobile').use }
 	]

@@ -24,10 +24,8 @@ afterEach(() => {
 });
 
 describe('AC2 the page shows the old greeting', () => {
-	it.each([
-		['analyst', 'Priya Sharma'],
-		['admin', 'Arjun Mehta']
-	] as const)('AC2 signed in as the %s, the heading is the old greeting for this hour', async (role, name) => {
+	// prettier-ignore
+	it.each([['analyst', 'Priya Sharma'], ['admin', 'Arjun Mehta']] as const)('AC2 signed in as the %s, the heading is the old greeting for this hour', async (role, name) => {
 		await m.auth.login(USERS[role], DEMO_PASSWORD);
 		expect(m.auth.user?.name).toBe(name);
 		const Page = (await load<PageModule>(PAGE_PATH)).default;

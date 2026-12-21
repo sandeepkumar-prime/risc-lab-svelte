@@ -1,0 +1,39 @@
+RISC-53 Verify (Tess, verifier 1, second run), 2026-12-21. Reference risc-lab cba2465, head 0809056, main ead3dc0.
+
+== reference vs head, en-US, UTC
+inputs 87, same 82, differ 5, failed 0
+load.banner 5 customerId=C10001 #csv | customerId=C99999 | customerId=c10001 | customerId=C10001&flagged=true | customerId=C10001 >> allcust:
+
+== reference vs head, ar-EG, Pacific/Kiritimati
+inputs 87, same 82, differ 5, failed 0
+load.banner 5 customerId=C10001 #csv | customerId=C99999 | customerId=c10001 | customerId=C10001&flagged=true | customerId=C10001 >> allcust:
+
+== reference vs head, de-DE, America/Los_Angeles
+inputs 87, same 82, differ 5, failed 0
+load.banner 5 customerId=C10001 #csv | customerId=C99999 | customerId=c10001 | customerId=C10001&flagged=true | customerId=C10001 >> allcust:
+
+== reference vs head, en-US, UTC, mock failure rate 1
+inputs 3, same 2, differ 1, failed 0
+load.banner 1 customerId=C10001
+
+== mutants
+M1 KILLED: export cap 200 -> 100 (occurrences 2, replaced 2); unit failed 2; e2e -
+M2 KILLED: CSV quote doubling dropped (occurrences 1, replaced 1); unit failed 1; e2e -
+M3 KILLED: default sort direction desc -> asc (occurrences 3, replaced 3); unit failed 3; e2e -
+M4 KILLED: default page size 25 -> 50 (occurrences 1, replaced 1); unit failed 3; e2e -
+M5 KILLED: day length halved in quick ranges (occurrences 1, replaced 1); unit failed 1; e2e -
+M5b NOT APPLIED: day length halved in quick ranges (plain literal) (NOT APPLIED: 0 occurrences); unit failed -; e2e -
+M6 NOT APPLIED: '(first 200)' from 200 rather than over 200 (NOT APPLIED: 0 occurrences); unit failed -; e2e -
+M7 NOT APPLIED: net as inflow plus outflow (NOT APPLIED: 0 occurrences); unit failed -; e2e -
+M8 KILLED: page not reset to 1 on a filter change (occurrences 2, replaced 1); unit failed 1; e2e -
+M9 KILLED: channel list split on ';' (occurrences 2, replaced 2); unit failed 1; e2e -
+M10 KILLED: quick-range dates in local time, not UTC (occurrences 3, replaced 3); unit failed 1; e2e -
+M11 KILLED: high-risk mark text (occurrences 1, replaced 1); unit failed 1; e2e -
+M12 KILLED: Exporting label (occurrences 1, replaced 1); unit failed 1; e2e -
+M13 KILLED: is-loading class dropped (occurrences 1, replaced 1); unit failed 1; e2e -
+M14 KILLED: chip pressed state attribute (occurrences 1, replaced 1); unit failed 0; e2e 8 failed; 3 passed (4.3s)
+M15 KILLED: flagged KPI hint text (occurrences 1, replaced 1); unit failed 0; e2e 1 failed; 10 passed (8.3s)
+M16 KILLED: customer banner button label (occurrences 1, replaced 1); unit failed 0; e2e 1 failed; 10 passed (32.8s)
+M17 KILLED: empty-state title (occurrences 1, replaced 1); unit failed 0; e2e 1 failed; 10 passed (9.5s)
+M6 KILLED: '(first 200)' from 200 rather than over 200 (occurrences 1, replaced 1); unit failed 1; e2e -
+M7 KILLED: net as inflow plus outflow (occurrences 1, replaced 1); unit failed 1; e2e -

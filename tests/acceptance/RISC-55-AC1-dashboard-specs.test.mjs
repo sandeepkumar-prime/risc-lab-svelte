@@ -84,7 +84,7 @@ test('AC1 no other run selects the 15: the other lists leave them out, the main 
 	for (const [name, list] of Object.entries(otherLists())) assert.deepEqual(pick(list, AC1), [], name);
 	for (const project of ['desktop', 'mobile']) assert.equal(runsIn(MAIN_CONFIG, project, SPEC), false, `main run, ${project}: not dashboard.spec.ts`);
 	assert.equal(runsIn(ONBOARDING_CONFIG, 'desktop', SPEC), false, 'onboarding run: not dashboard.spec.ts');
-	for (const project of ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone']) {
+	for (const project of ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone', 'transactions-desktop', 'transactions-phone']) {
 		assert.equal(runsIn(PAGES_CONFIG, project, SPEC), false, `pages run, ${project}: not dashboard.spec.ts`);
 	}
 	assert.deepEqual(pick(patterns(MAIN_CONFIG, 'deferredSpecs'), [...LANDING, PHONE_ROW]), [...LANDING, PHONE_ROW], 'the main run defers the two landing tests and the /dashboard phone row');
@@ -94,7 +94,7 @@ test('AC1 no other run selects the 15: the other lists leave them out, the main 
 test('AC1 the other cards\' pinned lines stay: the top-level grep, the projects, the test:e2e runs', () => {
 	assert.match(text(PAGES_CONFIG), /grep:\s*\[\s*\.\.\.pageSpecs,\s*\.\.\.alertQueueSpecs\s*\]/, 'the pages run greps pageSpecs and alertQueueSpecs (RISC-16)');
 	const names = [...text(PAGES_CONFIG).matchAll(/name:\s*'([^']+)'/g)].map((m) => m[1]);
-	for (const name of ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone', DESKTOP, PHONE]) {
+	for (const name of ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone', 'transactions-desktop', 'transactions-phone', DESKTOP, PHONE]) {
 		assert.equal(names.filter((n) => n === name).length, 1, `project ${name} once`);
 	}
 	const script = packageJson().scripts?.['test:e2e'] ?? '';

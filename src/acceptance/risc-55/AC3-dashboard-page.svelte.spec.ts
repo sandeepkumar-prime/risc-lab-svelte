@@ -141,10 +141,8 @@ describe('AC3 the data', () => {
 		});
 	});
 
-	it.each([
-		[0, 'violet'],
-		[3, 'red']
-	] as const)('AC3 with %i overdue cases, Active cases is %s', async (overdue, tone) => {
+	// prettier-ignore
+	it.each([[0, 'violet'], [3, 'red']] as const)('AC3 with %i overdue cases, Active cases is %s', async (overdue, tone) => {
 		changed((s) => (s.overdueCases = overdue));
 		render(Page, {});
 		await shown();
