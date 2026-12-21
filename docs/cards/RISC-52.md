@@ -407,3 +407,19 @@ of 31 were killed.** One fault (F9, alerts not emptied on "Change") at first sur
 for one customer are gone after Change, while the next customer's load runs" was added, and it now kills F9. The
 two faults the review named, F1 (`:161` customer) and F4/F6/F7 (`:113`, `:133`, `:134`), are each killed by the new
 tests. Local: `npm run check` has 0 errors, and the RISC-52 Vitest run passes 107 of 107.
+
+## Build after the second send-back, the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+The blind review of `bb035a3` named two gaps; per the operator's note only those two got tests. The page is
+unchanged; no existing test changed.
+
+- `:57` (title message once edited): `AC4-case-create-page.svelte.spec.ts`, "AC4 the title: once edited, before
+  leaving the field; gone once valid". The title keeps focus, so only `changed.title` can show the message.
+- `:137` and `:126` (the search reset on "Change"): `AC4-case-create-guards.svelte.spec.ts`, "after Change, the name
+  of the customer just cleared is searched again" (the reviewer's James Rossi path, fails without `:137`) and "after
+  Change, the text that found the customer is searched again, even typed at once" (fails without `:126`). The old
+  page's `valueChanges` saw the patched name and the patched `''`, so `distinctUntilChanged` let both texts through.
+
+Sensitivity, round 4: each of the three faults alone (drop `changed.title` at `:57`; drop `searchChanged('')` at
+`:137`; drop `searchChanged(c.name)` at `:126`) fails exactly its new test, 1 of 110. Local: the RISC-52 Vitest run
+passes 110 of 110; `npm run check` has 0 errors.

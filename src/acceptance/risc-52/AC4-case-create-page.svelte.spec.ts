@@ -164,6 +164,16 @@ describe('AC4 when the messages show', () => {
 		await expect.element(page.getByText('20 characters (min 20)')).toBeInTheDocument();
 	});
 
+	it('AC4 the title: once edited, before leaving the field; gone once valid', async () => {
+		await render(Page);
+		const title = page.getByLabelText('Title *', { exact: false });
+		await title.fill('short');
+		await expect.element(title).toHaveFocus();
+		await expect.element(page.getByText(TITLE_MSG)).toBeInTheDocument();
+		await title.fill('Structuring review');
+		await expect.element(page.getByText(TITLE_MSG)).not.toBeInTheDocument();
+	});
+
 	it('AC4 the customer: not after leaving the search box, but after "Create case"', async () => {
 		await render(Page);
 		await page.getByPlaceholder('Search by name or customer ID…').fill('x');

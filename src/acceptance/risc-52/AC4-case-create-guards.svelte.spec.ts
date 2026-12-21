@@ -242,6 +242,39 @@ describe('AC4 the search\'s guards', () => {
 		expect(stub.alertLoads).toHaveLength(1);
 	});
 
+	/** Picks James Rossi from the search for his id and lets the chosen name settle in the search (the old patchValue). */
+	async function pickJames(box: HTMLInputElement) {
+		await ask(box, 'C10063');
+		stub.searches[0]!.resolve(paged([JAMES]));
+		await settle();
+		suggestionButtons()[0]!.click();
+		vi.advanceTimersByTime(500);
+		await settle();
+		document.querySelector<HTMLButtonElement>('.selected-entity button')!.click();
+		await settle();
+		return searchBox()!;
+	}
+
+	it('AC4 after "Change", the name of the customer just cleared is searched again', async () => {
+		const box = await pickJames(await start());
+		vi.advanceTimersByTime(500);
+		await settle();
+		await ask(box, 'James Rossi');
+		expect(stub.searches.map((s) => s.query)).toEqual([
+			{ q: 'C10063', pageSize: 6 },
+			{ q: 'James Rossi', pageSize: 6 }
+		]);
+	});
+
+	it('AC4 after "Change", the text that found the customer is searched again, even typed at once', async () => {
+		const box = await pickJames(await start());
+		await ask(box, 'C10063');
+		expect(stub.searches.map((s) => s.query)).toEqual([
+			{ q: 'C10063', pageSize: 6 },
+			{ q: 'C10063', pageSize: 6 }
+		]);
+	});
+
 	it('AC4 a click outside the search closes the suggestions; a click in the search box keeps them', async () => {
 		const box = await start();
 		await ask(box, 'Jam');
