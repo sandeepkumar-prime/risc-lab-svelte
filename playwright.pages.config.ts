@@ -86,6 +86,27 @@ export const caseDetailActionSpecs: RegExp[] = [
 	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
 ];
 
+// RISC-55, dashboard page: e2e/dashboard.spec.ts's eleven "Dashboard" specs, auth's two tests that land on the
+// dashboard, the /dashboard smoke row and the /dashboard phone row. They run in the two dashboard projects below,
+// each with this list as its own grep, as RISC-47's and RISC-51's do, so no earlier card's pinned list changes.
+export const dashboardSpecs: RegExp[] = [
+	/Dashboard greets the signed-in user by first name$/,
+	/Dashboard shows the headline KPIs from the seeded dataset$/,
+	/Dashboard renders every analytics panel$/,
+	/Dashboard customer risk distribution matches the seed$/,
+	/Dashboard case pipeline counts each workflow stage$/,
+	/Dashboard the open-alerts KPI drills into the filtered alert queue$/,
+	/Dashboard the high-risk KPI drills into customers filtered to high and critical$/,
+	/Dashboard "My queue" opens my open alerts$/,
+	/Dashboard SLA panel links to the alert queue sorted by due date$/,
+	/Dashboard refresh reloads without losing data$/,
+	/Dashboard analysts see rule codes as plain text, officers as links to the rule editor$/,
+	/Authentication signs in with e-mail and password and lands on the dashboard$/,
+	/Authentication a persona button signs in with one click$/,
+	/Smoke: every route renders without errors \/dashboard$/,
+	/Mobile layout \/dashboard has no horizontal page scroll$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -105,6 +126,8 @@ export default defineConfig({
 		{ name: 'case-detail-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseDetailReadSpecs, use: project('mobile').use },
 		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
-		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use }
+		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
+		{ name: 'dashboard-desktop', testMatch: ['**/dashboard.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: dashboardSpecs, use: project('desktop').use },
+		{ name: 'dashboard-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: dashboardSpecs, use: project('mobile').use }
 	]
 });
