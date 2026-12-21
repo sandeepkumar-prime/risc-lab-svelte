@@ -145,3 +145,48 @@ The design above stands except where this list changes it; Test design and Build
 8. Note, untracked scratch files in the worktree. **Resolved:** `e2e/sbs-sar.spec.ts` and `sbs-risc58.config.ts` deleted (the side-by-side's result is in `.prime/tmp/RISC-58/logs/sbs-main.log`).
 
 Roadmap unchanged; step 1 now holds the golden file and the stand-in.
+
+## Test design, Tess (tess, lead-rajat.manik), 2026-12-21
+
+Asked by Ripley for Test design only. Tests commit `57c54b4`, before any build. Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/26, linked from the card.
+
+### Files
+
+| Criterion | Test | Shown by |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-58-AC1-sar-register-specs.test.mjs` (6): `e2e/sar.spec.ts` blob `75e4422d…` (= `git rev-parse cba2465:e2e/sar.spec.ts`); `sarListSpecs` selects the 4 "SAR register" titles, 6 anchored patterns; the 11 drafting and four-eyes titles and the `/sar/SAR-00501` smoke and phone rows are selected by no list of any of the five configs (deferred for RISC-59); `sar.spec.ts` runs in `sar-list-desktop` only (every project of every config checked) | file checks; the 4 e2e specs in the pipeline's E2E step |
+| AC2 | `tests/acceptance/RISC-58-AC2-smoke-phone-role-specs.test.mjs` (5): resilience, phone and shell-navigation specs byte-identical; exactly the `/sar` smoke and phone rows; desktop and phone projects on the reference devices; the five role tests naming the SAR area run in the main desktop project and are not in `deferredSpecs`; `/sar/+layout.ts` asks `requireRole(AREA_ROLES.sar)` = investigator, compliance officer, admin | file checks; the rows in the E2E step |
+| AC3 | `src/acceptance/risc-58/AC3-sar-list-rules.spec.ts` (200, Vitest server) over `AC3-sar-list-golden.json`: 48 addresses (parse and list request), 46 changes (address raw and decoded, filters and request after; `update`, the strip's toggle, `clear`), toggle table, 6 count inputs incl. the seed's 29 SARs (tied to this app's seed) | Unit step |
+| AC4 | `src/acceptance/risc-58/AC4-page-requests.svelte.spec.ts` (58, Chromium) with `page-state.svelte.ts` (`page.url`, `page.state.sarSearch`): `api.get` replaced by a stand-in that counts `loading.start/stop`, the real `sars.list` over it: one count request `pageSize=1000` and one list request on open; per golden address the list request; one list request per change, count not again; newer aborts older, late answer never shows; `loading` start/stop starts no request; failed list: error, Try again same request, filters kept, no navigation; strip `–` until counts, `–` kept on failed count; Clear → `/sar`; strip toggle; jurisdiction and search from page 1, the second change building on the pending one; `goto` called `{ shallow: true, state: { sarSearch } }` | Unit step |
+| AC5 | `tests/acceptance/RISC-58-AC5-reference-gates.test.mjs` (3), as RISC-56's | Check and Build output steps |
+| AC6 | `tests/acceptance/RISC-58-AC6-tests-unchanged.test.mjs` (2): no test file changed or removed against main's tip; the six card test files named `AC<n> ` | Acceptance step; the pipeline |
+
+Config: `playwright.pages.config.ts` gains `sarListSpecs` and projects `sar-list-desktop` (`sar.spec.ts`, `resilience.spec.ts`) and `sar-list-phone` (`ref-mobile.spec.ts`); `playwright.config.ts` desktop `testIgnore` gains `**/sar.spec.ts`. Other cards' pinned lines untouched (all 167 earlier acceptance checks pass). Golden builder: `docs/cards/RISC-58-sbs/build-golden.mjs` (RISC-51's, for the SAR component).
+
+### Assumed exports (Build matches these)
+
+`src/routes/(app)/sar/sar-list.ts`: `type SarFilters = { q; status; jurisdiction; sort: string; dir: 'asc' | 'desc'; page; pageSize: number }` (keys in that order); `DEFAULTS: SarFilters`; `JURISDICTIONS` (the old four, in order); `SAR_STATUSES: readonly SarStatus[]`; `parseFilters(p: Pick<URLSearchParams, 'get'>): SarFilters`; `filtersToSearch(filters: SarFilters, patch: Partial<SarFilters>): string` (`'?k=v&…'` or `''`, Angular's encoding as RISC-51's); `clearSearch(): string` (`''`); `toggleStatus(current: string, s: SarStatus): string`; `countByStatus(items: readonly Pick<Sar, 'status'>[]): Partial<Record<SarStatus, number>>`; `listQuery(f: SarFilters): ListQuery`.
+`src/lib/core/services/sars.ts`: `sars.list(query: ListQuery, signal?: AbortSignal)` calling `api.get('/api/sars' + toQuery(query), { signal })`.
+Page markup AC4 reads: `.status-strip .status-strip__item` (5, `is-active`, count in `<strong>`, `–` before counts), `input[type=search][aria-label="Search SARs"]` in a form, `select[aria-label="Jurisdiction"]`, a button "Clear", ErrorState's "Try again" and `role="alert"`, rows' `tbody a.link-strong`; `goto(pathname + search, { shallow: true, state: { sarSearch: search } })`.
+
+### How step 3 was done
+
+- Golden: the old `SarListComponent` run under Angular 15.2.10 (real Router, HttpClient testing backend), deps in the card's scratch folder; run twice, byte-identical (sha256 `999e0d6a…`). Inputs include a space, `+`, `&`, `page=0`, `page=abc`, `dir=ASC`, pageSize changes, each default, an unknown key.
+- AC3: a line-for-line scratch port of the old rules (`.prime/tmp/RISC-58/logs/standin-sar-list.ts`, not committed) dropped in place: 200 of 200 pass; removed after.
+- AC4: set-up and stub ran (each test reaches its wait for the strip); every assertion read against the design and fresh-reader findings 1, 3, 6. Not run against a page: no page exists before Build.
+- Local: acceptance 183 of 183; `npm run check` 0 errors; new unit tests 256 fail, 2 golden checks pass.
+
+### Pipeline on `57c54b4` (red for the right reason)
+
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50876094912: Acceptance (183 of 183), Check, Type check e2e, Build, Build output pass; Unit fails with exactly 256 tests, all this card's: AC3's 198 with "`/src/routes/(app)/sar/sar-list.ts` is missing (RISC-58 is not built yet)", AC4's 58 with "timed out waiting for the status strip (RISC-58 is not built yet)" (the placeholder page has no strip). The other 2,277 unit tests pass. E2E skipped (stops at Unit); Assess's side-by-side showed the 6 e2e rows fail on the placeholder. Log: `.prime/tmp/RISC-58/logs/ci-red.log`.
+
+### Sensitivity check Build must run (`prime-sensitivity`, scratch copy)
+
+1. `sar-list.ts`: drop `page: 1` from `filtersToSearch` → AC3 "search from page 3 goes to page 1" must fail.
+2. `parseFilters`: accept `dir` case-insensitively → AC3 address "dir ASC" must fail.
+3. Page: read `loading.active` (or call the list outside `untrack`) → AC4 "the app-wide request count…" must fail.
+4. Page: do not abort the older request → AC4 "a newer change aborts…" must fail.
+5. Page: plain `goto` without `shallow` → AC4 "Clear empties every filter" must fail.
+6. Page: drop the status-strip click → AC1 "clicking a status filters; clicking again clears" must fail.
+
+Gaps: E2E not rerun on `57c54b4` (pipeline stops at Unit). The repository was already shallow before this run (`git rev-parse --is-shallow-repository` true before the first acceptance run); left as found.
