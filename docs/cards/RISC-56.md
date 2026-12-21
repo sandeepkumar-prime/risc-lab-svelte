@@ -206,3 +206,35 @@ Sensitivity check (the three mutants planned in Test design, in the worktree, bu
 Decisions (SA-3): selects and the name field use `bind:value` (threshold a number, as Angular's range accessor gave); the search body is `$state.snapshot` of the model so no reactive proxy is sent; the examples are keyed by position (two chips may read the same). Local e2e runs used a scratch config (not committed) pointing at a preview on 4356, since 4317 is the reference app's. The acceptance run made the shared repository shallow again; undone with `git fetch --unshallow`.
 
 Gaps: none against AC1 to AC6. Known differences agreed in RISC-Q111 stand (History, Watchlists, View all and the recent links open RISC-57's placeholders, now under this card's header and tabs).
+
+
+## Verify, Verify (Tess), 2026-12-21
+
+Verdict: sent back to Build (Ready to build). Checked main `738653a` against head `792fbab`, source-blind: I read the criteria through the tracker filter, the tests, the build files and the old app; of the change I saw only the single lines a grep showed me to place mutants. No `Note:` line in the brief.
+
+### Exit criteria
+- Every criterion's test passed in the pipeline on the latest commit: holds. Green run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50820146712 on `792fbab` (unit 2272/2272, e2e pages run 80 passed with screening-desktop 16 and screening-phone 1).
+- Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50815495844 on `d6726ec` (same test files as head): AC3 7/7 and AC4 7/7 fail; the e2e step was not reached.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 old Name screening specs | e2e/screening.spec.ts (14, byte-identical to risc-lab cba2465), tests/acceptance/RISC-56-AC1-* | 50820146712 | pass |
+| AC2 smoke, phone, Customer 360 rows | resilience, ref-mobile, customers specs (byte-identical), RISC-56-AC2-* | 50820146712 | pass |
+| AC3 rules equal the old code | src/acceptance/risc-56/AC3-screening-rules.spec.ts (7); its "old" functions match cba2465 source | 50820146712 | pass |
+| AC4 requests and failures equal the old | src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts (7) | 50820146712 | pass, but blind to a stuck busy state (below) |
+| AC5 type check and style budget | RISC-56-AC5-*, Check and Build output steps | 50820146712 | pass |
+| AC6 existing tests unchanged, pipeline green | RISC-56-AC6-* | 50820146712 | pass |
+
+### Side-by-side
+Old app (risc-lab `cba2465`, built here on Node 24 rather than its Node 18) against head, both served statically, driven by my own Playwright script with a fixed clock (2026-12-01T09:30Z), UTC, en-US, 1440x900. Inputs: the open page, the 4 example chips, 16 names (incl. empty, blanks, one letter, padded, accents-free upper case, entity names) x 11 form settings (threshold 70, 85, 95, 100; OFAC only, PEP only, no list; individuals; entities; country IR; RU with three lists at 75), 4 decision paths (clear with rationale, escalate without, confirm with, cancel), 6 deep links, Reset after changing every field, a failed search. Compared 10,589 values: page text (runs of whitespace collapsed, the one normalisation), banner classes, score bands, the expanded hit record, input values and the run stored in the mock database. 1 difference:
+- With the mock back end failing, opening /screening makes the old app log an uncaught error to the console (its watchlist load has no error handler); the new logs nothing. Nothing on screen differs. Direction: different (quieter). Source: the change. Reach: console only. No answer accepts it; proposed category: intended. Asked of the person.
+
+### Sensitivity (my own mutants)
+Killed: score band 90 to 91 (AC3), name not trimmed when posted (AC4), Recent screenings pageSize 6 to 5 (AC4), PATCH without the rationale (AC4), deep link ignores country (AC4), first example not reversed (AC3). Undoing the change: the red run.
+Survived every card test (14 unit, 17 e2e), each a finding:
+1. Drop `deciding = false` after a decision: after a failed decision the No match, Escalate and Confirm true match buttons stay disabled for good. AC4 names this ("a failed decision only clears the busy state") but its test reads `!disabled` before the decision has started. A probe that holds the PATCH, waits for the buttons to go disabled, then fails it and expects them enabled, passes on head and kills the mutant.
+2. Cleared banner given 85 instead of the chosen threshold: no test notices; the old says "No matches above 70%" at 70.
+3. Reset keeps party type, country, threshold and lists: no test notices; the old resets all of them.
+
+### For the builder
+Make AC4's failed-decision test wait for the busy state before the failure; add tests for the cleared banner at a non-default threshold and for Reset restoring type, country, threshold and every list. The page itself matched the old over the sweep.
