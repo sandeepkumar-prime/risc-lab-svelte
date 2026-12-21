@@ -423,3 +423,74 @@ unchanged; no existing test changed.
 Sensitivity, round 4: each of the three faults alone (drop `changed.title` at `:57`; drop `searchChanged('')` at
 `:137`; drop `searchChanged(c.name)` at `:126`) fails exactly its new test, 1 of 110. Local: the RISC-52 Vitest run
 passes 110 of 110; `npm run check` has 0 errors.
+
+## Verify, Verify (tess, lead-rajat.manik), 2026-12-21
+
+Source-blind verification of pull request #22 at `626a272`. Briefed from the card's description, the person's answer
+RISC-Q105 (AC1 to AC6 as written in this file's Plan section at `084799e`, read for the criteria and Known difference 1
+only), the person's note accepting test change `0917e87`, `.prime/facts.md`, the build files and the reference.
+I read no other section of this file, no builder comment, commit body or scratch folder. To place mutants I searched
+two new files for literals only (`grep`), which showed some code comments; noted here as the one view of the change.
+
+### Pipeline on the last commit
+
+Run [50771917266](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50771917266) on `626a272`
+(pull_request): every step green (acceptance checks, check, e2e type check, build, build output, unit 2,340 of
+2,340, e2e). Red run before the build:
+[50747445387](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50747445387) on `dbd034f`, the
+acceptance checks step failing (later steps skipped, so the unit acceptance tests were not seen red in the pipeline).
+
+| Criterion | Tests (in run 50771917266) | Result |
+|---|---|---|
+| AC1 | `case-create-desktop`: cases.spec.ts "Opening a case" x3; `RISC-52-AC1-case-create-specs.test.mjs` | pass |
+| AC2 | `case-create-desktop`: resilience smoke "/cases/new", customers "investigators can open a case directly from the profile"; `RISC-52-AC2-*` | pass |
+| AC3 | `AC3-case-create-request.spec.ts` (18), `AC3-case-create-submit` (7), `AC3-case-create-guards` (12) | pass |
+| AC4 | `AC4-case-create-rules` (17), `-page` (20), `-guards` (20), `-role` (2) | pass |
+| AC5 | `AC5-case-create-leave.svelte.spec.ts` (14), and AC1's discard spec | pass |
+| AC6 | check, typecheck:e2e, build steps; `RISC-52-AC6-tests-unchanged.test.mjs`; full unit and e2e suites | pass |
+
+My own checks: `e2e/cases.spec.ts`, `customers.spec.ts`, `resilience.spec.ts` and `support/fixtures.ts` are byte-identical
+(`cmp`) to risc-lab `cba2465`. Acceptance test files changed after `0917e87` lose two harness lines only, no expected value.
+
+### Side by side (old Angular build of risc-lab `cba2465` against the new build at `626a272`)
+
+Black-box Playwright probe of `/cases/new` (logged in as the investigator), same seed, both apps served statically:
+headings, option lists of type, priority and investigator; validation messages empty, on touch, at the 7/8 title
+and 19/20 summary edges, after "Create case", after choosing a customer and after "Change"; customer search for nine
+texts (under two characters, padded, by ID, no match, six-capped) and the 250 ms debounce (none at 120 ms, shown at
+620 ms); choosing seven customers (each risk level, three sanctions hits, zero to three open alerts): title prefill,
+type, priority, alerts listed, count and amount after ticking, state after "Change"; title kept when typed first;
+`?customerId=` preset for three customers; the leave dialog after ten kinds of edit and non-edit, plus preset-then-tick,
+preset-then-untick, preset-then-Change; three creates (investigator and three alerts, team queue and no alerts,
+sanctions customer with an officer and one alert): URL, the stored case record, the alerts it links, which tables change.
+Mask: ISO time strings in stored records (creation times differ by run). Two environments: mock latency 0 ms (the e2e
+setting) and fixed 300 ms. Result: identical outputs in both environments, no difference. A first run at the app's
+default random 150-550 ms latency differed in two readings that a fixed latency removed (timing of my waits, not the app).
+Known difference 1 (quick change of customer) was not probed; the person accepted it as intended.
+Script and outputs: `.prime/tmp/RISC-52-tess/` (`probe/probe.mjs`, `probe/tick.mjs`, `sbs-*.json`).
+
+### Sensitivity (my own mutants, `prime-sensitivity`, fresh copies)
+
+| Mutant | Test run | Verdict |
+|---|---|---|
+| Undo: the page, its rules file and `cases.ts` back to main | `case-create-desktop` e2e | KILLED ("Opening a case") |
+| Search debounce 250 -> 0 ms | risc-52 unit tests | KILLED (AC4) |
+| Search page size 6 -> 7 | same | KILLED (AC4) |
+| Search minimum 2 -> 1 character | same | KILLED (AC4) |
+| Search again for the chosen name | same | KILLED (AC4) |
+| Sanctions hit no longer sets type | same | KILLED (AC4) |
+| Title minimum 8 -> 7 | same | KILLED |
+| Summary minimum 20 -> 19 | same | KILLED |
+| `assigneeId` sent for the team queue | same | KILLED (AC3) |
+| Open alerts page size 50 -> 20 | same | KILLED (AC4) |
+| Leave guard asks without an edit | same | KILLED (AC5) |
+| Leave guard asks after the case is created | same | KILLED (AC5) |
+| Form's `onchange` edit marker removed | same | SURVIVED, equivalent |
+
+The survivor is equivalent: in Chromium a select and a checkbox also fire `input`, so the form's `oninput` marks the
+edit. Shown black-box: the mutant's build gives the probe's outputs identical to the head's, and preset-then-tick asks.
+
+### Verdict
+
+Every criterion holds on `626a272`; the side by side agrees; the sensitivity check is done. Offered for acceptance.
+Outside every criterion: the reference has no `/cases/new` phone row, so the page's phone layout is not tested.
