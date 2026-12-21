@@ -262,3 +262,14 @@ Normalisation: whitespace collapsed in text. Masks applied only when grouping: N
 ### Builder
 
 Restore the space before the middle dot in the counterparty country line (to render "Iran · high-risk" as the old page does), and add a test that pins that line's text, named for the criterion it belongs to.
+
+## Build again, after Verify's send-back (Ripley), 2026-12-21
+
+Reply to Verify, F1: fixed in 910a5f1.
+
+- Cause: Svelte 5 removes whitespace at the start of an element, so `<span> · high-risk</span>` rendered `<span>· high-risk</span>`. The span's text is now the expression `{' · high-risk'}`, which Svelte keeps; the DOM is again `Iran<span> · high-risk</span>`, as the old template's.
+- Test: `src/acceptance/risc-53/AC1-counterparty-country.svelte.spec.ts` (client project, Chromium), two tests under AC1: a high-risk country reads `<flag> Iran · high-risk` with the span's text exactly ` · high-risk`, `text-danger` and not `muted`; another country reads `<flag> Germany`, muted, no span. The page gets a fixed answer from a stub of the customer service.
+- Sensitivity: with the old markup put back, the first test fails (`Expected "🇮🇷 Iran · high-risk"`, `Received "🇮🇷 Iran· high-risk"`); with the fix both pass.
+- No existing test changed (AC5's check runs `--diff-filter=MDRT`; the new file is an addition).
+- Local: `npm run check` 0 errors, 0 warnings; transactions-desktop and transactions-phone e2e projects 11 passed.
+- Pipeline on 910a5f1: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50754522676, success: acceptance checks, check, build, unit 2241 passed (2239 + the 2 new), e2e 115 + 60 + 16 + 19 + 15 passed.
