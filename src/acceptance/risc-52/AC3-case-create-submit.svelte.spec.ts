@@ -40,12 +40,12 @@ async function chooseJames(alerts = [alert('AL-00051', 1200), alert('AL-00052', 
 }
 
 async function fillDetails(assignee: string) {
-	await page.getByLabelText('Title *').fill('Repeated large cash deposits');
-	await page.getByLabelText('Case type').selectOptions('aml');
-	await page.getByLabelText('Priority').selectOptions('high');
+	await page.getByLabelText('Title *', { exact: false }).fill('Repeated large cash deposits');
+	await page.getByLabelText('Case type', { exact: false }).selectOptions('aml');
+	await page.getByLabelText('Priority', { exact: false }).selectOptions('high');
 	await expect.element(page.getByRole('option', { name: 'User U004' })).toBeInTheDocument();
-	await page.getByLabelText('Investigator').selectOptions(assignee);
-	await page.getByLabelText('Summary of concern *').fill('Customer deposited cash above reporting thresholds on several occasions.');
+	await page.getByLabelText('Investigator', { exact: false }).selectOptions(assignee);
+	await page.getByLabelText('Summary of concern *', { exact: false }).fill('Customer deposited cash above reporting thresholds on several occasions.');
 }
 
 describe('AC3 nothing is sent while a rule fails', () => {
@@ -60,8 +60,8 @@ describe('AC3 nothing is sent while a rule fails', () => {
 
 	it('AC3 the e2e spec\'s short values: nothing sent, every message shown', async () => {
 		await render(Page);
-		await page.getByLabelText('Title *').fill('short');
-		await page.getByLabelText('Summary of concern *').fill('too short');
+		await page.getByLabelText('Title *', { exact: false }).fill('short');
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('too short');
 		await page.getByRole('button', { name: 'Create case' }).click();
 		for (const m of MESSAGES) await expect.element(page.getByText(m)).toBeInTheDocument();
 		await settle();
@@ -72,7 +72,7 @@ describe('AC3 nothing is sent while a rule fails', () => {
 		await render(Page);
 		await chooseJames();
 		await fillDetails('U004');
-		await page.getByLabelText('Summary of concern *').fill('x'.repeat(19));
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('x'.repeat(19));
 		await page.getByRole('button', { name: 'Create case' }).click();
 		await expect.element(page.getByText(MESSAGES[2]!)).toBeInTheDocument();
 		await settle();
@@ -128,7 +128,7 @@ describe('AC3 the old create request', () => {
 		await expect.poll(() => stub.creates.length).toBe(1);
 		stub.creates[0]!.reject(new Error('Action failed'));
 		await expect.element(page.getByRole('button', { name: 'Create case' })).toBeEnabled();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('Repeated large cash deposits');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('Repeated large cash deposits');
 		expect(stub.goto).not.toHaveBeenCalled();
 	});
 });

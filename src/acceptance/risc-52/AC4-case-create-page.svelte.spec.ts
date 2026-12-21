@@ -32,15 +32,17 @@ afterEach(() => {
 });
 
 async function search(text: string) {
+	const before = stub.searches.length;
 	await page.getByPlaceholder('Search by name or customer ID…').fill(text);
-	await expect.poll(() => stub.searches.length).toBeGreaterThan(0);
+	await expect.poll(() => stub.searches.length).toBeGreaterThan(before);
 	return stub.searches[stub.searches.length - 1]!;
 }
 
 async function choose(c = customer(), alerts = [alert('AL-00051', 1200), alert('AL-00052', 300.4)]) {
 	(await search(c.id)).resolve(paged([c]));
+	const loads = stub.alertLoads.length;
 	await page.getByRole('button', { name: new RegExp(c.name) }).click();
-	await expect.poll(() => stub.alertLoads.length).toBeGreaterThan(0);
+	await expect.poll(() => stub.alertLoads.length).toBeGreaterThan(loads);
 	stub.alertLoads[stub.alertLoads.length - 1]!.resolve(paged(alerts));
 	await settle();
 }
@@ -50,9 +52,9 @@ describe('AC4 choosing a customer', () => {
 		await render(Page);
 		await choose(customer({ riskLevel: 'critical', sanctionsHit: true }));
 		expect(stub.alertLoads[0]!.query).toEqual({ customerId: 'C10063', status: 'open', pageSize: 50 });
-		await expect.element(page.getByLabelText('Priority')).toHaveValue('critical');
-		await expect.element(page.getByLabelText('Case type')).toHaveValue('sanctions');
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('James Rossi – ');
+		await expect.element(page.getByLabelText('Priority', { exact: false })).toHaveValue('critical');
+		await expect.element(page.getByLabelText('Case type', { exact: false })).toHaveValue('sanctions');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('James Rossi – ');
 		await expect.element(page.getByText(`C10063 · Retail · ${countryName('IT')}`)).toBeInTheDocument();
 		await expect.element(page.getByRole('checkbox', { name: /AL-00051/ })).not.toBeChecked();
 		await expect.element(page.getByRole('checkbox', { name: /AL-00052/ })).toBeInTheDocument();
@@ -62,9 +64,9 @@ describe('AC4 choosing a customer', () => {
 
 	it('AC4 a typed title is kept when a customer is chosen', async () => {
 		await render(Page);
-		await page.getByLabelText('Title *').fill('My own title here');
+		await page.getByLabelText('Title *', { exact: false }).fill('My own title here');
 		await choose();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('My own title here');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('My own title here');
 	});
 
 	it('AC4 the linked count and amount follow the ticks', async () => {
@@ -97,7 +99,7 @@ describe('AC4 choosing a customer', () => {
 		await expect.element(page.getByPlaceholder('Search by name or customer ID…')).toHaveValue('');
 		await expect.element(page.getByRole('checkbox', { name: /AL-00051/ })).not.toBeInTheDocument();
 		await expect.element(page.getByText(/Link open alerts/)).not.toBeInTheDocument();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('James Rossi – ');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('James Rossi – ');
 	});
 
 	it('AC4 ?customerId= preselects that customer', async () => {
@@ -107,8 +109,8 @@ describe('AC4 choosing a customer', () => {
 		expect(stub.profiles[0]!.query).toBe('C10001');
 		stub.profiles[0]!.resolve({ customer: customer({ id: 'C10001', name: 'Arash Fernandez', riskLevel: 'low' }) });
 		await expect.element(page.getByText('Arash Fernandez', { exact: true })).toBeInTheDocument();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('Arash Fernandez – ');
-		await expect.element(page.getByLabelText('Priority')).toHaveValue('low');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('Arash Fernandez – ');
+		await expect.element(page.getByLabelText('Priority', { exact: false })).toHaveValue('low');
 		await expect.poll(() => stub.alertLoads.length).toBe(1);
 		expect(stub.alertLoads[0]!.query).toEqual({ customerId: 'C10001', status: 'open', pageSize: 50 });
 	});
@@ -120,7 +122,7 @@ describe('AC4 choosing a customer', () => {
 		stub.profiles[0]!.reject(new Error('not found'));
 		await settle();
 		await expect.element(page.getByPlaceholder('Search by name or customer ID…')).toBeInTheDocument();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('');
 		await expect.element(page.getByText(CUSTOMER_MSG)).not.toBeInTheDocument();
 	});
 });
@@ -145,19 +147,19 @@ describe('AC4 when the messages show', () => {
 	it('AC4 title and summary: not at first, then once the field loses focus', async () => {
 		await render(Page);
 		await expect.element(page.getByText(TITLE_MSG)).not.toBeInTheDocument();
-		await page.getByLabelText('Title *').click();
-		await page.getByLabelText('Summary of concern *').click();
+		await page.getByLabelText('Title *', { exact: false }).click();
+		await page.getByLabelText('Summary of concern *', { exact: false }).click();
 		await expect.element(page.getByText(TITLE_MSG)).toBeInTheDocument();
 		await expect.element(page.getByText(SUMMARY_MSG)).not.toBeInTheDocument();
-		await page.getByLabelText('Title *').click();
+		await page.getByLabelText('Title *', { exact: false }).click();
 		await expect.element(page.getByText(SUMMARY_MSG)).toBeInTheDocument();
 	});
 
 	it('AC4 title and summary: once edited, before leaving the field; gone once valid', async () => {
 		await render(Page);
-		await page.getByLabelText('Summary of concern *').fill('short');
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('short');
 		await expect.element(page.getByText(SUMMARY_MSG)).toBeInTheDocument();
-		await page.getByLabelText('Summary of concern *').fill('x'.repeat(20));
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('x'.repeat(20));
 		await expect.element(page.getByText(SUMMARY_MSG)).not.toBeInTheDocument();
 		await expect.element(page.getByText('20 characters (min 20)')).toBeInTheDocument();
 	});
@@ -165,8 +167,10 @@ describe('AC4 when the messages show', () => {
 	it('AC4 the customer: not after leaving the search box, but after "Create case"', async () => {
 		await render(Page);
 		await page.getByPlaceholder('Search by name or customer ID…').fill('x');
-		await page.getByLabelText('Title *').click();
+		await page.getByLabelText('Title *', { exact: false }).click();
 		await expect.element(page.getByText(CUSTOMER_MSG)).not.toBeInTheDocument();
+		// Leave the title first: its message appears on blur and moves the button, so a click that blurs it would miss.
+		await page.getByRole('heading', { name: 'Case details' }).click();
 		await page.getByRole('button', { name: 'Create case' }).click();
 		await expect.element(page.getByText(CUSTOMER_MSG)).toBeInTheDocument();
 	});
@@ -179,7 +183,8 @@ describe('AC4 when the messages show', () => {
 		await expect.element(page.getByText(CUSTOMER_MSG)).not.toBeInTheDocument();
 		await page.getByRole('button', { name: 'Change' }).click();
 		await expect.element(page.getByText(CUSTOMER_MSG)).toBeInTheDocument();
-		await choose();
+		// Another text: typing the same one within 250 ms of "Change" asks nothing (the old debounce and distinctUntilChanged).
+		await choose(customer({ id: 'C10064', name: 'Maria Lopez' }));
 		await expect.element(page.getByText(CUSTOMER_MSG)).not.toBeInTheDocument();
 	});
 

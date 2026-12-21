@@ -53,7 +53,7 @@ describe('AC5 no edit, no question', () => {
 
 	it('AC5 the preset and its title prefill are not edits', async () => {
 		await preset();
-		await expect.element(page.getByLabelText('Title *')).toHaveValue('James Rossi – ');
+		await expect.element(page.getByLabelText('Title *', { exact: false })).toHaveValue('James Rossi – ');
 		expect(navigateAway().cancelled).toBe(false);
 	});
 
@@ -66,8 +66,8 @@ describe('AC5 no edit, no question', () => {
 
 	it('AC5 focusing and leaving a field without typing is not an edit', async () => {
 		await render(Page);
-		await page.getByLabelText('Title *').click();
-		await page.getByLabelText('Summary of concern *').click();
+		await page.getByLabelText('Title *', { exact: false }).click();
+		await page.getByLabelText('Summary of concern *', { exact: false }).click();
 		await settle();
 		expect(navigateAway().cancelled).toBe(false);
 	});
@@ -76,15 +76,15 @@ describe('AC5 no edit, no question', () => {
 describe('AC5 any edit by the person holds the navigation', () => {
 	const edits: [string, () => Promise<void>][] = [
 		['typing in the customer search', () => page.getByPlaceholder('Search by name or customer ID…').fill('Ja')],
-		['typing a title', () => page.getByLabelText('Title *').fill('Something worth keeping')],
-		['typing a summary', () => page.getByLabelText('Summary of concern *').fill('x')],
-		['changing the case type', () => page.getByLabelText('Case type').selectOptions('fraud')],
-		['changing the priority', () => page.getByLabelText('Priority').selectOptions('low')],
+		['typing a title', () => page.getByLabelText('Title *', { exact: false }).fill('Something worth keeping')],
+		['typing a summary', () => page.getByLabelText('Summary of concern *', { exact: false }).fill('x')],
+		['changing the case type', () => page.getByLabelText('Case type', { exact: false }).selectOptions('fraud')],
+		['changing the priority', () => page.getByLabelText('Priority', { exact: false }).selectOptions('low')],
 		[
 			'choosing an investigator',
 			async () => {
 				await expect.element(page.getByRole('option', { name: 'User U004' })).toBeInTheDocument();
-				await page.getByLabelText('Investigator').selectOptions('U004');
+				await page.getByLabelText('Investigator', { exact: false }).selectOptions('U004');
 			}
 		]
 	];
@@ -105,8 +105,8 @@ describe('AC5 any edit by the person holds the navigation', () => {
 
 	it('AC5 an edit stays an edit after "Change" and after undoing it', async () => {
 		await preset();
-		await page.getByLabelText('Title *').fill('James Rossi – x');
-		await page.getByLabelText('Title *').fill('James Rossi – ');
+		await page.getByLabelText('Title *', { exact: false }).fill('James Rossi – x');
+		await page.getByLabelText('Title *', { exact: false }).fill('James Rossi – ');
 		await page.getByRole('button', { name: 'Change' }).click();
 		await settle();
 		expect(navigateAway().cancelled).toBe(true);
@@ -116,8 +116,8 @@ describe('AC5 any edit by the person holds the navigation', () => {
 describe('AC5 after the case is created', () => {
 	it('AC5 leaving is not held once the create succeeded', async () => {
 		await preset();
-		await page.getByLabelText('Title *').fill('Repeated large cash deposits');
-		await page.getByLabelText('Summary of concern *').fill('Customer deposited cash above reporting thresholds on several occasions.');
+		await page.getByLabelText('Title *', { exact: false }).fill('Repeated large cash deposits');
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('Customer deposited cash above reporting thresholds on several occasions.');
 		expect(navigateAway().cancelled).toBe(true);
 		confirm.resolve(false);
 		await page.getByRole('button', { name: 'Create case' }).click();
@@ -129,8 +129,8 @@ describe('AC5 after the case is created', () => {
 
 	it('AC5 a failed create keeps the guard', async () => {
 		await preset();
-		await page.getByLabelText('Title *').fill('Repeated large cash deposits');
-		await page.getByLabelText('Summary of concern *').fill('Customer deposited cash above reporting thresholds on several occasions.');
+		await page.getByLabelText('Title *', { exact: false }).fill('Repeated large cash deposits');
+		await page.getByLabelText('Summary of concern *', { exact: false }).fill('Customer deposited cash above reporting thresholds on several occasions.');
 		await page.getByRole('button', { name: 'Create case' }).click();
 		await expect.poll(() => stub.creates.length).toBe(1);
 		stub.creates[0]!.reject(new Error('Action failed'));

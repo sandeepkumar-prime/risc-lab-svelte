@@ -48,9 +48,16 @@ export const services = {
 			stub.navigation.push(cb);
 		}
 	},
+	// The mocked module's exports are read once, so `page` is one object whose url is read live.
 	state: {
-		get page() {
-			return { url: stub.url, params: {}, route: { id: '/(app)/cases/new' }, data: {}, status: 200 };
+		page: {
+			get url() {
+				return stub.url;
+			},
+			params: {},
+			route: { id: '/(app)/cases/new' },
+			data: {},
+			status: 200
 		}
 	}
 };
