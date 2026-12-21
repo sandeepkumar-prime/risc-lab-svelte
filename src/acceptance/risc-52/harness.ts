@@ -20,7 +20,13 @@ export const stub = {
 	creates: [] as Pending<Record<string, unknown>, { id: string }>[],
 	users: [] as User[],
 	navigation: [] as ((n: unknown) => void)[],
-	goto: vi.fn((_url: string) => Promise.resolve())
+	goto: vi.fn((_url: string) => Promise.resolve()),
+	/**
+	 * Off (the default): a request ignores its signal and answers only when a test settles it, so a test can answer
+	 * an older request after a newer one and see the page's run guards at work. On: an aborted request rejects at
+	 * once with an AbortError, as fetch does, so a test sees the page's aborts at work.
+	 */
+	honourAbort: false
 };
 
 export function reset(): void {
@@ -28,10 +34,17 @@ export function reset(): void {
 	for (const list of [stub.searches, stub.profiles, stub.alertLoads, stub.creates, stub.navigation]) list.length = 0;
 	stub.users = [];
 	stub.goto.mockClear();
+	stub.honourAbort = false;
 }
 
 function pending<Q, A>(list: Pending<Q, A>[], query: Q, signal?: AbortSignal): Promise<A> {
-	return new Promise<A>((resolve, reject) => list.push({ query, signal, resolve, reject }));
+	return new Promise<A>((resolve, reject) => {
+		list.push({ query, signal, resolve, reject });
+		if (!stub.honourAbort || !signal) return;
+		const abort = () => reject(new DOMException('The operation was aborted.', 'AbortError'));
+		if (signal.aborted) abort();
+		else signal.addEventListener('abort', abort, { once: true });
+	});
 }
 
 export const services = {
