@@ -140,3 +140,29 @@ No finding left open.
 - Decided: criteria, known differences and consequence by RISC-Q109; design and roadmap above; four fresh-read findings resolved.
 - Next step: Test design, roadmap task 1 (AC1 to AC5 tests before any page code, draft pull request).
 - Waits on: no card.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Tests committed before any build: `9f59551`, with one fix `d86e57e` (the AC2 spec lacked the old describe's sign-in `beforeEach`; found in step 3, fixed before any build commit). Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/24, linked on the card.
+
+| Criterion | Test |
+|---|---|
+| AC1 | `playwright.pages.config.ts` gains `transactionDetailSpecs` (the three old titles) and project `transactions-details-desktop`; `tests/acceptance/RISC-54-AC1-transaction-detail-specs.test.mjs` pins the list, the project and that nothing else runs them. The three old specs themselves are the proof, in the pipeline's "E2E tests" step. |
+| AC2 | `e2e/risc-54-screening-link.spec.ts` (old steps verbatim up to the URL, plus name and country in the URL), run by the main config's desktop project; `tests/acceptance/RISC-54-AC2-screening-link-spec.test.mjs` pins the steps and where it runs. |
+| AC3 | `src/acceptance/risc-54/AC3-panel-and-links.spec.ts` (old `ADVANCED`, opening rule and footer hrefs against the port) and `AC3-panel-and-modal.svelte.spec.ts` (panel fields, toggle, rows, modal text, links, closing). |
+| AC4 | `tests/acceptance/RISC-54-AC4-reference-gates.test.mjs` (check and style budget reach the page; both are pipeline steps). |
+| AC5 | `tests/acceptance/RISC-54-AC5-tests-unchanged.test.mjs` (no existing test changed; card tests named by criterion); the rest is the pipeline green on the last commit. |
+
+### Step 3, each test can pass
+
+No recorded outputs of the old page exist for these, so I wrote a draft of the build in the worktree, uncommitted, and ran every new test against it: AC3 12 of 12 pass (`.prime/tmp/RISC-54/build-unit.log`), AC1's three specs pass in `transactions-details-desktop` with RISC-53's ten still passing (13 of 13, `build-e2e-pages.log` lost to a temp folder; rerun in Build), AC2's spec passes in the main desktop project, acceptance 154 of 154, `npm run check` and `typecheck:e2e` clean. The draft is kept as `.prime/tmp/RISC-54/build-draft.patch` in the programme folder and still sits uncommitted in the worktree.
+
+### Pipeline on the test commit
+
+Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50790342251 on `d86e57e`: acceptance, check, build and build output pass; unit tests fail 12 of 2,258, exactly the 12 new AC3 tests, each for missing behaviour (6 "not exported yet", 1 no "More filters" button, 1 rows without `tabindex="0"`, 4 no dialog); the 2,246 existing pass. E2E was skipped after the unit step; the three AC1 specs fail on main for the missing button and dialog (Assess side-by-side, `sbs-main.log`).
+
+### Checkpoint (Test design done; stopped at the half-budget mark)
+
+- Decided: tests as above; build draft written and proved locally, not committed.
+- Next step: Build. Apply or keep the worktree's draft (`git -C <worktree> apply .prime/tmp/RISC-54/build-draft.patch` if the worktree is fresh), commit rules (task 2) then page (tasks 3 and 4), push, run the full e2e, read the pipeline, mark the pull request ready, move to Ready for review.
+- Waits on: no card.
