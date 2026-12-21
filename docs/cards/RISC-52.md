@@ -494,3 +494,16 @@ edit. Shown black-box: the mutant's build gives the probe's outputs identical to
 
 Every criterion holds on `626a272`; the side by side agrees; the sensitivity check is done. Offered for acceptance.
 Outside every criterion: the reference has no `/cases/new` phone row, so the page's phone layout is not tested.
+
+### Verdict amended: send back to Build (same day, after pushing the section above)
+
+The pull request does not merge with main: `git merge origin/main` at `626a272` (and at `f79af7a`) stops on a conflict
+in `playwright.pages.config.ts`, where main's `8907ffd` (RISC-53, merged after this branch's base `ead3dc0`) also
+changed the projects list. GitHub reports the pull request CONFLICTING, and no pipeline runs on the last commit
+`f79af7a` (my docs-only commit), so AC6's "the pipeline passes on the last commit" cannot hold, and a person cannot
+merge what would be accepted. Every criterion held on `626a272` otherwise (above).
+Builder: merge main into `card/RISC-52`, keep both main's projects and `case-create-desktop` in
+`playwright.pages.config.ts`, and get the pipeline green on that commit. Smallest command that shows it:
+`git checkout 626a272 && git merge --no-commit origin/main` (conflict in `playwright.pages.config.ts`).
+Re-verification then needs only the pipeline on the merge commit, the case-create e2e project and the side-by-side
+probe rerun (`.prime/tmp/RISC-52-tess/probe/`), since the code under test is unchanged.
