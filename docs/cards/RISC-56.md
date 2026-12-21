@@ -238,3 +238,19 @@ Survived every card test (14 unit, 17 e2e), each a finding:
 
 ### For the builder
 Make AC4's failed-decision test wait for the busy state before the failure; add tests for the cleared banner at a non-default threshold and for Reset restoring type, country, threshold and every list. The page itself matched the old over the sweep.
+
+## Build (after Verify's send-back), the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Verify found no difference on screen but three faults no card test saw. The page already behaves as the old one; the gap was in the tests, so this round adds tests only (commit `3dcb499`, `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts`), no source change. The seven earlier AC4 tests are unchanged; three are added after them:
+
+| Verify's finding | New test (AC4) | Mutant, in the worktree, then `git restore` | Result |
+|---|---|---|---|
+| 1. failed decision leaves buttons disabled | "a failed decision re-enables the decision buttons it disabled while in flight": holds the PATCH, waits for all three buttons disabled, fails it, expects all three enabled | `deciding = false` dropped | killed (log `logs/sens2-busy.log`) |
+| 2. cleared banner ignores the threshold | "a search with no hits says it cleared above the chosen threshold": threshold 70, a name with no hits, banner reads "No matches above 70%." | `bannerTexts(run, 85)` | killed (`logs/sens2-banner.log`) |
+| 3. Reset keeps type, country, threshold, lists | "Reset form restores the name, party type, country, threshold and every list" | Reset clears only the name | killed (`logs/sens2-reset.log`) |
+
+Logs are in `.prime/tmp/RISC-56/` in the programme folder. Locally on `3dcb499`: AC4 10 of 10, `npm run check` 0 errors. Each mutant failed exactly its own new test and left the other nine green.
+
+Verify's console-only difference (old logs an uncaught error when the watchlist load fails as the page opens; new logs nothing): the person answered RISC-Q113, intended. Nothing to change.
+
+Decision (SA-3): added the tests beside the existing ones rather than editing the old failed-decision test, so every acceptance test written in Test design stays unchanged.
