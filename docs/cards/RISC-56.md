@@ -254,3 +254,41 @@ Logs are in `.prime/tmp/RISC-56/` in the programme folder. Locally on `3dcb499`:
 Verify's console-only difference (old logs an uncaught error when the watchlist load fails as the page opens; new logs nothing): the person answered RISC-Q113, intended. Nothing to change.
 
 Decision (SA-3): added the tests beside the existing ones rather than editing the old failed-decision test, so every acceptance test written in Test design stays unchanged.
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-21
+
+Verdict: every criterion holds. Checked main `738653a` against the pull request head `1e6ccac` (PR #25), source-blind: criteria from the card's description and the person's answers (RISC-Q111 defaults; the console-log difference accepted as intended). No `Note:` line was in the brief. Evidence and scripts: `.prime/tmp/RISC-56/verifier-1/v2-*` (scratch, not committed).
+
+### Criteria
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 old Name screening tests | `tests/acceptance/RISC-56-AC1-*.test.mjs` (5) and the fourteen "Name screening" specs of `e2e/screening.spec.ts`, project `screening-desktop` | [pipeline on 1e6ccac](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50831058227) | pass (E2E step: 14 of 14) |
+| AC2 /screening smoke, phone row, Customer 360 Screen | `tests/acceptance/RISC-56-AC2-*.test.mjs` (3); resilience `/screening`, ref-mobile `/screening`, customers "header shortcuts…" | same run | pass (3 of 3) |
+| AC3 rules equal the old code | `src/acceptance/risc-56/AC3-screening-rules.spec.ts` (7) | same run, Unit tests | pass 7 of 7 |
+| AC4 requests and failures equal the old | `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts` (10) | same run, Unit tests | pass 10 of 10 |
+| AC5 type check and style budget | `tests/acceptance/RISC-56-AC5-*.test.mjs` (3); Check step (svelte-check 0 errors, 0 warnings); Build output step | same run | pass |
+| AC6 existing tests unchanged, pipeline green | `tests/acceptance/RISC-56-AC6-*.test.mjs` (2); every step of the run | same run | pass; my own `git diff --name-status main HEAD` over the test paths shows additions only |
+
+Red run: [run 50815495844 on d6726ec](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50815495844), AC3 7 of 7 and AC4 7 of 7 failing before the build (the unit step stops the run, so the e2e rows did not run there). For AC1 and AC2 I ran the seventeen e2e rows against a build of main myself: 17 of 17 fail (no screening page). The three AC4 tests added after the earlier send-back have no pipeline red; my mutants M3, M8, M13 and M14 below show each fails when its behaviour is broken.
+
+Instrument: the four reference spec files are byte-identical to risc-lab `cba2465` (git blob hashes compared by my own `git rev-parse`). The same seventeen rows pass against the old app built from `cba2465` (17 of 17), so the specs measure the old behaviour.
+
+### Side by side (old app `cba2465` against head `1e6ccac`, both built and served from fresh clones, Chromium)
+
+- Inputs: 27 scenarios, 284 recorded steps: 9 deep links (name, country, blank, one letter, padded, unknown country, extra parameters); 21 names (case, order, padding, tabs, one letter, blanks, accents, apostrophe, markup, 300 characters, digits); thresholds 70 to 100 by three names; each party type; four countries; each list alone and none; expand and collapse every hit; Reset after changing every field; the four example chips; six decision paths (each decision, confirm and cancel, with and without rationale); back end down from the start; countries API offline; 1 s latency (in-flight states); every one of the 180 watchlist names, enumerated from the app's own store. Plus 10 fault steps (a search failing after a good one, each decision failing then retried, a failure after a decision) at 0 ms and 300 ms latency.
+- Environments: en-US in UTC (full set) and ar-EG in Asia/Kathmandu (103 steps, no watchlist sweep).
+- Compared per step: the page's main text, form values, list toggle states, disabled buttons, toasts, dialogs, expanded hits, address, title and console errors.
+- Mask: one, the clock time in the results line (`[A-Z][a-z]{2} \d{1,2}, \d\d:\d\d`), because the two apps ran minutes apart; both show the same zone (UTC 15:3x, Kathmandu 21:2x) and Latin digits in ar-EG.
+- Result: every step equal except (1) back end down at open: the old logs an uncaught console error, the new logs nothing (2 steps, both environments), the difference the person accepted as intended; (2) one step of the 1 s latency run, where Recent screenings had reloaded in the old and not yet in the new at the instant of capture. A timeline at 400 ms steps (`v2-scripts/timeline.mjs`) shows both reload it at the same moment (about 2.1 s after Screen) and disable and re-enable the decision buttons at the same moments: a race of my capture, not a difference.
+
+### Sensitivity (my own mutants, each undone after its run)
+
+Unit tests (`npm run test:unit -- src/acceptance/risc-56`), all KILLED:
+M1 strong band `>= 95` to `> 95` (AC3 band); M2 possible band 90 to 89 (AC3 band); M3 cleared banner fixed at 85 (AC3 banner, AC4 chosen threshold); M4 screen guard ignores no list (AC3 guard, AC4 sends nothing); M5 name minlength 2 to 1 (AC3); M6 name not trimmed (AC4 posts trimmed); M7 rationale dropped from the decision (AC4 PATCH); M8 decision buttons never disabled (AC4 in-flight); M9 Recent screenings page size 6 to 5 (AC4 on open, AC4 reload); M10 success toast removed (AC4 PATCH); M11 PATCH body without comment (AC4 PATCH); M12 danger banner at 96 (AC3 banner); M13 busy state not cleared after a failed decision (AC4 re-enables); M14 Reset keeps the threshold (AC4 Reset).
+End to end: M15 hit record label "List entry ID" changed, built and served: KILLED by "Name screening expanding a hit shows the list record" (1 of 17 failed). Undoing the whole change (main's build): 17 of 17 e2e rows fail.
+
+### Gaps and notes
+
+- Not covered by any criterion and left as agreed: History, Watchlists, View all and the recent-screening links open placeholders until RISC-57.
+- The pull request shows "blocked" for merge only for the repository's review rule; it is mergeable.
