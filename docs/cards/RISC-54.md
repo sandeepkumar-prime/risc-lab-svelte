@@ -83,3 +83,60 @@ Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 co
 
 - Next step: on the answer, write the `Consequence:` line, the design (page additions, an `ADVANCED` helper in `transaction-list.ts`, a list of this card's own in `playwright.pages.config.ts`, desktop `testIgnore` unchanged) and a roadmap of about three tasks (Test design; panel; modal), have the design read fresh, then Test design.
 - Waits on: the person's answer; no card.
+
+## Plan (answer received), the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+### Criteria (the person's)
+
+Agreed in RISC-Q109 (sandeep.kumar, 2026-12-21 10:55, all defaults taken). The answer is the record; in short:
+
+- AC1 the reference's "advanced filters: amount range and counterparty country", "clicking a row opens the transaction details" and "table rows open with Enter and dialogs close with Escape" pass unchanged.
+- AC2 "details link to screening the counterparty" passes up to the URL `/screening?name=`.
+- AC3 the panel's opening rule and the modal's text equal the old code's (unit).
+- AC4 the reference gates: check and style budget.
+- AC5 the existing tests unchanged, the pipeline green.
+
+Known differences: none in this slice; the Screening page's "Results for" heading is outside the agreed inputs (RISC-Q109 item 2).
+
+Consequence: contained (a read-only page over the in-browser mock back end; RISC-Q109 item 3)
+
+### Design
+
+One page grows; nothing else in the app changes.
+
+1. `transaction-list.ts` gains the old component's remaining logic, as functions a unit test can read against the old lines: `ADVANCED` (`country`, `minAmount`, `maxAmount`, `from`, `to`, old line 31), `opensAdvanced(open, filters)` = `open || ADVANCED.some(k => !!filters[k])` (old line 64: the panel opens by itself and never closes by itself), and `detailLinks(t)` returning the modal's footer links in order, each `{ label, href }`: Screen counterparty `/screening?name=<counterparty>&country=<code>`, All activity for customer `/transactions?customerId=<id>`, and Related alerts `/alerts?q=<customerName>&status=all` only when `t.flagged`. Query values go through the file's existing Angular-style `encodeQuery`, so the hrefs equal what the old `[queryParams]` produced.
+2. `+page.svelte`: a `showAdvanced` state set through `opensAdvanced` in the same effect that reads the URL; a "More filters" ghost button in the toolbar with `aria-expanded` and chevron; the `filter-panel filter-panel--grid` with From/To dates, Min/Max amount and the country select, each writing through `update` on `change`, as the old template. Rows: `tabindex="0"`, click and Enter set `selected`; the customer link calls `stopPropagation`. A `Modal` (existing component; Escape closes, dialog named by its title) titled `Transaction <id>` with the hero, the details list (date `EEEE, MMM d, y, HH:mm` via `formatDate`, `HIGH_RISK_COUNTRIES` suffix) and the footer from `detailLinks`; every link and the customer link clear `selected`.
+3. `playwright.pages.config.ts`: a list of this card's own, `transactionDetailSpecs` (the three AC1 titles), and a project `transactions-details-desktop` (`transactions.spec.ts`, `resilience.spec.ts`, desktop) with that list as its grep. Not added to `transactionListSpecs`, because RISC-53's AC1 test requires that list to select none of these titles; the top-level grep and the other projects stay as they are (RISC-16's and RISC-47's tests pin them). "details link to screening…" is in no list: its last line needs a Screening page.
+4. AC2's test is this card's own Playwright spec, the reference test's steps verbatim up to `toHaveURL(/\/screening\?name=/)`, plus a check that the URL carries the row's counterparty and country (where it runs: fresh-read finding 1).
+
+No mock back end, model or shared component changes. No behaviour of the list RISC-53 delivered changes, except that a URL with an advanced filter now opens the panel (the old behaviour, in AC3).
+
+### Roadmap (the card's tasks)
+
+1. Test design: AC1 to AC5 tests, named by criterion, committed before any page code; draft pull request.
+2. Rules: `ADVANCED`, `opensAdvanced`, `detailLinks` in `transaction-list.ts` (AC3 unit tests go green).
+3. More filters panel on the page (AC1 "advanced filters" goes green).
+4. Row selection and the details modal (AC1's two modal tests and AC2 go green).
+5. Gates and pipeline: `npm run check`, style budget, full pipeline green on the last commit (AC4, AC5); move to Ready for review.
+
+### Decisions I took
+
+- A list and a project of this card's own in the page config, for the reason in design step 3 (as RISC-48 and RISC-53 did).
+- Link targets built in `transaction-list.ts`, not inline in the template, so AC3 can test them as plain functions.
+
+### Fresh read of the design
+
+No specialist is listed in this run's brief, so no fresh reader was available; I read the design again against the criteria in a later turn, checking each claim in the code. Findings and how each is resolved:
+
+1. Design step 4 put AC2's spec in this card's pages project, but `playwright.config.ts` runs every `e2e/**/*.spec.ts` its desktop project does not ignore, so a spec under `e2e/` would also run there. Resolved: AC2's spec goes in `e2e/` and runs in the main config's desktop project only (no change to its `testIgnore`, which RISC-15's test pins); the pages project's grep does not select it. Test design confirms its title matches none of `deferredSpecs`.
+2. AC1's keyboard test is "Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape" (`e2e/resilience.spec.ts:140`): the list's pattern uses that full title, as the other lists do.
+3. AC4 style budget: `filter-panel--grid` and `tx-hero` are already in `src/app.css` (ported with the shell), so the page adds no new style block; the budget is checked, not expected to move.
+4. AC3 "modal text" covers the hero line ("Received from" / "Sent to"), the signed amount, the badge, the details labels and the high-risk suffix, besides the links: Test design writes these as component tests of the page (as RISC-53's `AC1-counterparty-country.svelte.spec.ts`), and the panel rule and links as plain unit tests.
+
+No finding left open.
+
+### Checkpoint (Plan done)
+
+- Decided: criteria, known differences and consequence by RISC-Q109; design and roadmap above; four fresh-read findings resolved.
+- Next step: Test design, roadmap task 1 (AC1 to AC5 tests before any page code, draft pull request).
+- Waits on: no card.
