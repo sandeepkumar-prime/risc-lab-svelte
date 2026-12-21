@@ -99,7 +99,7 @@ Replace the placeholder with the old component and template, over components and
 
 None proposed. Kept as the old page does, quirks included: the greeting is fixed when the page opens (it does not change at noon while the page stays open); with no user the greeting ends in ", "; the loading skeletons show again on every Refresh.
 
-### Proposed criteria (a person's to agree; not criteria until then)
+### Criteria (proposed here; agreed as written in RISC-Q106, below)
 
 - AC1: The page-spec run passes, unchanged from risc-lab `cba2465`, the 11 specs of `e2e/dashboard.spec.ts`, auth's "signs in with e-mail and password and lands on the dashboard" and "a persona button signs in with one click", the `/dashboard` smoke row of `e2e/resilience.spec.ts` and the `/dashboard` phone row of the reference's `e2e/mobile.spec.ts`.
 - AC2: The greeting equals the old one at the hour edges (11:59, 12:00, 17:59, 18:00) and for a one-word, a two-word and no user's name, shown by unit tests.
@@ -129,3 +129,13 @@ No specialist is listed in this run's brief, so no fresh agent could be started.
 3. The `/dashboard` phone row passes on the placeholder today, so on its own it proves nothing; AC1 keeps it because it is the reference's check that the full page has no horizontal scroll. No change.
 4. The old `refresh$` is a `BehaviorSubject`, so the first load starts at once: `load()` is called on creation, not on mount after a tick. Design says "called once at start". Resolved.
 5. RISC-24's AC3 test pins the dashboard requests the shell and page make: an optional signal adds no request. Test design runs it with the page in place. No change.
+
+Second read, by a lead with fresh context (this run did not write the design), 2026-12-21: checked the design against main. `withLoadState` returns `{ current }` (the page reads `state.current`); `api.get` already takes `{ signal }` (as `dashboard.search` uses it); every component the template needs is in `src/lib/components/`; RISC-24's AC3 summary test spies on `api.get` and reads only the first argument (the path), so adding `{ signal }` keeps it unchanged and passing (SA-2). No new finding.
+
+### Criteria agreed (RISC-Q106, answered by hardayal, 2026-12-21 10:37)
+
+1. AC1 to AC4 as written under "Criteria" above (default accepted): these are the card's criteria.
+2. Known differences: none; the old quirks are kept (greeting fixed when the page opens, ", " with no user, skeletons on every Refresh).
+3. Consequence: contained.
+
+Consequence: contained (a read-only client-side page over the in-browser mock back end: no real data, money, security or other teams' code)
