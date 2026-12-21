@@ -86,6 +86,17 @@ export const caseDetailActionSpecs: RegExp[] = [
 	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
 ];
 
+// RISC-52, open a new case: e2e/cases.spec.ts's three "Opening a case" specs, the /cases/new smoke row and the
+// profile's "Open case" spec (RISC-30's profile run keeps leaving it out; RISC-Q105 item 2). They run in a project of
+// their own, with this list as its grep, as RISC-47's, -48's and -51's do. The reference has no /cases/new phone row.
+export const caseCreateSpecs: RegExp[] = [
+	/Opening a case validates required fields before creating$/,
+	/Opening a case creates a case for a customer with linked open alerts$/,
+	/Opening a case warns before discarding a half-filled form$/,
+	/Smoke: every route renders without errors \/cases\/new$/,
+	/Customer 360 investigators can open a case directly from the profile$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -105,6 +116,7 @@ export default defineConfig({
 		{ name: 'case-detail-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseDetailReadSpecs, use: project('mobile').use },
 		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
-		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use }
+		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
+		{ name: 'case-create-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: caseCreateSpecs, use: project('desktop').use }
 	]
 });
