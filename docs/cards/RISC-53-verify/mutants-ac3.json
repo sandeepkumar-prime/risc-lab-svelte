@@ -1,0 +1,155 @@
+[
+ {
+  "baseline": "pass"
+ },
+ {
+  "line": 56,
+  "from": "===",
+  "to": "!==",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 57,
+  "from": "===",
+  "to": "!==",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 57,
+  "from": "===",
+  "to": "!==",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 58,
+  "from": "===",
+  "to": "!==",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 58,
+  "from": "===",
+  "to": "!==",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 77,
+  "from": "!==",
+  "to": "===",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 83,
+  "from": "!==",
+  "to": "===",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 119,
+  "from": " > ",
+  "to": " >= ",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 83,
+  "from": "&&",
+  "to": "||",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 57,
+  "from": "||",
+  "to": "&&",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 57,
+  "from": "||",
+  "to": "&&",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 100,
+  "from": " - ",
+  "to": " + ",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 106,
+  "from": " - ",
+  "to": " + ",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 100,
+  "from": " * ",
+  "to": " / ",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 49,
+  "from": "200",
+  "to": "199",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 119,
+  "from": "200",
+  "to": "199",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 37,
+  "from": "25",
+  "to": "24",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 18,
+  "from": "asc",
+  "to": "desc",
+  "verdict": "SURVIVED"
+ },
+ {
+  "line": 58,
+  "from": "asc",
+  "to": "desc",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 58,
+  "from": "asc",
+  "to": "desc",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 18,
+  "from": "desc",
+  "to": "asc",
+  "verdict": "SURVIVED"
+ },
+ {
+  "line": 35,
+  "from": "desc",
+  "to": "asc",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 58,
+  "from": "desc",
+  "to": "asc",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 109,
+  "from": "desc",
+  "to": "asc",
+  "verdict": "KILLED"
+ },
+ {
+  "line": 83,
+  "from": "!",
+  "to": "",
+  "verdict": "KILLED"
+ }
+]

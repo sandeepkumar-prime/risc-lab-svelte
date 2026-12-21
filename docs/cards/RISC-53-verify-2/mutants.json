@@ -1,0 +1,20 @@
+[
+ {"id":"M1","what":"export cap 200 -> 100","file":"src/routes/(app)/transactions/transaction-list.ts","search":"200","replace":"100"},
+ {"id":"M2","what":"CSV quote doubling dropped","file":"src/routes/(app)/transactions/transaction-list.ts","search":"'\"\"'","replace":"'\"'"},
+ {"id":"M3","what":"default sort direction desc -> asc","file":"src/routes/(app)/transactions/transaction-list.ts","search":"'desc'","replace":"'asc'"},
+ {"id":"M4","what":"default page size 25 -> 50","file":"src/routes/(app)/transactions/transaction-list.ts","search":"25","replace":"50"},
+ {"id":"M5","what":"day length halved in quick ranges","file":"src/routes/(app)/transactions/transaction-list.ts","search":"86_400_000","replace":"43_200_000"},
+ {"id":"M5b","what":"day length halved in quick ranges (plain literal)","file":"src/routes/(app)/transactions/transaction-list.ts","search":"86400000","replace":"43200000"},
+ {"id":"M6","what":"'(first 200)' from 200 rather than over 200","file":"src/routes/(app)/transactions/transaction-list.ts","search":"> 200","replace":">= 200"},
+ {"id":"M7","what":"net as inflow plus outflow","file":"src/routes/(app)/transactions/transaction-list.ts","search":"inflow - ","replace":"inflow + "},
+ {"id":"M8","what":"page not reset to 1 on a filter change","file":"src/routes/(app)/transactions/transaction-list.ts","search":"page: 1","replace":"page: 2","nth":2},
+ {"id":"M9","what":"channel list split on ';'","file":"src/routes/(app)/transactions/transaction-list.ts","search":"split(',')","replace":"split(';')"},
+ {"id":"M10","what":"quick-range dates in local time, not UTC","file":"src/routes/(app)/transactions/transaction-list.ts","search":".toISOString().slice(0, 10)","replace":".toLocaleDateString('en-CA')"},
+ {"id":"M11","what":"high-risk mark text","file":"src/routes/(app)/transactions/+page.svelte","search":"high-risk","replace":"high risk"},
+ {"id":"M12","what":"Exporting label","file":"src/routes/(app)/transactions/+page.svelte","search":"Exporting…","replace":"Exporting..."},
+ {"id":"M13","what":"is-loading class dropped","file":"src/routes/(app)/transactions/+page.svelte","search":"is-loading","replace":"was-loading"},
+ {"id":"M14","what":"chip pressed state attribute","file":"src/routes/(app)/transactions/+page.svelte","search":"aria-pressed","replace":"data-pressed","e2e":true},
+ {"id":"M15","what":"flagged KPI hint text","file":"src/routes/(app)/transactions/+page.svelte","search":"Showing flagged only","replace":"Flagged only","e2e":true},
+ {"id":"M16","what":"customer banner button label","file":"src/routes/(app)/transactions/+page.svelte","search":"Show all customers","replace":"All customers","e2e":true},
+ {"id":"M17","what":"empty-state title","file":"src/routes/(app)/transactions/+page.svelte","search":"No transactions match","replace":"Nothing matches","e2e":true}
+]
