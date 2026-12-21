@@ -67,3 +67,65 @@ One slice. Size: about 150 lines of page and 25 of config and spec wiring, under
 - Card branch moved to the latest main (`ead3dc0`, RISC-51 merged) before any commit; the person's checkout was at `b1d8136`.
 - Local runs in Playwright's image (no Linux npm on this machine); push over HTTPS.
 - `bin/prime-card` fails on this machine (its first line carries a Windows line ending); I read the card with `relay card get` and run the other `bin` scripts through `python3`.
+
+## Plan, the card lead (ripley, lead-hardayal), 2026-12-21
+
+### In one paragraph
+
+Replace the placeholder with the old component and template, over components and services already on main. One small service change: `dashboard.summary` takes an optional abort signal (as `dashboard.search` does), so a Refresh cancels the load before it, as the old `switchMap` did. The reference's `e2e/dashboard.spec.ts` comes over byte-identical and its specs, with the four other dashboard rows, run in two page-spec projects of their own. No difference from the old page is expected.
+
+### Design
+
+- `src/lib/core/services/dashboard.ts`: `summary: (signal?: AbortSignal) => api.get<DashboardSummary>('/api/dashboard/summary', { signal })`. Calls without a signal behave as today (RISC-24's tests unchanged).
+- `src/routes/(app)/dashboard/dashboard.ts` (new, pure, copies of the old code so they test without a browser):
+  - `greeting(hour, name)`: `Good morning` below 12, `Good afternoon` below 18, else `Good evening`, then `, ` and the first space-separated word of the name (empty when no user).
+  - `RISK_COLORS = ['#10b981', '#f59e0b', '#f97316', '#ef4444']`.
+  - `casesTone(overdue)`: `red` when not 0, else `violet`.
+- `src/routes/(app)/dashboard/+page.svelte`:
+  - greeting computed once when the page is made, from `new Date().getHours()` and `auth.user?.name` (the old constructor: it does not follow a later sign-in or the clock).
+  - `load()`: aborts the previous controller, makes a new one, `state = withLoadState(dashboard.summary(signal))`; called once at start, by Refresh and by ErrorState's `onretry`. A superseded load's result is never shown.
+  - Template: the old template block for block (Change map in Assess lists each binding). Rule codes and the Audit trail link through `HasRole roles={['compliance_officer', 'admin']}` (rule code fallback: plain text). Overdue: `isPast(dueAt)`; text `Overdue ` or `Due ` + `relativeTime(dueAt)`.
+  - Loading: four `skeleton skeleton--card` in `grid grid--stats`, two `skeleton skeleton--panel` in `grid grid--2-1 mt`. Classes as the old template, so the global stylesheet (RISC-14) lays it out.
+- e2e: `e2e/dashboard.spec.ts` copied byte-identical from risc-lab `cba2465`; `playwright.config.ts` desktop `testIgnore` gains `**/dashboard.spec.ts` (its deferred list is left alone: RISC-15's AC1 test pins it); `playwright.pages.config.ts` gains `dashboardSpecs` (15 titles: the 11 "Dashboard" specs, auth's two landing specs, the `/dashboard` smoke row, the `/dashboard` phone row) and projects `dashboard-desktop` (`dashboard.spec.ts`, `auth.spec.ts`, `resilience.spec.ts`) and `dashboard-phone` (`ref-mobile.spec.ts`), each with `grep: dashboardSpecs`, so no earlier card's pinned list changes.
+
+### Roadmap
+
+1. Test design: e2e spec copy and config lists, acceptance tests named by criterion (component tests over the page with the mock back end, unit tests over `dashboard.ts`).
+2. `dashboard.summary` signal and `dashboard.ts`.
+3. The page.
+4. Pipeline green with the acceptance tests unchanged; sensitivity check; pull request ready for review.
+
+### Known differences (the person's to categorise; my proposed category)
+
+None proposed. Kept as the old page does, quirks included: the greeting is fixed when the page opens (it does not change at noon while the page stays open); with no user the greeting ends in ", "; the loading skeletons show again on every Refresh.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The page-spec run passes, unchanged from risc-lab `cba2465`, the 11 specs of `e2e/dashboard.spec.ts`, auth's "signs in with e-mail and password and lands on the dashboard" and "a persona button signs in with one click", the `/dashboard` smoke row of `e2e/resilience.spec.ts` and the `/dashboard` phone row of the reference's `e2e/mobile.spec.ts`.
+- AC2: The greeting equals the old one at the hour edges (11:59, 12:00, 17:59, 18:00) and for a one-word, a two-word and no user's name, shown by unit tests.
+- AC3: On the rendered page with the mock back end: while loading, the skeletons; on a failed load, the error message and a Retry that loads again; on success, each stat card's value, hint, tone and link, each panel's data, the SLA empty state when there is none, "Overdue" or "Due" with the danger mark for a past due time, FP rate marked over 70; rule codes as links and the Audit trail link only for compliance officers and admins; Refresh and Retry cancel a load still in flight and show only the latest. Shown by component tests.
+- AC4:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`): type checking (reference `tsconfig.json`, strict): AC4 through `npm run check` and `npm run typecheck:e2e`; unit and e2e runners (Vitest; `playwright.config.ts`, `playwright.pages.config.ts`): AC1 to AC4; build budgets (reference `angular.json`): AC4 through `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`; linting and coverage thresholds: none in the reference, none here.
+
+**Proposed consequence:** contained. A read-only client-side page over the mock back end in `localStorage`: no real data, money, security or other teams' code.
+
+### Decisions I took (SA-3)
+
+- The greeting and tone rules in a pure module, as RISC-47 did with its rules, so AC2 runs without a browser.
+- Cancelling a superseded load with the request's abort signal rather than only ignoring its answer: the old `switchMap` cancelled the request, and the loading indicator (RISC-24) follows requests, so ignoring alone would keep the indicator on longer than the old page.
+- Acceptance test names `RISC-55-ACn-…`.
+
+### Fresh reader (exit criterion)
+
+No specialist is listed in this run's brief, so no fresh agent could be started. I read the design again against the proposed criteria, the old component and template and the reference spec. Findings, each resolved:
+
+1. The "high-risk KPI" spec expects `riskLevel=high(%2C|,)critical`: StatCard writes `,` plainly (Angular's encoding), so the link matches. No change.
+2. The "analysts see rule codes" spec signs out and in as an officer on the same page: HasRole follows `auth.user`, but the greeting is fixed at creation. Sign-out leaves the page and sign-in lands on a new one, so the greeting is made again, as in the old app. No change.
+3. The `/dashboard` phone row passes on the placeholder today, so on its own it proves nothing; AC1 keeps it because it is the reference's check that the full page has no horizontal scroll. No change.
+4. The old `refresh$` is a `BehaviorSubject`, so the first load starts at once: `load()` is called on creation, not on mount after a tick. Design says "called once at start". Resolved.
+5. RISC-24's AC3 test pins the dashboard requests the shell and page make: an optional signal adds no request. Test design runs it with the page in place. No change.
