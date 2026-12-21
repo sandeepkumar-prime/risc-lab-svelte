@@ -138,6 +138,18 @@ export const transactionDetailSpecs: RegExp[] = [
 	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
 ];
 
+// RISC-58, SAR filings list: e2e/sar.spec.ts's four "SAR register" specs and the /sar smoke and phone rows, in two
+// projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
+// acceptance tests. "SAR drafting", "SAR four-eyes review and filing" and the /sar/SAR-00501 rows wait for RISC-59.
+export const sarListSpecs: RegExp[] = [
+	/SAR register status strip counts every SAR by workflow state$/,
+	/SAR register clicking a status filters; clicking again clears$/,
+	/SAR register filters by jurisdiction and search$/,
+	/SAR register links to cases awaiting a SAR decision$/,
+	/Smoke: every route renders without errors \/sar$/,
+	/Mobile layout \/sar has no horizontal page scroll$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -162,6 +174,8 @@ export default defineConfig({
 		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
 		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use },
 		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
-		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use }
+		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
+		{ name: 'sar-list-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarListSpecs, use: project('desktop').use },
+		{ name: 'sar-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarListSpecs, use: project('mobile').use }
 	]
 });

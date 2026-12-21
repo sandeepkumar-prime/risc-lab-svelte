@@ -1,0 +1,5199 @@
+{
+	"source": "risc-lab cba2465, src/app/features/sar/sar-list.component.ts, run by docs/cards/RISC-58-sbs/build-golden.mjs",
+	"angular": {
+		"core": "15.2.10",
+		"common": "15.2.10",
+		"router": "15.2.10",
+		"rxjs": "7.8.2"
+	},
+	"now": 1796817600000,
+	"statuses": [
+		"draft",
+		"in_review",
+		"approved",
+		"filed",
+		"rejected"
+	],
+	"jurisdictions": [
+		"FinCEN (US)",
+		"NCA (UK)",
+		"FIU-IND (India)",
+		"AUSTRAC (AU)"
+	],
+	"addresses": [
+		{
+			"name": "defaults",
+			"search": "",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search a SAR id",
+			"search": "?q=SAR-00501",
+			"filters": {
+				"q": "SAR-00501",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=SAR-00501&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"SAR-00501"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a space (%20)",
+			"search": "?q=a%20b",
+			"filters": {
+				"q": "a b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a%20b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a space (+ in the address)",
+			"search": "?q=a+b",
+			"filters": {
+				"q": "a b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a%20b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a plus (%2B)",
+			"search": "?q=a%2Bb",
+			"filters": {
+				"q": "a+b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a%2Bb&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a+b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an ampersand",
+			"search": "?q=a%26b",
+			"filters": {
+				"q": "a&b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a%26b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a&b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an equals sign",
+			"search": "?q=a%3Db",
+			"filters": {
+				"q": "a=b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a=b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a=b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an at sign, a colon, a comma and a semicolon",
+			"search": "?q=a@b:c,d;e",
+			"filters": {
+				"q": "a@b:c,d;e",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=a@b:c,d;e&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a@b:c,d;e"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with unicode",
+			"search": "?q=M%C3%BCller",
+			"filters": {
+				"q": "Müller",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=M%C3%BCller&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"Müller"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search empty",
+			"search": "?q=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status draft",
+			"search": "?status=draft",
+			"filters": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=draft&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status in_review",
+			"search": "?status=in_review",
+			"filters": {
+				"q": "",
+				"status": "in_review",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=in_review&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status approved",
+			"search": "?status=approved",
+			"filters": {
+				"q": "",
+				"status": "approved",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=approved&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"approved"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status filed",
+			"search": "?status=filed",
+			"filters": {
+				"q": "",
+				"status": "filed",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=filed&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"filed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status rejected",
+			"search": "?status=rejected",
+			"filters": {
+				"q": "",
+				"status": "rejected",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=rejected&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"rejected"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status two at once (sent as written)",
+			"search": "?status=draft,in_review",
+			"filters": {
+				"q": "",
+				"status": "draft,in_review",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=draft,in_review&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft,in_review"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status unknown (sent as written)",
+			"search": "?status=bogus",
+			"filters": {
+				"q": "",
+				"status": "bogus",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=bogus&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"bogus"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status empty",
+			"search": "?status=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status repeated (first wins)",
+			"search": "?status=draft&status=filed",
+			"filters": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=draft&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction FinCEN (US)",
+			"search": "?jurisdiction=FinCEN%20(US)",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "FinCEN (US)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "jurisdiction=FinCEN%20(US)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"FinCEN (US)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction NCA (UK)",
+			"search": "?jurisdiction=NCA%20(UK)",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "NCA (UK)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "jurisdiction=NCA%20(UK)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction FIU-IND (India)",
+			"search": "?jurisdiction=FIU-IND%20(India)",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "FIU-IND (India)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "jurisdiction=FIU-IND%20(India)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"FIU-IND (India)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction AUSTRAC (AU)",
+			"search": "?jurisdiction=AUSTRAC%20(AU)",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "AUSTRAC (AU)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "jurisdiction=AUSTRAC%20(AU)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"AUSTRAC (AU)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort amount",
+			"search": "?sort=amount",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "amount",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=amount&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort empty",
+			"search": "?sort=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir asc",
+			"search": "?dir=asc",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=asc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir ASC (not asc, so desc)",
+			"search": "?dir=ASC",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir desc written out",
+			"search": "?dir=desc",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir sideways (desc)",
+			"search": "?dir=sideways",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "dir empty (desc)",
+			"search": "?dir=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page 3",
+			"search": "?page=3",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=3&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"3"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page 0 (default)",
+			"search": "?page=0",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page abc (default)",
+			"search": "?page=abc",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page negative",
+			"search": "?page=-1",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": -1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=-1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"-1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page fraction",
+			"search": "?page=2.5",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2.5,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=2.5&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"2.5"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page empty (default)",
+			"search": "?page=",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page with spaces",
+			"search": "?page=%204%20",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 4,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=4&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page in hex",
+			"search": "?page=0x10",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 16,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=16&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"16"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 50",
+			"search": "?pageSize=50",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=50",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 10",
+			"search": "?pageSize=10",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 10
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=10",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 0 (default)",
+			"search": "?pageSize=0",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize abc (default)",
+			"search": "?pageSize=abc",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "pageSize 1e2",
+			"search": "?pageSize=1e2",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 100
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=100",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"100"
+					]
+				]
+			}
+		},
+		{
+			"name": "each default written out",
+			"search": "?q=&status=&jurisdiction=&sort=updatedAt&dir=desc&page=1&pageSize=20",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "an unknown key (ignored)",
+			"search": "?foo=bar",
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "an unknown key beside a filter",
+			"search": "?foo=bar&status=draft",
+			"filters": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "status=draft&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "every filter",
+			"search": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=2&pageSize=50",
+			"filters": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 2,
+				"pageSize": 50
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=2&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "every filter in another order",
+			"search": "?pageSize=50&page=2&dir=asc&sort=amount&jurisdiction=NCA%20(UK)&status=in_review&q=Acme",
+			"filters": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 2,
+				"pageSize": 50
+			},
+			"count": {
+				"raw": "pageSize=1000",
+				"params": [
+					[
+						"pageSize",
+						"1000"
+					]
+				]
+			},
+			"request": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=2&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		}
+	],
+	"changes": [
+		{
+			"name": "search a SAR id",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "SAR-00501"
+			},
+			"address": {
+				"raw": "q=SAR-00501",
+				"params": [
+					[
+						"q",
+						"SAR-00501"
+					]
+				]
+			},
+			"filters": {
+				"q": "SAR-00501",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=SAR-00501&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"SAR-00501"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a space",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a b"
+			},
+			"address": {
+				"raw": "q=a%20b",
+				"params": [
+					[
+						"q",
+						"a b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a%20b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a plus",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a+b"
+			},
+			"address": {
+				"raw": "q=a%2Bb",
+				"params": [
+					[
+						"q",
+						"a+b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a+b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a%2Bb&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a+b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a plus and a space",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a+ b"
+			},
+			"address": {
+				"raw": "q=a%2B%20b",
+				"params": [
+					[
+						"q",
+						"a+ b"
+					]
+				]
+			},
+			"filters": {
+				"q": "a+ b",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a%2B%20b&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a+ b"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an ampersand and an equals sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a&b=c"
+			},
+			"address": {
+				"raw": "q=a%26b%3Dc",
+				"params": [
+					[
+						"q",
+						"a&b=c"
+					]
+				]
+			},
+			"filters": {
+				"q": "a&b=c",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a%26b=c&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a&b=c"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with an at sign and a colon",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "x@y:z"
+			},
+			"address": {
+				"raw": "q=x@y:z",
+				"params": [
+					[
+						"q",
+						"x@y:z"
+					]
+				]
+			},
+			"filters": {
+				"q": "x@y:z",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=x@y:z&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"x@y:z"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a comma, a semicolon and a dollar sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a,b;c$d"
+			},
+			"address": {
+				"raw": "q=a,b;c$d",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					]
+				]
+			},
+			"filters": {
+				"q": "a,b;c$d",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a,b;c$d&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a,b;c$d"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a slash, question mark and hash",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "a/b?c#d"
+			},
+			"address": {
+				"raw": "q=a%2Fb%3Fc%23d",
+				"params": [
+					[
+						"q",
+						"a/b?c#d"
+					]
+				]
+			},
+			"filters": {
+				"q": "a/b?c#d",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=a/b?c%23d&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"a/b?c#d"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with a percent sign",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "100%"
+			},
+			"address": {
+				"raw": "q=100%25",
+				"params": [
+					[
+						"q",
+						"100%"
+					]
+				]
+			},
+			"filters": {
+				"q": "100%",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=100%25&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"100%"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with unicode",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "Müller 日本"
+			},
+			"address": {
+				"raw": "q=M%C3%BCller%20%E6%97%A5%E6%9C%AC",
+				"params": [
+					[
+						"q",
+						"Müller 日本"
+					]
+				]
+			},
+			"filters": {
+				"q": "Müller 日本",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=M%C3%BCller%20%E6%97%A5%E6%9C%AC&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"Müller 日本"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search with only spaces",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "  "
+			},
+			"address": {
+				"raw": "q=%20%20",
+				"params": [
+					[
+						"q",
+						"  "
+					]
+				]
+			},
+			"filters": {
+				"q": "  ",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=%20%20&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"  "
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search cleared",
+			"from": "?q=SAR-00501&page=2",
+			"before": {
+				"q": "SAR-00501",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search from page 3 goes to page 1",
+			"from": "?page=3",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"q": "Acme"
+			},
+			"address": {
+				"raw": "q=Acme",
+				"params": [
+					[
+						"q",
+						"Acme"
+					]
+				]
+			},
+			"filters": {
+				"q": "Acme",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "q=Acme&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "search keeps the other filters",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"q": "Beta"
+			},
+			"address": {
+				"raw": "q=Beta&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Beta"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "Beta",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "q=Beta&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=1&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Beta"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip draft from the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "draft",
+			"patch": {
+				"status": "draft"
+			},
+			"address": {
+				"raw": "status=draft",
+				"params": [
+					[
+						"status",
+						"draft"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=draft&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip in_review from the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "in_review",
+			"patch": {
+				"status": "in_review"
+			},
+			"address": {
+				"raw": "status=in_review",
+				"params": [
+					[
+						"status",
+						"in_review"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "in_review",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=in_review&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip approved from the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "approved",
+			"patch": {
+				"status": "approved"
+			},
+			"address": {
+				"raw": "status=approved",
+				"params": [
+					[
+						"status",
+						"approved"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "approved",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=approved&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"approved"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip filed from the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "filed",
+			"patch": {
+				"status": "filed"
+			},
+			"address": {
+				"raw": "status=filed",
+				"params": [
+					[
+						"status",
+						"filed"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "filed",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=filed&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"filed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip rejected from the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "rejected",
+			"patch": {
+				"status": "rejected"
+			},
+			"address": {
+				"raw": "status=rejected",
+				"params": [
+					[
+						"status",
+						"rejected"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "rejected",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=rejected&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"rejected"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip draft again clears it",
+			"from": "?status=draft",
+			"before": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "draft",
+			"patch": {
+				"status": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip filed while draft is on",
+			"from": "?status=draft",
+			"before": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "filed",
+			"patch": {
+				"status": "filed"
+			},
+			"address": {
+				"raw": "status=filed",
+				"params": [
+					[
+						"status",
+						"filed"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "filed",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=filed&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"filed"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip from page 3 goes to page 1",
+			"from": "?status=draft&page=3",
+			"before": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20
+			},
+			"action": "toggle",
+			"status": "approved",
+			"patch": {
+				"status": "approved"
+			},
+			"address": {
+				"raw": "status=approved",
+				"params": [
+					[
+						"status",
+						"approved"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "approved",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=approved&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"status",
+						"approved"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "status strip keeps the other filters",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "toggle",
+			"status": "in_review",
+			"patch": {
+				"status": ""
+			},
+			"address": {
+				"raw": "q=Acme&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "Acme",
+				"status": "",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "q=Acme&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=1&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction FinCEN (US)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": "FinCEN (US)"
+			},
+			"address": {
+				"raw": "jurisdiction=FinCEN%20(US)",
+				"params": [
+					[
+						"jurisdiction",
+						"FinCEN (US)"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "FinCEN (US)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "jurisdiction=FinCEN%20(US)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"FinCEN (US)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction NCA (UK)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": "NCA (UK)"
+			},
+			"address": {
+				"raw": "jurisdiction=NCA%20(UK)",
+				"params": [
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "NCA (UK)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "jurisdiction=NCA%20(UK)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction FIU-IND (India)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": "FIU-IND (India)"
+			},
+			"address": {
+				"raw": "jurisdiction=FIU-IND%20(India)",
+				"params": [
+					[
+						"jurisdiction",
+						"FIU-IND (India)"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "FIU-IND (India)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "jurisdiction=FIU-IND%20(India)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"FIU-IND (India)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction AUSTRAC (AU)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": "AUSTRAC (AU)"
+			},
+			"address": {
+				"raw": "jurisdiction=AUSTRAC%20(AU)",
+				"params": [
+					[
+						"jurisdiction",
+						"AUSTRAC (AU)"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "AUSTRAC (AU)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "jurisdiction=AUSTRAC%20(AU)&sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"jurisdiction",
+						"AUSTRAC (AU)"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction back to all",
+			"from": "?jurisdiction=NCA%20(UK)",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "NCA (UK)",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": ""
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "jurisdiction keeps the other filters, page back to 1",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"jurisdiction": "AUSTRAC (AU)"
+			},
+			"address": {
+				"raw": "q=Acme&status=in_review&jurisdiction=AUSTRAC%20(AU)&sort=amount&dir=asc&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"AUSTRAC (AU)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "AUSTRAC (AU)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "q=Acme&status=in_review&jurisdiction=AUSTRAC%20(AU)&sort=amount&dir=asc&page=1&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"AUSTRAC (AU)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort a new column (desc first)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"sort": "id",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "sort=id",
+				"params": [
+					[
+						"sort",
+						"id"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "id",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=id&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"id"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort the active column again (asc)",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"sort": "updatedAt",
+				"dir": "asc"
+			},
+			"address": {
+				"raw": "dir=asc",
+				"params": [
+					[
+						"dir",
+						"asc"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=asc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort back to the defaults",
+			"from": "?sort=amount&dir=asc",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"sort": "updatedAt",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "sort keeps the other filters, page back to 1",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"sort": "customerName",
+				"dir": "desc"
+			},
+			"address": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=customerName&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"customerName"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "customerName",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=customerName&dir=desc&page=1&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"customerName"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "next page",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"page": 2
+			},
+			"address": {
+				"raw": "page=2",
+				"params": [
+					[
+						"page",
+						"2"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=2&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "previous page back to 1",
+			"from": "?page=2",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"page": 1
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "next page from 3 with filters",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"page": 4
+			},
+			"address": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=4&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 4,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=4&pageSize=50",
+				"params": [
+					[
+						"q",
+						"Acme"
+					],
+					[
+						"status",
+						"in_review"
+					],
+					[
+						"jurisdiction",
+						"NCA (UK)"
+					],
+					[
+						"sort",
+						"amount"
+					],
+					[
+						"dir",
+						"asc"
+					],
+					[
+						"page",
+						"4"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size 50",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 50
+			},
+			"address": {
+				"raw": "pageSize=50",
+				"params": [
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=50",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"50"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size 10 from page 3 goes to page 1",
+			"from": "?page=3",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 3,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 10
+			},
+			"address": {
+				"raw": "pageSize=10",
+				"params": [
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 10
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=10",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size back to 20",
+			"from": "?pageSize=50",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 20
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "page size with dir ASC in the address (written back as the default, so left out)",
+			"from": "?dir=ASC&pageSize=50",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 50
+			},
+			"action": "update",
+			"patch": {
+				"pageSize": 10
+			},
+			"address": {
+				"raw": "pageSize=10",
+				"params": [
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 10
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=10",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"10"
+					]
+				]
+			}
+		},
+		{
+			"name": "an update that changes nothing",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"page": 1
+			},
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "an update drops an unknown key",
+			"from": "?foo=bar&status=draft",
+			"before": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "update",
+			"patch": {
+				"page": 2
+			},
+			"address": {
+				"raw": "status=draft&page=2",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"page",
+						"2"
+					]
+				]
+			},
+			"filters": {
+				"q": "",
+				"status": "draft",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 2,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "status=draft&sort=updatedAt&dir=desc&page=2&pageSize=20",
+				"params": [
+					[
+						"status",
+						"draft"
+					],
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"2"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear every filter",
+			"from": "?q=Acme&status=in_review&jurisdiction=NCA%20(UK)&sort=amount&dir=asc&page=3&pageSize=50",
+			"before": {
+				"q": "Acme",
+				"status": "in_review",
+				"jurisdiction": "NCA (UK)",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 3,
+				"pageSize": 50
+			},
+			"action": "clear",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear on the defaults",
+			"from": "",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "clear",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear drops page size and sort too",
+			"from": "?sort=amount&dir=asc&pageSize=50&page=2",
+			"before": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "amount",
+				"dir": "asc",
+				"page": 2,
+				"pageSize": 50
+			},
+			"action": "clear",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		},
+		{
+			"name": "clear drops an unknown key",
+			"from": "?foo=bar&q=x",
+			"before": {
+				"q": "x",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"action": "clear",
+			"address": {
+				"raw": "",
+				"params": []
+			},
+			"filters": {
+				"q": "",
+				"status": "",
+				"jurisdiction": "",
+				"sort": "updatedAt",
+				"dir": "desc",
+				"page": 1,
+				"pageSize": 20
+			},
+			"request": {
+				"raw": "sort=updatedAt&dir=desc&page=1&pageSize=20",
+				"params": [
+					[
+						"sort",
+						"updatedAt"
+					],
+					[
+						"dir",
+						"desc"
+					],
+					[
+						"page",
+						"1"
+					],
+					[
+						"pageSize",
+						"20"
+					]
+				]
+			}
+		}
+	],
+	"counts": [
+		{
+			"name": "no SARs",
+			"items": [],
+			"before": null,
+			"counts": {}
+		},
+		{
+			"name": "one draft",
+			"items": [
+				{
+					"id": "SAR-draft-0",
+					"status": "draft"
+				}
+			],
+			"before": null,
+			"counts": {
+				"draft": 1
+			}
+		},
+		{
+			"name": "three filed and one returned",
+			"items": [
+				{
+					"id": "SAR-filed-0",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-filed-1",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-filed-2",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-rejected-0",
+					"status": "rejected"
+				}
+			],
+			"before": null,
+			"counts": {
+				"filed": 3,
+				"rejected": 1
+			}
+		},
+		{
+			"name": "every status once",
+			"items": [
+				{
+					"id": "SAR-draft-0",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-in_review-0",
+					"status": "in_review"
+				},
+				{
+					"id": "SAR-approved-0",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-filed-0",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-rejected-0",
+					"status": "rejected"
+				}
+			],
+			"before": null,
+			"counts": {
+				"draft": 1,
+				"in_review": 1,
+				"approved": 1,
+				"filed": 1,
+				"rejected": 1
+			}
+		},
+		{
+			"name": "an unknown status is counted too",
+			"items": [
+				{
+					"id": "SAR-draft-0",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-draft-1",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-bogus-0",
+					"status": "bogus"
+				}
+			],
+			"before": null,
+			"counts": {
+				"draft": 2,
+				"bogus": 1
+			}
+		},
+		{
+			"name": "the old seed's SARs",
+			"items": [
+				{
+					"id": "SAR-00501",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-00502",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-00503",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-00504",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-00505",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00506",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-00507",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00508",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00509",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00510",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00511",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00512",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00513",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00514",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00515",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00516",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00517",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00518",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00519",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00520",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00521",
+					"status": "draft"
+				},
+				{
+					"id": "SAR-00522",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00523",
+					"status": "filed"
+				},
+				{
+					"id": "SAR-00524",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-00525",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-00526",
+					"status": "in_review"
+				},
+				{
+					"id": "SAR-00527",
+					"status": "approved"
+				},
+				{
+					"id": "SAR-00528",
+					"status": "in_review"
+				},
+				{
+					"id": "SAR-00529",
+					"status": "filed"
+				}
+			],
+			"before": null,
+			"counts": {
+				"draft": 4,
+				"approved": 5,
+				"filed": 18,
+				"in_review": 2
+			}
+		}
+	]
+}

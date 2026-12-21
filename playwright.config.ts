@@ -57,7 +57,7 @@ export default defineConfig({
 			// ref-mobile.spec.ts is the reference's mobile.spec.ts, renamed beside RISC-7's own (RISC-15).
 			// The reference's page specs run in playwright.pages.config.ts, test by test as their pages are built (RISC-29).
 			// The reference's onboarding spec runs in playwright.onboarding.config.ts, test by test (RISC-13).
-			testIgnore: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/risc-15-mobile.spec.ts', '**/customers.spec.ts', '**/resilience.spec.ts', '**/alerts.spec.ts', '**/onboarding.spec.ts', '**/cases.spec.ts', '**/transactions.spec.ts', '**/screening.spec.ts'],
+			testIgnore: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/risc-15-mobile.spec.ts', '**/customers.spec.ts', '**/resilience.spec.ts', '**/alerts.spec.ts', '**/onboarding.spec.ts', '**/cases.spec.ts', '**/transactions.spec.ts', '**/screening.spec.ts', '**/sar.spec.ts'],
 			use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } }
 		},
 		{
