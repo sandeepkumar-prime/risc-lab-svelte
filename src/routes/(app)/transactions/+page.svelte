@@ -11,25 +11,28 @@
 	import EmptyState from '../../../lib/components/EmptyState.svelte';
 	import ErrorState from '../../../lib/components/ErrorState.svelte';
 	import Icon from '../../../lib/components/Icon.svelte';
+	import Modal from '../../../lib/components/Modal.svelte';
 	import PageHeader from '../../../lib/components/PageHeader.svelte';
 	import Pagination from '../../../lib/components/Pagination.svelte';
 	import Skeleton from '../../../lib/components/Skeleton.svelte';
 	import SortHeader, { type SortState } from '../../../lib/components/SortHeader.svelte';
 	import { errorMessage } from '../../../lib/core/http/api';
-	import type { ListQuery } from '../../../lib/core/models';
+	import type { Country, ListQuery, Transaction } from '../../../lib/core/models';
 	import { customers, type TransactionPage } from '../../../lib/core/services/customer';
 	import { toast } from '../../../lib/core/services/toast.svelte';
-	import { HIGH_RISK_COUNTRIES } from '../../../lib/core/reference';
+	import { HIGH_RISK_COUNTRIES, referenceData } from '../../../lib/core/reference';
 	import { countryName, flag, formatDate, money } from '../../../lib/format';
 	import {
 		CHANNELS,
 		EXPORT_LIMIT,
 		QUICK_RANGES,
 		activeFilterCount,
+		detailLinks,
 		exportFileName,
 		exportToast,
 		hasChannel,
 		net,
+		opensAdvanced,
 		parse,
 		quickRange,
 		toCsv,
@@ -48,10 +51,23 @@
 	let exporting = $state(false);
 	let refresh = $state(0);
 	let box: HTMLInputElement | undefined = $state();
+	let showAdvanced = $state(false);
+	let selected = $state<Transaction | null>(null);
+	let countries = $state<Country[]>([]);
+
+	void referenceData.countries().then((list) => (countries = list));
+
+	// The old queryParamMap subscription: an advanced filter in the URL opens the panel, which then stays open.
+	$effect(() => {
+		const f = filters;
+		showAdvanced = opensAdvanced(untrack(() => showAdvanced), f);
+	});
 
 	// Angular's number pipe in en-US: digits grouped by thousands.
 	const count = (n: number) => n.toLocaleString('en-US');
 	const isHighRisk = (code: string) => HIGH_RISK_COUNTRIES.includes(code);
+	// The old (keydown.enter): Enter with no modifier held, as Angular's key-event plugin matched it.
+	const isPlainEnter = (e: KeyboardEvent) => e.key === 'Enter' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
 
 	$effect(() => {
 		const f = filters;
@@ -210,6 +226,9 @@
 			<option value="true">Flagged only</option>
 			<option value="false">Not flagged</option>
 		</select>
+		<button type="button" class="btn btn--ghost" onclick={() => (showAdvanced = !showAdvanced)} aria-expanded={showAdvanced}>
+			<Icon name="filter" size={14} /> More filters <Icon name={showAdvanced ? 'chevron-up' : 'chevron-down'} size={14} />
+		</button>
 		{#if filterCount}
 			<button type="button" class="btn btn--ghost" onclick={clearFilters}><Icon name="x" size={14} /> Clear ({filterCount})</button>
 		{/if}
@@ -235,6 +254,48 @@
 			{/each}
 		</div>
 	</div>
+
+	{#if showAdvanced}
+		<div class="filter-panel filter-panel--grid">
+			<label class="field"
+				><span class="field__label">From</span><input class="input" type="date" value={filters.from} onchange={(e) => update({ from: e.currentTarget.value })} /></label
+			>
+			<label class="field"
+				><span class="field__label">To</span><input class="input" type="date" value={filters.to} onchange={(e) => update({ to: e.currentTarget.value })} /></label
+			>
+			<label class="field"
+				><span class="field__label">Min amount (USD)</span><input
+					class="input"
+					type="number"
+					min="0"
+					step="100"
+					value={filters.minAmount}
+					onchange={(e) => update({ minAmount: e.currentTarget.value })}
+					placeholder="0"
+				/></label
+			>
+			<label class="field"
+				><span class="field__label">Max amount (USD)</span><input
+					class="input"
+					type="number"
+					min="0"
+					step="100"
+					value={filters.maxAmount}
+					onchange={(e) => update({ maxAmount: e.currentTarget.value })}
+					placeholder="No limit"
+				/></label
+			>
+			<label class="field">
+				<span class="field__label">Counterparty country</span>
+				<select class="input" value={filters.country} onchange={(e) => update({ country: e.currentTarget.value })}>
+					<option value="">Any country</option>
+					{#each countries as c (c.code)}
+						<option value={c.code}>{flag(c.code)} {c.name}</option>
+					{/each}
+				</select>
+			</label>
+		</div>
+	{/if}
 
 	{#if filters.customerId}
 		<div class="banner banner--info banner--flush">
@@ -273,10 +334,11 @@
 					</thead>
 					<tbody>
 						{#each result.items as t (t.id)}
-							<tr>
+							<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+							<tr onclick={() => (selected = t)} tabindex="0" onkeydown={(e) => isPlainEnter(e) && (selected = t)}>
 								<td><strong>{formatDate(t.date, 'MMM d')}</strong><div class="muted small">{formatDate(t.date, 'HH:mm')}</div></td>
 								<td class="mono hide-sm">{t.id}</td>
-								<td><a href="/customers/{t.customerId}">{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
+								<td><a href="/customers/{t.customerId}" onclick={(e) => e.stopPropagation()}>{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
 								<td class="hide-sm"><span class="chip chip--sm">{t.channel.toUpperCase()}</span></td>
 								<td class="hide-md">
 									{t.counterparty}
@@ -305,3 +367,37 @@
 		/>
 	{/if}
 </section>
+
+<Modal open={!!selected} title={selected ? 'Transaction ' + selected.id : ''} onclose={() => (selected = null)}>
+	{#if selected}
+		{@const t = selected}
+		<div class="tx-hero" class:tx-hero--in={t.direction === 'in'}>
+			<Icon name={t.direction === 'in' ? 'arrow-down-left' : 'arrow-up-right'} size={22} />
+			<div>
+				<strong>{t.direction === 'in' ? '+' : '−'}{money(t.amount)}</strong>
+				<span class="muted">{t.direction === 'in' ? 'Received from' : 'Sent to'} {t.counterparty}</span>
+			</div>
+			{#if t.flagged}<Badge value="high" label="Flagged by monitoring" dot={false} />{/if}
+		</div>
+		<dl class="dl dl--wide">
+			<dt>Date &amp; time</dt><dd>{formatDate(t.date, 'EEEE, MMM d, y, HH:mm')}</dd>
+			<dt>Channel</dt><dd>{t.channel.toUpperCase()}</dd>
+			<dt>Description</dt><dd>{t.description}</dd>
+			<dt>Customer</dt><dd><a href="/customers/{t.customerId}" onclick={() => (selected = null)}>{t.customerName}</a> ({t.customerId})</dd>
+			<dt>Account</dt><dd class="mono">{t.accountId}</dd>
+			<dt>Counterparty</dt><dd>{t.counterparty}</dd>
+			<dt>Counterparty country</dt><dd class:text-danger={isHighRisk(t.counterpartyCountry)}
+				>{flag(t.counterpartyCountry)} {countryName(t.counterpartyCountry)}{isHighRisk(t.counterpartyCountry) ? ' (FATF high-risk / sanctioned)' : ''}</dd
+			>
+		</dl>
+	{/if}
+	{#snippet footer()}
+		{#if selected}
+			{#each detailLinks(selected) as link (link.label)}
+				<a class="btn {link.label === 'Related alerts' ? 'btn--primary' : 'btn--secondary'}" href={link.href} onclick={() => (selected = null)}
+					>{#if link.label === 'Screen counterparty'}<Icon name="shield-check" size={14} />{' '}{/if}{link.label}</a
+				>
+			{/each}
+		{/if}
+	{/snippet}
+</Modal>
