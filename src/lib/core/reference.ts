@@ -81,6 +81,7 @@ interface ReferenceDataServiceModule {
 }
 interface RiskScoringModule {
 	calculateRisk(input: RiskInput): RiskResult;
+	HIGH_RISK_COUNTRIES: string[];
 }
 interface SeedModule {
 	DEMO_PASSWORD: string;
@@ -122,6 +123,8 @@ export const INDUSTRIES = referenceDataModule.INDUSTRIES;
 export const OCCUPATIONS = referenceDataModule.OCCUPATIONS;
 /** The old risk scoring, which the onboarding wizard's preliminary risk panel runs as the form changes (RISC-13). */
 export const calculateRisk = get<RiskScoringModule>('./utils/risk-scoring.ts').calculateRisk;
+/** The old FATF high-risk and sanctioned country list, which the transaction explorer marks (RISC-53). */
+export const HIGH_RISK_COUNTRIES = get<RiskScoringModule>('./utils/risk-scoring.ts').HIGH_RISK_COUNTRIES;
 /** The app's one reference-data service (RISC-12): the onboarding wizard's country list (RISC-13). */
 export const referenceData = get<ReferenceDataServiceModule>('./services/reference-data.ts').referenceData;
 

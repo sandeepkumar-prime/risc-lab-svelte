@@ -1,0 +1,20 @@
+// node banner.mjs <baseURL> <png>: gap between the customer link and "Show all customers", and a screenshot
+import { chromium } from '../head/node_modules/playwright/index.mjs';
+const [base, png] = process.argv.slice(2);
+const browser = await chromium.launch();
+const page = await browser.newPage({ baseURL: base, viewport: { width: 1440, height: 900 }, locale: 'en-US', timezoneId: 'UTC' });
+await page.clock.setFixedTime(new Date('2026-12-21T10:00:00.000Z'));
+await page.route(/cdn\.jsdelivr|er-api/, (r) => r.abort());
+await page.goto('/login');
+await page.getByLabel('Work email').fill('priya.sharma@riskguard.demo');
+await page.getByLabel('Password').fill('demo123');
+await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+await page.waitForURL(/\/dashboard/);
+await page.goto('/transactions?customerId=C10001');
+const link = page.getByRole('link', { name: 'C10001', exact: true }).first();
+const btn = page.getByRole('button', { name: 'Show all customers' });
+await btn.waitFor();
+const a = await link.boundingBox(), b = await btn.boundingBox();
+console.log('link right', a.x + a.width, 'button left', b.x, 'gap', (b.x - (a.x + a.width)).toFixed(1), 'innerText', JSON.stringify(await btn.locator('..').innerText()));
+await btn.locator('..').screenshot({ path: png });
+await browser.close();

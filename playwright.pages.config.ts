@@ -97,6 +97,34 @@ export const caseCreateSpecs: RegExp[] = [
 	/Customer 360 investigators can open a case directly from the profile$/
 ];
 
+// RISC-53, transactions explorer list (slice A): e2e/transactions.spec.ts's nine list specs and the /transactions
+// smoke and phone rows, in two projects of their own (each with this list as its grep), because the lists above
+// are pinned by earlier cards' acceptance tests. "advanced filters…", "clicking a row opens…" and the keyboard
+// spec's "table rows open with Enter…" wait for RISC-54; "details link to screening…" for a Screening page.
+export const transactionListSpecs: RegExp[] = [
+	/Transaction explorer shows totals for the full ledger and 25 rows per page$/,
+	/Transaction explorer channel chips filter and combine$/,
+	/Transaction explorer direction and monitoring-flag selects filter the ledger$/,
+	/Transaction explorer the flagged KPI card toggles a flagged-only view$/,
+	/Transaction explorer quick date ranges narrow the period$/,
+	/Transaction explorer sorting by amount puts the largest transaction first$/,
+	/Transaction explorer customer deep link scopes the ledger and can be cleared$/,
+	/Transaction explorer searching for nonsense shows an empty state with a reset$/,
+	/Transaction explorer exports the current view as CSV$/,
+	/Smoke: every route renders without errors \/transactions$/,
+	/Mobile layout \/transactions has no horizontal page scroll$/
+];
+
+// RISC-54, transactions explorer more filters and details (slice B): e2e/transactions.spec.ts's "advanced filters…"
+// and "clicking a row opens…", and resilience's "table rows open with Enter…", in a project of their own because
+// RISC-53's AC1 test requires `transactionListSpecs` to select none of them (docs/cards/RISC-54.md, Plan).
+// "details link to screening…" waits for a Screening page; RISC-54's own AC2 spec runs its steps up to the URL.
+export const transactionDetailSpecs: RegExp[] = [
+	/Transaction explorer advanced filters: amount range and counterparty country$/,
+	/Transaction explorer clicking a row opens the transaction details$/,
+	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -117,6 +145,9 @@ export default defineConfig({
 		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
-		{ name: 'case-create-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: caseCreateSpecs, use: project('desktop').use }
+		{ name: 'case-create-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: caseCreateSpecs, use: project('desktop').use },
+		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
+		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
+		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use }
 	]
 });

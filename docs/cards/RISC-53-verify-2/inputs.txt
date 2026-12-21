@@ -1,0 +1,88 @@
+# URL inputs (query, or - for none); ">> steps" interacts; " #csv" exports after
+- #csv
+page=2
+page=107
+page=106
+page=500
+page=0
+page=-1
+page=abc
+page=2.5
+pageSize=50
+pageSize=100
+pageSize=10
+pageSize=abc
+pageSize=1000
+sort=amount
+sort=amount&dir=asc
+sort=id&dir=asc
+sort=id
+sort=customerName
+sort=customerName&dir=asc
+sort=channel&dir=asc
+sort=counterparty
+sort=counterparty&dir=asc
+sort=date&dir=asc
+sort=bogus
+dir=up
+dir=asc
+channel=cash
+channel=cash,crypto
+channel=crypto,cash
+channel=CASH
+channel=bogus
+channel=,
+channel=wire,ach,card,cash,check,crypto
+direction=in
+direction=out
+direction=sideways
+flagged=true
+flagged=false
+flagged=yes
+q=Lotus
+q=lotus
+q=T000466
+q=%20
+q=qqq-no-such-tx #csv
+q=C10001
+q=%22
+q=Holdings&channel=wire,ach
+q=wire
+customerId=C10001 #csv
+customerId=C99999
+customerId=c10001
+customerId=C10001&flagged=true
+from=2026-01-01
+to=2025-06-01
+from=2025-01-01&to=2025-03-31
+from=garbage
+country=IR
+minAmount=100000
+maxAmount=500
+minAmount=abc
+channel=wire&direction=out&flagged=true&sort=amount&dir=asc&page=2&pageSize=50
+flagged=true #csv
+channel=cash #csv
+direction=in&sort=amount #csv
+q=%22 #csv
+- >> chip:CASH ; chip:CRYPTO ; chip:CASH
+- >> chip:WIRE ; chip:WIRE
+- >> range:Last 7 days
+- >> range:Last 30 days
+- >> range:Last 90 days
+- >> sort:Amount ; sort:Amount
+- >> sort:Date
+- >> sort:ID ; sort:Customer ; sort:Channel ; sort:Counterparty
+- >> dirsel:in ; flagsel:false
+- >> dirsel:out ; dirsel:
+- >> search:Lotus Holdings & co
+- >> search:a b"c
+- >> kpi: ; kpi:
+- >> chip:CASH ; dirsel:in ; clear:
+- >> search:qqq ; clearfilters:
+- >> next:
+- >> size:100
+- >> size:50 ; next:
+page=3 >> chip:CASH
+customerId=C10001 >> allcust:
+sort=amount&page=4 >> dirsel:out
