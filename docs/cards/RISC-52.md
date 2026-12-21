@@ -517,3 +517,37 @@ Verify sent the card back because the pull request no longer merged with main: R
 - Local on `eb1cac7`: `npm run check` 0 errors, `npm run typecheck:e2e` clean, acceptance checks 169 of 169, the case-create and three transactions projects 19 of 19, RISC-52's Vitest 110 of 110 (two first tests timed out at 5 s while the e2e run shared the machine; rerun alone, 110 of 110).
 - Sensitivity: not rerun. The merge changes no line of the page or of the tests, so the earlier rounds (31 of 31, then 3 of 3) still describe them.
 - PR #22: mergeable with main.
+
+## Verify, Verify (tess, lead-rajat.manik), 2026-12-21
+
+Verdict: ACCEPT
+Checked: main 738653a (merged into the head) and head 484e4a7; today's main 45f1cde merged locally as well.
+Summary: every criterion holds on head 484e4a7; side by side with the reference agrees on 99 scenarios (whitespace between flex items masked); 21 mutants, 19 killed, 2 equivalent.
+
+Source-blind: briefed from the card, the person's answers (RISC-Q105, and the note accepting test change 0917e87), `.prime/facts.md`, README, `package.json`, `ci.yml` and `playwright.pages.config.ts`. The criteria AC1 to AC6 are written only in this file's Plan section, so I read that list and Known difference 1 as the person agreed them (commit 084799e) and nothing else of this file. Mutants were placed by `grep` on the changed files, reading only the matched lines. One slip: a full card read showed the blind reviewer's done comment; nothing in it was used.
+
+### Criteria
+
+| AC | Test (pipeline run 50814180675 on 484e4a7, green) | Own check | Result |
+|---|---|---|---|
+| AC1 | `RISC-52-AC1-*` (5 node checks); e2e `[case-create-desktop]` cases.spec.ts:50, :62, :83 | `cmp` of `e2e/cases.spec.ts` against risc-lab cba2465: identical. Same three specs green on a local merge with today's main | holds |
+| AC2 | `RISC-52-AC2-*` (2); e2e resilience.spec.ts:28 `/cases/new`, customers.spec.ts:168 | `resilience.spec.ts`, `customers.spec.ts` and `support/fixtures.ts` identical to cba2465; green on the local merge | holds |
+| AC3 | `AC3-case-create-request` (18), `-submit` (7), `-guards` (12) | 18 creates side by side (two roles, 9 choices each): the stored case, its timeline and its linked alerts agree; 5 invalid forms create nothing in either app | holds |
+| AC4 | `AC4-case-create-rules` (17), `-role` (2), `-page` (20), `-guards` (20) | Choose for 8 customers (each risk level, two sanctions hits, most alerts, none), Change, 10 search texts, preset (4 values), investigator, type and priority options: agree | holds |
+| AC5 | `AC5-case-create-leave` (14) | 21 ways of leaving (each kind of edit, no edit, preset, preset then tick by mouse and by keyboard, Change, after create, the Cancel link): dialog and outcome agree | holds |
+| AC6 | Acceptance 169/169, check, typecheck:e2e, build, build output, unit 2368/2368, e2e 116+68+16+19+15 | Only additions to existing tests; `playwright.pages.config.ts` only adds a list and a project. Local merge with 45f1cde: acceptance, check, typecheck:e2e, build, build output and every e2e run green | holds |
+
+Red run: 50747445387 on dbd034f (Test design): the acceptance step fails on the AC1 and AC2 checks; the later steps were skipped there, so AC3 to AC5's tests were first seen against the build.
+
+### Side by side (reference risc-lab cba2465, built on Node 18, against head 484e4a7, both served statically)
+- My own Playwright probe (`.prime/tmp/RISC-52-tess/v2/probe/probe.cjs`), Chromium 1440x900, en-US, UTC, roles investigator, compliance officer and admin. Compared: form values, options, messages, alert rows and the linked label, suggestions, the chosen customer, the URL, the toast, the leave dialog, and the case written to `riskguard.mockdb` (id and times masked, due days kept).
+- 99 scenarios, 0 differences after one mask: whitespace in text content (Svelte keeps a space between elements that Angular strips; every such element sits in a flex row, so nothing shows on screen). Known difference 1 (a quick change of customer) was not probed; the person called it intended.
+- Environment axis: one browser and locale only. The change is one client-side page with no date or locale formatting of its own.
+
+### Sensitivity (my own mutants, card tests run alone, baseline 110/110 twice)
+- Killed (19): undo the change (108 fail); debounce 0; six suggestions to seven; two characters to one; no chosen-name check; no sanctions type; title prefill always; title 8 to 7; 120 to 121; summary 20 to 19; assigneeId always sent; inactive users kept; officers dropped; alerts 50 to 20; open status dropped; guard after create; guard off; edits not counted; customer message not touched by Create.
+- Survived, equivalent (2): `toggleAlert` no longer setting dirty (ticking by mouse or keyboard still asks before leaving, with the preset so nothing else was edited); the customer message without its `|| !customer` (same in all 10 validation scenarios). Both built and probed against the reference.
+
+### For the accept question
+- Main moved after the pipeline run (RISC-56 merged). The merge is clean, and a local merge passes; the pipeline runs again on merge.
+- Local unit runs of the whole suite time out under load on this machine in other cards' timing tests; the same files pass when run alone, on head and on the merge.
