@@ -308,3 +308,58 @@ at its first failing step, "Acceptance checks": AC1's five and AC2's two project
 `caseCreateSpecs` / `case-create-desktop` (the page is not built); the blob, title and AC6 checks pass. The Vitest
 tests (AC3 to AC5) do not run there, so their red is the local run above, each failing for the missing module or page.
 New behaviour, so no sensitivity check is owed by Test design; Build runs one anyway (break one rule, see its test fail).
+
+## Build, the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+### In one paragraph
+
+The roadmap's tasks, one commit each: `7b840e9` `cases.create` and `case-create.ts` (the old rules as pure functions);
+`3e39ec3` the page (old markup and classes over the rules, the `?customerId=` preset, `confirmLeave(() => dirty &&
+!saved)`); `0a5c8e1` the `case-create-desktop` Playwright project with `caseCreateSpecs`. Pipeline green on
+`0a5c8e1`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50748577283 (acceptance 144 of 144,
+build checks 2, unit 2305 in 116 files with the card's 75, e2e 115 + 54 + 16 + 19 + 15; the case-create project's
+five reference specs pass). The final commit's run is linked under "Final run".
+
+### Tasks (this Relay has no checklist, so they are ticked here)
+
+1. [x] Acceptance tests first and failing: `dbd034f`, red run 50747445387 (Test design).
+2. [x] `cases.create` and `case-create.ts`; AC3 and AC4 node tests pass: `7b840e9`.
+3. [x] The page: `3e39ec3`; AC3 and AC4 page tests pass.
+4. [x] The leave guard and the e2e project; AC1, AC2 and AC5 pass: `3e39ec3`, `0a5c8e1`.
+5. [x] Pipeline green, sensitivity checks killed (below).
+
+### Test mechanics corrected after the first run against the build (`0917e87`, no assertion changed)
+
+Test design ran the tests only against the placeholder, where every one failed for the missing page; the first run
+against the build showed five faults in how the tests reach the page, not in what they assert. All corrected in
+one commit before any build commit, each listed in its message:
+1. Vitest's `getByLabelText` is exact by default, and the old markup's labels also hold the hint, the error and the
+   selected option's text (the accessible names are "Summary of concern * 0 characters (min 20)", "Priority Medium
+   (30-day SLA)" and so on, as in the old app): matched as substrings (`exact: false`), as Playwright's e2e does.
+2. The `$app/state` stub's exports are read once, so its `page.url` is now a live getter (the preset tests set it).
+3. The search helper now waits for a new request instead of any.
+4. A click that blurs the title is split from the "Create case" click: the title's message appears on blur and
+   moves the button, so the press missed it (the old page moves the same way).
+5. After "Change" the second choice types another text: the old debounce and `distinctUntilChanged` ask nothing for
+   the same text typed within 250 ms of the change, and the page keeps that.
+The page was not changed to fit any of them. The reviewer should weigh this commit.
+
+### Sensitivity (in copies under `.prime/tmp/RISC-52/sens/`, records `s1.json`, `s2.json`)
+
+1. Title prefill's en dash replaced by a hyphen in `case-create.ts`: **KILLED**, "AC4 the prefill uses an en dash
+   between spaces" fails (baseline passed).
+2. `saved = true` removed from the page's submit: **KILLED**, "AC5 leaving is not held once the create succeeded"
+   fails (baseline passed).
+
+### Compared, not compared, known differences (also in the pull request description)
+
+- **Compared:** the reference's five e2e specs for this page run unchanged against the new build (3 "Opening a case",
+  the `/cases/new` smoke row, the profile's "Open case"); the old component's rules and request body, as unit and
+  component tests with expected values worked from its code (75 tests).
+- **Not compared:** no recorded side-by-side of the old page beyond those specs; the look (styles) is the shared
+  stylesheet's, checked only by the smoke and e2e specs; the confirm dialog's wording and buttons are RISC-11's.
+- **Known differences:** 1. A quick change of customer shows only the newest customer's open alerts (the old page
+  could show the earlier one's): intended (RISC-Q105).
+
+README: the repository README carries no per-card sections (no earlier card added one), so the three parts are in
+the pull request description and here.
