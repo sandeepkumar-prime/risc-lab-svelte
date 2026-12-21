@@ -282,3 +282,17 @@ Killed: 10 MB `>` to `>=`; close not danger; comment never required; Team queue 
 **Survived (the finding): Draft SAR no longer sets busy.** In the old page, while Draft SAR is in flight, Draft SAR and every transition button are disabled (`[disabled]="!isActive || busy"`); the person kept this quirk in RISC-Q93 item 2. Head does it (probe `busy-probe.mjs`, 1.5 s latency: reference and head both disabled during the request). With `busy = true` turned off in `draftSar`, the card's 50 specs, the full unit suite (1767) and the 15 reference case specs all still pass, while the page leaves the buttons enabled during the request (probe on that build: enabled). A test for AC4's busy rule is missing.
 
 Builder: add a test that, with the SAR request held open, Draft SAR and the transition buttons are disabled, and that it fails with `busy` not set.
+
+## Build again, after Verify (ripley, lead-sandeep.kumar), 2026-12-21
+
+Verify's finding is fixed with a test only; no page code changed. New file `src/acceptance/risc-48/AC4-sar-busy.svelte.spec.ts` (Chromium, mock back end, investigator on CS-02051; `sars.createFromCase` spied to return a promise the test settles):
+1. "AC4 while the SAR request is open ...": Draft SAR and every button in `.page-header__actions` are disabled during the request, a second click sends no second request, and on success the page goes to `/sar/<id>`.
+2. "AC4 when the SAR request fails ...": Draft SAR and the transitions are enabled again as before, and there is no navigation (the old `() => (busy = false)` on error).
+
+Acceptance tests from Test design unchanged; this file is added.
+
+Sensitivity (`bin/prime-sensitivity`, copies in `.prime/tmp/RISC-48/sens-busy*`, records `docs/cards/RISC-48-sens/ac4-sar-busy*.json`), both KILLED:
+1. `busy = true` in `draftSar` set to `busy = false` (Verify's mutant): test 1 fails.
+2. The error handler no longer resets `busy`: test 2 fails.
+
+Local run (macOS, native npm): `npm run check` 0 errors; unit 1769 of 1769 in 105 files. Pipeline on the last commit: see the Build done comment.
