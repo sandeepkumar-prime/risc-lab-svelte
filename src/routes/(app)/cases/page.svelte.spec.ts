@@ -565,6 +565,54 @@ describe('case list page: every other control a person operates', () => {
 		expect(navs[1].url).toBe('/cases?type=aml&page=2');
 	});
 
+	// Round 5 (review of 455d4e0): each filter control shows the filter the address holds, so a shared link opens
+	// with the search box, the selects and the checkbox set as the list is filtered.
+	it('a link with every filter set opens with each filter control showing it', async () => {
+		refUsers.list = [
+			{ id: 'U1', name: 'Ann Analyst', role: 'analyst' },
+			{ id: 'U2', name: 'Ivan Investigator', role: 'investigator' }
+		];
+		page.url = new URL('http://localhost/cases?q=ACME&status=closed&type=fraud&priority=critical&assignee=U2&overdue=true');
+		const { container } = await render(Page);
+		await settle();
+		expect(calls[0].query).toMatchObject({ q: 'ACME', status: 'closed', type: 'fraud', priority: 'critical', assignee: 'U2' });
+		const control = <T extends Element>(selector: string) => container.querySelector<T>(selector)!;
+		expect(control<HTMLInputElement>('input[type="search"]').value).toBe('ACME');
+		expect(control<HTMLSelectElement>('select[name="status"]').value).toBe('closed');
+		expect(control<HTMLSelectElement>('select[name="type"]').value).toBe('fraud');
+		expect(control<HTMLSelectElement>('select[name="priority"]').value).toBe('critical');
+		expect(control<HTMLSelectElement>('select[name="assignee"]').value).toBe('U2');
+		expect(control<HTMLInputElement>('input[type="checkbox"]').checked).toBe(true);
+	});
+
+	it('a link with the other values of each filter opens with each control showing them, and no filter shows the defaults', async () => {
+		page.url = new URL('http://localhost/cases?q=Northwind&status=all&type=kyc&priority=low&assignee=unassigned');
+		const linked = await render(Page);
+		await settle();
+		const shown = (container: HTMLElement) => ({
+			q: container.querySelector<HTMLInputElement>('input[type="search"]')!.value,
+			status: container.querySelector<HTMLSelectElement>('select[name="status"]')!.value,
+			type: container.querySelector<HTMLSelectElement>('select[name="type"]')!.value,
+			priority: container.querySelector<HTMLSelectElement>('select[name="priority"]')!.value,
+			assignee: container.querySelector<HTMLSelectElement>('select[name="assignee"]')!.value,
+			overdue: container.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked
+		});
+		expect(shown(linked.container)).toEqual({
+			q: 'Northwind',
+			status: 'all',
+			type: 'kyc',
+			priority: 'low',
+			assignee: 'unassigned',
+			overdue: false
+		});
+		linked.unmount();
+
+		page.url = new URL('http://localhost/cases');
+		const plain = await render(Page);
+		await settle();
+		expect(shown(plain.container)).toEqual({ q: '', status: 'active', type: '', priority: '', assignee: '', overdue: false });
+	});
+
 	it('a case opens from its row in the table', async () => {
 		const container = await shownWith(paged('CS-11', 'CS-12'));
 		expect([...container.querySelectorAll('tbody a.link-strong')].map((a) => a.getAttribute('href'))).toEqual([
