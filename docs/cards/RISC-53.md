@@ -116,3 +116,48 @@ Consequence (proposed): contained, a read-only page over the in-browser mock bac
 - Open: the Plan question (criteria, known differences, consequence). The design and roadmap follow the answer.
 - Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about four tasks (rules module with unit tests; list, stat cards and states; filters, chips, ranges and URL; export and the page-spec config), add the tasks to the card, have the design read fresh, then Test design.
 - Waits on: no card.
+
+### Answer (RISC-Q104, sandeep.kumar, 2026-12-21)
+
+All three defaults accepted: the criteria AC1 to AC5 above are the person's, as written; the known differences 1 and 2 are intended until RISC-54 and 3 is outside the agreed inputs; the consequence mark is contained. Recorded here only; the card's description is the person's and is not edited.
+
+Consequence: contained (a read-only page over the in-browser mock back end; the export is a local download)
+
+### Design
+
+The customer list's shape (RISC-29), which a reviewer already knows:
+
+- `src/routes/(app)/transactions/transaction-list.ts`, pure, no Svelte: `TransactionFilters` and `DEFAULTS` (the old component's, incl. the More filters keys `from`, `to`, `minAmount`, `maxAmount`, `country`, so a bookmark still filters: known difference 2); `parse(params)`; `updateSearch(filters, patch)` (page back to 1, defaults dropped, Angular's query encoding, the same helper as `customer-list.ts`, copied rather than shared so RISC-29's file is unchanged); `toggleChannel`; `quickRange(days, now)` (UTC dates); `activeFilterCount`; `net(totals)`; `toCsv(rows)` (12 columns, every value quoted, `"` doubled); `exportToast(n, total)`. Each written from the old component's code, line by line.
+- `+page.svelte`: `filters = $derived(parse(page.url.searchParams))`; one `$effect` loads `customers.transactions(filters)` on each query change or retry, and drops an answer a newer load has overtaken (a local `AbortController` checked on arrival, as the customer page; the service takes no signal and is left unchanged). Markup is the old template's on the shared components (PageHeader with Export CSV, four StatCard, toolbar, chips `role=group` with `aria-pressed`, quick ranges, customer banner, ErrorState, Skeleton, EmptyState, table with SortHeader, Pagination 25/50/100). No row click, no More filters (known differences 1 and 2).
+- Export: `customers.transactions({ ...filters, page: 1, pageSize: 200 })`, `toCsv`, a Blob download `transactions-<UTC date>.csv`, `toast.success('Export ready', exportToast(...))`; on failure only "Exporting…" clears, as the old.
+- `playwright.pages.config.ts`: a list `transactionListSpecs` (AC1's nine titles, the `/transactions` smoke and phone rows) and two projects of its own (desktop: `transactions.spec.ts`, `resilience.spec.ts`; phone: `ref-mobile.spec.ts`), each with that list as its grep, because RISC-16's AC1 pins the top-level grep and RISC-47's the case projects' (as RISC-48 did).
+- `e2e/transactions.spec.ts`: the reference's, byte-identical (blob hash checked, as RISC-29's AC1 test does).
+
+Size: module about 110, page about 280, config about 20 lines; about 410 with tests excluded, at the agreed slice.
+
+### Roadmap (tasks, also on the card)
+
+1. Test design: acceptance tests `tests/acceptance/RISC-53-AC1..AC5-*.test.mjs` (spec byte-identical, titles selected, deferred three not selected; the smoke and phone rows selected; the unit spec for the rules exists and names AC3; check and style test in the pipeline), `e2e/transactions.spec.ts` copied, config lists, `transaction-list.spec.ts` unit tests from the old code; committed and pushed failing; draft pull request.
+2. Rules module `transaction-list.ts` until its unit tests pass.
+3. Page: list, stat cards with the flagged toggle, states, sort and pagination.
+4. Page: search, selects, channel chips, quick ranges, customer banner, Clear (n).
+5. Export CSV with its toast; full pipeline green on the last commit; tick each task with its proof.
+
+### Fresh read of the design
+
+No specialists in this run's brief, so no fresh reader could be started; I read the design again myself against AC1 to AC5 in a later turn (findings below).
+
+Findings (each resolved in the design or the roadmap):
+
+1. The main run would pick up `e2e/transactions.spec.ts` on desktop, where its three deferred tests fail. Resolved: add `'**/transactions.spec.ts'` to the desktop `testIgnore` in `playwright.config.ts`, as RISC-47 did for `cases.spec.ts`; AC1's acceptance test checks "pages run yes, main run no", as RISC-29's does.
+2. `playwright.config.ts`'s `deferredSpecs` keeps the `/transactions` phone row: RISC-15's acceptance test pins that list, and RISC-29 left its `/customers` rows there too. The row runs in this card's phone project instead (AC2). Not a change to the main run.
+3. The new projects must not change what existing acceptance tests read: RISC-29's AC2 reads `pageSpecs`, RISC-16's the top-level grep, RISC-47's and RISC-48's their own lists. Resolved: a list and projects of this card's own, nothing added to the existing lists; Test design runs all of `tests/acceptance` after the config change to prove it.
+4. AC4's style budget covers the new page with no change, because `RISC-11-AC7-component-styles.test.mjs` measures every `.svelte` under `src/`. AC4's acceptance test only checks that the check and style steps stay in the pipeline.
+5. The keyboard spec's "table rows open with Enter…" shares `resilience.spec.ts` with the smoke row; the grep by full title keeps it out (it is RISC-54's).
+6. Cancelling a stale load: `customers.transactions` takes no signal. Decision: drop a stale answer in the page rather than change RISC-29's service; no behaviour a person sees differs (the old switchMap also only discarded it).
+
+### Checkpoint (Plan)
+
+- Done: criteria agreed (RISC-Q104), consequence contained, design and roadmap above, tasks on the card, design re-read.
+- Next: Test design, task 1.
+- Waits on: no card.
