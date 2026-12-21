@@ -1,0 +1,122 @@
+scenarios 121, identical 0, differ 121
+plain: differs in rows, main, reloadMain, reloadRows
+chip WIRE: differs in rows, main, reloadMain, reloadRows
+chip ACH: differs in rows, main, reloadMain, reloadRows
+chip CARD: differs in main, reloadMain
+chip CASH: differs in rows, main, reloadMain, reloadRows
+chip CRYPTO: differs in rows, main, reloadMain, reloadRows
+chip CHECK: differs in rows, main, reloadMain, reloadRows
+chip SWIFT: differs in rows, main
+chip SEPA: differs in rows, main
+chip CASH+CRYPTO: differs in rows, main, reloadMain, reloadRows
+chip CASH+CRYPTO-CASH: differs in rows, main, reloadMain, reloadRows
+chip WIRE+CARD+ACH: differs in rows, main, reloadMain, reloadRows
+dir in: differs in rows, main, reloadMain, reloadRows
+dir out: differs in rows, main, reloadMain, reloadRows
+dir : differs in rows, main, reloadMain, reloadRows
+flag true: differs in rows, main, reloadMain, reloadRows
+flag false: differs in rows, main, reloadMain, reloadRows
+flag : differs in rows, main, reloadMain, reloadRows
+dir in + flag true: differs in rows, main, reloadMain, reloadRows
+dir out + CRYPTO + flag false: differs in main, reloadMain
+flagged card: differs in rows, main, reloadMain, reloadRows
+flagged card twice: differs in rows, main, reloadMain, reloadRows
+flagged card + flag select false: differs in rows, main, reloadMain, reloadRows
+quick Last 7 days: differs in rows, selects, main, reloadMain, reloadRows
+quick Last 7 days twice: differs in rows, selects, main, reloadMain, reloadRows
+quick Last 30 days: differs in rows, selects, main, reloadMain, reloadRows
+quick Last 30 days twice: differs in rows, selects, main, reloadMain, reloadRows
+quick Last 90 days: differs in rows, selects, main, reloadMain, reloadRows
+quick Last 90 days twice: differs in rows, selects, main, reloadMain, reloadRows
+quick 7 then 90: differs in rows, selects, main, reloadMain, reloadRows
+sort Date x1: differs in rows, main, reloadMain, reloadRows
+sort Date x2: differs in rows, main, reloadMain, reloadRows
+sort Date x3: differs in rows, main, reloadMain, reloadRows
+sort ID x1: differs in rows, main, reloadMain, reloadRows
+sort ID x2: differs in main, reloadMain
+sort ID x3: differs in rows, main, reloadMain, reloadRows
+sort Customer x1: differs in rows, main, reloadMain, reloadRows
+sort Customer x2: differs in rows, main, reloadMain, reloadRows
+sort Customer x3: differs in rows, main, reloadMain, reloadRows
+sort Channel x1: differs in rows, main, reloadMain, reloadRows
+sort Channel x2: differs in rows, main, reloadMain, reloadRows
+sort Channel x3: differs in rows, main, reloadMain, reloadRows
+sort Counterparty x1: differs in rows, main, reloadMain, reloadRows
+sort Counterparty x2: differs in rows, main, reloadMain, reloadRows
+sort Counterparty x3: differs in rows, main, reloadMain, reloadRows
+sort Amount x1: differs in rows, main, reloadMain, reloadRows
+sort Amount x2: differs in rows, main, reloadMain, reloadRows
+sort Amount x3: differs in rows, main, reloadMain, reloadRows
+sort Amount then Date: differs in rows, main, reloadMain, reloadRows
+search "T000466": differs in main, reloadMain
+search "t000466": differs in main, reloadMain
+search "Lotus": differs in main, reloadMain
+search "lotus holdings": differs in main, reloadMain
+search "C10001": differs in main, reloadMain
+search "Cobalt": differs in rows, main, reloadMain, reloadRows
+search "qqq-no-such-tx": differs in main, reloadMain
+search "   ": differs in rows, main, reloadMain, reloadRows
+search "é": differs in main, reloadMain
+search "\"": differs in main, reloadMain
+search "%": differs in main, reloadMain
+search "USD": differs in main, reloadMain
+search "IR": differs in rows, main, reloadMain, reloadRows
+search "1000": differs in main, reloadMain
+search "WIRE": differs in rows, main, reloadMain, reloadRows
+search typed without Enter "Lotus": differs in rows, main, reloadMain, reloadRows
+search nonsense then Clear filters: differs in rows, main, reloadMain, reloadRows
+page size 50: differs in rows, main, reloadMain, reloadRows
+page size 100: differs in rows, main, reloadMain, reloadRows
+page size 25: differs in rows, main, reloadMain, reloadRows
+next page: differs in rows, main, reloadMain, reloadRows
+next next prev: differs in rows, main, reloadMain, reloadRows
+last page: differs in rows, selects, main, reloadMain, reloadRows
+page size 100 + last: differs in rows, selects, main, reloadMain, reloadRows
+next page then chip CASH: differs in rows, main, reloadMain, reloadRows
+sort Amount + next page: differs in main, reloadMain
+export plain: differs in rows, main, reloadMain, reloadRows
+export CASH flagged: differs in rows, main, reloadMain, reloadRows
+export sort amount: differs in rows, main, reloadMain, reloadRows
+export search Lotus: differs in main, reloadMain
+export page 2 size 50: differs in rows, main, reloadMain, reloadRows
+url customerId=C10001: differs in main, reloadMain
+url customerId=C10001 Show all: differs in rows, main, reloadMain, reloadRows
+url customerId=NOPE: differs in main, reloadMain
+url customerId=: differs in rows, main, reloadMain, reloadRows
+url customerId=c10001: differs in main, reloadMain
+url flagged=true: differs in rows, main, reloadMain, reloadRows
+url flagged=false: differs in rows, main, reloadMain, reloadRows
+url flagged=maybe: differs in main, reloadMain
+url sort=amount: differs in rows, main, reloadMain, reloadRows
+url sort=bogus: differs in rows, main, reloadMain, reloadRows
+url sort=amount&dir=asc: differs in rows, main, reloadMain, reloadRows
+url sort=amount&dir=bogus: differs in rows, main, reloadMain, reloadRows
+url page=999: differs in main, reloadMain
+url page=-1: differs in rows, main, reloadMain, reloadRows
+url page=abc: differs in rows, main, reloadMain, reloadRows
+url page=2: differs in rows, main, reloadMain, reloadRows
+url size=7: differs in rows, main, reloadMain, reloadRows
+url size=100: differs in rows, main, reloadMain, reloadRows
+url pageSize=100: differs in rows, main, reloadMain, reloadRows
+url from=notadate: differs in selects, main, reloadMain
+url from=2030-01-01: differs in selects, main, reloadMain
+url to=2000-01-01: differs in selects, main, reloadMain
+url from>to: differs in selects, main, reloadMain
+url direction=in: differs in rows, main, reloadMain, reloadRows
+url direction=sideways: differs in main, reloadMain
+url channel=CASH: differs in main, reloadMain
+url channels=CASH,CRYPTO: differs in rows, main, reloadMain, reloadRows
+url channels=CASH&channels=CRYPTO: differs in rows, main, reloadMain, reloadRows
+url channels=BOGUS: differs in rows, main, reloadMain, reloadRows
+url q=Lotus: differs in main, reloadMain
+url search=Lotus: differs in rows, main, reloadMain, reloadRows
+url minAmount=100000: differs in rows, selects, main, reloadMain, reloadRows
+url min=100000: differs in rows, main, reloadMain, reloadRows
+url country=IR: differs in rows, selects, main, reloadMain, reloadRows
+url counterpartyCountry=IR: differs in rows, main, reloadMain, reloadRows
+persona daniel.okafor@riskguard.demo: differs in rows, main, reloadMain, reloadRows
+persona mei.lin@riskguard.demo: differs in rows, main, reloadMain, reloadRows
+persona sarah.whitfield@riskguard.demo: differs in rows, main, reloadMain, reloadRows
+persona arjun.mehta@riskguard.demo: differs in rows, main, reloadMain, reloadRows
+phone plain: differs in rows, main, reloadMain, reloadRows
+phone chip CASH: differs in rows, main, reloadMain, reloadRows

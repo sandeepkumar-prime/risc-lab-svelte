@@ -223,3 +223,42 @@ Decision (SA-3): the page reaches `HIGH_RISK_COUNTRIES` through `core/reference.
 ### Pipeline
 
 See the done comment for the run on the final commit.
+
+## Verify, Verify (Tess), 2026-12-21
+
+Verdict: **SEND BACK** to Ready to build. Every criterion's test passed in the pipeline on the latest commit, but the side-by-side run against the old app found one visible difference the person did not accept: the counterparty country line lost the space before its middle dot ("Iran· high-risk" where the old page shows "Iran · high-risk"). No test sees it.
+
+Worked source-blind: from the card description and the person's two answered questions (the split; Plan: criteria AC1-AC5 as summarised in the question, known differences "rows do not open and no More filters until RISC-54; the two screening tests are outside this card", consequence contained), facts.md's "Target build and test" line, build files, tests and the built apps. The criteria themselves are in the card file's Plan section, which a verifier does not read; I judged against the question's summary of them. No `Note:` line was in my brief. No lessons file for Tess exists.
+
+### Criteria (pipeline run 50746905579 on head 738246b, green)
+
+Run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50746905579
+
+| Criterion | Test | Result on 738246b | Red run |
+|---|---|---|---|
+| AC1 nine explorer e2e specs | `e2e/transactions.spec.ts` (reference bytes), project `transactions-desktop`, 9 tests; `tests/acceptance/RISC-53-AC1-*.test.mjs` | 9 passed; acceptance passed | Pipeline: E2E not reached on red commits. My run of the same 11 specs against main's build: 11 failed (`e2e-main.log` in my scratch) |
+| AC2 /transactions smoke and phone rows | `resilience.spec.ts` smoke row (`transactions-desktop`), `ref-mobile.spec.ts` phone row (`transactions-phone`); `RISC-53-AC2-*.test.mjs` | 2 passed; acceptance passed | As AC1: both failed against main's build |
+| AC3 page rules equal the old code | `src/acceptance/risc-53/AC3-transaction-rules.spec.ts`, 9 tests | 9 passed | Runs 50744661539 (5130590) and 50745221830 (dba74d0): 9 failed, rules module missing |
+| AC4 check and style budget | `RISC-53-AC4-reference-gates.test.mjs`; pipeline steps Check and Build output | passed | Run 50744596772 (3dd07d8): AC4 failed (page missing) |
+| AC5 existing tests unchanged, pipeline green | `RISC-53-AC5-tests-unchanged.test.mjs`; whole pipeline | passed; unit 2239/2239, e2e 115+60+16+19+15 passed | n/a (kept behaviour) |
+
+### Side-by-side: old app (risc-lab cba2465, built in node:18) against head (738246b), same browser, en-US, UTC, fixed clock 2026-12-21T07:00Z
+
+Harness: `RISC-53-verify/sbs.mjs` (Playwright; signs in, runs the same steps on both, records URL query, h1, title, range label, table header and every row's cells, pressed chips, select values, search box, the whole main region's text, a reload of the final URL, and for exports the CSV's name, SHA-256, size, line count and the toast). 125 scenarios: plain; each of 8 channel names alone and 3 combinations; direction and flag selects and combinations; the flagged card once, twice and with the select; 3 quick ranges once and twice; 6 sort columns x1, x2, x3; 15 search strings (case, spaces, unicode, quote, percent, nonsense) and clear; page sizes 25/50/100, next, prev, page 2 after sort and chip; 5 exports; 35 hand-made URLs (customerId valid, unknown, empty, lower case; flagged, sort, dir, page, size, from, to, direction, channels, q, min amount, country, each valid and malformed); 4 other personas; phone viewport; error (every call fails), Retry, loading at 400 ms, slow load.
+Normalisation: whitespace collapsed in text. Masks applied only when grouping: N1 drops "More filters" and the advanced panel's contents (accepted: no More filters until RISC-54); N2 normalises the space before " · high-risk".
+
+- Raw: 125 of 125 differ (`summary.txt`), all from N1 and N2.
+- After N1 and N2: 106 of 121 list scenarios identical, 15 differ only by the old advanced panel opening (quick ranges, from/to/min/country URLs): inside accepted N1. The 4 state scenarios: identical apart from N1.
+- All 5 CSV exports: identical bytes (SHA-256), file name and toast. Rows, counts, ranges, stat cards, URL params and reloads identical everywhere.
+
+**Finding F1 (not accepted, caused by the change, user-visible):** the country line under the counterparty reads "🇮🇷 Iran· high-risk" in the new page, "🇮🇷 Iran · high-risk" in the old (every high-risk counterparty row, desktop and phone). DOM: old `Iran<span> · high-risk</span>`, new `Iran<span>· high-risk</span>`. Screenshots `RISC-53-verify/dot-old.png`, `dot-new.png`; probe `dot.mjs`. Direction: different; source: the change; reach: user-reachable. Repro: open /transactions?q=T000384 on both and read the counterparty cell. Category default: keep today's behaviour (restore the space). The green e2e specs could not see it: no test pins this line's text.
+
+### Sensitivity
+
+- Undo the change (main's placeholder page): all 11 AC1/AC2 specs fail. AC3 red runs above show the unit tests fail without the rules module.
+- 25 mechanical operator mutants of `src/routes/(app)/transactions/transaction-list.ts` (made without reading it; `mutate.mjs`, `mutants-ac3.json`) against the AC3 unit tests: 23 killed. 2 survivors (line 18, `asc`/`desc` swapped) are type-only: `npm run check` fails on them, so the pipeline's Check step kills them. svelte-check's error text named type names in the page; nothing else from the source was read.
+- F1 is itself a surviving difference: the head passes every test with it.
+
+### Builder
+
+Restore the space before the middle dot in the counterparty country line (to render "Iran · high-risk" as the old page does), and add a test that pins that line's text, named for the criterion it belongs to.

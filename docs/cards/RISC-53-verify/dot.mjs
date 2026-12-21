@@ -1,0 +1,21 @@
+// usage: node dot.mjs <base url> <png out>: screenshots the counterparty cell of row T000384 and prints its rendered text and DOM
+import { chromium } from '/Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-53/verifier-1/head/node_modules/@playwright/test/index.mjs';
+const [base, out] = process.argv.slice(2);
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ baseURL: base, locale: 'en-US', timezoneId: 'UTC', viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.clock.setFixedTime(new Date('2026-12-21T07:00:00Z'));
+await page.addInitScript(() => localStorage.setItem('riskguard.mocksettings', JSON.stringify({ minLatency: 0, maxLatency: 0, failureRate: 0, persist: true })));
+await page.goto('/login');
+await page.getByLabel('Work email').fill('priya.sharma@riskguard.demo');
+await page.getByLabel('Password').fill('demo123');
+await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+await page.waitForURL(/\/dashboard/);
+await page.goto('/transactions?q=T000384');
+const row = page.locator('table tbody tr', { hasText: 'T000384' }).first();
+await row.waitFor();
+const cell = row.locator('td').nth(4);
+console.log(JSON.stringify(await cell.innerText()));
+console.log(await cell.evaluate((e) => e.innerHTML.replace(/<!--[^]*?-->/g, '').replace(/\s+/g, ' ')));
+await cell.screenshot({ path: out });
+await browser.close();
