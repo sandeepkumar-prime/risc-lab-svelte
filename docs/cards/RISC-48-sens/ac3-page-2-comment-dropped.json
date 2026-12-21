@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/+page.svelte",
+    "search": "cases.transition(caseId, t.to, r.comment)",
+    "replace": "cases.transition(caseId, t.to)",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-48/work/node_modules node_modules; npx vitest --run src/acceptance/risc-48/AC3-page-dialogs",
+  "test_name": "posts the comment"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'posts the comment'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +150ms         -  src/acceptance/risc-48/AC3-page-dialogs.svelte.spec.ts:78:18\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[10/10]\u23af"
+ ]
+}

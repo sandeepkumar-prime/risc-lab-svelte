@@ -1,9 +1,10 @@
 <script lang="ts">
-	// The old case detail page (risc-lab cba2465, features/cases/case-detail.component.{ts,html}), RISC-47 slice A:
-	// reading only. The case loads on the route's id and again when it changes; its SAR is read after it. The
-	// markup and class names are the old template's, on the shared components. Every control that writes is drawn
-	// but inactive until RISC-48 wires it (known difference 1, agreed in RISC-Q85): every case reads as the old
-	// page shows a closed one.
+	// The old case detail page (risc-lab cba2465, features/cases/case-detail.component.{ts,html}). RISC-47 ported
+	// the reading: the case loads on the route's id and again when it changes; its SAR is read after it. RISC-48
+	// ported the writes: transitions, summary, notes, evidence, investigator, priority and Draft SAR, each as the
+	// old handler does it, quirks included (only Draft SAR sets `busy`; a failed write changes nothing on the page,
+	// the request layer's "Action failed" toast aside). The markup and class names are the old template's.
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import Badge from '../../../../lib/components/Badge.svelte';
@@ -19,11 +20,13 @@
 	import Timeline from '../../../../lib/components/Timeline.svelte';
 	import WorkflowStepper from '../../../../lib/components/WorkflowStepper.svelte';
 	import { errorMessage } from '../../../../lib/core/http/api';
-	import type { CaseDetail, Role, Sar, User } from '../../../../lib/core/models';
-	import { referenceData } from '../../../../lib/core/reference';
+	import type { CaseDetail, CaseDocument, RiskLevel, Role, Sar, User } from '../../../../lib/core/models';
+	import { referenceData, type CaseTransition } from '../../../../lib/core/reference';
 	import { auth } from '../../../../lib/core/services/auth.svelte';
 	import { cases } from '../../../../lib/core/services/cases';
+	import { confirm } from '../../../../lib/core/services/confirm.svelte';
 	import { sars } from '../../../../lib/core/services/sars';
+	import { toast } from '../../../../lib/core/services/toast.svelte';
 	import { countryName, fileSize, flag, formatDate, isPast, money, relativeTime } from '../../../../lib/format';
 	import {
 		counterparties as groupCounterparties,
@@ -32,6 +35,9 @@
 		isActive as caseIsActive,
 		lockTitle,
 		reached as furthestReached,
+		removeConfirm,
+		tooLarge,
+		transitionConfirm,
 		transitionsFor
 	} from './case-detail';
 
@@ -43,6 +49,11 @@
 	let error = $state('');
 	let tab = $state('overview');
 	let investigators = $state<User[]>([]);
+	let busy = $state(false);
+	let noteBusy = $state(false);
+	let editingSummary = $state(false);
+	let summaryDraft = $state('');
+	let dragOver = $state(false);
 
 	const id = $derived(page.params.id ?? '');
 	const transitions = $derived(data ? transitionsFor(data.status, auth.user?.role) : []);
@@ -72,6 +83,7 @@
 			if (mine !== generation) return;
 			data = d;
 			loading = false;
+			busy = false;
 			let s: Sar | null = null;
 			if (d.sarId) s = await sars.get(d.sarId).catch(() => null);
 			if (mine !== generation) return;
@@ -93,6 +105,111 @@
 	function reload(): void {
 		if (data) void fetchCase(data.id);
 	}
+
+	// The writes (RISC-48). Each rejection is caught and leaves the page as it was, as the old handlers did (the
+	// request layer has already toasted "Action failed").
+
+	/** The old runTransition: ask, then move; cancelled or failed, nothing changes. */
+	async function runTransition(t: CaseTransition): Promise<void> {
+		if (!data) return;
+		const caseId = data.id;
+		const r = await confirm.ask(transitionConfirm(caseId, t));
+		if (!r.confirmed) return;
+		const res = await cases.transition(caseId, t.to, r.comment).catch(() => null);
+		if (!res) return;
+		toast.success('Case updated', `${caseId} is now ${res.status.replace('_', ' ')}.`);
+		reload();
+	}
+
+	function assign(assigneeId: string): void {
+		if (!data) return;
+		cases.update(data.id, { assigneeId: assigneeId || null }).then(
+			() => {
+				toast.success('Investigator updated');
+				reload();
+			},
+			() => undefined
+		);
+	}
+
+	function setPriority(priority: RiskLevel): void {
+		if (!data) return;
+		cases.update(data.id, { priority }).then(reload, () => undefined);
+	}
+
+	function startEditSummary(): void {
+		summaryDraft = data?.summary ?? '';
+		editingSummary = true;
+	}
+
+	function saveSummary(): void {
+		if (!data) return;
+		cases.update(data.id, { summary: summaryDraft }).then(
+			(c) => {
+				if (data) data.summary = c.summary;
+				editingSummary = false;
+				toast.success('Summary saved');
+			},
+			() => undefined
+		);
+	}
+
+	function addNote(text: string): void {
+		if (!data) return;
+		noteBusy = true;
+		cases.addNote(data.id, text).then(
+			(n) => {
+				data?.notes.push(n);
+				noteBusy = false;
+			},
+			() => (noteBusy = false)
+		);
+	}
+
+	/** The old onFiles: each file over 10 MB is refused with a toast; the others upload their name and size. */
+	function onFiles(files: FileList | null | undefined): void {
+		dragOver = false;
+		if (!files || !data) return;
+		const caseId = data.id;
+		for (const f of Array.from(files)) {
+			const refused = tooLarge(f);
+			if (refused) {
+				toast.error(refused.title, refused.message);
+				continue;
+			}
+			cases.uploadDocument(caseId, { name: f.name, size: f.size }).then(
+				(doc) => {
+					data?.documents.push(doc);
+					toast.success('Evidence uploaded', doc.name);
+				},
+				() => undefined
+			);
+		}
+	}
+
+	async function removeDocument(doc: CaseDocument): Promise<void> {
+		if (!data) return;
+		const caseId = data.id;
+		const r = await confirm.ask(removeConfirm(caseId, doc));
+		if (!r.confirmed) return;
+		const done = await cases.deleteDocument(caseId, doc.id).then(
+			() => true,
+			() => false
+		);
+		if (done && data) data.documents = data.documents.filter((d) => d.id !== doc.id);
+	}
+
+	function draftSar(): void {
+		if (!data) return;
+		busy = true;
+		sars.createFromCase(data.id).then(
+			(s) => {
+				toast.success('SAR draft created', s.id);
+				void goto(`/sar/${s.id}`);
+			},
+			() => (busy = false)
+		);
+	}
 </script>
 
 <svelte:head>
@@ -110,8 +227,12 @@
 	<PageHeader title={data.id} subtitle={data.title} crumbs={[{ label: 'Cases', link: '/cases' }, { label: data.id }]}>
 		{#snippet badge()}<Badge value={data?.status} kind="case" />{/snippet}
 		{#each transitions as t (t.to + t.label)}
-			<!-- Inactive until RISC-48 wires the transition (known difference 1). -->
-			<button class="btn {t.to === 'closed' ? 'btn--secondary' : 'btn--primary'}" disabled title={lockTitle(t)}>
+			<button
+				class="btn {t.to === 'closed' ? 'btn--secondary' : 'btn--primary'}"
+				disabled={!t.allowed || busy}
+				title={lockTitle(t)}
+				onclick={() => void runTransition(t)}
+			>
 				{#if !t.allowed}<Icon name="lock" size={14} />{/if}
 				{t.label}
 			</button>
@@ -139,8 +260,19 @@
 
 					<div class="section-head">
 						<h3 class="section-title">Summary of concern</h3>
+						{#if isActive && !editingSummary}
+							<button class="btn btn--link btn--sm" onclick={startEditSummary}><Icon name="edit" size={14} /> Edit</button>
+						{/if}
 					</div>
-					<p class="prose">{data.summary || 'No summary recorded.'}</p>
+					{#if editingSummary}
+						<textarea class="input" rows="5" bind:value={summaryDraft}></textarea>
+						<div class="form-actions form-actions--inline">
+							<button class="btn btn--ghost btn--sm" onclick={() => (editingSummary = false)}>Cancel</button>
+							<button class="btn btn--primary btn--sm" onclick={saveSummary}>Save summary</button>
+						</div>
+					{:else}
+						<p class="prose">{data.summary || 'No summary recorded.'}</p>
+					{/if}
 
 					{#if data.resolution}
 						<div class="banner banner--info"><Icon name="info" size={16} /> Resolution: {data.resolution}</div>
@@ -209,12 +341,31 @@
 				</section>
 			{:else if tab === 'notes'}
 				<section class="card">
-					<!-- Read only until RISC-48 wires adding a note (known difference 1). -->
-					<Notes notes={data.notes} readonly />
+					<Notes notes={data.notes} busy={noteBusy} readonly={!isActive} onadd={addNote} />
 				</section>
 			{:else if tab === 'documents'}
 				<section class="card">
-					<!-- No drop zone and no Remove buttons until RISC-48 wires them (known difference 1). -->
+					{#if isActive}
+						<!-- Both preventDefaults stay: without them the browser opens a dropped file. -->
+						<label
+							class="dropzone"
+							class:is-over={dragOver}
+							ondragover={(e) => {
+								e.preventDefault();
+								dragOver = true;
+							}}
+							ondragleave={() => (dragOver = false)}
+							ondrop={(e) => {
+								e.preventDefault();
+								onFiles(e.dataTransfer?.files ?? null);
+							}}
+						>
+							<Icon name="upload" size={24} />
+							<strong>Drop evidence files here or click to browse</strong>
+							<span class="muted small">PDF, images, spreadsheets · max 10 MB each</span>
+							<input type="file" multiple hidden onchange={(e) => onFiles(e.currentTarget.files)} />
+						</label>
+					{/if}
 					{#if !data.documents.length}
 						<EmptyState icon="paperclip" title="No evidence attached" />
 					{/if}
@@ -227,6 +378,11 @@
 										>{fileSize(d.size)} · {d.uploadedBy} · {formatDate(d.uploadedAt, 'MMM d, y')}</span
 									>
 								</div>
+								{#if isActive}
+									<button class="btn btn--ghost btn--icon btn--sm" onclick={() => void removeDocument(d)} aria-label="Remove {d.name}"
+										><Icon name="trash" size={16} /></button
+									>
+								{/if}
 							</li>
 						{/each}
 					</ul>
@@ -257,10 +413,9 @@
 
 			<section class="card">
 				<header class="card__header"><h2>Ownership</h2></header>
-				<!-- Both selects inactive until RISC-48 wires reassigning and priority (known difference 1). -->
 				<label class="field">
 					<span class="field__label">Investigator</span>
-					<select class="input" value={data.assigneeId || ''} disabled>
+					<select class="input" value={data.assigneeId || ''} disabled={!isActive} onchange={(e) => assign(e.currentTarget.value)}>
 						<option value="">Team queue</option>
 						{#each investigators as u (u.id)}
 							<option value={u.id}>{u.name}</option>
@@ -269,7 +424,7 @@
 				</label>
 				<label class="field">
 					<span class="field__label">Priority</span>
-					<select class="input" value={data.priority} disabled>
+					<select class="input" value={data.priority} disabled={!isActive} onchange={(e) => setPriority(e.currentTarget.value as RiskLevel)}>
 						<option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low"
 							>Low</option
 						>
@@ -294,8 +449,9 @@
 				{:else}
 					<p class="muted small">No suspicious activity report has been drafted for this case.</p>
 					<HasRole roles={FILING_ROLES}>
-						<!-- Inactive until RISC-48 wires drafting a SAR (known difference 1). -->
-						<button class="btn btn--secondary btn--block btn--sm" disabled><Icon name="file" size={14} /> Draft SAR</button>
+						<button class="btn btn--secondary btn--block btn--sm" disabled={!isActive || busy} onclick={draftSar}
+							><Icon name="file" size={14} /> Draft SAR</button
+						>
 					</HasRole>
 				{/if}
 			</section>

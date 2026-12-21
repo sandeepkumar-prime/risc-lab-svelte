@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/+page.svelte",
+    "search": "confirm.ask(transitionConfirm(caseId, t))",
+    "replace": "confirm.ask({ ...transitionConfirm(caseId, t), title: 'Are you sure?' })",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-48/work/node_modules node_modules; npx vitest --run src/acceptance/risc-48/AC3-page-dialogs",
+  "test_name": "AC3 CS-02051 open"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC3 CS-02051 open'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +151ms         -  src/acceptance/risc-48/AC3-page-dialogs.svelte.spec.ts:78:18\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[20/20]\u23af"
+ ]
+}

@@ -1,0 +1,2 @@
+M7	+page.sveltex1	unit: 1 failed | 1768 passed (1769) AC3 "Onboard another" opens a fresh wizard with no errors shown 15415ms | AC3 the wizard submit and Onboard another > AC3 "Onboard another" opens a fresh wizard with no errors	e2e: 17 passed (10.5s) 
+M23	+page.sveltex1	unit: 1769 passed (1769) 	e2e: 17 passed (10.0s) 

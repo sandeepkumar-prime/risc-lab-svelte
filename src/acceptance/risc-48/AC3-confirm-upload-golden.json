@@ -1,0 +1,530 @@
+{
+	"source": "risc-lab cba2465: features/cases/case-detail.component.ts runTransition, removeDocument and onFiles over core/utils/workflow.ts CASE_TRANSITIONS, with recording stand-ins for ConfirmService, ToastService and CaseService",
+	"transitions": [
+		{
+			"caseId": "CS-02051",
+			"status": "open",
+			"transition": {
+				"to": "investigating",
+				"label": "Start investigation"
+			},
+			"options": {
+				"title": "Start investigation",
+				"message": "Move CS-02051 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Start investigation",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "open",
+			"transition": {
+				"to": "closed",
+				"label": "Close (no action)",
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close (no action)",
+				"message": "Move CS-02051 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close (no action)",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "open",
+			"transition": {
+				"to": "investigating",
+				"label": "Start investigation"
+			},
+			"options": {
+				"title": "Start investigation",
+				"message": "Move CS-00007 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Start investigation",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "open",
+			"transition": {
+				"to": "closed",
+				"label": "Close (no action)",
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close (no action)",
+				"message": "Move CS-00007 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close (no action)",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "investigating",
+			"transition": {
+				"to": "pending_review",
+				"label": "Submit for QA review"
+			},
+			"options": {
+				"title": "Submit for QA review",
+				"message": "Move CS-02051 to “pending review”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Submit for QA review",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "investigating",
+			"transition": {
+				"to": "closed",
+				"label": "Close (no action)",
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close (no action)",
+				"message": "Move CS-02051 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close (no action)",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "investigating",
+			"transition": {
+				"to": "pending_review",
+				"label": "Submit for QA review"
+			},
+			"options": {
+				"title": "Submit for QA review",
+				"message": "Move CS-00007 to “pending review”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Submit for QA review",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "investigating",
+			"transition": {
+				"to": "closed",
+				"label": "Close (no action)",
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close (no action)",
+				"message": "Move CS-00007 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close (no action)",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "pending_review",
+			"transition": {
+				"to": "investigating",
+				"label": "Return to investigator",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Return to investigator",
+				"message": "Move CS-02051 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Return to investigator",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "pending_review",
+			"transition": {
+				"to": "escalated",
+				"label": "Escalate for SAR",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				]
+			},
+			"options": {
+				"title": "Escalate for SAR",
+				"message": "Move CS-02051 to “escalated”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Escalate for SAR",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "pending_review",
+			"transition": {
+				"to": "closed",
+				"label": "Approve closure",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Approve closure",
+				"message": "Move CS-02051 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Approve closure",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "pending_review",
+			"transition": {
+				"to": "investigating",
+				"label": "Return to investigator",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Return to investigator",
+				"message": "Move CS-00007 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Return to investigator",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "pending_review",
+			"transition": {
+				"to": "escalated",
+				"label": "Escalate for SAR",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				]
+			},
+			"options": {
+				"title": "Escalate for SAR",
+				"message": "Move CS-00007 to “escalated”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Escalate for SAR",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "pending_review",
+			"transition": {
+				"to": "closed",
+				"label": "Approve closure",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Approve closure",
+				"message": "Move CS-00007 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Approve closure",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "escalated",
+			"transition": {
+				"to": "sar_filed",
+				"label": "Mark SAR filed",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				]
+			},
+			"options": {
+				"title": "Mark SAR filed",
+				"message": "Move CS-02051 to “sar filed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Mark SAR filed",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "escalated",
+			"transition": {
+				"to": "closed",
+				"label": "Close without SAR",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close without SAR",
+				"message": "Move CS-02051 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close without SAR",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "escalated",
+			"transition": {
+				"to": "sar_filed",
+				"label": "Mark SAR filed",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				]
+			},
+			"options": {
+				"title": "Mark SAR filed",
+				"message": "Move CS-00007 to “sar filed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Mark SAR filed",
+				"commentLabel": "Comment (optional)",
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "escalated",
+			"transition": {
+				"to": "closed",
+				"label": "Close without SAR",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close without SAR",
+				"message": "Move CS-00007 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close without SAR",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "sar_filed",
+			"transition": {
+				"to": "closed",
+				"label": "Close case",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close case",
+				"message": "Move CS-02051 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close case",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "sar_filed",
+			"transition": {
+				"to": "closed",
+				"label": "Close case",
+				"roles": [
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Close case",
+				"message": "Move CS-00007 to “closed”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Close case",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-02051",
+			"status": "closed",
+			"transition": {
+				"to": "investigating",
+				"label": "Reopen case",
+				"roles": [
+					"investigator",
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Reopen case",
+				"message": "Move CS-02051 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Reopen case",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": false
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"status": "closed",
+			"transition": {
+				"to": "investigating",
+				"label": "Reopen case",
+				"roles": [
+					"investigator",
+					"compliance_officer",
+					"admin"
+				],
+				"requiresComment": true
+			},
+			"options": {
+				"title": "Reopen case",
+				"message": "Move CS-00007 to “investigating”. This is recorded in the case timeline and audit trail.",
+				"confirmLabel": "Reopen case",
+				"commentLabel": "Comment",
+				"commentRequired": true,
+				"danger": false
+			}
+		}
+	],
+	"removals": [
+		{
+			"caseId": "CS-02051",
+			"doc": {
+				"id": "DOC-1",
+				"name": "kyc-pack.pdf",
+				"size": 1000
+			},
+			"options": {
+				"title": "Remove evidence?",
+				"message": "kyc-pack.pdf will be removed from CS-02051.",
+				"confirmLabel": "Remove",
+				"danger": true
+			}
+		},
+		{
+			"caseId": "CS-00007",
+			"doc": {
+				"id": "DOC-9",
+				"name": "Bank statement “March”.xlsx",
+				"size": 5
+			},
+			"options": {
+				"title": "Remove evidence?",
+				"message": "Bank statement “March”.xlsx will be removed from CS-00007.",
+				"confirmLabel": "Remove",
+				"danger": true
+			}
+		}
+	],
+	"uploads": [
+		{
+			"name": "evidence-0.bin",
+			"size": 0,
+			"sent": [
+				{
+					"name": "evidence-0.bin",
+					"size": 0
+				}
+			],
+			"refused": []
+		},
+		{
+			"name": "evidence-1.bin",
+			"size": 1,
+			"sent": [
+				{
+					"name": "evidence-1.bin",
+					"size": 1
+				}
+			],
+			"refused": []
+		},
+		{
+			"name": "evidence-10485759.bin",
+			"size": 10485759,
+			"sent": [
+				{
+					"name": "evidence-10485759.bin",
+					"size": 10485759
+				}
+			],
+			"refused": []
+		},
+		{
+			"name": "evidence-10485760.bin",
+			"size": 10485760,
+			"sent": [
+				{
+					"name": "evidence-10485760.bin",
+					"size": 10485760
+				}
+			],
+			"refused": []
+		},
+		{
+			"name": "evidence-10485761.bin",
+			"size": 10485761,
+			"sent": [],
+			"refused": [
+				{
+					"title": "File too large",
+					"message": "evidence-10485761.bin exceeds the 10 MB limit."
+				}
+			]
+		},
+		{
+			"name": "evidence-11534336.bin",
+			"size": 11534336,
+			"sent": [],
+			"refused": [
+				{
+					"title": "File too large",
+					"message": "evidence-11534336.bin exceeds the 10 MB limit."
+				}
+			]
+		},
+		{
+			"name": "evidence-52428800.bin",
+			"size": 52428800,
+			"sent": [],
+			"refused": [
+				{
+					"title": "File too large",
+					"message": "evidence-52428800.bin exceeds the 10 MB limit."
+				}
+			]
+		}
+	]
+}

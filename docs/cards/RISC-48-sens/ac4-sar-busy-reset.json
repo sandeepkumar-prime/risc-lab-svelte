@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/+page.svelte",
+    "search": "\t\t\t() => (busy = false)\n\t\t);\n\t}\n</script>",
+    "replace": "\t\t\t() => undefined\n\t\t);\n\t}\n</script>",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-48/work/node_modules node_modules; npx vitest --run src/acceptance/risc-48/AC4-sar-busy",
+  "test_name": "AC4 when the SAR request fails"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC4 when the SAR request fails'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +1ms         -  src/acceptance/risc-48/AC4-sar-busy.svelte.spec.ts:62:18\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

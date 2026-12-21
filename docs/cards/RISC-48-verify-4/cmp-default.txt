@@ -1,0 +1,263 @@
+ids equal: true {"pending_review|nosar|a":"CS-02053","investigating|nosar|a":"CS-02051","pending_review|sar|a":"CS-02055","escalated|sar|a":"CS-02042","closed|nosar|a":"CS-02007","sar_filed|sar|a":"CS-02010"}
+
+## transitions: investigator investigating|nosar|a CS-02051 Close (no action) cancel
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer pending_review|nosar|a CS-02053 Return to investigator confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer pending_review|nosar|a CS-02053 Escalate for SAR confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer investigating|nosar|a CS-02051 Close (no action) confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer investigating|nosar|a CS-02051 Close (no action) blank
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer investigating|nosar|a CS-02051 Submit for QA review confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer pending_review|sar|a CS-02055 Return to investigator confirm
+  .dialog.focused
+    old: true
+    new: false
+
+## transitions: officer pending_review|sar|a CS-02055 Escalate for SAR cancel
+  .dialog.focused
+    old: true
+    new: false
+
+## writes: note "Requested bank statements." analyst
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnotePSPriyaSharmaDec21,2026,03:38Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHi
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnotePSPriyaSharmaDec21,2026,03:39Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHi
+
+## writes: note "  padded note  " analyst
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnotePSPriyaSharmaDec21,2026,03:38paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLowReg
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnotePSPriyaSharmaDec21,2026,03:39paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLowReg
+
+## writes: upload a.pdf:0 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-3310"
+    new: "CS-02051-F1-4703"
+
+## writes: upload b.pdf:1 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-5273"
+    new: "CS-02051-F1-6608"
+
+## writes: upload c.pdf:10485760 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-7918"
+    new: "CS-02051-F1-9208"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 analyst
+  .db.case.documents[0].id
+    old: "CS-02051-F1-3259"
+    new: "CS-02051-F1-4533"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-3261"
+    new: "CS-02051-F2-4533"
+
+## writes: in flight note analyst
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition analyst
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload analyst
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-3358"
+    new: "CS-02051-F1-1871"
+
+## writes: in flight summary analyst
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+## writes: note "Requested bank statements." investigator
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteMLMeiLinDec21,2026,03:41Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMed
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteMLMeiLinDec21,2026,03:42Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMed
+
+## writes: note "  padded note  " investigator
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteMLMeiLinDec21,2026,03:41paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLowRegulato
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteMLMeiLinDec21,2026,03:42paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLowRegulato
+
+## writes: upload a.pdf:0 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-2241"
+    new: "CS-02051-F1-113"
+
+## writes: upload b.pdf:1 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-4197"
+    new: "CS-02051-F1-2025"
+
+## writes: upload c.pdf:10485760 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6878"
+    new: "CS-02051-F1-4675"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 investigator
+  .db.case.documents[0].id
+    old: "CS-02051-F1-2206"
+    new: "CS-02051-F1-9920"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-2208"
+    new: "CS-02051-F2-9920"
+
+## writes: in flight draft SAR investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight note investigator
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload investigator
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-6620"
+    new: "CS-02051-F1-1474"
+
+## writes: in flight summary investigator
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+## writes: note "Requested bank statements." officer
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,03:43Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCritica
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,03:44Requestedbankstatements.SubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCritica
+
+## writes: note "  padded note  " officer
+  .notesText
+    old: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,03:43paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLow
+    new: "CasesCS-02051CS-02051InvestigatingOrionTradingLLC–Pass-throughactivitySubmitforQAreviewClose(noaction)Open2Investigating3Pendingreview4Escalated5SARfiledOverviewTransactions0Notes1Evidence0Timeline20/2000AddnoteSWSarahWhitfieldDec21,2026,03:44paddednoteSubjectProfile28OrionTradingLLCC10058·IndiaAdversemediaOwnershipInvestigatorTeamqueueMeiLinCarlosMendesSarahWhitfieldPriorityCriticalHighMediumLow
+
+## writes: upload a.pdf:0 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-5255"
+    new: "CS-02051-F1-9587"
+
+## writes: upload b.pdf:1 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-7220"
+    new: "CS-02051-F1-1463"
+
+## writes: upload c.pdf:10485760 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-9866"
+    new: "CS-02051-F1-4055"
+
+## writes: upload e.pdf:5,f.zip:10485761,g.png:2048 officer
+  .db.case.documents[0].id
+    old: "CS-02051-F1-5177"
+    new: "CS-02051-F1-9260"
+  .db.case.documents[1].id
+    old: "CS-02051-F2-5178"
+    new: "CS-02051-F2-9261"
+
+## writes: in flight draft SAR officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight note officer
+  .during[10].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[10].value
+    old: ""
+    new: "U004"
+
+## writes: in flight transition officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+
+## writes: in flight upload officer
+  .during[9].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[9].value
+    old: ""
+    new: "U004"
+  .db.case.documents[0].id
+    old: "CS-02051-F1-9506"
+    new: "CS-02051-F1-681"
+
+## writes: in flight summary officer
+  .during[11].name
+    old: "Teamqueue"
+    new: "TeamqueueMeiLinCarlosMendesSarahWhitfield"
+  .during[11].value
+    old: ""
+    new: "U004"
+
+cases 136, differing 40
