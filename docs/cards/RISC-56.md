@@ -187,3 +187,22 @@ Decisions (SA-3): AC3 reads the seed through `import.meta.glob`, since a static 
 - Next step: Build, task 2 (`src/lib/core/services/screening.ts`, `src/routes/(app)/screening/screening.ts` to the AC3 contract), then layout, page and hit list per the design; run node --test with an absolute glob (`npm --prefix` runs it in the person's checkout); after any acceptance run, `git rev-parse --is-shallow-repository` and unshallow.
 - Stopped because the context passed half its budget during Test design.
 - Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Built per the design in one commit, `2a9ee5b`: `src/lib/core/services/screening.ts` (the four old calls), `src/routes/(app)/screening/screening.ts` (the rules, the old lines), `+layout.svelte` (header and section tabs, no title), `HitList.svelte`, `+page.svelte` (the old template on the shared components, no `<style>`). No test file changed: the build commit touches only those five files.
+
+| Criterion | Proof on `2a9ee5b` |
+|---|---|
+| AC1 | Pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50818378861, E2E step: the 14 "Name screening" specs pass in `screening-desktop`; acceptance file checks pass |
+| AC2 | Same run: `/screening` smoke, phone row and Customer 360 "header shortcuts" pass (17 rows of this card's two projects, all passed) |
+| AC3 | Same run, Unit step (2,272 of 2,272); locally 7 of 7 |
+| AC4 | Same run, Unit step; locally 7 of 7 |
+| AC5 | Same run: Check (svelte-check 0 errors, core tsc) and Build output steps pass |
+| AC6 | Same run: acceptance 167 of 167, build output 2, unit 2,272, e2e 116 + 80 + 16 + 19 + 15, none failed (2,687 in all; 2,615 before) |
+
+Sensitivity check (the three mutants planned in Test design, in the worktree, built and served on 4356, then undone with `git restore`; logs `.prime/tmp/RISC-56/logs/sens-*.log` in the programme folder): (a) Escalate requires a rationale: AC3 "decision prompt" fails and e2e "escalating does not require a rationale" fails; (b) search body name not trimmed: AC4 "Screen posts the trimmed name" fails; (c) no `aria-expanded` on the hit row: e2e "expanding a hit" and "an exact listed name is a strong match" fail. Each mutant was caught; the other 12 unit and 13 e2e tests stayed green.
+
+Decisions (SA-3): selects and the name field use `bind:value` (threshold a number, as Angular's range accessor gave); the search body is `$state.snapshot` of the model so no reactive proxy is sent; the examples are keyed by position (two chips may read the same). Local e2e runs used a scratch config (not committed) pointing at a preview on 4356, since 4317 is the reference app's. The acceptance run made the shared repository shallow again; undone with `git fetch --unshallow`.
+
+Gaps: none against AC1 to AC6. Known differences agreed in RISC-Q111 stand (History, Watchlists, View all and the recent links open RISC-57's placeholders, now under this card's header and tabs).
