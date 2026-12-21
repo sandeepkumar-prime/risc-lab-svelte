@@ -296,3 +296,67 @@ Sensitivity (`bin/prime-sensitivity`, copies in `.prime/tmp/RISC-48/sens-busy*`,
 2. The error handler no longer resets `busy`: test 2 fails.
 
 Local run (macOS, native npm): `npm run check` 0 errors; unit 1769 of 1769 in 105 files. Pipeline on the last commit: see the Build done comment.
+
+
+## Verify, Verify (Tess, verifier 1 of 1), 2026-12-21
+
+**Verdict: SEND BACK to Ready to build.** The page behaves as the old one on every input I ran. But two old rules inside the criteria have no test: I broke each one in a copy and every test still passed.
+
+Blind check. I did not read the change, this file's other sections, the builder's comments, commit bodies, the pull request text, the journal, or another verifier's files. Some of those files sit in this scratch folder from earlier runs; I left them unread and worked in `verifier-1/v3/`. The one-line subject of commit b63ea74 showed in a `git log --format=%s` listing. My brief had no `Note:` line.
+
+What I used: the criteria from the person's answer to the Plan question (AC1 to AC5 as summarised there, no known differences, old quirks kept), the "Build and test" lines of `.prime/facts.md`, the build files, the tests, and the old app at risc-lab cba2465.
+
+### Pipeline on the latest commit (5ee0d96)
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 the 10 old action specs pass unchanged | `tests/acceptance/RISC-48-AC1-case-detail-action-specs.test.mjs`; e2e project `case-actions-desktop` (10 specs) | [50710129915](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50710129915) | passed (5 checks; 10 of 10 e2e) |
+| AC2 the new calls send the old requests | `src/acceptance/risc-48/AC2-page-requests.svelte.spec.ts` (4), `AC2-case-sar-writes.svelte.spec.ts` (6) | 50710129915 | passed. **A test is missing for the upload body: see Finding 1** |
+| AC3 the confirm options and 10 MB check equal the old code's | `AC3-confirm-upload.spec.ts` (4), `AC3-page-dialogs.svelte.spec.ts` (26) | 50710129915 | passed |
+| AC4 the write controls follow the old rules | `AC4-write-controls.svelte.spec.ts` (10), `AC4-sar-busy.svelte.spec.ts` (2) | 50710129915 | passed. **A test is missing for the note form while it saves: see Finding 2** |
+| AC5 existing tests unchanged, pipeline green | `tests/acceptance/RISC-48-AC5-tests-unchanged.test.mjs` (2); whole pipeline | 50710129915 | passed: unit 1769/1769, e2e 115 + 41 + 16 + 19 + 15 |
+
+Red run: [50249142861](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50249142861) on 49bacfc, the tests-first commit. AC1's two checks failed there, and that job stopped before the unit tests. So the pipeline never showed the AC2 to AC4 unit specs red. My undo mutant (below) shows them red instead.
+
+### Side-by-side runs (fresh clones in `verifier-1/v3/`; old app built on Node 18, the new one on Node 24)
+
+- **AC1 specs on three builds:** old 10/10, main 0/10 (all time out: no action controls), head 10/10. `e2e/cases.spec.ts`, `e2e/resilience.spec.ts` and `e2e/support/` are byte-identical to risc-lab cba2465 (`cmp`, `diff -r`).
+- **Behaviour sweep:** `docs/cards/RISC-48-verify-3/sbs.mjs` ran on old and head, 551 scenarios each. It covers:
+  - every control on all 55 seeded cases for analyst, investigator, investigator2, officer and admin: buttons with their disabled state and title, selects with their options, the summary editor, the notes form and the evidence input;
+  - every enabled transition on 7 cases (every status) for 4 writing personas, each with comment, without comment, Cancel and Escape;
+  - every investigator option and Team queue, and every priority;
+  - summary Cancel, new text, empty, unchanged and spaces;
+  - notes, including empty and padded text;
+  - uploads of 0 B, 1 B, exactly 10 MB, 10 MB + 1 B, a mix of sizes and a Unicode name;
+  - evidence removal with confirm, Cancel and Escape;
+  - Draft SAR for 3 personas on 3 cases;
+  - every write failing, with failures forced through the mock's own failure rate;
+  - every write in flight, at 1500 ms latency.
+
+  Each scenario compares the page state and the in-browser mock database before and after. Masks:
+  - Timestamps less than 15 minutes apart count as equal: each app seeds relative to its own clock.
+  - Document ids end in `Date.now() % 10000` in the mock, so that suffix is masked.
+  - Angular's `ng-*` classes are ignored, and class order does not count.
+
+  Result: 398 scenarios identical. In the other 153:
+  - Focus read the moment a dialog opened differs (143). `focus-probe.mjs` reads it after 500 ms instead: identical on all 9 transition dialogs and on Remove.
+  - After Draft SAR (9), the `/sar/<id>` page is empty on head. The URL, toast and database write are identical, and the SAR page belongs to another card.
+  - One old run hit a `page.goto` timeout (summary empty on CS-02042). The same scenario agreed on 3 other cases.
+  - Two differences no test sees and no one has accepted, both in developer tools only: (a) when a write fails, the old app logs an uncaught `ERROR` to the console and the new one logs nothing; (b) under 1500 ms latency, the old Investigator select has no options for the first ~400 ms while users load, and the new one already has them. This is page loading, not one of the actions.
+- **Test oracle:** `regen-golden.mjs` rebuilt `AC3-confirm-upload-golden.json` from the old code by my own path (the old `workflow.ts` transpiled, and the old component's option expressions). It is byte-identical to the committed file.
+
+### Sensitivity check (blind regex mutants: only match counts and verdicts were printed, never source lines)
+
+- **Undo the change** (the four source files restored from main): 50 of 52 card specs fail, in all 6 files. KILLED.
+- Of 23 targeted mutants, 4 did not apply (no match). 15 were KILLED by the card specs: the upload limit +1 and `>` to `>=`, comment never required, danger off, Draft SAR busy never set, Team queue sending `''`, the closed check swapped, the optional comment label, the transition title, the quote marks, three toast texts, the Remove confirm label and the File-too-large toast. See `mutants.log`.
+- 4 survived the card specs. `mutant-full.mjs` then ran each on the whole unit suite and on a build in the e2e `case-actions-desktop` and `case-detail-desktop` projects:
+  - "Case updated" toast and "Evidence uploaded" toast: the 10 old e2e specs check these texts. The full runs I logged cover M7 and M23 only, so for these two I am relying on the spec text, not a logged run.
+  - **M7: the upload sends size 0.** Survived all 1769 unit tests and 17 e2e tests. The one unit failure in that run was an onboarding timing test, unrelated. `upload-probe.mjs` on the mutant: the mock stores `size: 0` and the Evidence list shows "0 B". On old and head it shows "777.0 KB".
+  - **M23: the note form's in-flight flag never set.** Survived 1769/1769 unit tests and 17/17 e2e tests. On the mutant, while a note saves, the button reads "Add note". On old and head it reads "Saving…" (disabled).
+
+### Findings (both are missing tests; the code itself behaves as the old app)
+
+1. **AC2: no test checks the upload request's body.** The person's answer keeps "an upload sends name and size only". Breaking the size (sending 0) passes every test, and users would see "0 B" against each new file. Builder: add an AC2 test that uploads a file of known size and asserts the request carries `{ name, size }` with that size.
+2. **AC4: no test covers the note form while a note saves.** In the old app the Add note button is disabled and reads "Saving…" until the request ends (`ui.components.ts:325-326`). Removing that wiring passes every test. Builder: add an AC4 test that holds the note request open and checks the button, then checks it again after success and after failure.
+
+Evidence folder: `docs/cards/RISC-48-verify-3/`. It holds the scripts, the mutant logs and the old-versus-new comparison (`cmp-full.txt`).
