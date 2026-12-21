@@ -507,3 +507,13 @@ Builder: merge main into `card/RISC-52`, keep both main's projects and `case-cre
 `git checkout 626a272 && git merge --no-commit origin/main` (conflict in `playwright.pages.config.ts`).
 Re-verification then needs only the pipeline on the merge commit, the case-create e2e project and the side-by-side
 probe rerun (`.prime/tmp/RISC-52-tess/probe/`), since the code under test is unchanged.
+
+## Build after Verify's send-back (merge with main), the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+Verify sent the card back because the pull request no longer merged with main: RISC-53 and RISC-54 had added their lists and projects to `playwright.pages.config.ts` after this branch. Every criterion had held on `626a272`.
+
+- Merge `eb1cac7` (main `6589134`-era origin/main into `card/RISC-52`). The one conflict, `playwright.pages.config.ts`, is resolved by keeping both sides: `caseCreateSpecs` beside main's `transactionListSpecs` and `transactionDetailSpecs`, and the `case-create-desktop` project beside main's `transactions-desktop`, `transactions-phone` and `transactions-details-desktop`. Nothing else in the merge needed a hand. The page, the acceptance tests and the existing tests are unchanged by this card's commit; the only test files that differ from before are main's own.
+- Pipeline on `eb1cac7`: run 50812608242, green. Acceptance checks 169 of 169 (RISC-52's AC1, AC2, AC6 among them, and RISC-53's and RISC-54's), unit 2368 of 2368 in 124 files (RISC-52's 110 among them), every e2e run green, the five case-create specs passed in `case-create-desktop`.
+- Local on `eb1cac7`: `npm run check` 0 errors, `npm run typecheck:e2e` clean, acceptance checks 169 of 169, the case-create and three transactions projects 19 of 19, RISC-52's Vitest 110 of 110 (two first tests timed out at 5 s while the e2e run shared the machine; rerun alone, 110 of 110).
+- Sensitivity: not rerun. The merge changes no line of the page or of the tests, so the earlier rounds (31 of 31, then 3 of 3) still describe them.
+- PR #22: mergeable with main.
