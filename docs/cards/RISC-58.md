@@ -190,3 +190,47 @@ https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50876094912: 
 6. Page: drop the status-strip click → AC1 "clicking a status filters; clicking again clears" must fail.
 
 Gaps: E2E not rerun on `57c54b4` (pipeline stops at Unit). The repository was already shallow before this run (`git rev-parse --is-shallow-repository` true before the first acceptance run); left as found.
+
+## Build, Engie (engie, lead-rajat.manik), 2026-12-21
+
+Asked by Ripley for roadmap steps 2 to 5. No acceptance test or existing test changed (AC6's check passes). No new test was needed: every mutation was caught.
+
+### What was built, per step
+
+| Step | Commit | What |
+|---|---|---|
+| 2 | `501de16` | `sars.list(query, signal?)` in `src/lib/core/services/sars.ts` (`GET /api/sars` + `toQuery`, as `cases.list`); `src/routes/(app)/sar/sar-list.ts` with exactly Tess's assumed exports, each a line-for-line port of the old `parse`, `update`, `clear`, strip click, counts reduce and `sars.list(f)`; `encodeQuery`/`toSearch` copied from `case-list.ts`, which stays unchanged. AC3 200 of 200. |
+| 3 | `0721376` | `src/routes/(app)/sar/+page.svelte` replaces the placeholder and follows the old template element for element (strip, toolbar form, Clear, ErrorState, 8-row Skeleton, EmptyState "No SARs match", `table--clickable` table, Pagination). It also adds `sarSearch?: string` to `App.PageState` in `src/app.d.ts`. AC4 58 of 58. |
+| 4 | none | Sensitivity check, below. |
+| 5 | this commit | Card file section. |
+
+Lines: 4 source files, +313 / -5 (`+page.svelte` 228, `sar-list.ts` 79, `sars.ts` 9, `app.d.ts` 2).
+
+### Decisions (SA-3)
+
+- I modelled the page on `cases/+page.svelte` (RISC-51), following the fresh reader's resolved findings. It uses shallow routing with `page.state.sarSearch`, and the `pending`/`current()` address lets a second change build on the first. The list request runs inside `untrack`, and an `AbortController` drops a superseded answer.
+- The strip click toggles against `current().status`, not `filters.status`, so a click made before an earlier change lands still builds on that change. This is the same rule `update` uses. Once the address has landed, the result is the old `filters.status === s ? '' : s`.
+- The row keeps the old `(click)` with no key binding (there is a `svelte-ignore` for the two a11y warnings). The SAR id link stops propagation, as the old one did. I did not add `tabindex` or Enter handling, because the old row had neither.
+- The count request is neither aborted nor retried, and its failure is ignored. The old subscriber had no error handler.
+- The page has no `<style>` block, so the 4 kB style budget is not touched.
+
+### Sensitivity check (`prime-sensitivity`, scratch copies under `.prime/tmp/RISC-58/sens`, removed after)
+
+| # | Mutation | Named test | Verdict |
+|---|---|---|---|
+| 1 | `filtersToSearch` without `page: 1` | AC3 "search from page 3 goes to page 1" | KILLED |
+| 2 | `parseFilters` takes `dir` case-insensitively | AC3 address "dir ASC (not asc, so desc)" | KILLED |
+| 3 | list request outside `untrack` | AC4 "the app-wide request count rising and falling starts no request" | KILLED |
+| 4 | older request not aborted | AC4 "a newer change aborts the older list request…" | KILLED |
+| 5 | `goto` without `shallow`/`state` | AC4 "Clear empties every filter…" | KILLED |
+| 6 | strip button without its click | e2e "SAR register › clicking a status filters; clicking again clears" | KILLED |
+
+Each baseline passed on the unmodified copy. Records are in `.prime/tmp/RISC-58/logs/sens-<n>.json` and `sens-<n>.log` in the programme folder. Mutation 6 first came back INCONCLUSIVE because the copy's `vite preview` did not start within Playwright's 120 s on this machine. I reran it with the copy built and previewed on port 4359 through `BASE_URL`.
+
+### Runs
+
+- Pipeline on `0721376` (the build's code): https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50881366471, success. Acceptance 183 of 183, Check, Type check e2e, Build, Build output 2 of 2, Unit 2,533 of 2,533 in 120 files (2,275 before, plus this card's 258). E2E: main 116, pages 86 (with the 6 `sar-list-desktop`/`sar-list-phone` rows), onboarding 16, alert detail 19, profile 15, none failed. The run on this section's commit is in Ripley's report and the PR checks.
+- Local, AC1/AC2 (Node 24, `npx playwright test -c playwright.pages.config.ts --project sar-list-desktop --project sar-list-phone`): 6 of 6 pass. These are the 4 "SAR register" tests, smoke `/sar` and phone "/sar has no horizontal page scroll". Log: `.prime/tmp/RISC-58/logs/build-e2e-sar.log`.
+- Local: `npm run check` gave 0 errors and 0 warnings. AC3 and AC4 passed 258 of 258, the acceptance suite 183 of 183, and build output 2 of 2. The full local `npm run test:unit` had 38 timeouts in 14 files, 4 of them the first imports of this card's AC3 (which passes alone in 2 s), with the rest in other cards' timing-sensitive browser tests. That run took 14 minutes on the WSL-mounted drive under load. The pipeline passes all 2,533, so I did not treat the local timeouts as a finding.
+
+Unusual: none beyond the mutation 6 rerun and the local timeouts above.
