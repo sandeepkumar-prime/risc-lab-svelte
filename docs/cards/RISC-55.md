@@ -170,3 +170,30 @@ Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/507851332
 ### Sensitivity check Build must run
 
 Behaviour is new on this app (the page is a placeholder), so the tests must fail first. Build also runs, on the finished page: (1) make `greeting` use `<= 12`: AC2 "hour edges" must fail; (2) drop `controller?.abort()` from `load()`: AC3 "Refresh … cancels" must fail; (3) make `casesTone` always `violet`: AC3 "3 overdue … red" must fail; (4) drop the `HasRole` around Audit trail: AC3 roles "analyst … no Audit trail" must fail.
+
+## Build, the card lead (ripley, lead-hardayal), 2026-12-21
+
+Build commit `4514db5`: the Test design stand-in, unchanged, as the page (`src/routes/(app)/dashboard/+page.svelte`), the rules (`dashboard.ts`) and `dashboard.summary(signal?)`. Since the test commit `1f80bbb` only these three files and one line of `playwright.pages.config.ts` changed: no test file.
+
+### Fault found and fixed
+
+The merge commit `9db174b` left a stray `<<<<<<< HEAD` line in `playwright.pages.config.ts` (line 89), so that config did not load and every page-spec run would have failed. The test-commit pipeline did not show it because its E2E step was skipped after the unit step failed, and `typecheck:e2e` does not include that file. The line is removed in `4514db5`; no list or project changed.
+
+### Pipeline on the build commit
+
+Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50795655597 on `4514db5`: success. Acceptance checks 151 of 151 (RISC-55 AC1's 7 and AC4's 2 among them); Check, Type check e2e, Build pass; Build output 2 of 2; unit 2273 of 2273 in 118 files (RISC-55's 27: AC2 7 + 2, AC3 14 + 4); E2E 115 + 75 + 16 + 19 + 15 passed, none failed, the page-spec run including all 15 AC1 specs in `dashboard-desktop` (14) and `dashboard-phone` (1). Log: `.prime/tmp/RISC-55/build-ci.log` in the programme folder.
+
+### Sensitivity (Playwright image, retries 0)
+
+Each mutant applied to the finished page, its test file run, the file restored (`git status` clean after). Log `build-sensitivity.log`, script `sensitivity.sh`.
+
+| Mutant | Expected to fail | Result |
+|---|---|---|
+| 1 `hour <= 12` | AC2 hour edges | 5 AC2 tests fail (edges, every hour for 4 names) |
+| 2 no `controller?.abort()` | AC3 Refresh cancels | 2 fail (Refresh; Try again then Refresh) |
+| 3 `casesTone` always violet | AC3 3 overdue red | 2 fail (stat cards; 3 overdue red) |
+| 4 Audit trail without `HasRole` | AC3 roles | 2 fail (analyst; investigator) |
+
+### Local runs
+
+In the Playwright image: `npm run check` 0 errors, `typecheck:e2e` and `build` pass, RISC-55 and RISC-24 unit files 63 of 63. The full local unit run shows 11 failures in earlier cards' files that read git history or golden files through git: the worktree's `.git` points to a host path the container cannot see. They pass in the pipeline (2273 of 2273); not a fault of this card.
