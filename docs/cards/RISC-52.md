@@ -522,7 +522,7 @@ Verify sent the card back because the pull request no longer merged with main: R
 
 Verdict: ACCEPT
 Checked: main 738653a (merged into the head) and head 484e4a7; today's main 45f1cde merged locally as well.
-Summary: every criterion holds on head 484e4a7; side by side with the reference agrees on 99 scenarios (whitespace between flex items masked); 21 mutants, 19 killed, 2 equivalent.
+Summary: every criterion holds on head 484e4a7; side by side with the reference agrees on 67 scenarios (whitespace between flex items masked); 21 mutants, 19 killed, 2 equivalent.
 
 Source-blind: briefed from the card, the person's answers (RISC-Q105, and the note accepting test change 0917e87), `.prime/facts.md`, README, `package.json`, `ci.yml` and `playwright.pages.config.ts`. The criteria AC1 to AC6 are written only in this file's Plan section, so I read that list and Known difference 1 as the person agreed them (commit 084799e) and nothing else of this file. Mutants were placed by `grep` on the changed files, reading only the matched lines. One slip: a full card read showed the blind reviewer's done comment; nothing in it was used.
 
@@ -541,7 +541,7 @@ Red run: 50747445387 on dbd034f (Test design): the acceptance step fails on the 
 
 ### Side by side (reference risc-lab cba2465, built on Node 18, against head 484e4a7, both served statically)
 - My own Playwright probe (`.prime/tmp/RISC-52-tess/v2/probe/probe.cjs`), Chromium 1440x900, en-US, UTC, roles investigator, compliance officer and admin. Compared: form values, options, messages, alert rows and the linked label, suggestions, the chosen customer, the URL, the toast, the leave dialog, and the case written to `riskguard.mockdb` (id and times masked, due days kept).
-- 99 scenarios, 0 differences after one mask: whitespace in text content (Svelte keeps a space between elements that Angular strips; every such element sits in a flex row, so nothing shows on screen). Known difference 1 (a quick change of customer) was not probed; the person called it intended.
+- 67 distinct scenarios, 0 differences after one mask: whitespace in text content (Svelte keeps a space between elements that Angular strips; every such element sits in a flex row, so nothing shows on screen). Known difference 1 (a quick change of customer) was not probed; the person called it intended.
 - Environment axis: one browser and locale only. The change is one client-side page with no date or locale formatting of its own.
 
 ### Sensitivity (my own mutants, card tests run alone, baseline 110/110 twice)
