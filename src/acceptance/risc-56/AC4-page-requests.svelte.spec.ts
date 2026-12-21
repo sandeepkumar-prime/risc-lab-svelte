@@ -173,4 +173,59 @@ describe('RISC-56 AC4 the screening page sends the old requests', () => {
 		expect(success).not.toHaveBeenCalled();
 		expect(button(c, 'Confirm true match')).toBeTruthy(); // still pending: the decision bar stays
 	});
+
+	// Added in Build for Verify's send-back (docs/cards/RISC-56.md, Verify): the test above reads the buttons before
+	// the decision has started; this one holds the PATCH until the buttons are busy, then fails it.
+	it('AC4 a failed decision re-enables the decision buttons it disabled while in flight', async () => {
+		const c = await open();
+		await type(c, 'Yusuf Silva');
+		await submit(c);
+		await until(() => results(c), 'the results');
+		let fail!: (e: unknown) => void;
+		vi.spyOn(api, 'patch').mockReturnValueOnce(new Promise((_, reject) => (fail = reject)) as ReturnType<typeof api.patch>);
+		const success = vi.spyOn(toast, 'success');
+		button(c, 'Escalate').click();
+		await until(() => !!confirm.pending, 'the confirm');
+		confirm.resolve(true, '');
+		await until(() => ['No match', 'Escalate', 'Confirm true match'].every((l) => button(c, l).disabled), 'the busy state');
+		fail(new HttpError(500, 'Internal Server Error', '/api/screening/history/x', { message: 'Internal error' }));
+		await until(() => ['No match', 'Escalate', 'Confirm true match'].every((l) => !button(c, l).disabled), 'the busy state to clear');
+		expect(success).not.toHaveBeenCalled();
+	});
+
+	// Added in Build for Verify's send-back: the old banner names the chosen threshold, not the default.
+	it('AC4 a search with no hits says it cleared above the chosen threshold', async () => {
+		const c = await open();
+		const range = c.querySelector<HTMLInputElement>('input[type="range"][name="threshold"]')!;
+		range.value = '70';
+		range.dispatchEvent(new Event('input', { bubbles: true }));
+		await tick();
+		await type(c, 'Qqzzx Vvkkjw');
+		await submit(c);
+		await until(() => results(c), 'the results');
+		expect(c.querySelector('.banner--success')?.textContent).toContain('No matches above 70%. Screening has been recorded as cleared.');
+	});
+
+	// Added in Build for Verify's send-back: the old Reset form restores every field, not only the name.
+	it('AC4 Reset form restores the name, party type, country, threshold and every list', async () => {
+		const c = await open();
+		await type(c, 'Yusuf Silva');
+		const select = (n: string) => c.querySelector<HTMLSelectElement>(`select[name="${n}"]`)!;
+		const range = () => c.querySelector<HTMLInputElement>('input[type="range"][name="threshold"]')!;
+		await until(() => select('country').options.length > 1, 'the countries');
+		select('type').value = 'entity';
+		select('type').dispatchEvent(new Event('change', { bubbles: true }));
+		select('country').value = 'IR';
+		select('country').dispatchEvent(new Event('change', { bubbles: true }));
+		range().value = '75';
+		range().dispatchEvent(new Event('input', { bubbles: true }));
+		button(c, 'OFAC SDN').click();
+		button(c, 'PEP').click();
+		await tick();
+		expect([select('type').value, select('country').value, range().value]).toStrictEqual(['entity', 'IR', '75']);
+		button(c, 'Reset form').click();
+		await tick();
+		expect([input(c).value, select('type').value, select('country').value, range().value]).toStrictEqual(['', '', '', '85']);
+		expect(ALL.map((s) => button(c, s).getAttribute('aria-pressed'))).toStrictEqual(ALL.map(() => 'true'));
+	});
 });
