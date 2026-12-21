@@ -86,7 +86,6 @@ export const caseDetailActionSpecs: RegExp[] = [
 	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
 ];
 
-<<<<<<< HEAD
 // RISC-55, dashboard page: e2e/dashboard.spec.ts's eleven "Dashboard" specs, auth's two tests that land on the
 // dashboard, the /dashboard smoke row and the /dashboard phone row. They run in the two dashboard projects below,
 // each with this list as its own grep, as RISC-47's and RISC-51's do, so no earlier card's pinned list changes.
