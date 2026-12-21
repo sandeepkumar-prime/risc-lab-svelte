@@ -7,6 +7,12 @@
 import { expect, test } from './support/fixtures';
 
 test.describe('RISC-54 transaction details', () => {
+	// The old describe's beforeEach, verbatim: signed in as the analyst, on the explorer.
+	test.beforeEach(async ({ app }) => {
+		await app.open('analyst', '/transactions');
+		await expect(app.heading('Transactions')).toBeVisible();
+	});
+
 	test('AC2 details link to screening the counterparty, up to the URL /screening?name=', async ({ page, app }) => {
 		await page.goto('/transactions?flagged=true');
 		await app.rows().first().click();
