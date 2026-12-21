@@ -1,0 +1,1681 @@
+## transition investigator CS-02051 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02051 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02051 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition investigator CS-02051 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02051 Close (no action) comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02051 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition investigator CS-02051 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition investigator CS-02051 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition investigator CS-02001 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Close (no action) comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02001 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02007 Reopen case comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02007 Reopen case cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator CS-02007 Reopen case escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Close (no action) comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02051 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition investigator2 CS-02051 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Close (no action) comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02001 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02007 Reopen case comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02007 Reopen case nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02007 Reopen case cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition investigator2 CS-02007 Reopen case escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Close (no action) comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02051 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Submit for QA review comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Submit for QA review escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Close (no action) comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02001 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Return to investigator comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Return to investigator nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Return to investigator cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Return to investigator escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Escalate for SAR comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Escalate for SAR nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Escalate for SAR cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Escalate for SAR escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Approve closure comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Approve closure nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Approve closure cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02053 Approve closure escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Return to investigator comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Return to investigator nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Return to investigator cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Return to investigator escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Escalate for SAR comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Escalate for SAR nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Escalate for SAR cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Escalate for SAR escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Approve closure comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Approve closure nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Approve closure cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02055 Approve closure escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Mark SAR filed comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Mark SAR filed nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Mark SAR filed cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Mark SAR filed escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Close without SAR comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition officer CS-02042 Close without SAR nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition officer CS-02007 Reopen case comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition officer CS-02007 Reopen case nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition officer CS-02007 Reopen case cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition officer CS-02007 Reopen case escape
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Submit for QA review comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Submit for QA review escape
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Close (no action) comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02051 Close (no action) cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02051 Close (no action) escape
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Submit for QA review comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Submit for QA review nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Submit for QA review cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Submit for QA review escape
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Close (no action) comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Close (no action) nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02001 Close (no action) cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02001 Close (no action) escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Return to investigator comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "TEXTAREA:in"
+## transition admin CS-02053 Return to investigator nocomment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02053 Return to investigator cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02053 Return to investigator escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Escalate for SAR comment
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02053 Escalate for SAR nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Escalate for SAR cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Escalate for SAR escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Approve closure comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Approve closure nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Approve closure cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02053 Approve closure escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Return to investigator comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Return to investigator nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Return to investigator cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Return to investigator escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Escalate for SAR comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Escalate for SAR cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Escalate for SAR escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Approve closure comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Approve closure nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Approve closure cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02055 Approve closure escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Mark SAR filed comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Mark SAR filed nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Mark SAR filed cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Mark SAR filed escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Close without SAR comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Close without SAR nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Close without SAR cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02042 Close without SAR escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02010 Close case comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02010 Close case nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02010 Close case cancel
+  .opened.dialog.focused
+    old: "TEXTAREA:in"
+    new: "BUTTON:out"
+## transition admin CS-02010 Close case escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02007 Reopen case comment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02007 Reopen case nocomment
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02007 Reopen case cancel
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## transition admin CS-02007 Reopen case escape
+  .opened.dialog.focused
+    old: "BODY:out"
+    new: "BUTTON:out"
+## summary empty CS-02042
+  .error
+    old: "page.goto: Timeout 30000ms exceeded."
+    new: undefined
+  .opened
+    old: undefined
+    new: {"url":"/cases/CS-02042","h1":"CS-02042 Escalated","buttons":[{"n":"Mark SAR filed","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Close without SAR","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Overview","dis":false,"title":null},{"n":"Transactions 0","dis":false,"title":null},{"n":"Notes 2","dis":false,"title":null},{"n":"Evidence 0","dis":false,"title":null},{"n":"Timeline 4","dis":false,"title":null},{"n":"Cancel","dis":false,"title":null},{"n":"Save summary","dis":false,"title":null}],"selects":[{"l":"Investigator|","dis":false,"v":"U007","opts":[":Team queue","U004:Mei Lin","U005:Carlos Mendes","U007:Sarah Whitfield"]},{"l":"Priority|","dis":false,"v":"medium","opts":["critical:Critical","high:High","medium:Medium","low:Low"]}],"textareas":[{"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}],"files":[],"links":["Cases->/cases","SAR-00503->/sar/SAR-00503"],"toasts":[],"dialog":null}
+  .after
+    old: undefined
+    new: {"url":"/cases/CS-02042","h1":"CS-02042 Escalated","buttons":[{"n":"Mark SAR filed","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Close without SAR","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Overview","dis":false,"title":null},{"n":"Transactions 0","dis":false,"title":null},{"n":"Notes 2","dis":false,"title":null},{"n":"Evidence 0","dis":false,"title":null},{"n":"Timeline 4","dis":false,"title":null},{"n":"Edit","dis":false,"title":null}],"selects":[{"l":"Investigator|","dis":false,"v":"U007","opts":[":Team queue","U004:Mei Lin","U005:Carlos Mendes","U007:Sarah Whitfield"]},{"l":"Priority|","dis":false,"v":"medium","opts":["critical:Critical","high:High","medium:Medium","low:Low"]}],"textareas":[],"files":[],"links":["Cases->/cases","SAR-00503->/sar/SAR-00503"],"toasts":["Summary saved"],"dialog":null}
+  .final
+    old: undefined
+    new: {"url":"/cases/CS-02042","h1":"CS-02042 Escalated","buttons":[{"n":"Mark SAR filed","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Close without SAR","dis":true,"title":"Requires compliance_officer / admin"},{"n":"Overview","dis":false,"title":null},{"n":"Transactions 0","dis":false,"title":null},{"n":"Notes 2","dis":false,"title":null},{"n":"Evidence 0","dis":false,"title":null},{"n":"Timeline 4","dis":false,"title":null},{"n":"Edit","dis":false,"title":null}],"selects":[{"l":"Investigator|","dis":false,"v":"U007","opts":[":Team queue","U004:Mei Lin","U005:Carlos Mendes","U007:Sarah Whitfield"]},{"l":"Priority|","dis":false,"v":"medium","opts":["critical:Critical","high:High","medium:Medium","low:Low"]}],"textareas":[],"files":[],"links":["Cases->/cases","SAR-00503->/sar/SAR-00503"],"toasts":["Summary saved"],"dialog":null}
+  .dbDiff
+    old: undefined
+    new: [{"path":".cases[id=CS-02042].updatedAt","before":"2026-12-13T06:12:43.466Z","after":"<now>"},{"path":".cases[id=CS-02042].summary","before":"Activity volume significantly exceeds expected profile declared at onboarding.","after":""},{"path":".audit[id=AU-000851]","before":"<absent>","after":{"id":"AU-000851","at":"<now>","actor":"Mei Lin","action":"CASE_UPDATED","entityType":"case","entityId":"CS-02042","details":"Case details updated"}}]
+  .errors
+    old: undefined
+    new: []
+## draftsar investigator CS-02051
+  .after.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .after.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+## draftsar investigator CS-02053
+  .after.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .after.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+## draftsar investigator CS-02001
+  .after.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .after.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+## draftsar officer CS-02051
+  .after.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .after.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+## draftsar officer CS-02053
+  .after.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .after.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+## draftsar officer CS-02001
+  .after.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .after.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+## draftsar admin CS-02051
+  .after.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .after.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Orion Trading LLC Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Activity volume significantly exceeds expected profile declared at onboarding.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+  .final.links.2
+    old: "CS-02051->/cases/CS-02051"
+    new: undefined
+## draftsar admin CS-02053
+  .after.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .after.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Amara Anderson Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pass-through activity: large inbound wires rapidly dispersed to multiple offshore beneficiaries.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+  .final.links.2
+    old: "CS-02053->/cases/CS-02053"
+    new: undefined
+## draftsar admin CS-02001
+  .after.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .after.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .after.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .after.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .after.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .after.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .after.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .after.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .after.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .after.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .after.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .after.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .after.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .after.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .after.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .after.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .after.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .after.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.h1
+    old: "SAR-00530 · Chloe Brennan Draft"
+    new: ""
+  .final.buttons.0
+    old: {"n":"Save draft","dis":true,"title":null}
+    new: undefined
+  .final.buttons.1
+    old: {"n":"Submit for review","dis":false,"title":null}
+    new: undefined
+  .final.buttons.2
+    old: {"n":"Structuring / smurfing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.3
+    old: {"n":"Trade-based money laundering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.4
+    old: {"n":"Funnel account activity","dis":false,"title":null}
+    new: undefined
+  .final.buttons.5
+    old: {"n":"Rapid movement of funds","dis":false,"title":null}
+    new: undefined
+  .final.buttons.6
+    old: {"n":"Shell company layering","dis":false,"title":null}
+    new: undefined
+  .final.buttons.7
+    old: {"n":"Sanctions evasion","dis":false,"title":null}
+    new: undefined
+  .final.buttons.8
+    old: {"n":"Terrorist financing","dis":false,"title":null}
+    new: undefined
+  .final.buttons.9
+    old: {"n":"Elder financial exploitation","dis":false,"title":null}
+    new: undefined
+  .final.buttons.10
+    old: {"n":"Account takeover fraud","dis":false,"title":null}
+    new: undefined
+  .final.buttons.11
+    old: {"n":"Unexplained wealth","dis":false,"title":null}
+    new: undefined
+  .final.buttons.12
+    old: {"n":"Add subject","dis":false,"title":null}
+    new: undefined
+  .final.selects.0
+    old: {"l":"Jurisdiction|","dis":false,"v":"FinCEN (US)","opts":["FinCEN (US):FinCEN (US)","NCA (UK):NCA (UK)","FIU-IND (India):FIU-IND (India)","AUSTRAC (AU):AUSTRAC (AU)"]}
+    new: undefined
+  .final.selects.1
+    old: {"l":"Role|","dis":false,"v":"Primary subject","opts":["Primary subject:Primary subject","Associated party:Associated party","Beneficial owner:Beneficial owner","Counterparty:Counterparty","Signatory:Signatory"]}
+    new: undefined
+  .final.textareas.0
+    old: {"l":"","dis":false,"v":"Pattern of sub-threshold cash deposits followed by outbound wires to unrelated third parties.","ph":""}
+    new: undefined
+  .final.links.0
+    old: "SAR filings->/sar"
+    new: undefined
+  .final.links.1
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+  .final.links.2
+    old: "CS-02001->/cases/CS-02001"
+    new: undefined
+same 398 differ 153

@@ -1,0 +1,84 @@
+M1 10 MB limit loosened to refuse at the limit: KILLED (1 failed | 55 passed (56))
+    AC3 the 10 MB check matches the old one at the limit, one byte over and around it
+M2 close transitions not marked danger: KILLED (11 failed | 45 passed (56))
+    AC3 for every transition of every status, the transition's confirm options equal the old runTransition's
+    AC3 CS-02051 open: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-02051 investigating: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-00007 open: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-00007 investigating: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-02051 pending_review: "Approve closure" asks with the old options and posts the comment
+    AC3 CS-00007 pending_review: "Approve closure" asks with the old options and posts the comment
+    AC3 CS-02051 escalated: "Close without SAR" asks with the old options and posts the comment
+    AC3 CS-00007 escalated: "Close without SAR" asks with the old options and posts the comment
+    AC3 CS-02051 sar_filed: "Close case" asks with the old options and posts the comment
+    AC3 CS-00007 sar_filed: "Close case" asks with the old options and posts the comment
+M3 comment never required: KILLED (23 failed | 33 passed (56))
+    AC3 for every transition of every status, the transition's confirm options equal the old runTransition's
+    AC3 CS-02051 open: "Start investigation" asks with the old options and posts the comment
+    AC3 CS-02051 open: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-02051 investigating: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-00007 open: "Start investigation" asks with the old options and posts the comment
+    AC3 CS-00007 open: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-00007 investigating: "Close (no action)" asks with the old options and posts the comment
+    AC3 CS-02051 investigating: "Submit for QA review" asks with the old options and posts the comment
+    AC3 CS-00007 investigating: "Submit for QA review" asks with the old options and posts the comment
+    AC3 CS-02051 pending_review: "Return to investigator" asks with the old options and posts the comment
+    AC3 CS-02051 pending_review: "Escalate for SAR" asks with the old options and posts the comment
+    AC3 CS-02051 pending_review: "Approve closure" asks with the old options and posts the comment
+    AC3 CS-00007 pending_review: "Return to investigator" asks with the old options and posts the comment
+    AC3 CS-00007 pending_review: "Escalate for SAR" asks with the old options and posts the comment
+    AC3 CS-00007 pending_review: "Approve closure" asks with the old options and posts the comment
+    AC3 CS-02051 escalated: "Mark SAR filed" asks with the old options and posts the comment
+    AC3 CS-02051 escalated: "Close without SAR" asks with the old options and posts the comment
+    AC3 CS-00007 escalated: "Mark SAR filed" asks with the old options and posts the comment
+    AC3 CS-00007 escalated: "Close without SAR" asks with the old options and posts the comment
+    AC3 CS-02051 sar_filed: "Close case" asks with the old options and posts the comment
+    AC3 CS-00007 sar_filed: "Close case" asks with the old options and posts the comment
+    AC3 CS-02051 closed: "Reopen case" asks with the old options and posts the comment
+    AC3 CS-00007 closed: "Reopen case" asks with the old options and posts the comment
+M4 transitions ignore busy: KILLED (1 failed | 55 passed (56))
+    AC4 while the SAR request is open, Draft SAR and every transition are disabled and a second click sends nothing
+M5 Draft SAR does not set busy: KILLED (2 failed | 54 passed (56))
+    AC4 while the SAR request is open, Draft SAR and every transition are disabled and a second click sends nothing
+    AC4 when the SAR request fails, Draft SAR and the transitions are enabled again as before
+M6 Team queue sends "" instead of null: KILLED (1 failed | 55 passed (56))
+    AC2 Investigator "Team queue" sends PATCH { assigneeId: null }, toasts and reloads
+M7 upload sends the file type too: KILLED (2 failed | 54 passed (56))
+    AC2 choosing a file posts { name, size } with the file real size, and the Evidence list shows that size
+    AC2 two files chosen together post one request each, each with its own name and size
+M8 notes writable on a closed case: KILLED (4 failed | 52 passed (56))
+    AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+M9 summary Edit on a closed case: KILLED (4 failed | 52 passed (56))
+    AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+M10 Draft SAR enabled on a closed case: KILLED (3 failed | 53 passed (56))
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+M11 investigator select enabled on a closed case: KILLED (4 failed | 52 passed (56))
+    AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+M12 failed Draft SAR leaves busy set: KILLED (2 failed | 54 passed (56))
+    AC4 when the SAR request fails, Draft SAR and the transitions are enabled again as before
+    AC4 a failed Draft SAR stays on the case and enables the button again
+M13 every role allowed every transition: KILLED (2 failed | 54 passed (56))
+    AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+M14 note busy never set: KILLED (2 failed | 54 passed (56))
+    AC4 while the note saves, the button is disabled and reads "Saving…"; after success it reads "Add note" again
+    AC4 when the note fails, the button reads "Add note" and is enabled again
+M15 failed note leaves busy set: KILLED (2 failed | 54 passed (56))
+    AC4 when the note fails, the button reads "Add note" and is enabled again
+    AC4 a failed note leaves the notes as they were and the form usable
+M16 priority select enabled on a closed case: KILLED (4 failed | 52 passed (56))
+    AC4 as analyst, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as investigator, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as compliance_officer, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR
+    AC4 as admin, for every seeded case: transitions, summary Edit, notes, evidence, selects and Draft SAR

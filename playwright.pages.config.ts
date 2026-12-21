@@ -70,6 +70,22 @@ export const caseListSpecs: RegExp[] = [
 	/Mobile layout \/cases has no horizontal page scroll$/
 ];
 
+// RISC-48, case detail actions (slice B): e2e/cases.spec.ts's nine action specs and resilience's dialog-focus
+// spec. They run in a project of their own because RISC-47's AC1 test pins the case-detail projects' grep to
+// `caseDetailReadSpecs` alone (docs/cards/RISC-48.md, Plan).
+export const caseDetailActionSpecs: RegExp[] = [
+	/Case investigation workflow investigator submits for QA review; officer escalates; status and timeline update$/,
+	/Case investigation workflow closing requires a comment$/,
+	/Case investigation workflow cancelling a transition changes nothing$/,
+	/Case investigation workflow officer returns a case to the investigator with a mandatory comment$/,
+	/Case investigation workflow notes are added to the case$/,
+	/Case investigation workflow evidence can be uploaded and removed$/,
+	/Case investigation workflow rejects evidence over 10 MB$/,
+	/Case investigation workflow reassigns the investigator and changes priority$/,
+	/Case investigation workflow drafting a SAR from a case opens the new draft$/,
+	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -87,6 +103,7 @@ export default defineConfig({
 		{ name: 'mobile', testMatch: ['**/ref-mobile.spec.ts'], use: project('mobile').use },
 		{ name: 'case-detail-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailReadSpecs, use: project('desktop').use },
 		{ name: 'case-detail-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseDetailReadSpecs, use: project('mobile').use },
+		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use }
 	]
