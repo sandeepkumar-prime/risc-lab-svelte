@@ -155,3 +155,35 @@ Findings (each resolved in the design or the roadmap):
 - Done: criteria agreed (RISC-Q111), consequence contained, design and roadmap above, tasks on the card, design re-read.
 - Next: Test design, task 1.
 - Waits on: no card.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Main moved on (RISC-54 merged, `738653a`); merged into this branch after the first test commit (`de7314b`), with RISC-54's `transactionDetailSpecs` and project kept beside this card's.
+
+| Criterion | Test | How it is shown |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-56-AC1-screening-search-specs.test.mjs` (5): `e2e/screening.spec.ts` blob `d5d55df9…` (`git rev-parse cba2465:e2e/screening.spec.ts` in risc-lab); `screeningSearchSpecs` selects the 14, none of the 7 history and watchlist specs; project `screening-desktop` only; no other list or run takes them; main run ignores the file | file checks pass; the 14 e2e specs run in the pipeline's E2E step |
+| AC2 | `tests/acceptance/RISC-56-AC2-smoke-phone-customer-specs.test.mjs` (3): resilience, phone and customers specs byte-identical; exactly the `/screening` smoke, phone and Customer 360 "header shortcuts" rows; desktop and phone projects | file checks pass; the three rows run in the E2E step |
+| AC3 | `src/acceptance/risc-56/AC3-screening-rules.spec.ts` (7, Vitest server): the port against the old lines (decision prompt x 6 queries x 4 decisions, band over 16 scores and every seeded hit, examples over 8 watchlists incl. the seed's first 40 by id, toggle, guard and name error over 10 names x 4 list sets, results line, banner kind and texts over the 25 seeded runs and hand cases x 3 thresholds, toast) | Unit step |
+| AC4 | `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts` (7, Chromium): the page rendered, spies on `api`: the two loads on open, the search body (trimmed), the deep link, nothing sent under 2 characters or with no list, the PATCH with rationale, toast and reload, cancel sends nothing, failed search, failed decision | Unit step |
+| AC5 | `tests/acceptance/RISC-56-AC5-reference-gates.test.mjs` (3): strict `tsconfig.json` and `src/lib/core/tsconfig.json` in `npm run check`, the 4 kB style test over `src/`, both pipeline steps | gate; the pipeline's Check and Build output steps |
+| AC6 | `tests/acceptance/RISC-56-AC6-tests-unchanged.test.mjs` (2): no test file changed or removed against main's tip; card tests named `AC<n> ` | Acceptance step |
+
+Red: pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50814627577 on `70e4173`: Acceptance, Check, Type check e2e, Build, Build output pass; Unit fails with exactly the 14 AC3 and AC4 tests (2,258 others pass), each "screening.ts is missing" or "timed out waiting for the search form (RISC-56 is not built yet)". Local: 167 of 167 acceptance checks pass, `npm run check` 0 errors.
+
+Gaps: (1) the pipeline stops at Unit, so its E2E step is skipped; the 17 e2e rows were not rerun on `70e4173` (the page is unchanged from main, where Assess's side-by-side showed all 17 fail on the placeholder). (2) Whether AC3 and AC4 can pass is shown in Build, task 2: no scratch module was written this stage (context budget).
+
+Sensitivity check for Build: in a copy, (a) make `commentRequired` true for Escalate (AC3 prompt and e2e "escalating does not require a rationale" must fail), (b) drop `.trim()` from the search body (AC4 must fail), (c) leave `aria-expanded` off the hit row (AC1 "expanding a hit" must fail).
+
+Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/25, linked from the card.
+
+Decisions (SA-3): AC3 reads the seed through `import.meta.glob`, since a static import puts RISC-8's unchanged core under svelte-check's `verbatimModuleSyntax` rule; AC5 also checks `src/lib/core/tsconfig.json`, because the service lives under `src/lib/core`, which the root tsconfig leaves to that file. Running the acceptance tests left the shared repository shallow (an `AC… no existing test is changed` check's `git fetch --depth=1`); undone each time with `git fetch --unshallow` (risk note on the card).
+
+### Checkpoint (Test design done)
+
+- Learned: tests red for the missing page only; every earlier card's acceptance test passes with the new projects.
+- Decisions: two pages-run projects of this card's own; `screening.spec.ts` ignored by the main run; `deferredSpecs` and the profile exclusions unchanged.
+- Open: tasks 2 to 5 (Build).
+- Next step: Build, task 2 (`src/lib/core/services/screening.ts`, `src/routes/(app)/screening/screening.ts` to the AC3 contract), then layout, page and hit list per the design; run node --test with an absolute glob (`npm --prefix` runs it in the person's checkout); after any acceptance run, `git rev-parse --is-shallow-repository` and unshallow.
+- Stopped because the context passed half its budget during Test design.
+- Waits on: no card.
