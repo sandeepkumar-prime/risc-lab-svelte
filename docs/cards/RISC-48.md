@@ -360,3 +360,25 @@ Red run: [50249142861](https://github.com/sandeepkumar-prime/risc-lab-svelte/act
 2. **AC4: no test covers the note form while a note saves.** In the old app the Add note button is disabled and reads "Saving…" until the request ends (`ui.components.ts:325-326`). Removing that wiring passes every test. Builder: add an AC4 test that holds the note request open and checks the button, then checks it again after success and after failure.
 
 Evidence folder: `docs/cards/RISC-48-verify-3/`. It holds the scripts, the mutant logs and the old-versus-new comparison (`cmp-full.txt`).
+
+
+## Build again, after the second Verify (ripley, lead-sandeep.kumar), 2026-12-21
+
+Both of Verify's findings are fixed with tests only; no page or service code changed. Two files added (Chromium, mock back end, investigator on CS-02051):
+
+- `src/acceptance/risc-48/AC2-page-upload.svelte.spec.ts` (Finding 1). Files are put in the Evidence tab's file input with a `DataTransfer`, as a person choosing them does, and `api.post` is watched:
+  1. "AC2 choosing a file posts { name, size } ...": a 777 KB file sends exactly `[/api/cases/CS-02051/documents, { name, size: 795648 }]`, toasts "Evidence uploaded", the mock stores that size, and the Evidence row reads "777.0 KB".
+  2. "AC2 two files chosen together ...": one post each, each with its own name and size (1 B and 3 MB + 17 B).
+- `src/acceptance/risc-48/AC4-note-busy.svelte.spec.ts` (Finding 2). `cases.addNote` is spied to return a promise the test settles:
+  1. "AC4 while the note saves ...": Add note reads "Saving…" and is disabled while the request is open, then reads "Add note" and is usable after success.
+  2. "AC4 when the note fails ...": the same, and after a failure it reads "Add note" and is enabled again.
+
+Acceptance tests from Test design unchanged; these files are added.
+
+Sensitivity (`bin/prime-sensitivity`, copies in `.prime/tmp/RISC-48/sens-upload`, `sens-note-*`, records in `docs/cards/RISC-48-sens/`), all four KILLED:
+1. Upload sends `size: 0` (Verify's M7): AC2 test 1 fails (`ac2-upload-size.json`).
+2. `noteBusy = true` set to `false` (Verify's M23): AC4 note test 1 fails (`ac4-note-busy-set.json`).
+3. `noteBusy` not reset on success: AC4 note test 1 fails (`ac4-note-busy-success.json`).
+4. `noteBusy` not reset on failure: AC4 note test 2 fails (`ac4-note-busy-reset.json`).
+
+Local run (macOS, native npm): `npm run check` 0 errors; unit 1773 of 1773 in 107 files; card specs 56 of 56; `node --test tests/acceptance/*.test.mjs` 115 of 115. The Playwright e2e run is left to the pipeline. Pipeline on the last commit: see the Build done comment.

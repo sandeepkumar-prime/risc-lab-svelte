@@ -1,0 +1,22 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/[id]/+page.svelte",
+    "search": "{ name: f.name, size: f.size }",
+    "replace": "{ name: f.name, size: 0 }",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-48/work/node_modules node_modules; npx vitest --run src/acceptance/risc-48/AC2-page-upload",
+  "test_name": "AC2 choosing a file posts"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'AC2 choosing a file posts'",
+  "      step           locator  start  duration  location\n      svelte.render  page      +1ms         -  src/acceptance/risc-48/AC2-page-upload.svelte.spec.ts:51:18\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af"
+ ]
+}
