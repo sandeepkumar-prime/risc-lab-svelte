@@ -166,3 +166,28 @@ Run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/507903422
 - Decided: tests as above; build draft written and proved locally, not committed.
 - Next step: Build. Apply or keep the worktree's draft (`git -C <worktree> apply .prime/tmp/RISC-54/build-draft.patch` if the worktree is fresh), commit rules (task 2) then page (tasks 3 and 4), push, run the full e2e, read the pipeline, mark the pull request ready, move to Ready for review.
 - Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+The worktree's draft was byte-identical to `build-draft.patch`. Commits: `365e849` rules (task 2), `6fd2bfc` page (tasks 3 and 4), `84f559b` a fix found by the local e2e. No test file changed since the test commit `d86e57e` (`git diff --stat d86e57e HEAD`: only the two page files and this file).
+
+### The fix in `84f559b`
+
+The local full e2e on `6fd2bfc` failed AC1 "advanced filters" once: after "Clear (2)" the test picks a country at once, and `update` merged the country into the filters of the URL not yet replaced, so the cleared amounts came back ("1–6 of 6", not "of 45"). The pipeline passed it (its retries are 1, no flaky reported). `update` now builds on the search of a navigation still in flight. Sensitivity: the `transactions-details-desktop` project with `--repeat-each 15` fails 4 of 45 without the fix and passes 45 of 45 with it (`b2-e2e-repeat-nofix.log`, `b2-e2e-repeat-fix.log` in the scratch folder). The same race was on main for any two quick filter changes; nothing else behaves differently.
+
+### Proof on the final commit `84f559b`
+
+| Criterion | Proof |
+|---|---|
+| AC1 | Pipeline "E2E tests", pages config: 63 of 63, the three old titles in `transactions-details-desktop` among them; also local 63 of 63 |
+| AC2 | Pipeline main config desktop 116 of 116 (115 on main plus `risc-54-screening-link.spec.ts`); also local |
+| AC3 | Pipeline unit 2,258 of 2,258 (the 12 AC3 tests that failed on `d86e57e` pass) |
+| AC4 | Pipeline "Check" success; acceptance AC4 test; local `npm run check` 0 errors 0 warnings |
+| AC5 | Pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50795040525 success: acceptance 154, build output 2, unit 2,258, e2e 116 + 63 + 16 + 19 + 15. **2,643 of 2,643** (baseline 2,615 plus 28 new) |
+
+Local on the same commit: acceptance 154 of 154, build output 2 of 2, unit 2,258 of 2,258 (on `6fd2bfc`; the fix's 192 page and card tests rerun on `84f559b`), e2e 229 of 229 across the five configs (`b2-e2e-final.log`).
+
+### Checkpoint (Build done)
+
+- Pull request #24 ready for review; card to Ready for review.
+- Waits on: no card. The Screening page (last step of the old "details link to screening" and the Customer 360 test) still has no card.
