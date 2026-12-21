@@ -1,0 +1,211 @@
+[
+ {
+  "id": "M1",
+  "what": "export cap 200 -> 100",
+  "applied": "occurrences 2, replaced 2",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the export toast text, with \"(first 200)\" only over 200",
+   "AC1 Export CSV reads \"Exporting…\" and is disabled while it runs, then reads Export CSV again and toasts"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M2",
+  "what": "CSV quote doubling dropped",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the CSV text: the header, every value quoted, quotes doubled"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M3",
+  "what": "default sort direction desc -> asc",
+  "applied": "occurrences 3, replaced 3",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the defaults are the old ones",
+   "AC3 the transaction list rules give the old component results > AC3 reading the filters from the URL",
+   "AC3 the transaction list rules give the old component results > AC3 writing them back: page reset to 1, defaults dropped, the old query encoding"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M4",
+  "what": "default page size 25 -> 50",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the defaults are the old ones",
+   "AC3 the transaction list rules give the old component results > AC3 reading the filters from the URL",
+   "AC3 the transaction list rules give the old component results > AC3 writing them back: page reset to 1, defaults dropped, the old query encoding"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M5",
+  "what": "day length halved in quick ranges",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the quick ranges, in UTC dates"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M5b",
+  "what": "day length halved in quick ranges (plain literal)",
+  "applied": "NOT APPLIED: 0 occurrences"
+ },
+ {
+  "id": "M6",
+  "what": "'(first 200)' from 200 rather than over 200",
+  "applied": "NOT APPLIED: 0 occurrences"
+ },
+ {
+  "id": "M7",
+  "what": "net as inflow plus outflow",
+  "applied": "NOT APPLIED: 0 occurrences"
+ },
+ {
+  "id": "M8",
+  "what": "page not reset to 1 on a filter change",
+  "applied": "occurrences 2, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 writing them back: page reset to 1, defaults dropped, the old query encoding"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M9",
+  "what": "channel list split on ';'",
+  "applied": "occurrences 2, replaced 2",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the channel toggle and the pressed state"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M10",
+  "what": "quick-range dates in local time, not UTC",
+  "applied": "occurrences 3, replaced 3",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the quick ranges, in UTC dates"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M11",
+  "what": "high-risk mark text",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC1 a high-risk country reads \"<flag> <name> · high-risk\", with the space before the dot, in the danger colour"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M12",
+  "what": "Exporting label",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC1 Export CSV reads \"Exporting…\" and is disabled while it runs, then reads Export CSV again and toasts"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M13",
+  "what": "is-loading class dropped",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC1 the first load shows a ten-row skeleton; a later load keeps the table, marked is-loading, with no skeleton"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M14",
+  "what": "chip pressed state attribute",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [],
+  "unitExit": 0,
+  "e2eExit": 1,
+  "e2eFailed": [
+   "Transaction explorer › shows totals for the full ledger and 25 rows per page",
+   "Transaction explorer › direction and monitoring-flag selects filter the ledger",
+   "Transaction explorer › channel chips filter and combine",
+   "Smoke: every route renders without errors › /transactions",
+   "Transaction explorer › the flagged KPI card toggles a flagged-only view",
+   "Transaction explorer › quick date ranges narrow the period",
+   "Transaction explorer › customer deep link scopes the ledger and can be cleared",
+   "Transaction explorer › sorting by amount puts the largest transaction first"
+  ],
+  "e2eSummary": "8 failed; 3 passed (4.3s)",
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M15",
+  "what": "flagged KPI hint text",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [],
+  "unitExit": 0,
+  "e2eExit": 1,
+  "e2eFailed": [
+   "Transaction explorer › the flagged KPI card toggles a flagged-only view"
+  ],
+  "e2eSummary": "1 failed; 10 passed (8.3s)",
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M16",
+  "what": "customer banner button label",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [],
+  "unitExit": 0,
+  "e2eExit": 1,
+  "e2eFailed": [
+   "Transaction explorer › customer deep link scopes the ledger and can be cleared"
+  ],
+  "e2eSummary": "1 failed; 10 passed (32.8s)",
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M17",
+  "what": "empty-state title",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [],
+  "unitExit": 0,
+  "e2eExit": 1,
+  "e2eFailed": [
+   "Transaction explorer › searching for nonsense shows an empty state with a reset"
+  ],
+  "e2eSummary": "1 failed; 10 passed (9.5s)",
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M6",
+  "what": "'(first 200)' from 200 rather than over 200",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the export toast text, with \"(first 200)\" only over 200"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ },
+ {
+  "id": "M7",
+  "what": "net as inflow plus outflow",
+  "applied": "occurrences 1, replaced 1",
+  "unitFailed": [
+   "AC3 the transaction list rules give the old component results > AC3 the net of inflow and outflow"
+  ],
+  "unitExit": 1,
+  "verdict": "KILLED"
+ }
+]

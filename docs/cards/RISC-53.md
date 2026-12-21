@@ -285,3 +285,37 @@ Reply to the reviewer: the three findings were missing tests, not wrong code; th
 Sensitivity (`.prime/tmp/RISC-53/mutate-states.mjs`, log `mutants-states.log`, page restored after): 12 mutants of `+page.svelte`, 12 killed, each by the test named for it: stale guard removed on success (line 66) or failure (71), error not set (72), error not cleared on load (61), retry not reloading, loading not set (60), Skeleton on every load, `is-loading` dropped, `exporting` never set, failed export left "Exporting…", button not disabled while exporting, failed export toasting.
 
 Local on `6969807`: `npm run check` 0 errors; unit 2,246 of 2,246 (2,241 + 5); acceptance 142 of 142. No existing test changed (additions only, AC5).
+
+## Verify, Verify, 2026-12-21
+
+Tess, verifier 1 of 1, source-blind. Read only the card's description and the person's answered questions (through the filter), `.prime/facts.md`, the build files, the reference's code and the tests; not this file, the builder's comments, commit bodies, the pull request text, the journal, the builder's folder or `docs/cards/RISC-53-verify/`. Earlier material found in my scratch folder was set aside unread; this run used fresh clones only (`run2/`). The brief carried no `Note:` line. Evidence: `docs/cards/RISC-53-verify-2/` (scripts, `summary.txt`, `mutants-result.json`).
+
+Verdict: every criterion holds. Move to Offered and ask to accept.
+
+### Criteria (as the person accepted them in Plan: AC1 to AC5)
+
+| Criterion | Test | Run (head 0809056) | Result |
+|---|---|---|---|
+| AC1 the nine explorer e2e tests of this slice | `e2e/transactions.spec.ts` (byte-identical to the reference), project `transactions-desktop`; unit `src/acceptance/risc-53/AC1-*` | [run 50770037212](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50770037212) | 9/9 e2e pass, AC1 unit 7/7 pass |
+| AC2 /transactions smoke and phone rows | `resilience.spec.ts` smoke `/transactions` (transactions-desktop), `ref-mobile.spec.ts` `/transactions` (transactions-phone) | same run | 2/2 pass |
+| AC3 page rules equal the old code | `src/acceptance/risc-53/AC3-transaction-rules.spec.ts` (9 tests) | same run | 9/9 pass |
+| AC4 check and style budget | `npm run check` (svelte-check 0 errors, 0 warnings), component style budget step, `tests/acceptance/RISC-53-AC4-*` | same run | pass |
+| AC5 existing tests unchanged, pipeline green | `tests/acceptance/RISC-53-AC5-*`; PR changes no existing test file (only adds tests; modifies `playwright.config.ts` and `playwright.pages.config.ts`) | same run | pass: acceptance 142/142, build output 2/2, unit 2246/2246, e2e 115+60+16+19+15 all pass |
+
+Red runs on the branch: [50744596772](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50744596772) (3dd07d8, AC4 gate red) and [50745221830](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50745221830) (dba74d0, all 9 AC3 tests red). The pipeline run checks out the merge of head into main ead3dc0 (current main).
+
+### Side-by-side (reference risc-lab cba2465 against head; main ead3dc0 as the before)
+
+- The reference's own specs, unfiltered (transactions 12, smoke, phone; 14 tests), run by me against three builds: reference 14/14 pass; head 11/14 pass, the three failing are "advanced filters", "clicking a row opens the transaction details" and "details link to screening", exactly the differences the person accepted (no More filters and rows do not open until RISC-54, screening outside); main 0/14 (placeholder page).
+- My own sweep of `/transactions`, reference against head, Date frozen at 2026-12-21T10:00Z in both (the seed is generated relative to now): 87 inputs (64 URL queries: every param at, around and past its edges, malformed values, case, encoding, combinations; 23 interaction sequences: chips, quick ranges, sort headers, selects, search with spaces/quotes/ampersand, KPI toggle, Clear (n), Clear filters, Show all customers, next page, page size). Compared per input: URL after load and after each step, the four stat cards, the range label, Clear (n), select values, search value, chip pressed states, Export enabled and label, banner, empty state, alerts, page size, header sort state, every row's visible text, console errors, and for 7 inputs the exported CSV (file name with the date masked, raw bytes by SHA-256, toast).
+- Environments: en-US/UTC, ar-EG/Pacific/Kiritimati (non-Latin digits, UTC+14), de-DE/America/Los_Angeles; plus a failure run (mock failure rate 1, 3 inputs). Result in each: every input equal, including every CSV byte for byte, except one group.
+- The one group (5 inputs, every environment): the customer banner's DOM `textContent` has a space between the customer link and "Show all customers" in head and none in the reference. Rendered gap (10 px), `innerText` and a screenshot of the banner are identical byte for byte, so I set it aside as not user-visible. Masks: the CSV file name's date only. Nothing else masked or normalised.
+- Not compared: the three RISC-54 behaviours above (accepted), mobile layout beyond the phone spec.
+
+### Sensitivity (my own mutants, applied blind by token in a fresh clone)
+
+Undo (main's page, rules file removed): all 16 card unit tests fail; main build fails all 14 reference specs. Single-fault mutants of the rules and page: export cap, CSV quote doubling, default sort direction, default page size, day length in quick ranges, local instead of UTC dates, page reset on filter change, channel list separator, "(first 200)" threshold, net sign, high-risk mark text, Exporting label, is-loading class, chip pressed attribute, KPI hint text, banner button label, empty-state title: 19 applied, 19 killed, none survived (two token guesses did not apply and were retried by another token). Detail: `docs/cards/RISC-53-verify-2/summary.txt`.
+
+### Gaps
+
+None inside a criterion. Outside the criteria: rows do not open and there is no More filters panel until RISC-54 (accepted); the screening link is outside this card (accepted).
