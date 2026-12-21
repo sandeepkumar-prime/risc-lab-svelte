@@ -269,3 +269,12 @@ all resolved above, none a new known difference:
 6. The search timing (250 ms, unchanged text, newest wins, chosen name, failure): AC4.
 Checked with no finding: validators, the request body, after-save, prefill and preset, the leave guard's wording,
 Known difference 1, and the config change against every pinned acceptance test (SA-2).
+
+### The person's answer (RISC-Q105, 2026-12-21, defaults accepted)
+
+1. Criteria AC1 to AC6 as proposed above are the person's criteria; Known difference 1 is **intended**.
+2. The profile spec "investigators can open a case directly from the profile" runs in this card's
+   `case-create-desktop` project.
+3. Consequence agreed as below.
+
+Consequence: contained (client-side page over the in-browser mock back end; no real data, money, security or other teams' code)
