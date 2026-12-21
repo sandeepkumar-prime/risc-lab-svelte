@@ -1,0 +1,85 @@
+# RISC-53: Transactions, transaction explorer page
+
+Port the reference's Transactions page (`/transactions`, `transaction-explorer.component.{ts,html}`) to `src/routes/(app)/transactions/+page.svelte`, today RISC-15's placeholder. Slice of RISC-1. Branch `card/RISC-53`.
+
+## Assess, the card lead (ripley, lead-hardayal), 2026-12-21
+
+### In one paragraph
+
+Everything the page stands on is on main: `customer.transactions()` and the mock `GET /api/transactions` with totals (RISC-29, RISC-8), the list components, modal, toast, countries and `HIGH_RISK_COUNTRIES`. What is missing is the page itself: about 310 reference lines (175 component, 135 template). At the rate the customer list (227 to 367, 1.6x) and alert queue (271 to 442, 1.6x) ports grew, that is about 500 lines here, over the 400-line slice limit. I propose a split in two (below); the question is on the card.
+
+Change readiness (`prime:change-readiness`, `--intent` with the page, the customer service and the page-spec config): **proceed with review**. Not "proceed" only because there is no codebase assessment, no measurable CI gate for a planned change and no canary; nothing points at a risk. Card: `~/.readiness/work/changes/Port-the-old-Transactions-explorer-p-2026-12-21.md` on the runner's machine; log `.prime/tmp/RISC-53/logs/change-readiness.log` in the programme folder.
+
+### Where the application sits
+
+- New app: `risc-lab-svelte`, repository root; worktree `.prime/tmp/RISC-53/work` in the programme folder, branch `card/RISC-53` from main `b1d8136` (GitHub's main head on 2026-12-21; pushed and linked from the card).
+- Reference (read only): `risc-lab` at `cba2465`: `src/app/features/transactions/transaction-explorer.component.ts` (175), `.html` (135), `transactions.module.ts` (route `''`, title `Transactions · RiskGuard`).
+
+### Baseline (before the change)
+
+Main `b1d8136`, pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50728975040 (success): acceptance checks 115 of 115, build output 2 of 2, unit 1773 of 1773 in 107 files, e2e 115 (main config) + 41 (page specs) + 16 (onboarding) + 19 (alert detail) + 15 (profile), none failed. 2,096 of 2,096 pass. Log: `.prime/tmp/RISC-53/logs/main-ci.log` in the programme folder.
+
+### Commands (the new app's own)
+
+`npm ci`; `node --test tests/acceptance/*.test.mjs`; `npm run check`; `npm run typecheck:e2e`; `npm run build`; `node --test tests/build/*.test.mjs`; `npm run test:unit`; `npm run test:e2e` (five Playwright configs; builds and previews on 4317 itself, or `BASE_URL`). Pipeline: `.github/workflows/ci.yml`, job `ci`. Written to `.prime/facts.md` ("Target build and test"), which had only the reference's line.
+
+This machine (WSL) has no Linux npm, so local runs go in `mcr.microsoft.com/playwright:v1.65.2-noble` with the checkout mounted at `/w`, as RISC-14 and RISC-48 did.
+
+### Change map
+
+- Lands in:
+  - `src/routes/(app)/transactions/+page.svelte` (placeholder now): page header with Export CSV; four stat cards (matching, inflow, outflow with net, flagged as a toggle button); toolbar (search, Direction, Monitoring flag, More filters, Clear (n)); Channel chips (`role=group` "Channels", `aria-pressed`); Quick date ranges (7, 30, 90 days, UTC dates from now); More filters panel (From, To, Min and Max amount, Counterparty country from `referenceData.countries()`; opens by itself when one of those is set); customer banner with "Show all customers"; error with retry, skeleton, empty state with "Clear filters"; table (date `MMM d` / `HH:mm`, id, customer link, channel chip, counterparty with flag, country name and " · high-risk", signed amount, Flagged badge), sortable on date, id, customerName, channel, counterparty, amount; pagination 25, 50, 100; row click or Enter opens the details modal (title "Transaction <id>", hero, details list, links Screen counterparty, All activity for customer, Related alerts when flagged).
+  - A pure module beside it (`transaction-list.ts`, as `customer-list.ts` and `alert-list.ts`): defaults, `parse` from the query string, `update` to the query string with defaults dropped and page reset to 1, channel toggle, quick range, active filter count, net, CSV text (12 columns, every value quoted, `"` doubled) and the toast text ("<n> of <total> transactions exported", " (first 200)" when over 200).
+  - `playwright.pages.config.ts`: this card's reference titles in a list of its own (as RISC-47 and RISC-48 did).
+  - `e2e/transactions.spec.ts`: the reference's file copied byte-identical (not on the target yet).
+- Uses, on main: `customer.transactions` (RISC-29, AC3 proves its request), `api` and `errorMessage` (RISC-11), PageHeader, StatCard, EmptyState, ErrorState, Skeleton, Pagination, SortHeader, Modal, Badge, `countryName`, `flag`, the date formatter, `toast`, `referenceData.countries()`, `HIGH_RISK_COUNTRIES`.
+- Mock back end (on main, `src/lib/core/mock/mock-api.ts` line 616, reference specs in `mock-api.customers.spec.ts`): `GET /api/transactions` filters customerId, channel (list), direction, flagged, country, min and max amount, from, to, q; sorts; pages; and answers `totals` (inflow, outflow, flagged) over the whole filtered set. Nothing to add.
+- Entry points: the sidebar link; the customer 360's "Transactions" shortcut (`?customerId=`); "All activity for customer" in the modal; a bookmark with any filter in the query. What runs it: the static build served by `vite preview` (pipeline) or any static host; no job or scheduler. On success the page reads only (no write to the mock database); Export makes a browser download `transactions-<UTC date>.csv` of up to 200 rows and toasts "Export ready". On failure the list shows the error state with Try again (RISC-11's `errorMessage`); a failed export only clears "Exporting…"; a rejected token sends the person to `/login?expired=1` (RISC-11).
+
+### The old app's gates
+
+In `.prime/facts.md` (Reference gates); nothing new to add.
+
+### Side-by-side
+
+The reference's `e2e/transactions.spec.ts` (12 tests, copied unchanged into a scratch copy of main) and the `/transactions` rows of the smoke, keyboard and phone specs, run against the new app's main build (`b1d8136`, Playwright image, retries 0) with a scratch config (`.prime/tmp/RISC-53/sbs/sbs-risc53.config.ts`, not committed). The reference side is RISC-6's baseline (`docs/cards/RISC-6-e2e-baseline.txt`), where all pass.
+
+| Spec | Reference `cba2465` | New app `b1d8136` |
+|---|---|---|
+| `transactions.spec.ts` "Transaction explorer" (12) | 12 pass | 12 fail |
+| `resilience.spec.ts` Smoke `/transactions` | pass | fail |
+| `resilience.spec.ts` "table rows open with Enter and dialogs close with Escape" | pass | fail |
+| `mobile.spec.ts` "/transactions has no horizontal page scroll" | pass | fail |
+
+Input count 15, differences 15, one group: the page is RISC-15's placeholder, with no level-one "Transactions" heading and no table, so each spec stops at its first look (for example the explorer's `beforeEach`: `getByRole('heading', { name: 'Transactions', level: 1 })` not found; the keyboard spec: no `table tbody tr`). Log: `.prime/tmp/RISC-53/logs/sbs-new.log` in the programme folder.
+
+Not this card's to turn on: "details link to screening the counterparty" ends on `/screening` with a "Results for" heading, and "Customer 360 header shortcuts open screening and transactions" needs Screening too; `/screening` is a placeholder with no card (risk note posted). The page's own link address is provable here (`/screening?name=<counterparty>&country=<code>`).
+
+### INVEST and slice (`prime:slicing`)
+
+- Independent: yes, needs only what is on main.
+- Negotiable, Estimable: yes; same shape as the customer list and alert queue.
+- Valuable, Testable: yes; each spec is a flow a person can try.
+- Small: no. About 500 lines by the 1.6x the two list ports grew (above), against about 400; roadmap of about five steps (rules module, list and stat cards, filters and URL, modal, export and pipeline wiring).
+
+The first part that could merge by itself: the list without the More filters panel and the details modal. Proposed split:
+- **Slice A, "Transactions: explorer list"** (this card, retitled): stat cards with the flagged toggle, search, Direction and Monitoring flag selects, Channel chips, Quick date ranges, customer banner, filters in the URL, sort, pagination, error, loading and empty states, Export CSV with its toast. Specs: totals, channel chips, selects, flagged card, quick ranges, sort, customer deep link, empty state, export (9), smoke and phone rows: 11. About 390 lines.
+- **Slice B, "Transactions: more filters and transaction details"** (new card, after A): the More filters panel (From, To, amounts, country) and the row details modal with its three links. Specs: "advanced filters…", "clicking a row opens…", "table rows open with Enter…" (3); the screening-link spec waits for a Screening page. About 115 lines.
+
+Until B, A would show rows that do not open and no More filters button (a known difference for the person to agree, as RISC-47's was).
+
+### Question asked (Assess)
+
+The split, one item, default: split as above; the other choice is one card of about 500 lines, as the alert queue went in at 442. A split is a person's act; the exit criterion "one slice, or a person agreed its slices" waits on it.
+
+### Decisions I took (SA-3)
+
+- Local runs in Playwright's image (no Linux npm on this machine); card branch pushed over HTTPS (SSH host key fails here).
+- The side-by-side's spec file is a scratch copy of the reference's, written from the reference working copy (this session may not copy files out of it directly); committed byte-identical in Test design, checked against `risc-lab` then.
+- The pure module beside the page, as RISC-16, RISC-29 and RISC-36 did.
+
+### Decisions for Plan (each with my proposed default)
+
+1. Criteria (slice A): the 9 explorer specs, smoke and phone rows pass unchanged in the page-spec run; the rules module's parse, update, CSV text and toast text equal the old component's (unit, from the old code); existing tests unchanged, check, build and pipeline green. Default: as listed.
+2. Known differences: slice A only, rows do not open and no More filters until slice B. Default: intended, until slice B.
+3. Consequence: contained (a read-only page over the in-browser mock back end; the export is a local download). Default: contained.
