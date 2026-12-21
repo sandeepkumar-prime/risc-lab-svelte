@@ -101,3 +101,32 @@ Consequence (proposed): contained, a read-only page over the in-browser mock bac
 - Open: the Plan question (criteria, known differences, consequence). Design and roadmap follow the answer.
 - Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about five tasks (Test design: spec copy, config list and projects, acceptance tests AC1 to AC6, unit tests from the old code; service `list` and pure module; page; sensitivity check and pipeline green), add the tasks to the card, have the design read fresh, then Test design.
 - Waits on: no card.
+
+### The person's answer (RISC-Q117, rajat.manik, 2026-12-21 18:36, all defaults)
+
+1. Criteria: AC1 to AC6 as proposed above. They are the person's criteria from here on; this file does not restate them.
+2. Known difference 1 (a row opens RISC-59's placeholder): intended, until RISC-59. Known difference 2 (the editor's tests and `/sar/SAR-00501` rows not run here): outside this card, proved by RISC-59.
+3. Consequence: contained.
+
+Consequence: contained (a read-only page over the in-browser mock back end; no data written, no auth or money logic changed)
+
+### Design
+
+The shape of RISC-51's case list, smaller (no board view, no assignee list, no "new" button):
+
+- **Service.** `sars.list(query: ListQuery, signal?: AbortSignal)` in `src/lib/core/services/sars.ts`: `api.get<Paged<Sar>>('/api/sars' + toQuery(query), { signal })`, as `cases.list`. Nothing else in the service changes.
+- **Pure module** `src/routes/(app)/sar/sar-list.ts`, no Svelte, no `$app` import: `SarFilters`, `DEFAULTS`, `JURISDICTIONS`, `SAR_STATUSES` (`Object.keys(SAR_STATUS_LABEL)`, in order), `parseFilters(p)` (the old `parse`), `filtersToSearch(filters, patch)` (the old `update`: `{...filters, page: 1, ...patch}`, keys equal to the default left out, in the DEFAULTS key order, encoded as RISC-51's `filtersToSearch` encodes), `clearSearch()` (empty string: the old `clear` drops every key, pageSize and sort included), `countByStatus(items)` (the old reduce: only statuses present get a key), `toggleStatus(current, s)` (`current === s ? '' : s`), `listQuery(f)` (the filters as the old `sars.list(f)` sends them). Every function here is a straight port, line for line, of the code quoted in Assess.
+- **Page** `src/routes/(app)/sar/+page.svelte` replaces the placeholder. It reads `page.url` from `$app/state`; an `$effect` on the search string (plus a `refresh` counter for Retry) sets `filters`, `loading = true`, `error = ''`, aborts the previous request's `AbortController` and starts `sars.list(listQuery(f), signal)`; a stale answer or failure is dropped (the old `switchMap`). On mount, one `sars.list({ pageSize: 1000 })` fills `counts`; its failure is ignored and the strip keeps `–` (the old code subscribed with no error handler). Filter changes call `goto('?' + filtersToSearch(...), { keepFocus: true, noScroll: true })`; `goto` with the same path keeps the page component, so the table stays while the next page loads (`is-loading`). The markup follows the old template element for element and class for class (so `app.css`'s `.status-strip`, `.table--clickable`, `hide-md`, `hide-sm` apply unchanged), with the shared components already on main. The row click opens `/sar/<id>`; the id link stops propagation.
+- **Tests' place.** `e2e/sar.spec.ts` copied byte-identical from the reference. `playwright.pages.config.ts` lists the 4 "SAR register" titles and adds this card's desktop and phone projects with a `grep` on them (as RISC-53 and RISC-56); `playwright.config.ts` desktop `testIgnore` gains `**/sar.spec.ts`, so the deferred editor tests do not run in the main config. The `/sar` smoke and phone rows join the pages config's list the way RISC-51 added `/cases`.
+- **Unit tests** `src/routes/(app)/sar/sar-list.spec.ts` (AC3, the pure module, cases taken from the old code's branches) and `page.svelte.spec.ts` (AC4, browser mode with a stubbed `sars` service and RISC-51's `page-state` stand-in pattern: count request of 1000 once, one list request per address change with the address's filters, a newer request aborts the older, failure shows ErrorState and Retry reloads with the same filters, Clear navigates to an empty query).
+- **Acceptance tests** `tests/acceptance/RISC-58-AC<n>-*.test.mjs`, one per criterion, as the earlier cards: AC1 the spec file is byte-identical to the reference's and its 4 register titles are in the pages config; AC2 smoke and phone rows listed and the role tests unchanged; AC3 and AC4 the unit spec files exist and name each rule; AC5 `npm run check` and the style budget test; AC6 no existing test file changed against main (SA-2).
+
+Decisions I took (SA-3): `AbortController` rather than a request counter, as `cases.list` already takes a signal; the counts request is not aborted or retried (the old one was neither); no new shared component.
+
+### Roadmap (also the card's tasks)
+
+1. Test design: copy `e2e/sar.spec.ts`; Playwright config lists and projects; acceptance tests AC1 to AC6; unit specs for AC3 and AC4 written from the old code. Commit before any build; draft pull request; pipeline red on the new tests.
+2. Service `sars.list` and the pure module `sar-list.ts`: AC3 unit tests green.
+3. The page `+page.svelte`: AC1, AC2 and AC4 green locally.
+4. Sensitivity check (`prime-sensitivity`) on the pure module and the page; fix any surviving mutant's gap with a test, never by weakening one.
+5. Pipeline green on the final commit with the acceptance tests unchanged; pull request ready for review.
