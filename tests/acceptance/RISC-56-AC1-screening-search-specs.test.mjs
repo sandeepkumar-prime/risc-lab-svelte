@@ -45,8 +45,8 @@ const DEFERRED = [
 	)
 ];
 
-const OTHER_LISTS = ['alertQueueSpecs', 'caseDetailReadSpecs', 'caseDetailActionSpecs', 'caseListSpecs', 'transactionListSpecs'];
-const OTHER_PROJECTS = ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone', 'transactions-desktop', 'transactions-phone', 'screening-phone'];
+const OTHER_LISTS = ['alertQueueSpecs', 'caseDetailReadSpecs', 'caseDetailActionSpecs', 'caseListSpecs', 'transactionListSpecs', 'transactionDetailSpecs'];
+const OTHER_PROJECTS = ['desktop', 'mobile', 'case-detail-desktop', 'case-detail-phone', 'case-actions-desktop', 'case-list-desktop', 'case-list-phone', 'transactions-desktop', 'transactions-phone', 'transactions-details-desktop', 'screening-phone'];
 
 /** The project's block in the pages config, from its name to the next project. */
 function block(name) {
