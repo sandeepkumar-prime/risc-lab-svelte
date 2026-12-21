@@ -278,3 +278,33 @@ Known difference 1, and the config change against every pinned acceptance test (
 3. Consequence agreed as below.
 
 Consequence: contained (client-side page over the in-browser mock back end; no real data, money, security or other teams' code)
+
+## Test design, the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+Tests committed before any build: `dbd034f`. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/22.
+
+| Criterion | Test | How |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-52-AC1-case-create-specs.test.mjs` | `e2e/cases.spec.ts` blob equals risc-lab `cba2465`; the new `case-create-desktop` project's grep (`caseCreateSpecs`) selects the three "Opening a case" titles and nothing else of the spec; no other list of any run selects the card's five titles; other cards' pinned lines stay. That the three pass is the pipeline's E2E step. |
+| AC2 | `tests/acceptance/RISC-52-AC2-smoke-profile-specs.test.mjs` | `resilience.spec.ts` and `customers.spec.ts` blobs equal `cba2465`; the project selects the `/cases/new` smoke row and the profile's "Open case" spec; RISC-30's `profileSpecs` still leaves it out. That both pass is the E2E step. |
+| AC3 | `src/acceptance/risc-52/AC3-case-create-request.spec.ts` (node), `AC3-case-create-submit.svelte.spec.ts` (Chromium) | Defaults, validators (8/120 and 20 limits, raw length), the body's exact JSON (keys in the old order, `assigneeId` last and left out for "Team queue", no search text), `cases.create` posting to `/api/cases`; on the page: nothing sent while any rule fails and all three messages shown, the e2e choices' body, "Creating…" disabled, success toast and `goto('/cases/CS-02056')`, a failed create keeps the form. |
+| AC4 | `AC4-case-create-rules.spec.ts` (node), `AC4-case-create-page.svelte.spec.ts` (Chromium) | `fromCustomer`, `cleared`, `toggle`, `linkedAmount`, `investigators`, `searchFor`; on the page: choice sets priority, type, prefill and loads open alerts (`pageSize: 50`), linked count and amount, no-alerts and failed-load text, "Change", the preset and a failed preset, investigator options, when each message shows, and the search timing on fake timers (250 ms after the last keystroke, under 2 characters, unchanged text, newest answer only, suggestion content, failure). |
+| AC5 | `AC5-case-create-leave.svelte.spec.ts` (Chromium) | The page's `beforeNavigate` callback (through RISC-11's `confirmLeave`) is handed a link navigation by hand: not held untouched, after the preset and prefill, after "Change", or after focus alone; held after typing in the search, title or summary, each select, ticking an alert, and an undone edit; not held after a successful create, held after a failed one. The dialog's wording, Cancel and Discard are the e2e spec (AC1) and RISC-11's AC4 tests. |
+| AC6 | `tests/acceptance/RISC-52-AC6-tests-unchanged.test.mjs` | No test file of main's tip changed or removed; every card test named by its criterion. `check`, `typecheck:e2e`, `build`, every test and the pipeline: observed on the last commit's run. |
+
+Expected values were worked from the old component's code (cited by line in each file's header); there is no recorded
+output of the old page beyond the five e2e specs, which run unchanged. One reading made precise while writing AC4:
+the customer message's "again after Change" holds once "Create case" has touched the customer control (old html line
+22, `customerId.touched && !customer`); "Change" before any "Create case" shows no message, and a test pins that.
+
+How step 3 was done: before the build every new test ran and failed for the missing page or module only (Vitest: 75
+of 75 failed, reasons "case-create.ts is missing", "cases.create is not exported yet", or the placeholder lacking the
+form's fields; node: AC1 and AC2's project checks failed on the missing `caseCreateSpecs`, the blob and title checks
+passed; AC6 passed). `npm run check` passed with the tests in. The set-up and checking code of each kind then ran
+against the build (Build section).
+
+Red run on `dbd034f`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50747445387. The pipeline stops
+at its first failing step, "Acceptance checks": AC1's five and AC2's two project checks fail, each on the missing
+`caseCreateSpecs` / `case-create-desktop` (the page is not built); the blob, title and AC6 checks pass. The Vitest
+tests (AC3 to AC5) do not run there, so their red is the local run above, each failing for the missing module or page.
+New behaviour, so no sensitivity check is owed by Test design; Build runs one anyway (break one rule, see its test fail).
