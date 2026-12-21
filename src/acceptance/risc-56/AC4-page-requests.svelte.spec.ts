@@ -45,7 +45,7 @@ async function until(ok: () => boolean, what: string): Promise<void> {
 async function open(url = 'http://localhost/screening'): Promise<HTMLElement> {
 	page.url = new URL(url);
 	const Page = await screeningPage();
-	const c = render(Page).container;
+	const c = (await render(Page)).container;
 	await until(() => !!c.querySelector('input[placeholder="Full name of a person or entity…"]'), 'the search form (RISC-56 is not built yet)');
 	return c;
 }

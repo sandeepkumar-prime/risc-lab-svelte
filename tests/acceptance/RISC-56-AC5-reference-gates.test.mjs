@@ -14,9 +14,14 @@ const CI = '.github/workflows/ci.yml';
 test('AC5 strict TypeScript over the routes and the services runs as npm run check, a pipeline step', () => {
 	const tsconfig = text('tsconfig.json');
 	assert.match(tsconfig, /"strict":\s*true/, 'tsconfig.json is strict');
-	assert.doesNotMatch(tsconfig, /"exclude"[^\]]*(routes|lib)/, 'tsconfig.json leaves neither the routes nor lib out');
+	assert.doesNotMatch(tsconfig, /"exclude"[^\]]*routes/, 'tsconfig.json does not leave the routes out');
 	const check = packageJson().scripts?.check ?? '';
 	assert.match(check, /svelte-check --tsconfig \.\/tsconfig\.json/, 'npm run check runs svelte-check over tsconfig.json');
+	// The service is under src/lib/core, which the root leaves to its own tsconfig (RISC-8): strict by extension.
+	assert.match(check, /tsc -p src\/lib\/core\/tsconfig\.json --noEmit/, 'npm run check type-checks src/lib/core');
+	const core = text('src/lib/core/tsconfig.json');
+	assert.match(core, /"extends": "\.\.\/\.\.\/\.\.\/tsconfig\.json"/, "src/lib/core keeps the root's strict flags");
+	assert.match(core, /"include": \[\s*"\."/, 'it includes src/lib/core, services among it');
 	assert.match(text(CI), /- name: Check\s+run: npm run check/, 'the pipeline runs npm run check');
 });
 

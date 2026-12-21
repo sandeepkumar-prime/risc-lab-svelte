@@ -7,11 +7,19 @@
 // path, as RISC-53's tests do, so a missing module or export fails test by test and not the type check. The
 // contract is the design's (docs/cards/RISC-56.md, Plan). Inputs: the mock back end's own seed (its watchlist and
 // its 25 screening runs) and hand-made edge cases.
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { ScreeningRequest, ScreeningRun, WatchlistEntry, WatchlistSource } from '../../lib/core/models';
 import type { ConfirmOptions } from '../../lib/core/services/confirm.svelte';
-import { buildSeed } from '../../lib/core/mock/seed';
 import { formatDate } from '../../lib/format';
+
+// The seed is read by path: a static import would put RISC-8's unchanged core files under svelte-check's
+// verbatimModuleSyntax rule, which they do not follow (as RISC-53's Build note on core/reference.ts says).
+type Seed = { watchlist: WatchlistEntry[]; screenings: ScreeningRun[] };
+const seedModules = import.meta.glob('/src/lib/core/mock/seed.ts');
+async function buildSeed(now: number): Promise<Seed> {
+	const m = (await seedModules['/src/lib/core/mock/seed.ts']()) as { buildSeed(now: number): Seed };
+	return m.buildSeed(now);
+}
 
 type Decision = ScreeningRun['decision'];
 
@@ -108,8 +116,8 @@ const old = {
 };
 
 // ---- Inputs ----
-const SEED = buildSeed(Date.parse('2026-12-01T09:30:00Z'));
-const WATCHLIST_PAGE = [...SEED.watchlist].sort((a, b) => a.id.localeCompare(b.id)).slice(0, 40);
+let SEED: Seed;
+let WATCHLIST_PAGE: WatchlistEntry[];
 const entry = (id: string, name: string, type: WatchlistEntry['type']): WatchlistEntry => ({
 	id,
 	name,
@@ -120,9 +128,8 @@ const entry = (id: string, name: string, type: WatchlistEntry['type']): Watchlis
 	program: 'PEP',
 	addedAt: '2020-01-01'
 });
-const ENTRY_LISTS: WatchlistEntry[][] = [
-	WATCHLIST_PAGE,
-	[...SEED.watchlist],
+let ENTRY_LISTS: WatchlistEntry[][];
+const HAND_LISTS: WatchlistEntry[][] = [
 	[],
 	[entry('1', 'Madonna', 'individual')],
 	[entry('1', 'Ana Ab', 'individual'), entry('2', 'Bo Li', 'individual')],
@@ -135,14 +142,21 @@ const DECISIONS: Decision[] = ['cleared', 'true_match', 'escalated', 'pending'];
 const NAMES = ['', 'Y', ' Y', 'Y ', '  ', 'Yu', ' Yu ', '   a', 'Yusuf Silva', '\tY\t'];
 const SOURCE_SETS: WatchlistSource[][] = [[], ['PEP'], [...OLD_SOURCES], ['UK HMT', 'OFAC SDN']];
 const SCORES = [0, 1, 69, 70, 85, 89, 89.9, 90, 94, 94.99, 95, 99, 100, 101, -1, NaN];
-const RUNS: ScreeningRun[] = [
-	...SEED.screenings,
+let RUNS: ScreeningRun[];
+const HAND_RUNS: ScreeningRun[] = [
 	{ id: 'SCR-1', query: 'a', at: '2026-01-02T03:04:05Z', by: 'x', hitCount: 0, topScore: 0, decision: 'cleared', hits: [] },
 	{ id: 'SCR-2', query: 'b', at: '2026-12-31T23:59:59Z', by: 'x', hitCount: 1, topScore: 86, decision: 'pending', hits: [] },
 	{ id: 'SCR-3', query: 'c', at: '2026-07-04T12:00:00.000Z', by: 'x', hitCount: 2, topScore: 95, decision: 'pending', hits: [] },
 	{ id: 'SCR-4', query: 'd', at: '2026-03-15T00:00:00Z', by: 'x', hitCount: 0, topScore: 97, decision: 'pending', hits: [] }
 ];
 const THRESHOLDS = [70, 85, 100];
+
+beforeAll(async () => {
+	SEED = await buildSeed(Date.parse('2026-12-01T09:30:00Z'));
+	WATCHLIST_PAGE = [...SEED.watchlist].sort((a, b) => a.id.localeCompare(b.id)).slice(0, 40);
+	ENTRY_LISTS = [WATCHLIST_PAGE, [...SEED.watchlist], ...HAND_LISTS];
+	RUNS = [...SEED.screenings, ...HAND_RUNS];
+});
 
 describe('RISC-56 AC3 the screening page rules', () => {
 	it('AC3 the decision prompt for each decision matches the old screening-decision.ts', async () => {
