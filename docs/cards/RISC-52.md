@@ -363,3 +363,47 @@ The page was not changed to fit any of them. The reviewer should weigh this comm
 
 README: the repository README carries no per-card sections (no earlier card added one), so the three parts are in
 the pull request description and here.
+
+## Build again after Review's send-back, the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+The blind reviewer found two guards no test caught. The page was right in both, so the page is unchanged and the
+answer is tests (`cb69643`). The operator's note asked for a test for every guard and control on the page too, so
+that is done as well: 32 new tests in three new files. No existing test changed; the harness gained an opt-in.
+
+### The findings, each answered
+
+1. `+page.svelte:161`, the customer rule on submit. New AC3 tests send "Create case" with only the customer missing
+   (once on a fresh form, once after "Change"), with valid title and summary: nothing is sent and only the customer
+   message shows. The title rule (7 characters, empty) and the summary rule (empty) now each have a test of their
+   own too.
+2. Known difference 1, the guards at `:108`, `:113`, `:116`, `:132`, `:133` and `:134`. The harness
+   (`src/acceptance/risc-52/harness.ts`) gains `stub.honourAbort`. When it is on, an aborted request rejects at
+   once with an `AbortError`, as `fetch` does. It is off by default. With it on by default, the existing test
+   "only the newest answer is shown" would stop catching a missing run guard, because the stale request would be
+   rejected first. The run guards are tested with the signal ignored: two customers' loads answer out of order, a
+   stale load fails late, and a load answers after "Change". The aborts are tested with the signal honoured:
+   "Change", a later preset choice, and leaving the page.
+
+### Every other guard and control (operator's note)
+
+- AC3 (`AC3-case-create-guards.svelte.spec.ts`): the shortest valid values are sent, and the type, priority and
+  investigator the person picks are what is sent (picked values that differ from the customer's defaults). Enter
+  in a field submits, but not while "Creating…". Cancel links to `/cases`. The title stops at 120 characters. The
+  summary's count is shown.
+- AC4 (`AC4-case-create-guards.svelte.spec.ts`): the search aborts the older request, ignores an older request's
+  late failure, clears its suggestions when the text is cut under two characters, ignores an answer to a text since
+  cut short, and does not search for the chosen customer's name. A click outside the search closes the suggestions.
+  Without `?customerId=` no preset is read. Leaving the page cancels the debounce, the search and the alert load.
+  Ticked alerts are not sent for the next customer.
+- AC4 (`AC4-case-create-role.spec.ts`, node): `+page.ts` waits for the layout's sign-in guard, then asks for
+  investigator, compliance officer or admin, and a refusal stops the load.
+- Already covered by earlier tests, left as they were: the leave guard, when the messages show, the debounce and
+  unchanged text, the preset and its failure, the ticks and amounts, and the failed create.
+
+### Sensitivity, round 3 (`.prime/tmp/RISC-52/sens/s3.json`, script `s3-run.py`, programme folder)
+
+There were 31 faults, one per guard or control, each put into the source alone and the 107 RISC-52 tests run. **31
+of 31 were killed.** One fault (F9, alerts not emptied on "Change") at first survived. The test "the alerts listed
+for one customer are gone after Change, while the next customer's load runs" was added, and it now kills F9. The
+two faults the review named, F1 (`:161` customer) and F4/F6/F7 (`:113`, `:133`, `:134`), are each killed by the new
+tests. Local: `npm run check` has 0 errors, and the RISC-52 Vitest run passes 107 of 107.
