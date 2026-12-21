@@ -115,3 +115,116 @@ spec (left out of RISC-30's run until this page exists) belongs here: it checks 
 3. Consequence: contained (client-side page over the mock back end; one write, to the mock database).
 
 Budget: $40 on the card; estimate $15 to $25 to Ready for review.
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-21
+
+### In one paragraph
+
+Port the old `CaseCreateComponent` as RISC-51 ported the list and RISC-13 the onboarding form: the rules as pure
+functions in `case-create.ts` beside the page, the page as thin markup over them with the onboarding page's
+touched / dirty pattern and `confirmLeave`. The reference's five specs then run unchanged in a project of their own.
+
+### Design
+
+- `case-create.ts`, from `case-create.component.ts` line by line:
+  - `CaseForm` (`customerId`, `title`, `type`, `priority`, `assigneeId`, `summary`, `alertIds`) and `DEFAULTS`
+    (type `aml`, priority `medium`, the rest empty).
+  - `fromCustomer(form, c)`: the old `selectCustomer` patch: `customerId`, priority = `c.riskLevel`, type
+    `sanctions` when `c.sanctionsHit` else `aml`, `alertIds` emptied, and `title` = `"<name> – "` (en dash) only
+    when the title is empty.
+  - `cleared(form)`: the old `clearCustomer` (`customerId` and `alertIds` emptied; type, priority and title kept).
+  - `toggle(ids, id)`, `linkedAmount(openAlerts, ids)`.
+  - `errors(form)`: `customerId` required; `title` required, 8 to 120 characters (Angular's `minLength` /
+    `maxLength` count the raw value, spaces included, and `required` fails only on the empty string); `summary`
+    required and at least 20. `shown(field)` = invalid and (touched or dirty), as the old `invalid()`; the customer
+    message also when the customer is touched and none is chosen.
+  - `toRequest(form)`: the old submit body: every field but the search text, `assigneeId` left out (undefined)
+    for "Team queue".
+  - `investigators(users)`: active users whose role is investigator or compliance officer, in the order given.
+  - `searchFor(q, chosenName)`: `null` (ask nothing, no suggestions) when `q.trim()` is under 2 characters or `q`
+    is the chosen customer's name; else the query `{ q, pageSize: 6 }`.
+- `cases.ts`: `create(req)`: `api.post<Case>('/api/cases', req)`, and the `CreateCaseRequest` type from the old
+  service.
+- `+page.svelte`: the old markup and classes (`form-layout`, `card`, `field typeahead`, `input-icon`,
+  `dropdown dropdown--inline`, `dropdown__item`, `selected-entity`, `check-row`, `form-row`, `field__hint`,
+  `form-actions`). The search input with `use:autofocus`; the dropdown closes on `use:clickOutside`; the search
+  waits 250 ms after the last keystroke, skips an unchanged value, and a newer search cancels an older one (the old
+  `debounceTime`, `distinctUntilChanged`, `switchMap`); a failed search shows no suggestions. `dirty` is set by any
+  edit the person makes (typing in any field, a select, an alert checkbox), never by the page's own patches (the
+  preset, the title prefill), and never unset, as Angular's form `dirty`. `confirmLeave(() => dirty && !saved)`.
+  `?customerId=` is read once on load: `customers.profile(id)` then `fromCustomer`; a failure leaves the empty form
+  and shows nothing, as the old unhandled error did. On submit with errors: every field touched, nothing sent. On
+  success `saved`, toast success "Case created" / "<id> has been opened.", `goto('/cases/<id>')`; on failure the
+  button comes back (the error toast is `api`'s). The button reads "Creating…" and is disabled while sending.
+- `playwright.pages.config.ts`: `caseCreateSpecs` (the three "Opening a case" titles, the `/cases\/new$` smoke row,
+  the profile's "investigators can open a case directly from the profile") in one project `case-create-desktop`
+  over `cases.spec.ts`, `resilience.spec.ts` and `customers.spec.ts`, with its own grep, as RISC-47, -48 and -51
+  did. The name must not collide with any pinned project (`desktop`, `mobile`, `case-detail-*`, `case-actions-*`,
+  `case-list-*`). No phone project: the reference has no `/cases/new` phone row.
+
+### Roadmap (also the card's tasks)
+
+1. Acceptance tests, one per criterion, committed first and failing (Test design).
+2. `cases.create` and `case-create.ts` with the old rules; AC3 and AC4's unit tests pass.
+3. The page: subject (search, chosen customer, alerts), details, validation, create; the preset.
+4. The leave guard and the e2e project; AC1, AC2 and AC5 pass.
+5. Full pipeline green; sensitivity check (break one rule, see a test fail); move to Ready for review.
+
+### Known differences (the person's to categorise; my proposed category)
+
+1. Choosing a second customer quickly while the first one's open alerts are still loading: the old page showed
+   whichever answer came back last, so it could list the first customer's alerts under the second. The new page
+   keeps only the newest answer. No spec reaches it; it needs a change of customer within one request. Proposed:
+   **intended** (the alerts listed are always the chosen customer's).
+
+None other found: the list, detail and profile pages it links to are all on main.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1: The reference's `e2e/cases.spec.ts` stays byte-identical to risc-lab `cba2465`, and the new case-create run
+  passes its three "Opening a case" specs: "validates required fields before creating", "creates a case for a
+  customer with linked open alerts" and "warns before discarding a half-filled form".
+- AC2: The same run passes, unchanged from the reference, the smoke row "/cases/new" (`e2e/resilience.spec.ts`)
+  and "Customer 360 investigators can open a case directly from the profile" (`e2e/customers.spec.ts`).
+- AC3: For the same choices, the page sends the same create request as the old component: `POST /api/cases` with
+  the same fields and values (`customerId`, `title`, `type`, `priority`, `summary`, `alertIds`, and `assigneeId`
+  only when an investigator is chosen; never the search text), and sends nothing while a validation message
+  shows. Shown by unit tests with expected values from the old component's code (risc-lab `cba2465`).
+- AC4: The page's rules give what the old ones give: choosing a customer sets the priority to its risk level and
+  the type to Sanctions on a sanctions hit (else AML), empties the linked alerts and prefills the title
+  "<name> – " only when it is empty; "Change" clears the customer and its alerts; the investigator choices are the
+  active investigators and compliance officers after "Team queue"; the linked count and amount; the three
+  validation messages and when they show (field touched or edited, or "Create case" pressed); the customer search
+  asks nothing under two characters and asks for at most six; `?customerId=` preselects that customer. Shown by
+  unit tests.
+- AC5: Leaving the page after any edit asks "Discard unsaved changes?" ("Cancel" stays with the form as typed,
+  "Discard changes" leaves); leaving with no edit, after only the `?customerId=` preset, or after the case is
+  created asks nothing. Shown by component tests (the e2e spec in AC1 covers one path).
+- AC6:
+  - `npm run check`, `npm run typecheck:e2e` and `npm run build` pass.
+  - The existing tests are unchanged and pass, the build budgets among them.
+  - The new tests pass.
+  - The pipeline passes on the last commit.
+
+**Reference gates** (`.prime/facts.md`):
+- Type checking (reference `tsconfig.json`, strict, `strictTemplates`): AC6, through `npm run check` and
+  `npm run typecheck:e2e`.
+- Unit and e2e runners as RISC-7 set them (Vitest; `playwright.config.ts` and RISC-29's
+  `playwright.pages.config.ts`): AC1 to AC6.
+- Build budgets (reference `angular.json`: 4 kB of styles per component, 1.5 MB initial): AC6, through
+  `tests/build/RISC-11-AC7-component-styles.test.mjs` and `e2e/risc-15-budget.spec.ts`.
+- Linting: none in the reference, none here. Coverage thresholds: none in the reference (`karma.conf.js` only
+  reports), none here.
+
+**Proposed consequence:** contained. A client-side page over the mock back end in `localStorage`: its one write
+goes to the in-browser mock database; no real data, money, security or other teams' code; no file matches the
+consequence paths.
+
+### Decisions I took (SA-3)
+
+- The rules live in `case-create.ts` as pure functions, as `case-list.ts` and `customers/onboard` did, so AC3 and
+  AC4 are unit tests and the page stays markup.
+- The form's dirty and touched flags follow the onboarding page's pattern (RISC-13), which the person accepted.
+- The e2e specs get their own project and grep, because RISC-16's, -36's, -47's, -48's and -51's acceptance tests
+  pin the other projects' greps and the `test:e2e` script. RISC-30's profile run keeps leaving out the profile spec
+  (its AC1 test pins that); this card's project runs it.
