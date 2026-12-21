@@ -161,3 +161,34 @@ Findings (each resolved in the design or the roadmap):
 - Done: criteria agreed (RISC-Q104), consequence contained, design and roadmap above, tasks on the card, design re-read.
 - Next: Test design, task 1.
 - Waits on: no card.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Main moved on (RISC-51 merged, `ead3dc0`); merged into this branch before the tests, and the RISC-51 case-list projects kept beside this card's.
+
+| Criterion | Test | How it is shown |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-53-AC1-transaction-list-specs.test.mjs` (5): `e2e/transactions.spec.ts` blob `04db350e…` (risc-lab `cba2465`, checked against GitHub's own blob sha); `transactionListSpecs` selects the nine, none of the three deferred; project `transactions-desktop` only; no other list or run takes them; main run ignores the file | file checks pass; the nine e2e specs run in the pipeline's E2E step |
+| AC2 | `tests/acceptance/RISC-53-AC2-smoke-and-phone-specs.test.mjs` (3): resilience and phone specs unchanged; exactly the `/transactions` smoke and phone rows; on desktop and phone | file checks pass; the two rows run in the E2E step |
+| AC3 | `src/acceptance/risc-53/AC3-transaction-rules.spec.ts` (9, Vitest server): the port against the old component's own lines over 11 query strings x 13 patches, channels, 4 clocks x 3 ranges, CSV with quotes, commas, new lines and missing values, toast at 0 to 2,656 | Unit step |
+| AC4 | `tests/acceptance/RISC-53-AC4-reference-gates.test.mjs` (3): strict `tsconfig.json`, `npm run check`, the 4 kB style test over `src/`, both pipeline steps | gate; holds before and after; the pipeline's Check and Build output steps are the proof |
+| AC5 | `tests/acceptance/RISC-53-AC5-tests-unchanged.test.mjs` (2): no test file changed or removed against main's tip; card tests named `AC<n> ` | Acceptance step |
+
+Can each pass (step 3): AC3 run against the rules module written to the design (kept in the scratch folder, removed before the commit): 9 of 9 pass; AC1, AC2, AC4, AC5 and every earlier card's acceptance test: 142 of 142 pass on the test commit; `npm run check` and `npm run typecheck:e2e` pass. The eleven e2e specs pass on the reference (RISC-6 baseline).
+
+Red: pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50744661539 on `5130590`: Acceptance, Check, Type check e2e, Build, Build output pass; Unit fails with exactly the nine AC3 tests (2,230 others pass), each "transaction-list.ts is missing (RISC-53 is not built yet)". Gap: the pipeline stops there, so its E2E step is skipped; the eleven e2e specs were run locally on `5130590` (`playwright.pages.config.ts`, projects `transactions-desktop` and `transactions-phone`, retries 0): 11 of 11 fail, each because the level-one heading "Transactions" is not there (the placeholder page). An earlier run on `3dd07d8` (https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50744596772) failed at Acceptance on an AC4 check for the unbuilt module, which would have hidden the unit and e2e steps; that check was dropped in `5130590` and the run kept on record.
+
+Sensitivity check for Build: in a copy, (a) drop `page: 1` from `updateSearch` (AC3 "writing them back" must fail), (b) change `> EXPORT_LIMIT` to `>=` (AC3 toast must fail), (c) leave the flagged card without its toggle (AC1 "flagged KPI card" must fail).
+
+Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/21, linked from the card.
+
+Decision (SA-3): the run that made the test suite shallow (AC5's `git fetch --depth=1` in a full checkout) was undone with `git fetch --unshallow` before the merge; the test itself is RISC-48's, unchanged in behaviour.
+
+### Checkpoint (Test design done)
+
+- Learned: tests red for the missing page only; earlier cards' acceptance tests all pass with the new projects.
+- Decisions: two pages-run projects of this card's own; `transactions.spec.ts` ignored by the main run.
+- Open: tasks 2 to 5 (Build). The rules module written to the design is in the programme folder at `.prime/tmp/RISC-53/stash/transaction-list.ts` (passes AC3); a fresh lead may reuse or rewrite it.
+- Next step: Build, task 2, then the page (`+page.svelte`, the customer list's shape), sensitivity check, pipeline green, mark the pull request ready.
+- Stopped because the context passed half its budget at the end of Test design.
+- Waits on: no card.
