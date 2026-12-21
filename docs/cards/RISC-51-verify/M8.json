@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/case-list.ts",
+    "search": ".replace(/%3B/gi, ';');",
+    "replace": ".replace(/%3B/gi, ';').replace(/%2B/gi, '+');",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-51/verifier-1/new/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-51 2>&1",
+  "test_name": "search with a plus"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'search with a plus'",
+  "     Test Files  1 failed | 2 passed (3)\n          Tests  4 failed | 423 passed (427)\n       Start at  11:16:24\n       Duration  1.97s (tests 58%, transform 18%, worker 13%, import 11%)"
+ ]
+}
