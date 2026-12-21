@@ -192,3 +192,34 @@ Decision (SA-3): the run that made the test suite shallow (AC5's `git fetch --de
 - Next step: Build, task 2, then the page (`+page.svelte`, the customer list's shape), sensitivity check, pipeline green, mark the pull request ready.
 - Stopped because the context passed half its budget at the end of Test design.
 - Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Commits: `7d1424a` (task 2, `transaction-list.ts`, the stash module from Test design unchanged), `ddf443a` (tasks 3 to 5, `+page.svelte`, and `HIGH_RISK_COUNTRIES` added to `src/lib/core/reference.ts`). 431 lines added, tests excluded, at the agreed slice. No acceptance or existing test changed.
+
+Decision (SA-3): the page reaches `HIGH_RISK_COUNTRIES` through `core/reference.ts`, because importing `core/utils/risk-scoring.ts` directly makes `svelte-check` report that file's type imports, and RISC-8 pins its bytes (the door RISC-11 made for this). The design said the stale-load guard uses an `AbortController`; the page uses a plain `stale` flag in the effect's cleanup, the same behaviour (the service takes no signal). No departure from the known differences: rows do not open, no More filters.
+
+### Local runs on `ddf443a` (macOS, native npm; logs in the programme folder's `.prime/tmp/RISC-53/`)
+
+- Acceptance `node --test tests/acceptance/*.test.mjs`: 142 of 142 (`acceptance-build.log`).
+- `npm run check`: 0 errors (`check-build.log`). `npm run build`: passes (`build.log`).
+- Unit `npm run test:unit`: 2,239 of 2,239 in 112 files, AC3's 9 included (`unit-build.log`).
+- E2E `playwright.pages.config.ts`, projects `transactions-desktop` and `transactions-phone`, retries 0: 11 of 11 pass (AC1's nine, AC2's two; `e2e-build.log`), against 11 of 11 failing on `5130590` before the build.
+
+### Sensitivity check (scratch worktree `.prime/tmp/RISC-53/mut` at `ddf443a`, removed after)
+
+| Mutant | Test that must fail | Result |
+|---|---|---|
+| (a) `updateSearch` without `page: 1` | AC3 "writing them back: page reset to 1…" | failed, 8 others pass (`mutant-a.log`) |
+| (b) toast `> EXPORT_LIMIT` to `>=` | AC3 "the export toast text…" | failed, 8 others pass (`mutant-b.log`) |
+| (c) flagged card without its `onclick` | AC1 "the flagged KPI card toggles a flagged-only view" | failed at `toHaveURL(/flagged=true/)`, 9 others pass (`mutant-c.log`) |
+
+### Compared, not compared, known differences
+
+- Compared: the old app's nine explorer e2e tests, the `/transactions` smoke and phone rows (11 flows, the same spec files byte-identical); the rules against the old component's own code (11 query strings x 13 patches, channels, 4 clocks x 3 ranges, CSV, toast 0 to 2,656).
+- Not compared: "advanced filters…", "clicking a row opens…", "table rows open with Enter…" (RISC-54); "details link to screening…" and the Customer 360 screening shortcut (no Screening page).
+- Known differences (RISC-Q104): rows do not open and there is no More filters button until RISC-54; a bookmark with `from`, `to`, `minAmount`, `maxAmount` or `country` still filters and counts in Clear (n).
+
+### Pipeline
+
+See the done comment for the run on the final commit.
