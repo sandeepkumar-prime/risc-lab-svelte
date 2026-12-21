@@ -130,3 +130,18 @@ Decisions I took (SA-3): `AbortController` rather than a request counter, as `ca
 3. The page `+page.svelte`: AC1, AC2 and AC4 green locally.
 4. Sensitivity check (`prime-sensitivity`) on the pure module and the page; fix any surviving mutant's gap with a test, never by weakening one.
 5. Pipeline green on the final commit with the acceptance tests unchanged; pull request ready for review.
+
+### Fresh reader (Archie, archie, 2026-12-21) and how each finding is resolved
+
+The design above stands except where this list changes it; Test design and Build follow this list where they differ.
+
+1. Must fix, plain `goto` re-runs the `(app)` layout's sign-in load (it reads `url.search`) and the `/sar` role load. **Resolved:** the page uses RISC-51's shallow-routing pattern (`cases/+page.svelte`): filters `$derived` from `page.state.sarSearch ?? page.url.search`; `navigate(search)` calls `goto(\`${page.url.pathname}${search}\`, { reset: false, shallow: true, state: { sarSearch: search } })`, with the `pending`/`current()` address so two changes before the first lands build on each other; `sarSearch?: string` is added to `App.PageState` in `src/app.d.ts`.
+2. Must fix, `'?' + filtersToSearch(...)` would give `??`. **Resolved:** `filtersToSearch` and `clearSearch` return `?k=v...` or `''`, as RISC-51's, and are joined to the pathname as in 1.
+3. Should fix, the request layer writes the app-wide `loading` state. **Resolved:** the list request runs inside `untrack(...)`; the AC4 stub counts `loading.start/stop` as `cases/page.svelte.spec.ts` does, and asserts a change of it starts no load.
+4. Should fix, AC3 must show the same results as the old code. **Resolved:** the old `parse`, `update` (query-param building) and `clear` and the counts reduce are run on a table of inputs (a space, `+`, `&`, `page=0`, `page=abc`, `dir=ASC`, pageSize changes, each default, an unknown key) and their results committed as a golden file `src/acceptance/risc-58/AC3-sar-list-golden.json`, as RISC-51's. Tests: `src/acceptance/risc-58/AC3-sar-list-rules.spec.ts` and `src/acceptance/risc-58/AC4-page-requests.svelte.spec.ts`, not beside the page.
+5. Should fix, AC1 says the editor tests stay deferred. **Resolved:** AC1's acceptance test also asserts the new list selects none of the 11 editor titles nor the `/sar/SAR-00501` rows, and that `sar.spec.ts` runs in no main-config project and in no other pages project (`runsIn`, as RISC-56's).
+6. Should fix, the AC4 browser test needs a stand-in for `$app/state` with `state.sarSearch`. **Resolved:** `src/acceptance/risc-58/page-state.svelte.ts`, as `cases/page-state.svelte.ts`.
+7. Note, `encodeQuery`/`toSearch` are private in `case-list.ts`. **Resolved:** copied into `sar-list.ts`; `case-list.ts` stays unchanged.
+8. Note, untracked scratch files in the worktree. **Resolved:** `e2e/sbs-sar.spec.ts` and `sbs-risc58.config.ts` deleted (the side-by-side's result is in `.prime/tmp/RISC-58/logs/sbs-main.log`).
+
+Roadmap unchanged; step 1 now holds the golden file and the stand-in.
