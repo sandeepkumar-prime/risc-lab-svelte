@@ -1,0 +1,21 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/cases/case-list.ts",
+    "search": "['investigator', 'compliance_officer', 'admin']",
+    "replace": "['investigator', 'compliance_officer']",
+    "regex": false,
+    "all": false
+   }
+  ],
+  "test": "ln -sfn /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-51/verifier-1/new/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-51 2>&1",
+  "test_name": "AC4"
+ },
+ "details": [
+  "guard removed: the run failed (exit 1) and names 'AC4'",
+  "     Test Files  1 failed | 2 passed (3)\n          Tests  1 failed | 426 passed (427)\n       Start at  11:16:05\n       Duration  1.97s (tests 56%, transform 22%, worker 12%, import 11%)"
+ ]
+}
