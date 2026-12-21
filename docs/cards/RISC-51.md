@@ -561,3 +561,36 @@ sides held the same `list`, so main's version is kept with a line that this page
 `npm run check` 0 errors; `node --test tests/acceptance/*.test.mjs` 122 of 122; Vitest `src/acceptance/risc-51`,
 `src/routes/(app)/cases` and `src/acceptance/risc-36` 586 of 587 together, the one a 5 s timeout loading the seed
 module under this host's load (AC4 seed inputs); `src/acceptance/risc-51` alone 427 of 427, twice. E2E: the pipeline.
+
+## Build, round 5 after review, the card lead (ripley, lead-sandeep.kumar), 2026-12-21
+
+Review of 455d4e0 (Scully, send back: the filter controls show the address's state and nothing checks it). No app
+code changed; tests only, 2 added to `src/routes/(app)/cases/page.svelte.spec.ts` (30 in all), in 84b0f56:
+"a link with every filter set opens with each filter control showing it" (q, status, type, priority, assignee U2 from
+the reference users, overdue) and "a link with the other values of each filter ... and no filter shows the defaults"
+(all, kyc, low, unassigned; then a plain /cases shows active and empty controls). Acceptance tests unchanged.
+
+### Sensitivity (each binding removed from `+page.svelte` alone, page tests run, file restored)
+
+| Binding removed | Caught by |
+|---|---|
+| :155 search box `value={filters.q}` | both new tests |
+| :160 status `value` | both new tests |
+| :168 type `value` | both new tests |
+| :177 priority `value` | both new tests |
+| :190 assignee `value` | both new tests |
+| :205 overdue `checked` | the first new test |
+
+6 of 6 caught. Script: the scratch folder's `scripts/sensitivity.py`; output `sensitivity-r5.log`.
+
+### Main merged in (b8262d0)
+
+Main gained RISC-48 (case detail actions). Two conflicts, both kept from both sides: `playwright.pages.config.ts`
+keeps `caseListSpecs` and RISC-48's `caseDetailActionSpecs` and all three projects (case-actions-desktop,
+case-list-desktop, case-list-phone); `src/lib/core/services/cases.ts` is main's (the writes added) with the line that
+this page reads the same `list`.
+
+### Runs on the final commit (local; the pipeline is linked from the done comment)
+
+`npm run check` 0 errors; `npm run typecheck:e2e` clean; `npm run build` done; `node --test tests/acceptance/*.test.mjs
+tests/build/*.test.mjs` 131 of 131; `npm run test:unit` 2230 of 2230 (111 files). E2E: the pipeline.
