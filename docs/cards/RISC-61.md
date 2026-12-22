@@ -477,3 +477,38 @@ Not compared: page bodies of the dashboard, audit and system pages (placeholders
 ### Sensitivity
 
 15 mutants of my own with `prime-sensitivity`, each on a fresh copy. To write them I looked at the page's markup and single lines of the script, after the side-by-side runs. **13 killed:** page undone, own role unlocked, own switch unlocked, switch not locked while saving, officer may edit, Cancel leaves it off, no question, rows keyed by id, row left locked after a failure, saved row ignored, tab not exact, old error kept on retry, wrong role in the matrix. **2 survived:** findings 1 and 2.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-22, after Verify's send-back
+
+All three findings are fixed, and the avatar gap the blind reviewer named has a test too. No existing or acceptance
+test was changed; the new ones are in `src/acceptance/risc-61/AC4-visible-details.svelte.spec.ts` (10 tests).
+
+| Finding | What was done | Fault planted | Result |
+|---|---|---|---|
+| 1. Blank "Last sign-in" unnoticed | AC3 test of the eight texts, "just now" to "2y ago" | cell blanked | killed |
+| 2. Locked look unnoticed | AC4 tests: administrator (own row only, also while another row saves), officer (all rows) | class removed | killed |
+| 3. "Users & roles" highlighted at `/admin?x=1` | matched to the old app in `admin/+layout.svelte` (`8602331`); AC4 tests at six addresses | the fix undone | killed |
+| Reviewer: avatars unnoticed | AC3 test: each row's avatar, name and width | avatar removed | killed |
+
+- Tests first: `e23ffa2`, pushed before the fix. Its run fails on exactly the two query-string tests, 2495 others pass:
+  https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51095138149. The other eight new tests passed at
+  once, because the page was already right there; the planted faults show they would notice a break
+  (`docs/cards/RISC-61-sensitivity/7` to `10`, each alone on a fresh copy).
+- `npm run check`: no errors.
+- The final commit's pipeline run is in the done comment and under the pull request's checks.
+
+### Compared again
+
+`docs/cards/RISC-61-sbs/probe3.ts`, old build of `cba2465` and new build of `8602331`'s source, Chromium, en-US, UTC:
+the highlighted tab at 11 typed addresses (query string, fragment, both, empty `?`, trailing slash, the other two tabs),
+and each of eight rows' last sign-in text, locked class and opacity, for an administrator and an officer (16 rows).
+All 27 equal, nothing masked. The probe failed twice before that on its own blank page between addresses, on both apps
+alike; the fixture's console-error check is off in the recorded version. The earlier probes and screenshots were not
+rerun: the only source change is the tab condition.
+
+### Left as they are
+
+- Two stored users with one id, then a save: the new page shows an error, the old one carries on (Verify's table). Only
+  hand-edited browser storage gets there. Not fixed here, and no person has accepted it.
+- The Screening tabs on main have the same query-string difference. Another card's code: raised on the card as a risk.
+- Keyboard focus after a tab or menu click: the whole app, already raised by Verify.

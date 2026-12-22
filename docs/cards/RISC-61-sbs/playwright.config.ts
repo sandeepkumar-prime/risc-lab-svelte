@@ -22,7 +22,9 @@ export default defineConfig({
     { name: 'probe-old', testMatch: '**/probe.ts', use: { ...desktop, baseURL: OLD } },
     { name: 'probe-new', testMatch: '**/probe.ts', use: { ...desktop, baseURL: NEW } },
     { name: 'old2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: OLD } },
-    { name: 'new2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: NEW } }
+    { name: 'new2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: NEW } },
+    { name: 'old3', testMatch: '**/probe3.ts', use: { ...desktop, baseURL: OLD } },
+    { name: 'new3', testMatch: '**/probe3.ts', use: { ...desktop, baseURL: NEW } }
   ],
   // Projects old2 and new2 below run probe2.ts (Test design).
   webServer: [
