@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/admin/+page.svelte",
+    "search": "disabled={u.id === me || busyId === u.id}",
+    "replace": "disabled={busyId === u.id}"
+   }
+  ],
+  "test": "cp -Rc /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-61/work/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-61",
+  "test_name": "an administrator sees every user"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'an administrator sees every user'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +162ms         -  src/acceptance/risc-61/AC4-page-behaviour.svelte.spec.ts:55:16\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}

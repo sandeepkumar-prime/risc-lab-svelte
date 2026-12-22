@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/admin/+page.svelte",
+    "search": "{#each users as u (u)}",
+    "replace": "{#each users as u (u.id)}"
+   }
+  ],
+  "test": "cp -Rc /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-61/work/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-61",
+  "test_name": "the unsaved role stays while another row saves"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'the unsaved role stays while another row saves'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +161ms         -  src/acceptance/risc-61/AC4-page-behaviour.svelte.spec.ts:55:16\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af"
+ ]
+}
