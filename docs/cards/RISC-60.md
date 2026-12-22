@@ -620,3 +620,10 @@ Sensitivity: with the delay kept and `drop.abort()` removed, 5 tests fail (the f
 earlier 30 ms one). Locally on `762603c`: acceptance 208/208 (RISC-57's and RISC-60's AC6 included), build tests 2/2,
 `npm run check` 0 errors, `typecheck:e2e` and `build` clean; RISC-60, RISC-36 and `src/lib/core` unit tests
 503/503; `rules-desktop`, `rules-phone` and `screening-lists-desktop` 25/25.
+
+### Checkpoint (ripley, 2026-12-22)
+
+Build's exit criteria hold on `c13e76e` (pipeline 51076956598 green: acceptance 208, build 2, unit, e2e 127 + 110 + 16
++ 19 + 15; the pull request is mergeable with main). The move to Ready for review was refused: that stage is full
+(RISC-58, RISC-61). Decisions: the fix stays in the editor page, not `api.ts`. Open items: none. Next step: when
+Ready for review has room, move RISC-60 there with no further work. Waits on no card.
