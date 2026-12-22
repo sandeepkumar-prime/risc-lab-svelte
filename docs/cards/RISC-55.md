@@ -225,3 +225,43 @@ Two more tests cover faults of the same kind the reviewer did not name: the pane
 ### Pipeline
 
 `npm run check` has 0 errors locally. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
+
+## Verify, Verify (Tess), 2026-12-22
+
+**Verdict: sent back to Build.** The page behaves as the old one in every reachable input I ran, but no test guards one behaviour the person chose to keep: the greeting is fixed when the page opens.
+
+Checked blind at head `f1d4f44` (up to date with main `edc88bd`), against risc-lab `cba2465`. The wording of AC1 to AC4 used here is the one in the answered question on the tracker, since the full text is in this file, which I did not read. I read the card's tests and the Playwright configuration. For three mutants I also saw three source lines (the page's `title` line, the `greeting` signature, `RISK_COLORS`), after the side-by-side run was done.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 the old 15 dashboard checks pass unchanged | `RISC-55-AC1-dashboard-specs.test.mjs`; the 15 specs in the two dashboard projects | [head](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50997728630) | Holds: 15 of 15 passed. The four spec files have the same git blobs as risc-lab `cba2465` (compared by me) |
+| AC2 the greeting matches at the hour edges | `AC2-greeting.spec.ts`, `AC2-page-greeting.svelte.spec.ts` | head | Tests passed and behaviour matches, but **a test is missing** (finding 1) |
+| AC3 loading, error, data and role rules match | `AC3-dashboard-page`, `-bindings`, `-roles` | head | Holds: 26 tests passed |
+| AC4 existing tests unchanged, pipeline green | `RISC-55-AC4-tests-unchanged.test.mjs`; the whole pipeline | head | Holds: 2,420 unit tests in 131 files and every end-to-end run passed |
+
+Red run: [50786133899](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50786133899), "Unit tests" step, 4 of the card's test files failing (20 tests) before the build. `AC3-dashboard-bindings` was added later, after review, so it has no red run; the mutants below show it can fail. The other card tests are unchanged since `9db174b`.
+
+### Finding 1: nothing notices a greeting that changes while the page is open
+The person's answer (item 2) keeps "greeting fixed when the page opens". The page does this today: opened at 11:59 and refreshed at 12:30, old and new both still say "Good morning, Priya", and both say "Good afternoon, Priya" after leaving and coming back. But two mutants survive all 35 unit tests and all 15 dashboard end-to-end checks:
+- the greeting recomputed as the clock moves;
+- the greeting derived from the signed-in user instead of read once.
+
+Reproduce: in `+page.svelte` replace `const title = untrack(() => greeting(...))` with `const title = $derived(greeting(...))`, or with the interval version in `RISC-55-verify/mutants-2.mjs`, and run `npx vitest --run src/acceptance/risc-55`: 35 pass.
+Needed: a new AC2 test that opens the page before noon, moves the clock past noon, presses Refresh, and expects the greeting unchanged; and that a changed user name does not change it either. No source change is needed.
+
+### Side by side
+Production builds of both apps, the same stored data and clock, Chromium: 153 inputs (8 users, 6 hours, 6 time zones, 7 locales, phone, 9 user names, empty, missing and odd values in the data the summary is built from, due times around now, outage, rejected sessions). Compared: address, document title, visible text, full-page screenshot bytes, uncaught errors, and the element tree of `<main>`.
+- Visible text equal in 148, screenshot bytes equal in 151, address, title and error count equal in all 153.
+- Both apps generate the same seed, byte for byte.
+- 30 recorded steps on each side (loading, Refresh, Refresh twice, outage, Try again, all 18 links by click, chart tooltip): same.
+- Not compared in the element tree: attributes on `<app-*>` host elements, `<router-outlet>`, the `<app-dashboard>` host, `routerlink`, framework marker attributes and classes, comments, white space next to a tag.
+
+Differences, none reachable through the app, so not findings:
+- An alert or rule id holding `/`, `?`, `#` or null is escaped in the old link and not in the new one (6 inputs). Ids come only from the seed (`AL-00184`, `R001`).
+- A session whose user has no name: the old app shows a blank page, the new one "Good morning, ". Every seeded user has a name.
+- Rule data missing from storage: both show the error state; the minified variable in the engine's message differs ("M" and "i is not iterable").
+- Three rejected sessions land on the sign-in page, same address and same screenshot; the only text difference is one line, "Sign in · RiskGuard", that appears in the new page's body text and not in its screenshot (it looks like the framework's page announcer for screen readers). That page is not this card's.
+
+### Sensitivity
+18 mutants of my own applied: 16 killed, 2 survived (finding 1). Three patterns found no match on the first try: the greeting and risk colour ones were rewritten and rerun (in the counts), the "overdue tone" one never matched, so it was not tested as a mutant (`AC3 with 0/3 overdue cases` covers both tones). Recipes, results and harness: `docs/cards/RISC-55-verify/`.
+
