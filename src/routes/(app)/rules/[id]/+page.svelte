@@ -15,7 +15,7 @@
 	import Skeleton from '../../../../lib/components/Skeleton.svelte';
 	import { confirmLeave } from '../../../../lib/core/guards/confirm-leave';
 	import { errorMessage } from '../../../../lib/core/http/api';
-	import type { BacktestResult, Rule } from '../../../../lib/core/models';
+	import type { BacktestResult, Rule, RuleParam } from '../../../../lib/core/models';
 	import { auth } from '../../../../lib/core/services/auth.svelte';
 	import { rules as ruleService } from '../../../../lib/core/services/rules';
 	import { toast } from '../../../../lib/core/services/toast.svelte';
@@ -84,11 +84,15 @@
 		if (!rule || thresholdsInvalid) return;
 		const r = rule;
 		backtesting = true;
+		// As the old forkJoin: the first request to fail drops the other, so its failure is not toasted too.
+		const drop = new AbortController();
+		const send = (params: RuleParam[]) =>
+			ruleService.backtest(r.id, params, lookback, { signal: drop.signal }).catch((err: unknown) => {
+				drop.abort();
+				throw err;
+			});
 		try {
-			const [current, next] = await Promise.all([
-				ruleService.backtest(r.id, r.params, lookback),
-				ruleService.backtest(r.id, proposed(r, form.params), lookback)
-			]);
+			const [current, next] = await Promise.all([send(r.params), send(proposed(r, form.params))]);
 			backtest = { current, proposed: next };
 			backtesting = false;
 		} catch (err) {
@@ -160,12 +164,14 @@
 									<span>{p.unit}</span>
 								</div>
 							</div>
-							<div class="param__foot">
-								{#if canEdit && paramError(p, form.params[i] ?? null)}<span class="field__error">Must be between {ruleNumber(p.min)} and {ruleNumber(p.max)}.</span>{/if}
-								{#if canEdit && changed(p, form.params[i] ?? null) && !paramError(p, form.params[i] ?? null)}<span class="chip chip--sm"
+							<!-- No whitespace inside: with no message and no chip the footer is :empty and hidden, as the old one. -->
+							<div class="param__foot"
+								>{#if canEdit && paramError(p, form.params[i] ?? null)}<span class="field__error"
+										>Must be between {ruleNumber(p.min)} and {ruleNumber(p.max)}.</span
+									>{/if}{#if canEdit && changed(p, form.params[i] ?? null) && !paramError(p, form.params[i] ?? null)}<span class="chip chip--sm"
 										>Current {ruleNumber(p.value)} → proposed {ruleNumber(Number(form.params[i]))}</span
-									>{/if}
-							</div>
+									>{/if}</div
+							>
 						</div>
 					{/each}
 				</div>
