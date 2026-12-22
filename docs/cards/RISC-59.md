@@ -162,3 +162,21 @@ Read with fresh context against AC1 to AC6 and the old `sar-editor.component.ts`
 5. A disabled form is neither `valid` nor `invalid` in Angular; `submit` cannot run on it (its button shows only when editable). No change; noted so AC4 does not test it.
 
 Nothing else found: the requests, confirm wording, toasts, button visibility, stepper classes, banners and the stale-answer guard match the old code. Plan's exit criteria hold: criteria agreed (RISC-Q133), design and roadmap committed, the fresh read's findings resolved here. The clash (RISC-Q135) is with a person: RISC-58's lead narrows its check; RISC-59 goes on meanwhile and checkpoints at the end of Build if the fix is not in.
+
+## Test design, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+Tests committed at `e73175d`, before any build; main merged in at `a8b5e56` (RISC-61 landed; the two config conflicts kept both sides: `userManagementSpecs` beside `sarEditorSpecs`, and the main run's `testIgnore` leaves out both `sar.spec.ts` and `admin.spec.ts`). Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/30.
+
+| Criterion | Test | Red before the build |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-59-AC1-sar-editor-specs.test.mjs` (6): spec byte for byte, `sarEditorSpecs` selects the 11 and none of the register's 4, only the two SAR desktop projects run `sar.spec.ts`, none of the 15 deferred; the 11 e2e specs in `sar-editor-desktop` | File checks pass (wiring); the 11 e2e specs fail locally (below) |
+| AC2 | `tests/acceptance/RISC-59-AC2-smoke-phone-role-specs.test.mjs` (6): the two rows selected once, on the reference devices; `/sar` role guard and no loosening layout under `[id]`; the two rows in `sar-editor-desktop`/`-phone` | Both rows fail locally |
+| AC3 | `src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts` (22) | 22 fail: `sar-editor.ts` is missing |
+| AC4 | `src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts` (16, Chromium; stubs in `harness.svelte.ts`) | 16 fail: the placeholder sends no load |
+| AC5 | `tests/acceptance/RISC-59-AC5-reference-gates.test.mjs` (3) and the pipeline's Check and Build output steps | Pass (gates in place; as RISC-58's AC5) |
+| AC6 | `tests/acceptance/RISC-59-AC6-tests-unchanged.test.mjs` (2) and the whole pipeline | Pass |
+
+- Local red: unit 38 of 38 of this card's fail (log `.prime/tmp/RISC-59/logs/red.log`); e2e `sar-editor-desktop` and `-phone` 13 of 13 fail, retries 0 (`.prime/tmp/RISC-59/logs/e2e-red.log`). `npm run check` passes; acceptance checks 239 of 241.
+- Pipeline on `a8b5e56`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51141885273, failure at its first step, "Acceptance checks", on exactly the two RISC-58 AC1 checks of the clash (RISC-Q135). The pipeline stops there, so it cannot show the unit and e2e red: **exempt for that reason**, shown locally instead. It turns green only once RISC-58's narrowed test is merged in here.
+- AC3's expected values are read from the old code; every validation and checklist value was cross-checked against the real `@angular/forms` 15.2.10 building the old form (`docs/cards/RISC-59-sbs/angular-forms-check.mjs`, output `angular-forms-check.json`, installed in the scratch folder only): all agree, including load clearing touched (fresh read 1).
+- Contract for the build: `src/acceptance/risc-59/modules.ts` (the module's exports) and `harness.svelte.ts` (what the page calls).
