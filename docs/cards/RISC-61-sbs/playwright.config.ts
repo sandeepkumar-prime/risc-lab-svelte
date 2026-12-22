@@ -19,8 +19,11 @@ export default defineConfig({
     { name: 'new', testMatch: specs, grep, use: { ...desktop, baseURL: NEW } },
     { name: 'old-phone', testMatch: '**/mobile.spec.ts', grep, use: { ...phone, baseURL: OLD } },
     { name: 'new-phone', testMatch: '**/mobile.spec.ts', grep, use: { ...phone, baseURL: NEW } },
-    { name: 'probe-old', testMatch: '**/probe.ts', use: { ...desktop, baseURL: OLD } }
+    { name: 'probe-old', testMatch: '**/probe.ts', use: { ...desktop, baseURL: OLD } },
+    { name: 'old2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: OLD } },
+    { name: 'new2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: NEW } }
   ],
+  // Projects old2 and new2 below run probe2.ts (Test design).
   webServer: [
     { command: `node ${serve} ${S}/ref/dist/riskguard 4761`, url: OLD, reuseExistingServer: false },
     { command: `node ${serve} ${S}/work/build 4762`, url: NEW, reuseExistingServer: false }
