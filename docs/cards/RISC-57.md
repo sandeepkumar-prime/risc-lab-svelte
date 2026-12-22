@@ -213,7 +213,7 @@ The E2E step is skipped once Unit fails, so the pipeline has not shown the eleve
 
 ### Each test can pass
 
-After the tests were committed, and before they were pushed, I wrote a throwaway version of the two pages in a separate checkout and ran the tests there, on this machine:
+After the tests were committed I wrote a throwaway version of the two pages in a separate checkout and ran the tests there, on this machine:
 
 - `npm run check`: 0 errors;
 - this card's 38 unit tests and RISC-56's 17: 55 of 55 pass (not the whole unit suite);
