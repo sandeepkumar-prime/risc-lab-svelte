@@ -249,3 +249,59 @@ In a copy, one at a time; the named test must fail:
 - Running things: `npm --prefix <worktree> run <script>`; stop any `vite preview` of the same checkout before `test:e2e`, which refuses to start beside it. After `node --test tests/acceptance`, check `git rev-parse --is-shallow-repository` in the code repository: it read `true` after this stage's run, and `git fetch --unshallow` put it right.
 - Stopped because the lead's context passed half its budget. The card is released in Ready to build.
 - Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+Built from the scratch draft after reading it line by line against both old components and the design. One change to it: the service passes `signal` the way the customer, alert and case lists do. Commits: `33e9b56` (service signal, `history.ts`), `a16979c` (history page), `9aab6a2` (watchlists page), `1755515` (two added tests). 436 lines added to source, against Plan's estimate of about 330.
+
+### Exit criteria
+
+- Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50953131674 on `9aab6a2`, the last commit that changes source: every step passes. Later commits add tests and this file only; the run on the final commit is linked in the done comment and the pull request, because this file cannot name its own commit's run.
+- Acceptance tests unchanged since `198e628`: no file from that commit is edited. No existing test is changed (SA-2; AC8's check compares with main).
+- No test of this card runs outside the pipeline.
+
+### Criteria
+
+The tests are those in Test design's table; all run in the pipeline. AC4 gains `src/acceptance/risc-57/AC4-run-stays-open.svelte.spec.ts` (2 tests), for the finding below.
+
+### Sensitivity check
+
+`prime-sensitivity`, each mutant in its own copy, this machine. The planned nine (ten mutants, 7 having two forms) and three more.
+
+| Mutant | Result |
+|---|---|
+| 1, 2 an overtaken answer is used (history, watchlists) | killed |
+| 3 navigate to the same address | killed |
+| 4 open the `SCR-` run on the first load only | killed |
+| 5 close the run when a decision fails | **survived** the committed tests, killed by the added one |
+| 6 no reload after a decision | killed |
+| 7a no 200 ms wait, 7b wait not restarted | killed |
+| 8 a watchlist search keeps the page | killed |
+| 9 decisions offered without matches | killed |
+| 10 watchlist Try again keeps the page (extra) | killed |
+| 11 history load not cancelled (extra) | killed |
+| 12 close the run when the prompt is cancelled (extra) | killed by the added test; not run against the committed tests alone |
+
+Why 5 survived: the dialog fades out on closing, and `AC4-history-decision` looks about 30 ms after the failure, when a closing dialog is still in the page. The committed test was left as it is; the added file looks again after 600 ms. The page itself was right.
+
+A first run of the whole set proved nothing (the copies had no `node_modules`, so the baseline was red) and was discarded.
+
+### Side by side
+
+Old app: the clone at `cba2465` under `ng serve`. New app: the build of `1755515` under `vite preview`. This machine, Chromium, 1440x900, en-US, UTC, no retries.
+
+- The ten old tests of Assess: 10 of 10 pass on the old app and 10 of 10 on the new one (Assess: 3 on the new one).
+- A sweep of 91 states: 34 of the history list (each decision, sort and direction, pages, page sizes, searches, malformed values, changes made by hand), 25 run dialogs, 32 of the watchlists page (each source, type and sort, searches, pages 1 to 9).
+
+**Compared**, in each state: the visible text of the main area or dialog, the address, every link's text and target, the headers' classes and sort state, every button's text and whether it is disabled. Differences: none in text, address, links or headers. In 56 states the raw text of some buttons (source cards, match rows) differs only in white space between child elements; both sides show the same visible text.
+
+**Not compared**: white space (runs of it were folded to one space, and dropped for the 56 button differences); pixels and colours; error and loading states (AC6's tests cover them on the new app only); the phone layout, for which the old app has no test; what happens on leaving the watchlists page during its wait.
+
+**Known differences**: none.
+
+Scripts and logs are scratch, not committed: `sens.py`, `sens/`, `sbs/sweep.spec.ts`, `sbs/run.py`, `logs/b-*.log` in `.prime/tmp/RISC-57`.
+
+### Decisions (SA-3)
+
+- The gap in AC4's test was closed with a new file and not by editing the committed one.
+- The Test link on the watchlists page reuses `rescreenHref`, since both old links carried the same two parameters.
