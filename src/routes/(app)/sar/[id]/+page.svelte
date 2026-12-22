@@ -102,8 +102,10 @@
 
 	const edited = () => (dirty = true);
 	const touch = (name: string) => () => (touched[name] = true);
-	const err = (name: string) => !disabled && !!touched[name] && !!errs[name];
-	const nameErr = (i: number) => !disabled && !!touchedNames[i] && !!errs[`subjects.${i}.name`];
+	// A field's message needs it touched; a load clears touched and is the only thing that disables the form, so a
+	// read-only SAR shows none, as Angular's disabled controls have no errors.
+	const err = (name: string) => !!touched[name] && !!errs[name];
+	const nameErr = (i: number) => !!touchedNames[i] && !!errs[`subjects.${i}.name`];
 
 	function onToggle(t: string): void {
 		form.typologies = toggleTypology(form.typologies, t);

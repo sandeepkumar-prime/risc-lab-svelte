@@ -102,12 +102,57 @@ describe('AC4 one load per SAR id', () => {
 		expect(heading(c)).toBe('SAR-00502 · Acme Ltd');
 	});
 
+	it("AC4 the older id's late failure is ignored too: no error state over the newer SAR", async () => {
+		reset('SAR-00501');
+		const c = (await render(await editorPage())).container;
+		await until(() => stub.gets.length === 1, 'the first load');
+		page.params = { id: 'SAR-00502' };
+		await until(() => stub.gets.length === 2, 'the second load');
+		stub.gets[1]!.resolve(sar({ id: 'SAR-00502', customerName: 'Acme Ltd' }));
+		await until(() => heading(c) === 'SAR-00502 · Acme Ltd', 'the second SAR');
+		stub.gets[0]!.reject(Object.assign(new Error('Server error'), { status: 500 }));
+		await settle();
+		expect(c.textContent).not.toContain('Could not load SAR');
+		expect(heading(c)).toBe('SAR-00502 · Acme Ltd');
+	});
+
+	it('AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form (the old load and form.reset)', async () => {
+		const c = await shown(sar({ narrative: 'too short' }));
+		mustButton(c, 'Submit for review').click();
+		await settle();
+		type(field<HTMLInputElement>(c, 'Total suspicious amount (USD) *'), '5');
+		await settle();
+		expect(errorTexts(c)).toEqual(['The narrative must be at least 200 characters.']);
+		expect(mustButton(c, 'Save draft').disabled).toBe(false);
+		page.params = { id: 'SAR-00502' };
+		await until(() => stub.gets.length === 2, 'the second load');
+		await settle();
+		expect(c.querySelector('h1')).toBeNull();
+		expect(c.querySelector('.skeleton, [class*="skeleton"]')).not.toBeNull();
+		stub.gets[1]!.resolve(sar({ id: 'SAR-00502', customerName: 'Acme Ltd', narrative: 'also short' }));
+		await until(() => heading(c) === 'SAR-00502 · Acme Ltd', 'the second SAR');
+		await settle();
+		expect(errorTexts(c)).toEqual([]);
+		expect(mustButton(c, 'Save draft').disabled).toBe(true);
+		expect(navigateAway().cancelled).toBe(false);
+	});
+
 	it('AC4 a failed load shows "Could not load SAR" and nothing else is sent', async () => {
 		const c = (await render(await editorPage())).container;
 		await until(() => stub.gets.length === 1, 'the load');
 		stub.gets[0]!.reject(Object.assign(new Error('SAR SAR-00501 not found'), { status: 404 }));
 		await until(() => (c.textContent ?? '').includes('Could not load SAR'), 'the error state (RISC-59 is not built yet)');
 		expect(stub.log).toEqual(['get']);
+	});
+
+	it('AC4 the error state is titled "Could not load SAR" and shows the reason', async () => {
+		const c = (await render(await editorPage())).container;
+		await until(() => stub.gets.length === 1, 'the load');
+		stub.gets[0]!.reject(Object.assign(new Error('SAR SAR-00999 not found'), { status: 404 }));
+		await until(() => c.querySelector('h3') !== null, 'the error state');
+		expect(c.querySelector('h3')!.textContent?.trim()).toBe('Could not load SAR');
+		expect(c.textContent).toContain('SAR SAR-00999 not found');
+		expect(c.querySelector('h1')).toBeNull();
 	});
 });
 
@@ -232,6 +277,11 @@ describe('AC4 the reviewer actions ask first', () => {
 		await settle();
 		expect(success).toHaveBeenCalledWith('SAR approved', 'SAR-00501 is ready to file.');
 		expect(button(c, 'File with regulator')).toBeDefined();
+	});
+
+	it('AC4 an approved SAR offers the reviewer Return to preparer and File, not Approve (template lines 8-12)', async () => {
+		const c = await shown(sar({ status: 'approved' }));
+		expect(['Return to preparer', 'Approve', 'File with regulator'].filter((l) => button(c, l))).toEqual(['Return to preparer', 'File with regulator']);
 	});
 
 	it('AC4 Approve is disabled, with the four-eyes title, for the officer who prepared the SAR', async () => {

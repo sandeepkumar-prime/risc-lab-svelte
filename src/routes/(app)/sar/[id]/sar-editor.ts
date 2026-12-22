@@ -65,7 +65,8 @@ export function newSubject(): SubjectForm {
 	return subjectForm({ name: '', role: 'Associated party' });
 }
 
-const empty = (v: unknown) => v === null || v === undefined || ((typeof v === 'string' || Array.isArray(v)) && v.length === 0);
+/** Angular's isEmptyInputValue, for the values it meets here: a number or null, and strings. */
+const empty = (v: unknown) => v === null || v === undefined || (typeof v === 'string' && v.length === 0);
 
 /** Validators.required, then minLength / maxLength, which skip an empty value. */
 function textError(value: string, min?: number, max?: number): string | undefined {
@@ -83,8 +84,8 @@ function dateRange(form: SarForm): boolean {
 /** The old amount control's validity: required, then min(0.01) on parseFloat (NaN passes). */
 function amountError(amount: number | null): string | undefined {
 	if (empty(amount)) return 'required';
-	const value = parseFloat(String(amount));
-	return !isNaN(value) && value < 0.01 ? 'min' : undefined;
+	// Angular's `!isNaN(value) && value < min`: NaN is never below 0.01, so it passes.
+	return parseFloat(String(amount)) < 0.01 ? 'min' : undefined;
 }
 
 const nameError = (name: string) => textError(name, 2);

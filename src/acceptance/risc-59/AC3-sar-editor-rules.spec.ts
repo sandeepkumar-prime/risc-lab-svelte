@@ -7,9 +7,15 @@
 // value but required; a disabled control is not valid and a disabled group has no errors); docs/cards/RISC-59.md,
 // Test design, records the cross-check against the real @angular/forms. The old jurisdiction and role `required`
 // are not ported: both are selects that always hold a value (Plan, fresh read 4).
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { Role, SarStatus } from '../../lib/core/models';
 import { as, editor, form, need, sar } from './modules';
+
+// The first import transforms the module and the reference data behind it, which on a slow disk can take longer
+// than one test's 5 s: done once here, with room, so no test times out on it. A missing module still fails each test.
+beforeAll(async () => {
+	await editor().catch(() => undefined);
+}, 60_000);
 
 const ALL_ROLES: (Role | null)[] = ['analyst', 'investigator', 'compliance_officer', 'admin', null];
 const STATUSES: SarStatus[] = ['draft', 'in_review', 'approved', 'filed', 'rejected'];
