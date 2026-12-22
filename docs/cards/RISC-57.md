@@ -123,3 +123,63 @@ Consequence (proposed, item 3): contained, two pages over the in-browser mock ba
 - Open: the Plan question (criteria, readiness verdict, consequence).
 - Next step, on the answer: record it here with the `Consequence:` line, finish the design, write the roadmap and add its tasks to the card, have the design read fresh, then move to Ready for test design.
 - Waits on: no card.
+
+### Answer (RISC-Q118, sandeep.kumar, 2026-12-22)
+
+All three defaults accepted: AC1 to AC8 above are the person's, as written; go on after "mitigate first", with this card's tests committed failing before the build; the consequence mark is contained. Recorded here only; the card's description is the person's and is not edited.
+
+Consequence: contained (two pages over the in-browser mock back end; the only write is a decision, which stays in the browser)
+
+### Design (replaces the draft above)
+
+- `src/lib/core/services/screening.ts`: `history` and `watchlist` take an optional `signal`, passed on as `customers.list` does (`signal ? { signal } : undefined`), so RISC-56's calls are unchanged.
+- `src/routes/(app)/screening/history/history.ts`, pure:
+  - `HistoryFilters` and `DEFAULTS` (`q` and `decision` empty, `at`, `desc`, 1, 20);
+  - `parse(params)`: `dir` is `asc` only for `asc`; `page` and `pageSize` are `Number(v) || default`;
+  - `updateSearch(filters, patch)`: page 1, then the patch; defaults left out; keys in the old order; Angular's query encoding;
+  - `sameSearch(a, b)`: compares two query strings as `URLSearchParams` text;
+  - `opensRun(filters, result)`: the single run of a `SCR-` query, else null;
+  - `canDecide(run)`: pending with matches;
+  - `rescreenHref(run)`: `/screening?name=...`, with `&country=` only when the run has a country.
+- `src/routes/(app)/screening/history/+page.svelte`: the old template on the shared components.
+  - Load: the filters derive from the query string's text, so a navigation to the same address does not load again. One `$effect` on that text and a `refresh` count sets `loading`, clears `error`, starts the request under `untrack` with an `AbortController`, and ignores the answer if aborted. Its cleanup aborts, as the old `switchMap` and `takeUntil` did.
+  - Navigation: `goto(..., { reset: false })`, as the transaction list. A change made while one is in flight builds on it. Nothing is navigated when `sameSearch` says the address would not change.
+  - Search: on form submit and on the box's `search` event. Rows open on click or Enter without a modifier.
+  - Dialog: `Modal size="lg"`, title `Screening <id>`, the three facts and `HitList`; the footer is the three decisions under `canDecide`, and Re-screen.
+  - `decide`: keep the run, `confirm.ask(decisionPrompt(...))`, `screening.decide(id, decision, comment)`. On success: toast (`decisionToast`), close, `refresh++`. On cancel or failure: nothing more; the request layer already shows "Action failed". No busy state, as the old page had none.
+- `src/routes/(app)/screening/watchlists/+page.svelte`: the old template, local `$state` only.
+  - `set(patch)`: page 1 unless the patch has a page; the query changes at once (active card, page label), then one 200 ms timer restarts. The first load waits the same 200 ms.
+  - When the timer fires: abort the previous request, set `loading`, clear `error`, send. So the old answer still counts, and an error stays on screen, until then.
+  - Leaving the page stops neither the timer nor the request, because the old page had no `takeUntil`.
+  - Dates through `formatDate` (`y`, `MMM y`); Test links to `/screening?name=...&country=...`; the count is unformatted, as the old template's.
+- Both pages keep their titles ("Screening history · RiskGuard", "Watchlists · RiskGuard") and have no `<style>`.
+- `playwright.pages.config.ts`: a list `screeningListSpecs` (the seven titles of AC1, the two smoke rows and the transactions row of AC2) and one project, `screening-lists-desktop`, over `screening.spec.ts`, `resilience.spec.ts` and `transactions.spec.ts`, with that list as its grep. The old app has no phone row for these pages.
+
+Size, by estimate: about 330 lines without tests.
+
+### Roadmap (tasks, also on the card)
+
+1. Test design: the config list and project; `tests/acceptance/RISC-57-AC1`, `AC2`, `AC7`, `AC8`; unit and page tests in `src/acceptance/risc-57/` for AC3 to AC6; committed and pushed failing; draft pull request.
+2. Service signal and `history.ts`, until their unit tests pass.
+3. The history page with its dialog and decisions.
+4. The watchlists page.
+5. Sensitivity check, side-by-side rerun of the ten old tests, pipeline green on the last commit, pull request ready.
+
+### Read of the design
+
+**No fresh reader was available**: this lead cannot start other agents, so the exit criterion "a helper with fresh context read the design" is not met. In its place, this lead, which did not write the draft, read it against both old components, the shared code on main and AC1 to AC8. Findings, all resolved in the design above:
+
+1. The draft only ignored an overtaken answer; the old pages cancelled the request, which the app-wide loading indicator shows. Now cancelled through `signal`, as the customer, alert and case lists do.
+2. The draft cleared the watchlist timer on leaving; the old page did not. Now left running, so there is no difference to ask about.
+3. Enter in the search box fires both the form's submit and the box's `search` event, so the page would navigate twice to one address. Angular ignores the second; the design now does too. Whether SvelteKit adds a second history entry was not tried: the build's test should press Enter once, then Back.
+4. The draft did not say what Re-screen sends for a run without a country. Angular leaves an undefined parameter out; so does `rescreenHref`.
+5. The old page has no busy state on the three decisions. The search page has one; it must not be copied here.
+
+### Checkpoint (Plan done)
+
+- Learned: main is still `45f1cde`, so the baseline holds. Existing config tests pin earlier lists only (read by search, not run with the new project).
+- Decisions (SA-3): the ones in the design; no known difference.
+- Open: nothing for a person. Nothing is built and no test is written.
+- Next step: Test design, task 1. Patterns to copy: `tests/acceptance/RISC-56-*.test.mjs`; `src/acceptance/risc-53/AC1-page-states.svelte.spec.ts` (answers settled by hand) for AC6; `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts` for AC4. Page tests need a `page-url.svelte.ts` of their own, and a `goto` stand-in that sets `page.url`.
+- Stopped because the lead's context passed half its budget. The card is released in Ready for test design.
+- Waits on: no card.
