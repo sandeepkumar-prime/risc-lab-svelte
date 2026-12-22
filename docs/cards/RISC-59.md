@@ -93,3 +93,60 @@ Merge order (proposed): no `blocks` link; the build goes on from RISC-58's branc
 - Open: the Plan question (criteria, consequence and budget, merge order). Design and roadmap follow the answer.
 - Next step: on the answer, write the `Consequence:` line, a short design and a roadmap of about five tasks (Test design: deferred lines removed, config list and projects, acceptance tests AC1 to AC6, unit tests from the old code; service and pure module; page; sensitivity check; pipeline green), add the tasks to the card, have the design read fresh, then Test design.
 - Waits on: no card by link; RISC-58 by merge order (item 3).
+
+### The person's answer (RISC-Q133, rajat.manik, 2026-12-22 18:27, all defaults)
+
+1. Criteria: AC1 to AC6 as proposed above. They are the person's criteria from here on; this file does not restate them.
+2. Consequence: contained. Budget: raise to $60 (a person's act, `relay card budget RISC-59 --usd 60`; agents cannot).
+3. Merge order: no `blocks` link; build goes on from RISC-58's branch; RISC-59 offered only after RISC-58 merges.
+
+Consequence: contained (writes only to the in-browser mock back end, whose four-eyes and completeness rules stay unchanged; no auth or money logic changed)
+
+### A clash between two agreed criteria (found in Plan, 2026-12-22)
+
+RISC-58's own acceptance test `tests/acceptance/RISC-58-AC1-sar-register-specs.test.mjs` goes further than RISC-58's criterion ("stay deferred by title for RISC-59"): two of its checks forbid **any** list of any run from selecting the 11 editor titles and the `/sar/SAR-00501` rows (line 69), and **any** project but `sar-list-desktop` from running `e2e/sar.spec.ts` (line 74). This card's AC1 needs both. Prototype (a `sarEditorSpecs` list and `sar-editor-desktop`/`-phone` projects, then reverted): exactly those two checks fail (reproduced in seconds with `node --test tests/acceptance/RISC-58-AC1-sar-register-specs.test.mjs`). Nothing else in the 210 acceptance checks objects, besides the "no existing test changed" checks that only need main merged in (RISC-61 landed).
+
+Why RISC-59 cannot fix it itself: SA-2 and AC6 forbid changing an existing test, and once RISC-58 is on main, every earlier card's "no existing test is changed" check (13 of them, each comparing main's tip with HEAD) would fail on RISC-59's branch if RISC-59 edited that file. The fix only stays clean if it lands inside RISC-58 before RISC-58 merges, where the file is still RISC-58's own new test.
+
+Proposed default (the question): a person sends RISC-58 back from review to Ready to build with one instruction: narrow those two checks to RISC-58's own scope (its list selects none of the editor titles; the main run leaves `sar.spec.ts` out; only `sar-list-desktop` runs it **among RISC-58's projects and the earlier ones**), which still proves RISC-58's AC1 as agreed. RISC-59 builds meanwhile; its pipeline can be green only after that change is on RISC-58's branch (merged in here) or on main.
+
+### Design
+
+The shape of RISC-52's form page (pure module + service call + page) and RISC-58's tests. Everything below is a straight port of the old `sar-editor.component.ts`/`.html` (risc-lab `cba2465`); line references are to those files.
+
+- **Service** `src/lib/core/services/sars.ts`: `save: (sar) => api.put<Sar>(\`/api/sars/${sar.id}\`, sar)` and `action: (id, action: 'submit'|'approve'|'reject'|'file', comment?) => api.post<Sar>(\`/api/sars/${id}/${action}\`, { comment })`, the old `SarService.save/action`. Nothing else changes.
+- **Pure module** `src/routes/(app)/sar/[id]/sar-editor.ts`, no Svelte and no `$app`:
+  - `MIN_NARRATIVE` 200, `MAX_NARRATIVE` 8000, `NARRATIVE_PROMPTS` (the six, in order), `FLOW` `['draft','in_review','approved','filed']`, `SUBJECT_ROLES` (the template's five options, in order), `JURISDICTIONS` re-used from `../sar-list.ts`, `TYPOLOGIES` from the reference data.
+  - `SarForm` `{ jurisdiction, amount: number | null, activityStart, activityEnd, typologies: string[], subjects: { name, role, idNumber }[], narrative }`; `formFromSar(sar)` = the old `load` (dates `slice(0, 10)`, typologies copied, each subject `name ?? ''`, `role ?? 'Primary subject'`, `idNumber ?? ''`; zero subjects stays zero); `newSubject()` = `{ name: '', role: 'Associated party', idNumber: '' }` (old `addSubject`).
+  - `errors(form)`: Angular's validators as they behave, per path: `amount` required (null) or min 0.01 (`parseFloat`, NaN passes); `activityStart`/`activityEnd` required (''); `typologies` required (empty); `subjects.<i>.name` required ('') or minlength 2 (raw length, spaces count); `narrative` required (''), minlength 200 and maxlength 8000 on the **raw** length; group `dateRange` when both dates are set and `end < start` (string compare). `invalid(form)` = any error.
+  - `narrativeLength(form)` = trimmed length (counter and checklist use it; validation does not, as the old code).
+  - `checklist(form, disabled)`: the four items and labels of lines 118-125. When the form is disabled (a read-only SAR) Angular reports a disabled control as not `valid`, so "Activity period and amount" and "Subject details" are false whatever the values; kept.
+  - `toggleTypology(list, t)` (the old Set: remove, or add at the end), `isEditable(sar, hasRole)`, `isReviewer(hasRole)`, `isPreparer(sar, userName)`, `flowIndex(sar)` (rejected is 0), `stepClass(i, flowIndex, status)` (`is-done` when `i < flowIndex` or filed; `is-current` when `i === flowIndex` and not filed).
+  - `sarFromForm(sar, form)` = the record `persist` sends: `{ ...sar, ...form, amount: Number(form.amount), activityStart: new Date(..).toISOString(), activityEnd: ... }`. An empty or bad date throws `RangeError` as the old code did.
+- **Page** `src/routes/(app)/sar/[id]/+page.svelte` replaces the placeholder; title "SAR · RiskGuard" as the placeholder's `documentTitle`. State: `sar`, `error`, `busy`, `form`, `dirty`, `touched: Set<path>`, `disabled` (set at each load to `!editable`, as `form.disable`). An `$effect` on `page.params.id` sets `sar = null`, `error = ''` and loads; an answer for an id no longer current is dropped (the old `switchMap`); a failure sets `error` (`errorMessage`). The markup follows the old template element for element and class for class with PageHeader, Badge, Icon, ErrorState, Skeleton (10 rows), `formatDate` (`MMM d, y`; filed `MMM d, y, h:mm a`), `relativeTime` and the SAR status labels.
+  - Dirty and touched as Angular: any input or change event in a field, a typology toggle, adding or removing a subject sets `dirty`; a load or a successful save clears it. A field is touched on blur, typologies on toggle; Submit touches all. A message shows when the field is touched and in error, `dateRange` whenever it holds; none while disabled. Amount is `type="number"` with `bind:value`, so '' is `null` as Angular's number accessor gives.
+  - Save draft (disabled while `busy || !dirty`): `persist()` then toast success "Draft saved" / id. `persist()`: no SAR, nothing; not dirty, resolve with the current SAR and send nothing; else `busy = true`, build `sarFromForm` (a throw leaves `busy` set, as the old), `sars.save`; on success `sar` = the answer, `dirty = false`, the form keeps its values; on failure `busy = false`, nothing more (the request layer toasts).
+  - Submit (disabled while `busy`): touch all; if `invalid`, toast error "SAR is incomplete" / "Complete every item in the filing checklist before submitting." and send nothing; else `persist()`, then `sars.action(id, 'submit')`, then load the answer and toast success "Submitted for review" / "A compliance officer must approve it before filing.".
+  - Approve, Return to preparer, File: the old `confirm` options word for word (lines 160-180); only when confirmed, `sars.action(id, action, comment)`, load the answer, then the old toast. Buttons shown as lines 8-12 of the template; Approve disabled with the four-eyes title for the preparer.
+  - `confirmLeave(() => editable && dirty)`.
+- **Tests' place.** `e2e/sar.spec.ts` is already on the branch byte-identical (RISC-58). `playwright.pages.config.ts` gains `sarEditorSpecs` (the 11 titles and the `/sar/SAR-00501` smoke and phone rows, anchored) and projects `sar-editor-desktop` (`sar.spec.ts`, `resilience.spec.ts`) and `sar-editor-phone` (`ref-mobile.spec.ts`), as RISC-58's. `playwright.config.ts` is not touched: its `deferredSpecs` is pinned by RISC-15's test, and the main run already leaves `sar.spec.ts` out (Assess's change map said otherwise; corrected here).
+- **Unit tests** `src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts` (every rule above on a table of inputs, expected values read from the cited old lines; no golden file, since the old Angular form cannot run here without the reference's `node_modules`, SA-3) and `AC4-page-requests.svelte.spec.ts` (browser mode, `sars` stubbed: one load per id and a stale answer dropped; Save only when dirty; Submit with errors sends nothing and toasts; Submit saves then submits, and a clean form submits without a save; each confirm cancelled sends nothing, confirmed sends the action with the comment; read-only SAR has every field disabled; leaving dirty asks).
+- **Acceptance tests** `tests/acceptance/RISC-59-AC<n>-*.test.mjs`, as RISC-58's: AC1 the spec is byte-identical, `sarEditorSpecs` selects exactly the 13 titles and none of the four register titles, `sar.spec.ts` runs in the two SAR desktop projects only; AC2 the smoke and phone rows selected, the `/sar` role guard file unchanged; AC3 and AC4 the unit spec files exist and name their rules; AC5 `npm run check` and the style budget in the pipeline; AC6 no existing test changed against main.
+
+Decisions I took (SA-3): a plain object form and a touched set rather than a form library (as RISC-52); a stale-answer guard by id rather than `AbortController`, as `sars.get` takes no signal and the old code only dropped the answer; no new shared component.
+
+### Roadmap (also the card's tasks)
+
+1. Test design: `sarEditorSpecs` and the two projects; acceptance tests AC1 to AC6; the AC3 and AC4 unit specs from the old code. Committed before any build and failing.
+2. `sars.save`, `sars.action` and `sar-editor.ts`: AC3 green.
+3. The page: AC4 green; AC1 and AC2 green locally.
+4. Main and RISC-58's fixed head merged in; sensitivity check (`prime-sensitivity`) on the module and the page, any surviving mutant closed by a test.
+5. Pipeline green on the final commit; pull request ready for review.
+
+### Checkpoint
+
+- Learned: the criteria are agreed (RISC-Q133); RISC-58's AC1 test forbids what AC1 here needs (above).
+- Decided: design and roadmap above; tasks on the card.
+- Open: the question on the clash. The design has had no fresh reader (no specialist in this run's brief): the next lead reads it again against AC1 to AC6 before Test design and writes what it finds here.
+- Next step: on the answer, that read, then move to Ready for test design and do task 1.
+- Waits on: no card by link; RISC-58 (merge order, and the clash's fix).
