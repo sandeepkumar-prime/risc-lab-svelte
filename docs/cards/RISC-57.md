@@ -1,0 +1,85 @@
+# RISC-57: Screening, history and watchlists
+
+Port the reference's `screening-history.component.ts` and `watchlist.component.ts` to `src/routes/(app)/screening/history/` and `watchlists/`, today RISC-15's placeholders under RISC-56's header and tabs. Slice of RISC-1, split by a person from the screening area. Branch `card/RISC-57`.
+
+## Assess, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+### In one paragraph
+
+Everything the two pages need is on main: the client service (`history`, `decide`, `watchlist`), the hit list, the decision prompt and toast text, the area layout, and the shared table, pagination, modal and error components. Only the two pages are missing. Side by side, the old app passes all 10 of the old tests chosen for this area and the new app passes 3; the other 7 fail because the pages are placeholders.
+
+Change readiness (`prime:change-readiness`, `--intent` with `--files`): **mitigate first**. Its one reason: "nothing would notice a break in risc-lab-svelte: no test imports the touched code and no load or smoke check covers its deployables". It found no codebase assessment for this repository. My reading: true of the two placeholders as unit tests go. The two smoke rows exist in `e2e/resilience.spec.ts` but no pipeline run selects them. The mitigation is this card's tests, committed failing before the build. The verdict goes to the person as an item of Plan's question.
+
+### Where the application sits
+
+- New app: `risc-lab-svelte`, repository root; worktree `.prime/tmp/RISC-57/work` in the programme folder, branch `card/RISC-57` from origin main `45f1cde`, pushed.
+- Reference: `risc-lab` at `cba2465`, read from a fresh clone in the scratch folder (`.prime/tmp/RISC-57/reference`), because this session may not search the person's working copy.
+
+### Baseline (before the change)
+
+Main `45f1cde`, pipeline https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50841017543 (success): acceptance 167, build output 2, unit 2,275 in 118 files, e2e 116 (main config), 80 (pages), 16 (onboarding), 19 (alert detail), 15 (profile). **2,690 of 2,690 pass.** Read from the pipeline's log, not rerun here. Log: `.prime/tmp/RISC-57/logs/main-ci.log`.
+
+### Commands (the new app's own)
+
+`npm ci`; `node --test tests/acceptance/*.test.mjs`; `npm run check`; `npm run typecheck:e2e`; `npm run build`; `node --test tests/build/*.test.mjs`; `npm run test:unit`; `npm run test:e2e`. Pipeline: `.github/workflows/ci.yml`. Already in `.prime/facts.md`, as are the old app's gates; nothing to add.
+
+### Change map
+
+- Lands in:
+  - `src/routes/(app)/screening/history/+page.svelte`. State lives in the query string (`q`, `decision`, `sort`, `dir`, `page`, `pageSize`; defaults sort `at`, `desc`, 1, 20, left out of the URL). Any change but a page change returns to page 1. Search submits on Enter or the box's `search` event. Table of seven sortable columns; a row opens on click or Enter. The modal "Screening <id>" shows name, analyst, decision and the hit list. No match, Escalate and Confirm true match show only for a pending run with hits; Re-screen links to `/screening` with name and country.
+  - `src/routes/(app)/screening/watchlists/+page.svelte`. State is local, not in the URL. Five source cards toggle one source; search as you type and type select; every load, the first included, waits 200 ms; default sort `name` ascending, 20 a page; chip "<total> entries" ("…" until loaded); six data columns and a Test link to `/screening`.
+  - Possibly pure helpers beside each page; `playwright.pages.config.ts` (a list and a project of this card's own, since earlier cards' tests pin the existing lists).
+- Behaviour easy to lose:
+  - a newer load overtakes an older one on both pages (old `switchMap`);
+  - a failed load hides the table and pagination and shows Try again. On the watchlist, Try again also returns to page 1;
+  - on history, a query starting `SCR-` with one result opens that run by itself, again after every load. So after a decision on such a link the dialog closes and then reopens on the decided run;
+  - a failed decision leaves the dialog open, with no toast;
+  - a decision reloads the list with the same filters.
+- Uses, on main: `src/lib/core/services/screening.ts`, `HitList.svelte`, `decisionPrompt` and `decisionToast` in `screening/screening.ts`, `confirm`, `toast`, SortHeader, Pagination, Modal, Badge, Avatar, EmptyState, ErrorState, Skeleton, the formatters. Nearest pattern: `transactions/+page.svelte`.
+- Entry points: the section tabs; "View all" and the Recent screenings links on `/screening` (`?q=SCR-...`); a bookmark.
+- What runs it: the static build served by `vite preview` in the pipeline, or any static host; no job or scheduler. The only write is a decision, a PATCH to the in-browser mock back end, which updates the run and adds a `SCREENING_DECISION` audit line with the rationale. On failure nothing is written.
+
+### Side by side
+
+The 10 old tests that touch this area, run from this branch's `e2e/` against both apps on this machine (Chromium, 1440x900, en-US, UTC, no retries): the old app from the clone at `cba2465` with `ng serve`, the new one from this branch's build at `45f1cde`.
+
+| Old test | Old app | New app |
+|---|---|---|
+| "Screening history" (4) | 4 pass | 4 fail |
+| "Watchlists" (3) | 3 pass | 3 fail |
+| Smoke `/screening/history`, `/screening/watchlists` | 2 pass | 2 pass (heading comes from RISC-56's layout) |
+| Transactions "details link to screening the counterparty" | pass | pass (since RISC-54 and RISC-56) |
+
+Input count 10, differences 7, one group: the page is a placeholder. Example: "lists seeded runs and filters by decision" finds no "1–20 of 25" label. The three spec files are byte-identical to the reference's (blob hashes equal). Compared: each test's own assertions, nothing masked; this is not a sweep of page text. The last three rows pass but no pipeline run selects them. Config `.prime/tmp/RISC-57/sbs/sbs-risc57.config.mjs`, logs `logs/sbs-old.log` and `logs/sbs-new.log` (scratch, not committed). The old app has no phone-layout test for these two pages.
+
+### Other repositories
+
+`risc-lab` is the reference, read above. No other repository is in the programme.
+
+### Size (`prime:slicing`)
+
+One card, the person's own split; no separate card proposed.
+
+- Independent: RISC-56, which it waited on, is Done.
+- Negotiable: the shape of the pages is open.
+- Valuable: a person can look up past screenings, decide a pending one, and browse the lists.
+- Estimable: RISC-53 and RISC-56 are the same shape.
+- Small: 307 reference lines in the two components (the card says about 250), by estimate 300 to 450 lines new.
+- Testable: seven old tests fail today and must pass.
+
+The $40 budget should cover it; RISC-56 ported about the same number of lines. No raise asked.
+
+### Decisions for Plan (each with my proposed default)
+
+1. Criteria: Plan proposes them. They should cover the seven old tests, the three unselected rows (two smoke, one transactions), the behaviours listed above as easy to lose, the reference gates (`npm run check`, style budget; lint and coverage: none in the old app), and existing tests unchanged with the pipeline green.
+2. The "mitigate first" verdict. Default: go on, with this card's tests committed failing before the build.
+3. Consequence. Default: contained.
+
+### Checkpoint (Assess done)
+
+- Learned: the sections above. The build needs only the two pages and their tests.
+- Decisions (SA-3): local runs with this machine's Node, ports 4357 and 4358, so 4317 stays free; the reference read from a scratch clone.
+- Open: the three decisions for Plan. No question has been asked yet, and nothing is built.
+- Next step: Plan. Ask one question with the three items above, then write the design, roadmap and `Consequence:` line after the answer.
+- Stopped because the lead's context passed half its budget. The card is released in Ready to plan.
+- Waits on: no card.
