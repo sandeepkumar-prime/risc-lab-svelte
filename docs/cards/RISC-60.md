@@ -373,3 +373,39 @@ form dirty (AC4 "Last 30 days … not an edit"); (d) `rangeStep` with `>=` (AC4 
 at `>= 60` (AC3 "an average of exactly 60 is green"); (f) drop the `$` from the `/rules` smoke row (AC1 anchored).
 
 Note: the shared repository was already shallow when this stage began (an earlier `AC… tests unchanged` fetch).
+
+## Build, Engie (engie, for the card lead ripley), 2026-12-22
+
+Commits on `card/RISC-60` after the tests (`fe202fa`, `91efc53`); no test file changed (AC6).
+
+| Roadmap step | Commit | What changed |
+|---|---|---|
+| 2 | `1bf22b8` | `src/lib/core/services/rules.ts`: `rules.list/get/save/backtest`, the old `RuleService` one request each. `rules/rule-list.ts`: `enabledCount`, `totalAlerts`, `avgFp`, `avgFpTone`, `noisiest`, `fpColour`, plus `toggleToast` and `disablePrompt`. `rules/+page.svelte`: the old inline template (four `StatCard`s shown once loaded, table, switch); enabling saves `{ enabled }` at once, disabling awaits `confirm.ask`, Cancel or a failed save puts `input.checked` back. |
+| 3 | `b8e95a2` | `ruleNumber` (the old `number` pipe) moves from `alerts/[id]/alert-detail.ts` to `src/lib/format.ts`, re-exported unchanged from `alert-detail.ts` (fresh reader, finding 2). |
+| 3, 4 | `0e07945` | `rules/[id]/rule-editor.ts`: `paramError`, `changed`, `proposed`, `delta`, `rangeStep`, `descriptionError`, `paramsInvalid`, `LOOKBACKS` (default 90), `SEVERITIES`, `formFrom`. `rules/[id]/+page.svelte`: the old template; `dirty` from any `input`/`change` in the form (the case-create pattern), unset by Discard and a load; `confirmLeave(() => dirty)`; the lookback select outside the form; load on `page.params.id` with newest-wins; backtest with `Promise.all` (saved params as current); document title `Rule`. The e2e projects were already in `fe202fa`. |
+| 5 | this section | Pipeline green, sensitivity check below. |
+
+Green run on `0e07945` (the last code commit): https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50995151472.
+Every step passed: acceptance 196 + build 2, unit 2446 in 130 files, e2e 116 + 100 + 16 + 19 + 15. The commit that adds
+this section changes only this file; its run is reported to the lead.
+
+Locally on `0e07945`: `npm run check` 0 errors; `typecheck:e2e`, `build` clean; acceptance 196/196, build tests 2/2;
+the RISC-60 unit and page tests 61/61; `rules-desktop` + `rules-phone` 15/15; `npm run test:e2e` all five configs
+pass (116, 100, 16, 19, 15). The full `test:unit` failed 54 timing tests in 17 files of other cards while the machine
+was at load 28 on 8 cores (other runs). The same 17 files rerun alone with two workers passed 597/597, and the
+pipeline passed them all.
+
+Sensitivity check (Test design's list), each mutant in a scratch copy (`git archive` of `0e07945`), then restored:
+
+| Mutant | Fails |
+|---|---|
+| (a) disabling saves without asking | AC3 page "disabling asks … Cancel sends nothing" (and 2 more AC3 disable tests); e2e `rules.spec.ts` "disabling a rule needs explicit confirmation" |
+| (b) backtest "current" sent with the proposed params | AC4 "by default 90 days: one request with the saved thresholds …" (and 2 comparison tests) |
+| (c) the lookback select marks the form dirty | AC4 "Last 30 days … choosing it is not an edit" |
+| (d) `rangeStep` with `>=` | AC4 "the slider step is 100 when the range spans more than 1000" and the page's R009 step test |
+| (e) the average tone at `>= 60` | AC3 "the average card is red above 60, else green" and "an average of exactly 60 is green" |
+| (f) the `/rules` smoke row without `$` | AC1 "the pages config declares ruleSpecs, every line anchored with $" |
+
+Main had not moved (`edc88bd`), so no merge was needed. Unusual: the read-only banner and disabled inputs for a
+non-editor are ported but unreachable (the route guard), as Plan said; for them the form is neither invalid nor
+valid, as Angular's `form.disable()`, so no message or chip shows.
