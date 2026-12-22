@@ -528,3 +528,69 @@ Sensitivity: the footer's old markup is the red run (4 footer tests fail); remov
 backtest test (1). Locally on `e2bb725`: `npm run check` 0 errors; acceptance 196/196; build and build tests pass;
 RISC-60 and `src/lib/core` unit tests 468/468; `rules-desktop` + `rules-phone` 15/15. Acceptance tests of Test design
 unchanged.
+
+## Verify, Verify (Tess), 2026-12-22, second run
+
+Verdict: SEND BACK to Ready to build. Checked head `805d186` against main `2459cfa` and the reference risc-lab `cba2465`.
+Source-blind: I read the criteria (sections "Proposed criteria", "Proposed criteria, after the fresh reader", "Criteria
+agreed"), the person's answers RISC-Q120 and RISC-Q121, the build files, README and the pipeline. Nothing else of this file.
+
+### Criteria
+
+| Criterion | Evidence | Result |
+|---|---|---|
+| AC1 eleven rules e2e tests | `e2e/rules.spec.ts` byte-identical to risc-lab `cba2465` (cmp). Pipeline run 51055732504 on `805d186` green; my run of projects `rules-desktop` and `rules-phone`: 15/15 on head, 15/15 on the reference, 15/15 fail on main | holds |
+| AC2 smoke and phone rows | same run, `/rules` and `/rules/R001` rows | holds |
+| AC3 rule library | side by side below: identical over 13 scenarios and 17 screenshots, apart from focus after a keyboard toggle (difference B) | holds; B needs a category |
+| AC4 rule editor | side by side below: a failed backtest shows two "Action failed" toasts where the old app shows one (difference A) | **fails** |
+| AC5 reference gates | pipeline `Check` and `Build output` steps green on `805d186` | holds |
+| AC6 tests unchanged, pipeline | no existing test file modified (`git diff --name-status` from the merge base: only additions besides the two Playwright configs, `api.ts`, `format.ts`, `alert-detail.ts` and the two pages). Pipeline green on `805d186`. But the pull request now conflicts with main (below), so the final commit is still to come | open |
+
+Red run: 50992406394 on `fe202fa` (Test design), failing as expected.
+
+### Side by side
+
+Old: risc-lab `cba2465` built in Docker `node:18`, production build. New: head `805d186`, `npm run build`, `vite preview`.
+Same Playwright probe against both (my own, in my scratch folder): 63 scenarios, 75 full-page screenshots, viewport 1440x900,
+plus phone 390x844, locale de-DE / Europe/Berlin and ar-EG / Asia/Kolkata. Observed per step: URL, title, text of `main`,
+every visible control (value, disabled, min, max, step), toasts, dialogs, field errors, chips, delta cells, bar widths and
+colours, stat cards, the mock database's rules and last audit entries, focus, page width, and screenshot pixels (raw RGB).
+Inputs: every rule R001-R010 loaded; thresholds 999, 1000, 100000, 100001, empty, 1234.5, -1, 0, 1e3, 99999.99, 12000,
+10000, typed back to the saved value; a four-threshold rule with one field invalid then fixed; slider by keyboard;
+description empty, spaces, 400 and 401 characters, untouched; severity change and publish, then reload; publish failure;
+backtest at 30, 60, 90, 180 days, unchanged, stricter, failure; Discard after a backtest; leaving after a lookback change
+only, after an edit (cancel, then confirm), after a publish; View alerts; list as officer and admin; analyst, investigator
+and signed-out deep links; enable, disable (Cancel, Escape, confirm), each with a failed save; list load failure and Retry;
+false-positive rates at 44/45/46, 59/60/61, 70/71, 0, 100, all at 60, all at 61, no alerts, ties, rounding.
+
+Masks: relative times ("20d ago") as `<rel>`; the select's internal option value (Angular writes `2: 90`, the new page `90`;
+the visible text is the same). Nothing else.
+
+Differences, grouped:
+- Slider and number box in step (thumb pixels, range value): accepted, RISC-Q121 item 1.
+- Analyst and investigator land on the dashboard placeholder, not the old dashboard: the dashboard is another card. Not this change.
+- Focus after clicking a main-menu link goes to the page body on every page, rules included: the shared shell on main. Not this change.
+- 7 pixels of the textarea's resize grip after Publish: rendering noise, no other field differs.
+- **A. A failed backtest with no latency shows an extra toast.** With the app's own fault injection (Administration: latency
+  0 to 0 ms, failure rate 50%), 40 backtests each: old 32 x "Action failed + Backtest failed", 8 results; new 25 x
+  "Action failed + Backtest failed", 7 x "Action failed + Action failed + Backtest failed", 8 results. Forced (both
+  requests fail, latency 0), three runs each: old always one "Action failed", new always two. With latency 150-550 ms
+  the two agree in every order I tried (first fails, second fails, both fail, same latency). The old page cancels the
+  second request when the first fails; at zero latency the new one still completes it. Category: none given; the earlier
+  send-back named this toast and RISC-Q121 did not accept it. Direction: different. Source: the change. Reach: user.
+  Reproduce: `node scripts/natural.mjs <base> <tag> 40` and `node scripts/probe3.mjs <base> <tag> 0 0 '[0,0,0,0]'` in
+  `.prime/tmp/RISC-60/tess-verify/` (programme folder).
+- **B. Focus after toggling a rule with the keyboard.** Old: the row is redrawn and focus drops to the page body; the
+  next Tab goes to that row's rule link. New: focus stays on the switch; the next Tab goes to the next row's link. Mouse
+  use is the same. Direction: different (arguably better). Source: the change. Reach: user. Needs a person's category.
+
+### The pull request conflicts with main
+
+`git merge-tree` of `805d186` with main `2459cfa`: conflict in `playwright.pages.config.ts` (RISC-57 added
+`screeningListSpecs` and project `screening-lists-desktop` where this card adds `ruleSpecs` and `rules-desktop`,
+`rules-phone`). GitHub reports the pull request as CONFLICTING. Bringing the branch up to date changes the final commit,
+so AC6's pipeline run is still to come.
+
+### Sensitivity check
+
+Not run: owed before an accept, not before a send-back. No test of this branch sees difference A (the pipeline is green).
