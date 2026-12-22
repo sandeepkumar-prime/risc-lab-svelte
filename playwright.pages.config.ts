@@ -161,6 +161,25 @@ export const sarListSpecs: RegExp[] = [
 	/Mobile layout \/sar has no horizontal page scroll$/
 ];
 
+// RISC-59, SAR filing editor: e2e/sar.spec.ts's six "SAR drafting" and five "SAR four-eyes review and filing" specs
+// and the /sar/SAR-00501 smoke and phone rows, in two projects of their own (each with this list as its grep), because
+// the lists above are pinned by earlier cards' acceptance tests (docs/cards/RISC-59.md, Plan).
+export const sarEditorSpecs: RegExp[] = [
+	/SAR drafting a draft shows the editor, stepper, checklist and narrative counter$/,
+	/SAR drafting submitting an incomplete SAR is refused with guidance$/,
+	/SAR drafting validates the activity date range and narrative length$/,
+	/SAR drafting saves a draft and keeps it after reload$/,
+	/SAR drafting subjects can be added and removed$/,
+	/SAR drafting leaving with unsaved edits asks for confirmation$/,
+	/SAR four-eyes review and filing full lifecycle: investigator submits, officer approves and files$/,
+	/SAR four-eyes review and filing an officer cannot approve a SAR they prepared$/,
+	/SAR four-eyes review and filing returning a SAR requires a reason and re-opens it for the preparer$/,
+	/SAR four-eyes review and filing an approved SAR can be filed straight away and links to its case$/,
+	/SAR four-eyes review and filing an unknown SAR shows an error state$/,
+	/Smoke: every route renders without errors \/sar\/SAR-00501$/,
+	/Mobile layout \/sar\/SAR-00501 has no horizontal page scroll$/
+];
+
 // RISC-57, screening history and watchlists: e2e/screening.spec.ts's four "Screening history" and three "Watchlists"
 // specs, their two smoke rows, and transactions' "details link to screening the counterparty", in a project of
 // their own because earlier cards' acceptance tests pin the lists above. The old app has no phone row for them.
@@ -205,6 +224,8 @@ export default defineConfig({
 		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
 		{ name: 'sar-list-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarListSpecs, use: project('desktop').use },
 		{ name: 'sar-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarListSpecs, use: project('mobile').use },
+		{ name: 'sar-editor-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarEditorSpecs, use: project('desktop').use },
+		{ name: 'sar-editor-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarEditorSpecs, use: project('mobile').use },
 		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use }
 	]
 });
