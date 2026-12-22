@@ -107,6 +107,17 @@ export const dashboardSpecs: RegExp[] = [
 	/Mobile layout \/dashboard has no horizontal page scroll$/
 ];
 
+// RISC-52, open a new case: e2e/cases.spec.ts's three "Opening a case" specs, the /cases/new smoke row and the
+// profile's "Open case" spec (RISC-30's profile run keeps leaving it out; RISC-Q105 item 2). They run in a project of
+// their own, with this list as its grep, as RISC-47's, -48's and -51's do. The reference has no /cases/new phone row.
+export const caseCreateSpecs: RegExp[] = [
+	/Opening a case validates required fields before creating$/,
+	/Opening a case creates a case for a customer with linked open alerts$/,
+	/Opening a case warns before discarding a half-filled form$/,
+	/Smoke: every route renders without errors \/cases\/new$/,
+	/Customer 360 investigators can open a case directly from the profile$/
+];
+
 // RISC-53, transactions explorer list (slice A): e2e/transactions.spec.ts's nine list specs and the /transactions
 // smoke and phone rows, in two projects of their own (each with this list as its grep), because the lists above
 // are pinned by earlier cards' acceptance tests. "advanced filters…", "clicking a row opens…" and the keyboard
@@ -123,6 +134,40 @@ export const transactionListSpecs: RegExp[] = [
 	/Transaction explorer exports the current view as CSV$/,
 	/Smoke: every route renders without errors \/transactions$/,
 	/Mobile layout \/transactions has no horizontal page scroll$/
+];
+
+// RISC-56, screening search: e2e/screening.spec.ts's fourteen "Name screening" specs, the /screening smoke and
+// phone rows, and Customer 360's "header shortcuts…" (its Screen link lands here), in two projects of their own
+// (each with this list as its grep), because the lists above are pinned by earlier cards' acceptance tests.
+// "Screening history" and "Watchlists" wait for RISC-57; "details link to screening…" for RISC-54.
+export const screeningSearchSpecs: RegExp[] = [
+	/Name screening starts with an explanatory empty state and section tabs$/,
+	/Name screening requires at least two characters$/,
+	/Name screening an exact listed name is a strong match ranked first$/,
+	/Name screening word order does not matter$/,
+	/Name screening expanding a hit shows the list record$/,
+	/Name screening an unlisted name is cleared automatically$/,
+	/Name screening restricting to OFAC excludes PEP matches$/,
+	/Name screening deselecting every list is flagged$/,
+	/Name screening confirming a true match requires a rationale and records the decision$/,
+	/Name screening escalating does not require a rationale$/,
+	/Name screening example chips run a screening$/,
+	/Name screening deep link with \?name= screens immediately$/,
+	/Name screening reset clears the form and results$/,
+	/Name screening country list comes from the public countries API$/,
+	/Smoke: every route renders without errors \/screening$/,
+	/Mobile layout \/screening has no horizontal page scroll$/,
+	/Customer 360 header shortcuts open screening and transactions for this customer$/
+];
+
+// RISC-54, transactions explorer more filters and details (slice B): e2e/transactions.spec.ts's "advanced filters…"
+// and "clicking a row opens…", and resilience's "table rows open with Enter…", in a project of their own because
+// RISC-53's AC1 test requires `transactionListSpecs` to select none of them (docs/cards/RISC-54.md, Plan).
+// "details link to screening…" waits for a Screening page; RISC-54's own AC2 spec runs its steps up to the URL.
+export const transactionDetailSpecs: RegExp[] = [
+	/Transaction explorer advanced filters: amount range and counterparty country$/,
+	/Transaction explorer clicking a row opens the transaction details$/,
+	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
 ];
 
 const project = (name: string) => {
@@ -145,9 +190,13 @@ export default defineConfig({
 		{ name: 'case-actions-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts'], grep: caseDetailActionSpecs, use: project('desktop').use },
 		{ name: 'case-list-desktop', testMatch: ['**/cases.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: caseListSpecs, use: project('desktop').use },
 		{ name: 'case-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: caseListSpecs, use: project('mobile').use },
+		{ name: 'case-create-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: caseCreateSpecs, use: project('desktop').use },
 		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
 		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
 		{ name: 'dashboard-desktop', testMatch: ['**/dashboard.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: dashboardSpecs, use: project('desktop').use },
-		{ name: 'dashboard-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: dashboardSpecs, use: project('mobile').use }
+		{ name: 'dashboard-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: dashboardSpecs, use: project('mobile').use },
+		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use },
+		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
+		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use }
 	]
 });

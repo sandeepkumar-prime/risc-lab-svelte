@@ -83,6 +83,25 @@ export function activeFilterCount(filters: TransactionFilters): number {
 	return KEYS.filter((k) => !NOT_FILTERS.includes(k) && filters[k] !== DEFAULTS[k]).length;
 }
 
+/** The filters behind "More filters" (old line 31). */
+export const ADVANCED: (keyof TransactionFilters)[] = ['country', 'minAmount', 'maxAmount', 'from', 'to'];
+
+/** The panel opens by itself when the URL holds an advanced filter, and never closes by itself (old line 64). */
+export function opensAdvanced(open: boolean, filters: Partial<Record<keyof TransactionFilters, unknown>>): boolean {
+	return open || ADVANCED.some((k) => !!filters[k]);
+}
+
+/** The details modal's footer links, as the old template's routerLink and queryParams wrote them. */
+export function detailLinks(t: Transaction): { label: string; href: string }[] {
+	const q = (path: string, params: [string, string][]) => `${path}?${params.map(([k, v]) => `${encodeQuery(k)}=${encodeQuery(v)}`).join('&')}`;
+	const links = [
+		{ label: 'Screen counterparty', href: q('/screening', [['name', t.counterparty], ['country', t.counterpartyCountry]]) },
+		{ label: 'All activity for customer', href: q('/transactions', [['customerId', t.customerId]]) }
+	];
+	if (t.flagged) links.push({ label: 'Related alerts', href: q('/alerts', [['q', t.customerName], ['status', 'all']]) });
+	return links;
+}
+
 export function hasChannel(channel: string, c: string): boolean {
 	return channel.split(',').includes(c);
 }
