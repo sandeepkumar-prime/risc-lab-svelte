@@ -305,3 +305,49 @@ Scripts and logs are scratch, not committed: `sens.py`, `sens/`, `sbs/sweep.spec
 
 - The gap in AC4's test was closed with a new file and not by editing the committed one.
 - The Test link on the watchlists page reuses `rescreenHref`, since both old links carried the same two parameters.
+
+## Build after review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The blind reviewer sent the card back: two behaviours of the history page had no test. Both have one now. Measuring the first on the running old app also showed a real difference, which is fixed.
+
+### Findings
+
+| Finding | What was done |
+|---|---|
+| Dropping `reset: false` loses the focus and nothing fails | `e2e/risc-57-history-focus.spec.ts` (3 tests, real router, main config's desktop project) |
+| Dropping `?? selected` closes a run opened during a load and nothing fails | `src/acceptance/risc-57/AC3-run-opened-while-loading.svelte.spec.ts` (1 test) |
+
+**One part of the finding was wrong, and so was the page.** The finding, and a comment in the page, said the old router kept focus *and scroll*. It kept the focus, but the old app sets `scrollPositionRestoration: 'top'` (`app-routing.module.ts`), so every navigation ends at the top. Measured on both running apps, window 1440x700, decision, search, sort, next page and page size: the old app goes to 0 in all five and keeps the focus; the new page kept the scroll in all five. The sweep of 91 states in Build did not compare scroll or focus, and its "Not compared" list did not say so.
+
+Fix: the page scrolls to the top on every change of the query and on arrival. Measured again: the same scroll and focus as the old app in all five, and on Back.
+
+### Order and proof
+
+- Tests first: `33fbb64`, pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50972836729: the two scroll tests fail, 117 other end-to-end tests of that step pass. The run-stays-open test passes there, because the page already did it; mutant 13 is its proof.
+- The third test (Back from another page) was added after the fix, so it was never red in the pipeline; mutant 16 is its proof.
+- The specs in `risc-57-history-focus` pass on the old app too. The ten old tests pass on both apps with the fix.
+- No test from an earlier commit is edited, except this section's own new spec while it was being written.
+- The pipeline run on the final commit is linked in the done comment.
+
+### Sensitivity check
+
+| Mutant | Result |
+|---|---|
+| 13 a load's answer closes the open run (the reviewer's) | killed |
+| 14 `reset: false` dropped (the reviewer's) | killed |
+| 15 no scroll to the top | killed |
+| 16 scroll without waiting for SvelteKit's own restore | **survived** twice, then killed: Back between filters restores nothing, and in a tall window the skeleton is too short to scroll. The test now uses a 400 px high window |
+
+The earlier mutants were not rerun; their lines are unchanged.
+
+### Side by side, corrected
+
+- **Compared**, added to Build's list: window scroll and focused element after the five kinds of query change, and scroll after Back, on the history page.
+- **Not compared**, added: scroll and focus on the watchlists page and in the run dialog.
+- **Known differences**: none on the history page. On Back from another page, SvelteKit restores the remembered scroll where the old app went to the top. That is the shell's behaviour on every page, the watchlists page included; it was not measured there.
+
+### Outside this card
+
+The same scroll difference was measured on four merged lists: customers, alerts, cases and transactions. Next page and Back go to the top in the old app and not in the new one. Raised as a risk on the card; those pages are not touched here.
+
+Scripts and logs are scratch: `sens2.py`, `sbs/focus.mjs`, `sbs/back.mjs`, `logs/c-*.log`.
