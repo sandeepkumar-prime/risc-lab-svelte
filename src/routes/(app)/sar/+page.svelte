@@ -77,7 +77,10 @@
 	// The address asked for and not yet reached, so a second change made meanwhile builds on the first one.
 	let pending: string | null = null;
 
+	// The old Router ignored a navigation to the address it was already at: Enter in the search box fires both the
+	// box's "search" event and the form's submit, and the second must add no history entry and no request.
 	function navigate(search: string): void {
+		if (search === (pending ?? page.state.sarSearch ?? page.url.search)) return;
 		pending = search;
 		void goto(`${page.url.pathname}${search}`, { reset: false, shallow: true, state: { sarSearch: search } }).finally(() => {
 			if (pending === search) pending = null;
@@ -101,7 +104,10 @@
 		update({ q: box?.value ?? '' });
 	}
 
-	function open(s: Sar): void {
+	// The old row's (click)="open(s)". A click on the SAR id link is the link's own (SvelteKit's router takes it at the
+	// document, so it must not be stopped there: a stopped click makes the browser load the whole app again).
+	function open(event: MouseEvent, s: Sar): void {
+		if ((event.target as Element | null)?.closest('a')) return;
 		void goto(`/sar/${s.id}`);
 	}
 
@@ -194,11 +200,11 @@
 					</thead>
 					<tbody>
 						{#each result.items as s (s.id)}
-							<!-- The old row's (click)="open(s)", with no key binding, as the old template had. -->
+							<!-- The old row's (click)="open(s)", with no key binding, as the old template had; the id link is left to the router. -->
 							<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-							<tr onclick={() => open(s)}>
+							<tr onclick={(e) => open(e, s)}>
 								<td
-									><a class="link-strong mono" href="/sar/{s.id}" onclick={(e) => e.stopPropagation()}>{s.id}</a>
+									><a class="link-strong mono" href="/sar/{s.id}">{s.id}</a>
 									<div class="muted small">{s.caseId}</div></td
 								>
 								<td><strong>{s.customerName}</strong><div class="muted small truncate">{s.typologies.join(', ') || 'No typology selected'}</div></td>
