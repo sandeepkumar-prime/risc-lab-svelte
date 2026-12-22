@@ -156,3 +156,135 @@ Budget: $40 on the card. I expect it to be enough; I have no measured cost for R
 - Waits on: no card. Plan was full (1 of 1, RISC-59) when this was written.
 - Scratch: `.prime/tmp/RISC-62/work` (this branch, built), `ref` (reference, built), `sbs` (side by side). Run it with
   `npx --prefix <work> playwright test -c <sbs>/playwright.config.ts --project=<name>`.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Main has not moved since the branch was cut (`366b1a3`). Standing answers read (`.prime/answers.yaml` SA-1 to SA-4;
+Relay: none). SA-2 covers the existing tests. Nothing covers the criteria, the Build line or the consequence mark, so
+they are one question with three items.
+
+### Probe of the old system page (`RISC-62-sbs/plan-probe.ts`, project `plan-old`, 3 of 3 ran)
+
+| Moment | Storage used | Theme |
+|---|---|---|
+| page opened | 1,615 KB | Light |
+| theme switched in the top bar | 1,615 KB | Dark, at once |
+| persistence unticked, not applied | unchanged | |
+| applied | 0 KB, at once | |
+| ticked and applied again | 0 KB at once, 1,615 KB within 600 ms with no user action | |
+| another tab replaces the stored data | unchanged after 1 s idle; new size at the next click | |
+
+So the values are read again on user events and when the delayed save (300 ms) fires. Nothing on this page changes the
+counts except Reset, which reloads the page. While the public lists load, the badge reads "0 countries" and there is no
+FX row.
+
+Audit, also from the probe: text typed but not submitted stays in the search box after another filter changes and after
+Clear; filter values not in the lists are sent and give "No audit entries match" with no pager; parameters the page does
+not know are dropped at the next change; alert, case, customer, SAR and rule entries can link to their record, other
+types never do. The probe found no customer entry to look at, so the customer link is read from the code, not seen.
+
+### Known differences (proposed category for each)
+
+1. **Build line.** Old: "Angular 15 · NgModules · RxJS 7". Proposed: intended, the new page says "SvelteKit 3 · Svelte 5".
+2. **Links to a SAR or a rule** have the old address but open placeholders until RISC-58, RISC-59 and RISC-60 are
+   merged. Proposed: intended, until then.
+3. **Keyboard focus after a click on a link** drops to the top of the page: the whole app, recorded as RISC-66, not
+   decided here. Outside this card.
+
+Kept as the old pages have them, so not differences: a compliance officer can apply settings and reset all demo data; the
+odd range past the last page; the blank size box; emptied latency boxes stored as 0; users missing from the filter after
+a failed load; the sentence that calls the mock back end "an HTTP interceptor".
+
+Not run here: "Every sidebar link opens its page" (needs pages of other cards). Browsers other than Chromium.
+
+### Proposed criteria (the default of the question)
+
+- AC1 The old app's eleven "Audit trail" and "System & mock API" end-to-end tests (`e2e/admin.spec.ts`, already in the
+  repository, byte-identical) pass on the new app.
+- AC2 The old app's smoke and phone-layout rows for `/admin/audit` and `/admin/system`, its "API outages show a
+  recoverable error state, and the admin can restore service" test and its redirect of an analyst from `/admin/audit`
+  pass unchanged.
+- AC3 The audit trail behaves as the old component does: filters, page and size live in the address with defaults left
+  out; a filter change returns to page 1; the same request is sent and a newer one cancels an older one; texts, columns,
+  record links, empty, loading and failed states are the same; the exported file has the same name and content for the
+  same rows.
+- AC4 The system page behaves as the old component does: presets, the latency check, what Apply stores and its two
+  messages, the Reset question and its effect, the nine counts, the public data sources, storage used and theme, each
+  refreshed when the old page refreshed them. Its texts equal the old ones except the Build line, which is as answered
+  in item 2. Administrators and compliance officers can use it, as today.
+- AC5 Reference gates: strict type checking (`npm run check`, `npm run typecheck:e2e`), the 4 kB component style budget
+  (`tests/build/RISC-11-AC7-component-styles.test.mjs`) and the 1.5 MB first-load budget (`e2e/risc-15-budget.spec.ts`)
+  pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC6 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+A comparison of old and new leaves out: framework markup, times that depend on when the demo data was made, and the
+Build line.
+
+Consequence (proposed): contained. Reset and Apply act only on the demo data and settings in the user's own browser; no
+real accounts, data, money or other teams' code.
+
+### Design
+
+- `src/lib/core/services/admin.ts`: add `audit(query, signal?)`, `GET /api/audit` with `toQuery`, as `screening.history`.
+- `src/lib/core/reference.ts`: type `MockDb.state` with `seededAt`, `version` and the nine lists. Types only.
+- `src/routes/(app)/admin/audit/audit-trail.ts`, pure: `DEFAULTS`, `parse`, `updateSearch`, `sameSearch`, `ENTITY_TYPES`,
+  `recordHref(entry)`, `auditCsv(items)`, `csvName(page)`. `encodeQuery` and `sameSearch` are private to or typed for
+  `screening/history/history.ts`; this card copies the few lines rather than refactor a merged page.
+- `src/routes/(app)/admin/audit/+page.svelte`: the load, `update`, scroll-to-top and search-event parts follow
+  `screening/history/+page.svelte`.
+  - Clear goes to the bare address, so it also drops the page size.
+  - Users come from `referenceData.users()`, once when the page opens; a failure is swallowed and "Try again" does not
+    ask again.
+  - Export is disabled only when there are no rows held; its file name uses the page in the address. Rows are keyed by
+    the entry object, as the old list without `trackBy`.
+- `src/routes/(app)/admin/system/system-settings.ts`, pure: `PRESETS`, `isInvalid(draft)`, `toSettings(draft)` (each
+  number through `Number`, so an emptied box is 0), `appliedMessage(rate)`, `counts(state)`, `BUILD`, `RESET_PROMPT`.
+- `src/routes/(app)/admin/system/+page.svelte`: `draft` is a `$state` copy of `mockDb.settings`, bound to the fields.
+  `mockDb` is a plain object, so the values it shows are a `$state` snapshot (`counts`, `seededAt`, `version`,
+  `storageKb`, `theme`) taken by `refresh()`, which reads now and once more 400 ms later (after the 300 ms delayed
+  save). It runs when the page opens and on every click and key release in the window; the timer is cleared on leaving.
+  That gives each row of the probe table.
+  - Countries start as 0; the FX row appears when its promise settles. Reset: ask, `mockDb.reset()`, `location.reload()`.
+- `playwright.pages.config.ts`: list `auditSystemSpecs` (AC1's eleven titles, the two smoke and two phone rows, the outage
+  test) and projects `admin-system-desktop` (`admin.spec.ts`, `resilience.spec.ts`) and `admin-system-phone`
+  (`ref-mobile.spec.ts`), each with that list as its grep. `playwright.config.ts` is untouched; the redirect already runs
+  there.
+
+Size: service and types 15, helpers 90, pages 210, config 25: about 340 lines, tests excluded.
+
+### Roadmap (tasks, also on the card)
+
+1. Test design: config list and projects; AC1 to AC6 tests pushed failing; draft pull request linked.
+2. Audit read, types and the two helpers: the rule tests of AC3 and AC4 pass.
+3. Audit trail page: AC3 and the audit parts of AC1 and AC2 pass.
+4. System page: AC4 and the system parts of AC1 and AC2 pass.
+5. Sensitivity check, side by side again, pipeline green on the last commit, pull request ready.
+
+### Second read of the design
+
+No fresh reader was available: this run's brief lists no specialists, and I cannot start other agents. I read the design
+again myself against the criteria, the old components, the mock back end and the probe. That is weaker than a fresh
+reader, so that exit criterion is met only by this stand-in.
+
+1. A bulk assignment is recorded with all its alert ids joined by commas, so its record link leads to an address no
+   alert has. Resolved: kept, as the old page does it; AC3's rule test covers such an entry.
+2. `Modal.svelte` stops clicks inside a dialog from reaching the window, so `refresh()` does not run for them. Answered:
+   the only dialog here is Reset's; Cancel changes nothing and confirming reloads the page.
+3. `refresh()` must run after the button's own handler, or Apply would show the old size until the second reading.
+   Resolved: the listener is on the window in the bubbling phase; AC4 tests "0 KB at once" after persistence is turned off.
+4. Emptied number boxes: AC4 must test that Apply stores 0 for them, not a missing value, because the field's value
+   then is not a number.
+5. While a new page of entries loads, the old page is still on show and Export would name it with the new page number.
+   Kept: the old component does the same.
+6. RISC-61's file checks read the project blocks of `playwright.pages.config.ts` by name. Resolved: the new projects are
+   added as separate entries and its list is not touched.
+7. Reading the stored data's length on each click copies about 1.6 MB of text. Accepted: the old page did it at every
+   redraw.
+
+### Checkpoint (Plan, waiting for the answer)
+
+- Done: probe, design, roadmap, second read; tasks on the card. No application code changed.
+- Open: one question (criteria, Build line, consequence mark).
+- Next step: on the answer, record it here with the `Consequence:` line, adjust `BUILD` if item 2 is answered otherwise,
+  finish Plan and go on to Test design, task 1.
+- Waits on: a person's answer; no card.
