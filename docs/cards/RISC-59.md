@@ -150,3 +150,15 @@ Decisions I took (SA-3): a plain object form and a touched set rather than a for
 - Open: the question on the clash. The design has had no fresh reader (no specialist in this run's brief): the next lead reads it again against AC1 to AC6 before Test design and writes what it finds here.
 - Next step: on the answer, that read, then move to Ready for test design and do task 1.
 - Waits on: no card by link; RISC-58 (merge order, and the clash's fix).
+
+### Fresh read of the design (the card lead of the next run, ripley, 2026-12-22)
+
+Read with fresh context against AC1 to AC6 and the old `sar-editor.component.ts`/`.html` (risc-lab `cba2465`); the paths the design names were checked on the branch (`sar-list.ts` `JURISDICTIONS`, `sars.ts`, `confirm` with `commentLabel`/`commentRequired`, `confirmLeave`). The brief of this run names no specialists, so the fresh reader is this lead, who did not write the design. Findings, each resolved in the design as amended here:
+
+1. A load clears **touched** as well as dirty (`form.reset` marks every control untouched); a successful save clears only dirty (`markAsPristine`), touched stays. Resolved: `load` resets `touched` to empty; `persist` leaves it.
+2. `dateRange` is shown only while the form is enabled: `disable()` sets the group's errors to null, so a read-only SAR with end before start shows no message. Resolved: "`dateRange` whenever it holds **and the form is enabled**"; the checklist's `!hasError('dateRange')` is likewise true while disabled (amount is not `valid` then anyway, so the item stays false).
+3. `toggleTypology` goes through a `Set`, so toggling any typology also drops duplicates already in the list. Resolved: `toggleTypology(list, t)` = `[...new Set(list)]` with `t` removed or added at the end; AC3 tests a list with a duplicate.
+4. `jurisdiction` and each subject's `role` are `required` in the old form, but both are selects with a value always set, so no input reaches the error. Resolved: not ported as rules; AC3 notes it.
+5. A disabled form is neither `valid` nor `invalid` in Angular; `submit` cannot run on it (its button shows only when editable). No change; noted so AC4 does not test it.
+
+Nothing else found: the requests, confirm wording, toasts, button visibility, stepper classes, banners and the stale-answer guard match the old code. Plan's exit criteria hold: criteria agreed (RISC-Q133), design and roadmap committed, the fresh read's findings resolved here. The clash (RISC-Q135) is with a person: RISC-58's lead narrows its check; RISC-59 goes on meanwhile and checkpoints at the end of Build if the fix is not in.
