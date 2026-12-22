@@ -10,8 +10,10 @@
 	let { children }: { children: Snippet } = $props();
 
 	const path = $derived(page.url.pathname.replace(/\/+$/, ''));
-	// routerLinkActive: "Users & roles" only on exactly /admin, the others on their own address and below.
-	const isActive = (href: string, exact = false) => (exact ? path === href : path === href || path.startsWith(`${href}/`));
+	// routerLinkActive: "Users & roles" only on exactly /admin with no query string (Angular's exact match compares it,
+	// and ignores the fragment), the others on their own address and below.
+	const isActive = (href: string, exact = false) =>
+		exact ? path === href && page.url.search === '' : path === href || path.startsWith(`${href}/`);
 </script>
 
 <PageHeader title="Administration" subtitle="Access control, the immutable audit trail and demo environment settings." />
