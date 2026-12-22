@@ -139,3 +139,122 @@ No separate card. Cost: sibling page cards spent $24 to $29 (RISC-51, -52, -56);
 3. The read-only banner and disabled switches for non-editors cannot be reached (the route guard admits only the
    same two roles). Default: port them as they are.
 4. Publishing asks no confirmation in the reference (the spec tolerates a dialog). Default: none, as the reference.
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+### In one paragraph
+
+Port the two old components as RISC-51, -52 and -56 ported theirs: the rules as pure functions beside each page,
+the pages as thin markup over them, a `rules` service over RISC-11's `api`, and the onboarding / case-create
+pattern for `dirty` and `confirmLeave`. The reference's fifteen specs then run unchanged in projects of their own.
+
+### Design
+
+- `src/lib/core/services/rules.ts`: `list()` `GET /api/rules`; `get(id)` `GET /api/rules/<id>`; `save(id, patch)`
+  `PUT /api/rules/<id>` with the patch as given; `backtest(id, params, days)` `POST /api/rules/<id>/backtest`
+  with `{ params, days }`. One request each, as the old `RuleService`.
+- `src/routes/(app)/rules/rule-list.ts`, from `rule-list.component.ts`: `enabledCount`, `totalAlerts`, `avgFp`
+  (rules with `alertsLast30` truthy; `Math.round` of the mean; 0 when none), `avgFpTone` (red when above 60, else
+  green), `noisiest` (rules with alerts, highest `falsePositiveRate`, first on a tie in list order, as a stable
+  sort; `undefined` when none: value `–`, hint empty, else hint `<n>% false positives`), `fpColour` (`#ef4444`
+  above 70, `#f59e0b` above 45, else `#10b981`), `toggleToast(enabled, saved)` (`Rule enabled` / `Rule disabled`,
+  `<code> saved as v<version>`), and the disable prompt's options (title `Disable <code>?`, the regulators message,
+  `Disable rule`, danger).
+- `src/routes/(app)/rules/+page.svelte`: the old template and classes. Loads on mount; `ErrorState` (message from
+  `errorMessage`, retry reloads) or `Skeleton` 8 rows (class `pad`) until loaded. `canEdit` = `auth.hasRole(
+  'compliance_officer', 'admin')`. The switch: `checked={r.enabled}`, disabled when `!canEdit || busyId === r.id`;
+  on change read `input.checked`. Enabling saves at once; disabling awaits `confirm.ask(...)`, and a cancel sets
+  `input.checked = true` and sends nothing. On success the row is replaced by the saved rule and the toast shows;
+  on failure `input.checked` goes back and `busyId` clears (the error toast is `api`'s). The title row keeps
+  "Only compliance officers and admins can change rules" for a non-editor. Document title stays
+  `Detection rules · RiskGuard`.
+- `src/routes/(app)/rules/[id]/rule-editor.ts`, from `rule-editor.component.ts`: `paramError(p, value)` (required:
+  empty or not a number is invalid; else `value < min` or `value > max`, Angular's `min`/`max` validators),
+  `changed(p, value)` (`Number(value) !== p.value`), `proposed(rule, values)` (each param with `value:
+  Number(values[i])`), `delta(a, b)` (`±0`, `+n`, `-n`), `rangeStep(p)` (100 when `max - min > 1000`, else 1),
+  `descriptionError(d)` (required: empty string; at most 400), `LOOKBACKS` `[30, 60, 90, 180]`, default 90,
+  `formFrom(rule)` (severity, description, the param values).
+- `src/routes/(app)/rules/[id]/+page.svelte`: the old template and classes. Loads `rules.get(page.params.id)` on
+  mount and again whenever `id` changes (newest answer wins, as `switchMap`); an error shows `ErrorState` "Could not
+  load rule" with the message and no retry; `Skeleton` 10 rows while loading. A loaded rule resets the form
+  (`formFrom`), clears the backtest, `dirty = false` and `descriptionTouched = false`. Header, subtitle (`Version n
+  · last changed <relativeTime> by <user>`), crumbs, the Enabled/Disabled badge (`toneOverride` success / neutral),
+  "View alerts" `href="/alerts?q=<code>"`. For an editor: Discard (disabled `!dirty || saving`) and `Publish
+  v<n+1>` (disabled `!dirty || invalid || saving`). For a non-editor: the read-only banner and every input
+  disabled (as `form.disable()`, which also keeps `dirty` false and `invalid` false). Thresholds: per param the
+  label `for="p-<key>"`, `Range <min>–<max> <unit>` (en-US grouping, the `number` pipe), a range input and a number
+  input bound to the same value (`aria-label` on the range), the error `Must be between <min> and <max>.` while
+  invalid, the chip `Current <value> → proposed <new>` while changed and valid. Definition: the four severity
+  radios (`segmented`, `statusLabel`) and the description with its message once touched (blurred) and invalid.
+  `dirty` is set by any input or change event in the form (the onboarding pattern), never by a load or Discard, and
+  unset only by Discard and a load (a publish reloads). The lookback select is outside the form and sets nothing.
+  Run backtest (disabled while running or any param invalid): both requests together (`Promise.all`), the
+  skeleton meanwhile, then the table (`text-danger` / `text-success` on the alerts delta), `<n> transactions
+  evaluated.`, the sample list or its empty state; a failure toasts error `Backtest failed` with `errorMessage`.
+  The result stays until Discard, a publish or a load, as the old one did. Publish: if invalid, mark the
+  description touched and send nothing; else `saving`, `rules.save(id, { severity, description, params:
+  proposed })`, then load the saved rule and toast success `Rule published`, `<code> is now v<version>`; a failure
+  clears `saving`. Leave guard: `confirmLeave(() => dirty)`. Document title `Rule · RiskGuard` as on main.
+- `e2e/rules.spec.ts`: byte-identical copy of the reference's.
+- `playwright.config.ts`: the desktop project's `testIgnore` gets `**/rules.spec.ts`, as RISC-53 and -56 did for
+  theirs (RISC-15's test reads the list and lets it grow). The `deferredSpecs` list stays as it is (pinned).
+- `playwright.pages.config.ts`: `ruleSpecs` (the eleven `rules.spec.ts` titles, the `/rules` and `/rules/R001`
+  smoke rows and phone rows, each anchored with `$` so `/rules` does not select `/rules/R001`) and two projects,
+  `rules-desktop` (`rules.spec.ts`, `resilience.spec.ts`) and `rules-phone` (`ref-mobile.spec.ts`), each with
+  `ruleSpecs` as its grep. Names collide with no pinned project.
+
+### Roadmap (also the card's tasks)
+
+1. Acceptance tests, one per criterion, committed first and failing (Test design).
+2. `rules.ts` service and `rule-list.ts`; the library page with the switch and its confirmation.
+3. `rule-editor.ts`; the editor: thresholds, definition, Discard, Publish, the leave guard.
+4. The backtest panel; the e2e projects; AC1 and AC2 pass.
+5. Full pipeline green; sensitivity check (break one rule, see a test fail); move to Ready for review.
+
+### Known differences (the person's to categorise)
+
+None found. The promise-based `confirm` is RISC-12's agreed difference. Every behaviour above is the old one,
+including the ones a person might question (proposed to keep, no difference): an edit typed back to the saved value
+still counts as unsaved; a backtest result stays on screen after a threshold changes; publishing asks no
+confirmation; the read-only banner and disabled inputs are kept though the route guard admits only editors.
+
+### Proposed criteria (a person's to agree; not criteria until then)
+
+- AC1 The old app's eleven detection-rule end-to-end tests (`e2e/rules.spec.ts`, copied byte-identical from
+  risc-lab `cba2465`) pass on the new app: the three "Detection rule library" and the eight "Rule editor" tests.
+- AC2 The old app's `/rules` and `/rules/R001` smoke rows (`resilience.spec.ts`) and phone-layout tests
+  (`mobile.spec.ts`) pass unchanged.
+- AC3 The rule library's rules give the old code's results for the same rules: the four summary figures and their
+  tones, the false-positive bar's colour, enabling saves at once, disabling asks first and sends nothing on Cancel,
+  a failed save puts the switch back, and the toasts' text. Shown by unit or component tests written from the old
+  code.
+- AC4 The rule editor sends the old component's requests and follows its rules: Publish sends severity,
+  description and every threshold at its proposed value; Run backtest sends current and proposed thresholds with
+  the chosen lookback (30, 60, 90 or 180 days, 90 by default); a threshold outside its range or empty shows "Must
+  be between <min> and <max>." and blocks Publish and Run backtest; the description is required and at most 400
+  characters; Publish and Discard need an edit; Discard restores the saved rule and clears the backtest; leaving
+  after an edit asks "Discard unsaved changes?", and a lookback change is not an edit; the deltas, the "Current →
+  proposed" chip and the slider step are the old ones; a failed backtest toasts "Backtest failed". Shown by unit or
+  component tests written from the old code.
+- AC5 Reference gates: `npm run check` (strict TypeScript) and the component style budget
+  (`tests/build/RISC-11-AC7-component-styles.test.mjs`) pass. Lint and coverage threshold: not carried over, the
+  old app has none.
+- AC6 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final
+  commit.
+
+**Reference gates** (`.prime/facts.md`): type checking (reference `tsconfig.json`, strict, `strictTemplates`):
+AC5 through `npm run check`, and `npm run typecheck:e2e` in AC6's pipeline. Unit and e2e runners as RISC-7 set them
+(Vitest; `playwright.config.ts`, `playwright.pages.config.ts`): AC1 to AC6. Build budgets (reference
+`angular.json`): AC5 and AC6. Linting and coverage thresholds: none in the reference, none here.
+
+Consequence (proposed): contained, two pages over the in-browser mock back end; their writes stay in the browser;
+no file matches the consequence paths.
+
+### Decisions I took (SA-3)
+
+- The rules live in `rule-list.ts` and `rule-editor.ts` as pure functions, so AC3 and AC4 are mostly unit tests.
+- The editor's `dirty` follows the onboarding / case-create pattern the person accepted (any edit, unset by Discard
+  or a load), which is Angular's `dirty`.
+- The specs get their own projects and grep, because earlier cards' acceptance tests pin the other lists and the
+  `test:e2e` script.
+- Change readiness's "mitigate first" is answered by Test design (AC1 to AC4 failing first); asked as item 2.
