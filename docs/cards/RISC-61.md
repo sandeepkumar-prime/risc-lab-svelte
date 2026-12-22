@@ -288,3 +288,82 @@ Consequence: contained (only the in-browser mock back end's users change; no rea
 - Design and roadmap committed: this section and the one before; tasks 1 to 5 on the card.
 - Fresh reader: not met. No helper was available (no specialists in the brief). The stand-in is the author's second
   read, plus this session's reading of the design against the old component, which found the row key fault above.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+Tests committed before any build: `e4ad9aa`. Main (RISC-57) then merged in: `b8092c6`; one conflict, in
+`playwright.pages.config.ts`, both sides kept. Draft pull request:
+https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/29
+
+| Criterion | Test | Proof |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-61-AC1-users-and-roles-specs.test.mjs` (5): `e2e/admin.spec.ts` is the old file (blob `e78383a2`); project `admin-users-desktop` takes its five "Users & roles" tests, none of the other eleven | file checks pass now; the five run in the pipeline's E2E step |
+| AC2 | `tests/acceptance/RISC-61-AC2-smoke-phone-redirect-specs.test.mjs` (4): the three old files unchanged; the `/admin` smoke and phone rows selected, not audit's or system's; the redirects run in the main config | same |
+| AC3 | `src/acceptance/risc-61/AC3-user-management-rules.spec.ts` (5) | unit step |
+| AC4 | `src/acceptance/risc-61/AC4-page-behaviour.svelte.spec.ts` (14), rendered over the mock back end | unit step |
+| AC5 | `tests/acceptance/RISC-61-AC5-reference-gates.test.mjs` (3): the gates are pipeline steps | the steps themselves |
+| AC6 | `tests/acceptance/RISC-61-AC6-tests-unchanged.test.mjs` (2) | the pipeline on the final commit |
+
+### The red run
+
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51063219360 on `b8092c6`. Every step up to Unit
+passes. Unit fails on 19 tests, all this card's: AC3's 5 (`user-management.ts` is missing), AC4's 14 (13 time out
+waiting for content the placeholder does not have; the layout file is missing for one). The E2E step is skipped after
+that, so the AC1 and AC2 browser tests have no red run in the pipeline; Assess's side by side shows the seven failing
+on the placeholder (the two redirects passed already).
+
+### Each test can pass
+
+I wrote a throwaway draft of the page, ran the tests on it, and took it out of the branch before committing. On the
+draft: 19 of 19 unit tests; the nine old-app checks (five Users & roles, smoke, phone, two redirects) on its build;
+`npm run check` with no errors. So a draft existed before the tests were committed; no build is on the branch.
+
+The first run found one fault in a test, a missing element type in AC4's matrix test, fixed before the commit.
+
+### After a failed save: old and new compared
+
+`docs/cards/RISC-61-sbs/probe2.ts`, old build of `cba2465` and the draft's build. Three sequences, seven values
+compared as printed, no differences:
+
+| Sequence | Old | Draft |
+|---|---|---|
+| Role change fails, then the same row's switch is saved | stored role shown again (`analyst`), switch off, two muted rows | same |
+| Role change fails, then another row is saved | the failed row still shows `investigator`; the other `admin` | same |
+| Keyboard focus after a saved change; after a failed one | lost to the page; stays on the select | same |
+
+This confirms the plan's row key (the user object, not the id) and settles finding 6. `probe.ts` (texts, failed load,
+slow save) has not been run on the new app yet: task 5.
+
+### Sensitivity check Build must run
+
+In a scratch copy, one change at a time; the named AC4 test must fail:
+
+1. Key the rows by `u.id`: "the unsaved role stays while another row saves, and gives way...".
+2. Put the stored value back after a failed save: "a failed role change..." and "a failed switch...".
+3. Drop `input.checked = true` after Cancel: "switching off asks first...".
+4. Leave `busyId` set after a failure: "a failed role change...".
+5. Use `referenceData.users()` for the list: "the users are read afresh...".
+6. Drop `u.id === me` from `disabled`: "an administrator sees every user...".
+
+### Exit criteria
+
+- A test for every criterion, named by its number: yes.
+- Committed before any build, draft pull request linked: yes.
+- The pipeline shows the new tests failing: yes for AC3 and AC4; AC1's and AC2's browser tests as explained above.
+
+### Side effect to know about
+
+Running `tests/acceptance/*.test.mjs` locally after main has moved makes the "tests unchanged" checks run
+`git fetch --depth=1`, which marked the shared clone (`risc-lab-svelte`, used by every worktree) as shallow and hid
+main's history. I restored it with `git fetch --unshallow origin`. Fetch main before running those checks.
+
+### Checkpoint
+
+- Why: the context hook reported about 152k of 300k tokens and asked for a stop at this stage boundary.
+- Learned: `ROLE_LABEL` must come from `lib/core/reference`, not `core/utils/workflow` (else `npm run check` fails).
+- Next step: Build, tasks 2 to 5. The draft that passed is in `.prime/tmp/RISC-61/draft/`: `admin.ts` (to
+  `src/lib/core/services/`), `user-management.ts`, `+layout.svelte` and `+page.svelte` (to `src/routes/(app)/admin/`).
+  Review it against the design, commit it task by task, then the sensitivity check, `probe.ts` and `probe2.ts` on old
+  and new (`.prime/tmp/RISC-61/sbs`), and the pipeline.
+- Command: `npx --prefix <worktree> playwright test -c <scratch>/sbs/playwright.config.ts --project=<name>`.
+- Open: nothing for a person. Not moved: Ready to build is full (2 of 2: RISC-55, RISC-58), so the card stays in Test design, finished. When a place frees, move it (prime-done, Test design to Ready to build) and go on to Build. Waits on: no card.
