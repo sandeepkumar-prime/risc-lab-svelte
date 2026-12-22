@@ -234,3 +234,18 @@ Each baseline passed on the unmodified copy. Records are in `.prime/tmp/RISC-58/
 - Local: `npm run check` gave 0 errors and 0 warnings. AC3 and AC4 passed 258 of 258, the acceptance suite 183 of 183, and build output 2 of 2. The full local `npm run test:unit` had 38 timeouts in 14 files, 4 of them the first imports of this card's AC3 (which passes alone in 2 s), with the rest in other cards' timing-sensitive browser tests. That run took 14 minutes on the WSL-mounted drive under load. The pipeline passes all 2,533, so I did not treat the local timeouts as a finding.
 
 Unusual: none beyond the mutation 6 rerun and the local timeouts above.
+
+## Build again, after the blind review, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+The blind review (send-back of 2026-12-22 03:53) found two navigation faults and untested wiring. The operator's note asked for both faults fixed, a test that catches each, and a test for every guard and user control on the page. Each finding:
+
+1. `+page.svelte:201`, the SAR id link reloaded the app. **Fixed** (`c35826a`): the link no longer calls `stopPropagation` (SvelteKit's router listens for clicks at the document, so a stopped click falls through to the browser's own navigation); the row's handler ignores a click that started inside a link instead. Tests: unit "AC4 a click on the SAR id link reaches the document…", e2e "AC4 the SAR id link opens the SAR without loading the app again" (a mark on `window` survives the click).
+2. `+page.svelte:82`, Enter wrote two identical history entries. **Fixed** (`c35826a`): `navigate` ignores an address equal to the one pending, else the one shown (`page.state.sarSearch ?? page.url.search`), as the old Router ignored a navigation to its own address. Tests: unit "AC4 the "search" event and the submit that Enter fires write one address, not two", "…Enter again with the same text writes no address and sends no request", "…the address the page was opened at writes none"; e2e "AC4 a search with Enter, then one Back, returns to the unfiltered list".
+3. `+page.svelte:199`, row click, sorting, paging and page size untested. **Covered** (`8770875`, `src/acceptance/risc-58/AC4-page-wiring.svelte.spec.ts`, 18 tests): each of the five sort headers, the active header's turn both ways, which columns are sortable, Next, Previous, rows per page, the row click (a full, not shallow, navigation), the id links' hrefs, the header link. The strip, search, jurisdiction, Clear and Try again were already in `AC4-page-requests`.
+4. Guards (operator's note): `e2e/risc-58-sar-navigation.spec.ts` checks signed out goes to sign-in, investigator, officer and admin see the list, the analyst goes to the dashboard with "Access restricted", and the header link opens the cases in the app. It runs in the main config's desktop project.
+
+Red, then green: the new unit tests on `a8ba2e3`'s page: 5 failed (the link, the three Enter tests, and one harness fault in my own paging test, since split in two); the new e2e on a build of that page: the two fault tests failed, 7 passed. On the fix: unit 76 of 76 (client) and AC3 200 of 200, e2e 9 of 9 (local build, `BASE_URL`). Logs: `.prime/tmp/RISC-58/logs/fix-*.log`, `red-e2e.log`.
+
+Also: main had moved on (RISC-52 merged), so every card's "no existing test changed" check failed against main's tip; `c80e4ee` merges main. The worktree was shallow; I unshallowed it for the merge. No existing test or earlier acceptance test changed: acceptance 198 of 198 locally.
+
+Left alone (outside this card): the reviewer's risk note on the transactions list's customer link (same `stopPropagation`) and the case list's search (same Enter wiring). Both are for Pim to raise.
