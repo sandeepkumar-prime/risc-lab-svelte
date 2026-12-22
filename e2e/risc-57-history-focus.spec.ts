@@ -38,4 +38,19 @@ test.describe('RISC-57 screening history, focus and scroll', () => {
 		await expect(app.rangeLabel()).toHaveText(/^\s*1–10 of/);
 		await expect.poll(() => page.evaluate(() => window.scrollY), 'after Back').toBe(0);
 	});
+
+	test('AC3 Back from another page returns to the top of the list', async ({ page, app }) => {
+		await app.open('analyst', '/screening/history');
+		await expect(app.rows()).toHaveCount(20);
+		await page.evaluate(() => window.scrollTo(0, 60));
+		expect(await page.evaluate(() => window.scrollY), 'the page can scroll').toBe(60);
+		// A click by script: Playwright's own click could scroll the page first.
+		await app.nav().getByRole('link', { name: 'Alerts' }).evaluate((link: HTMLElement) => link.click());
+		await expect(page).toHaveURL(/\/alerts$/);
+		await expect(app.rangeLabel()).toBeVisible();
+		await page.goBack();
+		await expect(page).toHaveURL(/\/screening\/history$/);
+		await expect(app.rows().first()).toContainText('SCR-');
+		await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+	});
 });

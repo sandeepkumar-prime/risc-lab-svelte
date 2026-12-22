@@ -76,7 +76,7 @@
 	}
 
 	// The old router's scrollPositionRestoration 'top': every navigation, Back included, ends at the top of the page.
-	// The timer lets SvelteKit restore its own remembered position on Back first.
+	// The timer lets SvelteKit first restore the position it remembers, on Back from another page.
 	$effect(() => {
 		void query;
 		const timer = setTimeout(() => window.scrollTo(0, 0));
