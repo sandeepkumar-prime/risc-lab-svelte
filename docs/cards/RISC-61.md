@@ -149,3 +149,114 @@ Budget: $40 on the card. RISC-52, a similar page, was estimated at $15 to $25; I
 - Next step: Plan. Write the design from the change map, have a fresh reader check it, then ask the one question.
 - Waits on: no card.
 - Worktree and clones: `.prime/tmp/RISC-61/work` (this branch), `ref` (reference, built), `sbs` (side by side).
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 covers the existing tests. Nothing
+covers the criteria, the known differences or the consequence mark, so they are one question with three items.
+Assess's third decision ("mitigate first": specs before the build) is not asked: Test design requires it anyway.
+
+### Known differences (proposed category for each)
+
+1. **After a failed save** the old page keeps showing the role or switch position that was not saved. Proposed:
+   intended difference, the new page goes back to the stored value. Same toast, same requests, nothing stored either
+   way. The alternative is to keep today's behaviour.
+2. The "Audit trail" and "System & mock API" tabs open RISC-62's placeholders, under this card's header and tabs.
+   Proposed: intended, until RISC-62.
+
+Not run here: `admin.spec.ts`'s other eleven tests and the smoke and phone rows of `/admin/audit` and
+`/admin/system` (RISC-62), and "every sidebar link opens its page" (needs pages other cards build).
+
+Kept as the old page has it, so not differences: a save on a second row frees the first row's controls early; the
+note under the matrix names `*appHasRole`, an Angular term (the text is copied word for word).
+
+### Proposed criteria (the default of the question)
+
+- AC1 The old app's five "Users & roles" end-to-end tests (`e2e/admin.spec.ts`, copied byte-identical) pass on the
+  new app; the file's other tests stay deferred by title for RISC-62.
+- AC2 The old app's `/admin` smoke row (`resilience.spec.ts`), its `/admin` phone-layout row (`mobile.spec.ts`) and
+  its two redirects of an investigator from `/admin` and an analyst from `/admin/audit` (`shell-navigation.spec.ts`)
+  pass unchanged.
+- AC3 The permission matrix, the role names, order and short names, the read-only banner, the deactivation question
+  and the three "User updated" messages equal the old code's, shown by unit tests written from the old code.
+- AC4 The page behaves as the old component does: it reads the users afresh each time it opens; a role change sends
+  only the role, and a switch only the active flag, for that user; a cancelled deactivation sends nothing and leaves
+  the switch on; the row being saved is disabled; the signed-in user is marked "You" and cannot be changed; a failed
+  load shows its message and "Try again" with the matrix still there; a failed save shows the error toast, stores
+  nothing and frees the row. What the failed row's control then shows is Known difference 1, tested as answered.
+- AC5 Reference gates: strict type checking (`npm run check`, `npm run typecheck:e2e`), the 4 kB component style
+  budget (`tests/build/RISC-11-AC7-component-styles.test.mjs`) and the 1.5 MB first-load budget
+  (`e2e/risc-15-budget.spec.ts`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC6 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Consequence (proposed): contained. The page changes who may sign in and do what, but only in the in-browser mock back
+end, which already enforces the rules; no real accounts, data, money or other teams' code.
+
+### Design
+
+- `src/lib/core/services/admin.ts`: `admin = { users(), updateUser(id, patch) }` through `api`: GET `/api/users`,
+  PATCH `/api/users/<id>` with the patch as body (`Partial<Pick<User, 'role' | 'active' | 'team'>>`, the old type).
+  RISC-62 adds the audit read.
+- `src/routes/(app)/admin/user-management.ts`, pure, no Svelte, from the old lines: `ROLES` (the keys of
+  `ROLE_LABEL`, in order), `ROLE_SHORT`, `PERMISSIONS`, `READ_ONLY_BANNER`, `deactivatePrompt(user)`,
+  `roleMessage(user, role)`, `activeMessage(user, active)`. The note under the matrix holds a `<code>` element, so it
+  stays in the template (finding 1).
+- `src/routes/(app)/admin/+layout.svelte`: `screening/+layout.svelte`'s shape. PageHeader "Administration" with the old
+  subtitle; nav "Administration sections": Users & roles (`users`, active only on exactly `/admin`), Audit trail
+  (`list`), System & mock API (`database`). No `<title>`: each child keeps its own. The guard in `+layout.ts` is
+  untouched.
+- `src/routes/(app)/admin/+page.svelte`: title `Administration · RiskGuard`; `$state` `users` (null until loaded),
+  `error`, `busyId`; `isAdmin` and `me` derived from `auth`. Old template on the shared components, styles from
+  `app.css` only.
+  - `load()` clears the error and calls `admin.users()`; a failure sets `errorMessage(err)`.
+  - The select and the checkbox are one-way (`value`, `checked`) with `onchange`, not bound: the stored user stays
+    the only state.
+  - `apply(user, patch, message, restore)`: sets `busyId`, sends, and on success replaces the row, clears `busyId` and
+    toasts. On failure it clears `busyId` and runs `restore`, which writes the stored value, read from `users`
+    at that moment (finding 2), back to the control itself. Replacing the array does not do it: the value Svelte tracks has not changed, so it leaves the DOM alone
+    (the same trap as the old code). If the person keeps today's behaviour, `restore` is left out.
+  - Switching off asks first; Cancel sets the box back to checked and sends nothing.
+- `playwright.pages.config.ts`: list `userManagementSpecs` (AC1's five titles, the `/admin` smoke and phone rows) and
+  projects `admin-users-desktop` (`admin.spec.ts`, `resilience.spec.ts`) and `admin-users-phone`
+  (`ref-mobile.spec.ts`), each with that list as its grep. `playwright.config.ts`: `'**/admin.spec.ts'` joins the
+  desktop `testIgnore`. AC2's redirects already run in the main config.
+- `e2e/admin.spec.ts`: the reference's, byte-identical (blob hash checked).
+
+Size: service 12, helper 40, layout 25, page 130, config 25 lines: about 230, tests excluded.
+
+### Roadmap (tasks, also on the card)
+
+1. Test design: copy `e2e/admin.spec.ts`; config list and projects; acceptance tests `RISC-61-AC1`, `-AC2`, `-AC5`,
+   `-AC6` in `tests/acceptance/`; `src/acceptance/risc-61/AC3-user-management-rules.spec.ts` and
+   `AC4-page-behaviour.svelte.spec.ts`; pushed failing, draft pull request linked.
+2. Service `admin.ts` and helper `user-management.ts`: AC3 passes.
+3. Area layout with header and tabs; `/admin/audit` and `/admin/system` keep their titles.
+4. The page: table, role select, switch with its question, failed load and failed save, matrix: AC1, AC2, AC4 pass.
+5. Sensitivity check, side by side again, pipeline green on the last commit, pull request ready.
+
+### Second read of the design
+
+No fresh reader was available: this run's brief lists no specialists, and I cannot start other agents. I read the
+design again myself against AC1 to AC6, the old component and Assess's probe. That is weaker than a fresh reader, so
+that exit criterion is met only by this stand-in.
+
+1. The note under the matrix has a `<code>` element, so a text constant could not hold it. Resolved: it stays in the
+   template; AC4's page test compares its text with the old one.
+2. A row can be freed while its first save is still in flight (kept behaviour), so a user captured when that save
+   began may be out of date when it fails. Resolved: `restore` reads the current `users`.
+3. AC3's helper tests alone would not show that the page uses the helper. Resolved: AC4's page test also reads the
+   rendered banner, the options in order, the matrix ticks, the question and the toasts.
+4. `/admin$` in the smoke and phone titles must not also select `/admin/audit` or `/admin/system`. Resolved: AC1's and
+   AC2's file checks assert that RISC-62's eleven tests and four rows are not selected.
+5. A save refused because the session ended (401) goes to sign-in with no toast, on every page. That is the shared
+   request layer (RISC-11), as in the old app; AC4's "error toast" is about the other failures.
+6. The old list rebuilt a row after a successful save; the new one, keyed by user id, updates it in place. I have not
+   checked whether keyboard focus then differs. Task 5's side by side checks it; a difference goes to the person.
+
+### Checkpoint (Plan, waiting for the answer)
+
+- Done: design, roadmap, second read; tasks on the card. No code changed.
+- Open: one question (criteria with Known difference 2, Known difference 1, consequence mark).
+- Next step: on the answer, record it here with the `Consequence:` line, adjust AC4's failed-save test and `restore` if
+  item 2 is answered otherwise, finish Plan and go on to Test design, task 1.
+- Waits on: a person's answer; no card.
