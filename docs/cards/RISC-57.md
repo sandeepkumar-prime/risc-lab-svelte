@@ -183,3 +183,69 @@ Size, by estimate: about 330 lines without tests.
 - Next step: Test design, task 1. Patterns to copy: `tests/acceptance/RISC-56-*.test.mjs`; `src/acceptance/risc-53/AC1-page-states.svelte.spec.ts` (answers settled by hand) for AC6; `src/acceptance/risc-56/AC4-page-requests.svelte.spec.ts` for AC4. Page tests need a `page-url.svelte.ts` of their own, and a `goto` stand-in that sets `page.url`.
 - Stopped because the lead's context passed half its budget. The card is released in Ready for test design.
 - Waits on: no card.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+Tests committed as `198e628`, on their own, before any build. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/27, linked from the card.
+
+| Criterion | Test | Where it runs |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-57-AC1-history-watchlist-specs.test.mjs` (4): `screening.spec.ts` is the reference's by blob hash; the new project `screening-lists-desktop` selects its seven specs, and no other list does | Acceptance step; the seven specs in the E2E step |
+| AC2 | `tests/acceptance/RISC-57-AC2-smoke-screening-link-specs.test.mjs` (3): the same for the two smoke rows and the transactions row | Acceptance step; the three rows in the E2E step |
+| AC3 | `src/acceptance/risc-57/AC3-history-rules.spec.ts` (6, the rules against the old lines), `AC3-history-page.svelte.spec.ts` (11, the page in Chromium), `e2e/risc-57-history-search.spec.ts` (1, one Enter then one Back in the real router) | Unit and E2E steps |
+| AC4 | `src/acceptance/risc-57/AC4-history-decision.svelte.spec.ts` (6): the three decisions, cancel, failure, the `SCR-` link after a decision | Unit step |
+| AC5 | `src/acceptance/risc-57/AC5-watchlists-page.svelte.spec.ts` (7): the 200 ms on a fake clock | Unit step |
+| AC6 | `src/acceptance/risc-57/AC6-load-states.svelte.spec.ts` (8, four for each page) | Unit step |
+| AC7 | `tests/acceptance/RISC-57-AC7-reference-gates.test.mjs` (3) | Acceptance step; the gates are the Check and Build output steps |
+| AC8 | `tests/acceptance/RISC-57-AC8-tests-unchanged.test.mjs` (2) | Acceptance step; the rest is the whole pipeline on the final commit |
+
+`harness.ts` and `page-url.svelte.ts` beside the unit tests are their shared stubs.
+
+### Red run
+
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50949881437 on `198e628`: every step passes up to Unit tests, which fails with this card's 38 tests; the other 2,275 pass. Why they fail, read from the log:
+
+- 6: `history.ts` is missing;
+- 30: no first load is ever sent (the placeholder page);
+- 2 (AC5): the entry count is not there, and no request is sent at 200 ms.
+
+The E2E step is skipped once Unit fails, so the pipeline has not shown the eleven e2e rows. For the ten old ones, Assess's side by side stands (seven fail on the placeholders, three pass); the new Back test has not been run against the placeholder. AC1, AC2, AC7 and AC8's file checks pass already: they pin the set-up, not the missing pages.
+
+### Each test can pass
+
+After the tests were committed, and before they were pushed, I wrote a throwaway version of the two pages in a separate checkout and ran the tests there, on this machine:
+
+- `npm run check`: 0 errors;
+- this card's 38 unit tests and RISC-56's 17: 55 of 55 pass (not the whole unit suite);
+- `npm run test:e2e`: 117, 90, 16, 19 and 15 pass, this card's eleven rows among them.
+
+No test was changed after that. **The build has therefore been drafted**, though nothing of it is on the branch. It is kept as `.prime/tmp/RISC-57/draft.patch` (scratch, not committed; the checkout is removed). The tests were written from the old components first, by the same agent that wrote the draft, so its passing says the tests can pass, not that they are strict: the sensitivity check below is for that.
+
+### Sensitivity check for Build
+
+In a copy, one at a time; the named test must fail:
+
+1. history: drop the `aborted` check on success (AC6 history, newer load wins);
+2. watchlists: the same (AC6 watchlists);
+3. history: drop `sameSearch` in `update` (AC3 Enter navigates once);
+4. history: open the `SCR-` run on the first load only (AC3 link, AC4 link);
+5. history: close the run when a decision fails (AC4 failed decision);
+6. history: drop the refresh after a decision (AC4, three decisions);
+7. watchlists: load without the wait, or without restarting it (AC5 200 ms);
+8. watchlists: keep the page on a search (AC5 back to page 1);
+9. `canDecide`: ignore `hitCount` (AC3 decisions).
+
+### Gaps
+
+- Not tested: that leaving the watchlists page stops neither its timer nor its request (design), and the phone layout (the old app has no test for it).
+- "Action failed" after a failed decision comes from the request layer (RISC-11's tests); AC4 stubs below it and checks only that "Decision recorded" does not show.
+
+### Checkpoint (Test design done)
+
+- Learned: the design holds as written; the draft needed no change to it.
+- Decisions (SA-3): one shared harness that stubs `api.get`, so the request's address and its cancel signal are both checked.
+- Open: nothing for a person. Tasks 2 to 5.
+- Next step: Build. Review `draft.patch` against the design and the old components, do not take it as proven, then apply it with `git apply` (skip the diffstat at its top) in task-sized commits. Then the sensitivity check, the side-by-side rerun (`sbs/sbs-risc57.config.mjs`) and a green pipeline.
+- Running things: `npm --prefix <worktree> run <script>`; stop any `vite preview` of the same checkout before `test:e2e`, which refuses to start beside it. After `node --test tests/acceptance`, check `git rev-parse --is-shallow-repository` in the code repository: it read `true` after this stage's run, and `git fetch --unshallow` put it right.
+- Stopped because the lead's context passed half its budget. The card is released in Ready to build.
+- Waits on: no card.
