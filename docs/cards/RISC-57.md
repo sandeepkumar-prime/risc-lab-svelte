@@ -386,3 +386,48 @@ The earlier mutants were not rerun; their lines are unchanged.
 - **Known differences**: none on either page. The other merged pages remain as the two risk notes on the card describe.
 
 Scripts and logs are scratch: `sens3.py`, `sbs/watch.mjs`, `logs/d-*.log`.
+
+## Build after the third review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The blind reviewer sent the card back a third time: two guards of the history page had no test. Both findings are right. The page behaved correctly, so this round changes tests only, no source.
+
+### Findings
+
+| Finding | What was done |
+|---|---|
+| Without the `pendingSearch` reset, Pending, Back, Pending again does nothing, and no test fails | `AC3-history-guards.svelte.spec.ts` (unit) and `e2e/risc-57-history-guards.spec.ts` (real router) |
+| With only the Ctrl check, Shift, Alt or Meta with Enter opens a row, and no test fails | The same two files: one unit test for each of the four modifiers, and one browser test with real keys |
+
+I then looked through the page for other guards without a direct test, and added two unit tests: a navigation that ends does not discard the change of a later one still in flight, and a navigation to the address already shown does not load again. Whether these two were already caught by the earlier tests was not checked.
+
+### Proof
+
+- Tests added: 7 unit, 2 browser. The page was already right, so they were never red on the branch; the mutants below are their proof.
+- This machine: the card's 48 unit tests pass; the main config's desktop project passes (114); `npm run check` and `npm run typecheck:e2e`: 0 errors.
+- The card's eight own browser tests pass on the old app (`cba2465`) and on the new one, the two new ones included.
+- No test from an earlier commit is edited. The pipeline run on the final commit is linked in the done comment.
+
+### Sensitivity check
+
+Each mutant in its own copy, with the unmodified copy green first. All ten killed.
+
+| Mutant (history page) | Killed by |
+|---|---|
+| 19 `pendingSearch` never reset (the reviewer's) | the unit test, and separately the browser test |
+| 20a to 20d the Shift, Alt, Meta or Ctrl check dropped, one at a time | that modifier's unit test |
+| 20e only the Ctrl check kept (the reviewer's) | the browser test |
+| 21 `pendingSearch` reset by any navigation that ends | the in-flight unit test |
+| 22 a change ignores the navigation in flight | the in-flight unit test |
+| 23 filters follow the URL object, not its text | the same-address unit test |
+
+The earlier mutants were not rerun; no source line changed.
+
+### Side by side, corrected
+
+- **Compared**, added: Pending, Back, Pending again; Enter on a row with each modifier and without.
+- **Not compared**, added: a second change made while the first navigation is still in flight. The new page builds on the first change (Design); this was not run on the old app.
+- **Known differences**: none found.
+
+Main has moved on since this branch started (RISC-52 merged). The pull request has no conflict; the branch is not updated here.
+
+Scripts and logs are scratch: `sens4.py`, `sens/19*` to `sens/23*`, `logs/e-*.log`.
