@@ -171,6 +171,22 @@ export const ruleSpecs: RegExp[] = [
 	/Mobile layout \/rules\/R001 has no horizontal page scroll$/
 ];
 
+// RISC-57, screening history and watchlists: e2e/screening.spec.ts's four "Screening history" and three "Watchlists"
+// specs, their two smoke rows, and transactions' "details link to screening the counterparty", in a project of
+// their own because earlier cards' acceptance tests pin the lists above. The old app has no phone row for them.
+export const screeningListSpecs: RegExp[] = [
+	/Screening history lists seeded runs and filters by decision$/,
+	/Screening history a new screening appears at the top of history$/,
+	/Screening history opening a pending run lets you record a decision$/,
+	/Screening history search finds runs by screened name$/,
+	/Watchlists browses all 180 list entries and filters by source$/,
+	/Watchlists filters by party type and searches aliases$/,
+	/Watchlists "Test" screens a listed name$/,
+	/Smoke: every route renders without errors \/screening\/history$/,
+	/Smoke: every route renders without errors \/screening\/watchlists$/,
+	/Transaction explorer details link to screening the counterparty$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -198,6 +214,7 @@ export default defineConfig({
 		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
 		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
 		{ name: 'rules-desktop', testMatch: ['**/rules.spec.ts', '**/resilience.spec.ts'], grep: ruleSpecs, use: project('desktop').use },
-		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use }
+		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use },
+		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use }
 	]
 });
