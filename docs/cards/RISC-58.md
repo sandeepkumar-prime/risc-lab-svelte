@@ -249,3 +249,28 @@ Red, then green: the new unit tests on `a8ba2e3`'s page: 5 failed (the link, the
 Also: main had moved on (RISC-52 merged), so every card's "no existing test changed" check failed against main's tip; `c80e4ee` merges main. The worktree was shallow; I unshallowed it for the merge. No existing test or earlier acceptance test changed: acceptance 198 of 198 locally.
 
 Left alone (outside this card): the reviewer's risk note on the transactions list's customer link (same `stopPropagation`) and the case list's search (same Enter wiring). Both are for Pim to raise.
+
+## Build, third round, after the second blind review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The second blind review (send-back of 2026-12-22 06:06, head `670dd4a`) found three guards removable with every card test passing. The page was right in all three, and the old component agrees with it, so no source line changed; the tests were missing. New files only: `src/acceptance/risc-58/AC4-page-guards.svelte.spec.ts` (22 tests) and `e2e/risc-58-sar-filter-again.spec.ts` (2 tests), commit `0bab557`.
+
+1. `+page.svelte:69`, a cancelled load's abort shown as an error. Unit: "its abort shows no error and does not end the loading of the newer one" and "its failure arriving after the newer answer leaves that answer shown". In the app: "statuses clicked in a hurry show the last one, and no error".
+2. `+page.svelte:86`, the pending address never reset. Unit and in the app: "a filter, Back, then the same filter again filters again"; unit: "after Back, another control builds on the address shown".
+3. `+page.svelte:183`, the old table beside a reload's error. Unit: "a failed reload hides the rows and paging of the load before; Try again shows them dimmed, then the answer".
+
+Both send-backs were of one kind (a guard no test holds), so I listed every condition, binding and handler of the page and tested those still open: a superseded answer arriving first, the abort on leaving the page, a stale landing against a later pending change, a double click on a status, skeleton and dimming, the empty state, Clear per filter, the row's optional lines, the paging figures.
+
+### Sensitivity check, the whole page
+
+`docs/cards/RISC-58-mutants/run.py` breaks `+page.svelte` one place at a time in a scratch copy and runs the card's unit tests: **70 of 70 killed**, the reviewer's three among them (`REVIEW 1` to `3`); baseline 298 of 298. Per mutant: `docs/cards/RISC-58-mutants/results.txt`. The list is hand-written, not from a mutation tool. In the first run two mutants did not apply (a pattern of mine was wrong); corrected and run apart, both were killed, and `results.txt` joins the two runs.
+Left out: removing the search listener's clean-up (`removeEventListener`), which changes nothing a person or a test can see, as the box goes with the page. `sar-list.ts` and `sars.ts` were not mutated in this round (AC3 and the first Build's check cover the rules).
+
+### Main merged
+
+RISC-57 had landed, so AC6 would have failed against main's tip. `c59bff2` merges main; one conflict, in `playwright.pages.config.ts`, where both cards add a list and projects: both kept. The shared clone was shallow and had no common history with main (RISC-65), so I ran `git fetch --unshallow` in it; it adds history and changes no branch or file. RISC-65's agreed change to the check itself is not part of this card.
+
+### Runs
+
+- Pipeline on `0bab557`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51074885033, success (acceptance, check, builds, unit, e2e). The run on this section's commit is in the PR's checks and the done comment.
+- Local, on the same tests: acceptance 210 of 210; the card's unit tests 298 of 298; the main e2e config's desktop project 128 of 128.
+- No existing test and no earlier acceptance test of this card changed.
