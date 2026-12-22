@@ -291,3 +291,31 @@ The new tests pass on the page as it was already built, so they have no red run 
 ### Pipeline
 
 `npm run check` has 0 errors in the same image. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
+
+## Build after the third blind review, the card lead (ripley, lead-hardayal), 2026-12-22
+
+The blind reviewer found one fault that left all 37 card unit tests green: SLA at risk showing only its first two alerts. The earlier tests fed that panel two alerts, so they could not see a shortened list. The page is unchanged; the test is added.
+
+- New file `src/acceptance/risc-55/AC3-dashboard-rows.svelte.spec.ts` (2 tests, both AC3), beside the others, which are unchanged. AC4's list of card files is left as it was, so it does not name this file.
+  - SLA at risk against the mock back end's own summary: all six alerts, in order, each with its link, badge, customer, id and rule, due time and overdue mark.
+  - Top rules likewise: all five rules, in order, with name, alerts and FP rate. The earlier test of those texts used three rules; only the role tests, which read the codes, saw all five.
+- The seed sets its times as offsets from now with a fixed random sequence, so the six alerts do not depend on the hour the test runs.
+- Main has nothing the branch lacks (`2459cfa`), so there was no merge.
+
+### Sensitivity
+
+In the Playwright image, on a scratch copy of the branch with a fresh `npm ci`: the unchanged page passes 39 of 39 card unit tests, and each of 12 faults fails at least one. Script `.prime/tmp/RISC-55/mutants4.mjs` and log `mutants4.log` in the programme folder.
+
+| List | Faults, all killed |
+|---|---|
+| SLA at risk | first two (the reviewer's), first five, without the first, reversed, overdue ones dropped |
+| Top rules | first three, first four |
+| Recent activity | first seven |
+| Alerts by scenario, Case pipeline, Customer risk | the last entry dropped, one fault each |
+| Alert volume | the first day dropped |
+
+The new tests pass on the page as it was already built, so they have no red run in the pipeline; the faults are what show they can fail.
+
+### Pipeline
+
+`npm run check` has 0 errors in the same image. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
