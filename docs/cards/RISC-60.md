@@ -464,3 +464,46 @@ Sensitivity check, each mutant applied to the page in this worktree, the RISC-60
 | G2 `requireRole` before `await parent()` | 1 |
 
 Locally: the RISC-60 page tests 73/73 (35 before, 38 new), twice; `npm run check` 0 errors; acceptance 196/196.
+
+## Verify, Verify (Tess), 2026-12-22
+
+Verdict: **sent back to Build**. Checked main `edc88bd` against head `861ae95`, and the reference risc-lab `cba2465` against head, in fresh clones. The card's own source was not read.
+
+**Limit of this check.** The person's answer agrees AC1 to AC6 "as written" in this card file, and the tracker holds no copy of their wording. A verifier may not read this file, so the criteria below are taken from the test names and the tests' header comments, and the reference app was the yardstick.
+
+### Criteria
+
+Pipeline run on the head: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51017160902 (success: acceptance 196, build output 2, unit 2484, e2e 116 + 100 + 16 + 19 + 15). Earlier failing runs on this branch: 50992406394 (`fe202fa`) and 50993350462 (`91efc53`), both failing at the "Unit tests" step.
+
+| Criterion | Tests | Pipeline | Verdict |
+|---|---|---|---|
+| AC1 old rules e2e spec, 11 tests | `RISC-60-AC1-rules-specs.test.mjs`, `e2e/rules.spec.ts` in `rules-desktop` | pass, 11 of 11 | holds |
+| AC2 smoke and phone rows for /rules and /rules/R001 | `RISC-60-AC2-smoke-phone-specs.test.mjs`, 2 smoke and 2 phone rows | pass | holds |
+| AC3 rule list and role guard | `AC3-rule-list-*.spec.ts` (40) | pass | holds, side by side agrees |
+| AC4 rule editor | `AC4-rule-editor-*.spec.ts` (59) | pass | **differs from the old editor**, findings 1 to 3 |
+| AC5 reference gates | `RISC-60-AC5-reference-gates.test.mjs`, Check and Build output steps | pass | holds |
+| AC6 existing tests unchanged | `RISC-60-AC6-tests-unchanged.test.mjs` | pass | holds |
+
+### Side by side
+
+Reference against head, production builds, Chromium: 136 scenarios, 763 snapshots, 89 screenshots. Compared: the page's elements, text, classes, control states and values, dialogs and toasts, address, title, focus, console errors, and the stored rules and audit entries. Covered: list and editor for all roles; all ten rules toggled, confirmed, cancelled, reloaded; every threshold of every rule at empty, both sides of each edge, fractions, negative and huge; every lookback; publish, discard, descriptions (0, spaces, 400, 401, unicode); failures and in-flight states; ten altered data sets; leaving four ways; tab order; phone, tablet, small, dark; Arabic, Hindi, Persian and German locales, each in its own time zone; two further time zones.
+
+Main against head on 14 other routes for two roles (28 screenshots, for the shared files the change touches): same, except one-second jitter in seeded times.
+
+Findings the change caused, not accepted by any answer, and not seen by any test:
+
+1. **Each threshold in the editor is 8px taller.** Reference Thresholds card: 143px on R001, 452.75px on R002. Head: 151px and 484.75px. The stylesheet has `.param__foot:empty { display: none; }`. In the head the footer holds a whitespace text node when it has no message and no chip, so `:empty` does not match and the grid's 8px gap stays. Show it: on `/rules/R001`, `document.querySelector('.param__foot').matches(':empty')` is true on the reference and false on the head.
+2. **A failed backtest shows one toast too many.** With both requests failing, the reference shows "Action failed" and "Backtest failed"; the head adds a second "Action failed". The reference drops the other request when the first fails (`forkJoin`). Show it: failure injection on, open a rule, Run backtest.
+
+Differences that need the person's category (asked on the card):
+
+3. **Slider and number box.** In the reference neither follows the other: click the slider's middle on R001 and the box still reads 10000 while the chip says 50,500. In the head they stay in step. The card's tests "AC4 moving the slider sets the threshold, shows the chip and is an edit" and "AC4 typing a threshold moves the slider" pin the new behaviour. Proposed: intended (it corrects a fault of the old page).
+4. **Browser Back from an edited rule.** Reference: the address already reads /rules while the question is open, and after Cancel a second Back skips the list and lands on the dashboard. Head: the address stays, and a second Back asks again. It comes from the shared leave guard already on main, not from this change. Proposed: intended.
+
+Everything else agreed. Left out or masked, with why: times of day in stored records (they follow page load); framework host elements, framework classes and comments, collapsed whitespace; option values of the select; the dashboard's content (a placeholder on main). Nine screenshots differ by at most 27 pixels and a colour step of 4 (edge smoothing). Existing shell and alerts-page markup, not this card's: spacing inside the account button's text, and `novalidate` on the alerts toolbar. To look behind findings 1 and 3, the last sweep hid the slider and box values and the footer gap; an earlier sweep ran with neither hidden.
+
+Instrument: main against head on the rules pages reports the placeholder, so the comparison sees a missing page. The reference was built on Node 24, not its Node 18.
+
+Not done: the mutant check, which is owed before acceptance and not before a send-back. Not tested: a change of rule id inside the open editor (no link in the app does it; unit tests cover it).
+
+For Build: fix 1 and 2, each with a test that fails first. Leave 3 and 4 until the person answers.
