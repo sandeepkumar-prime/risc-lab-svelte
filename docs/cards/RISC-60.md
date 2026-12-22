@@ -313,3 +313,9 @@ every pinned acceptance test against the config changes, the smoke and phone row
   the saved rule and clears the backtest; leaving after an edit asks "Discard unsaved changes?", and a lookback
   change is not an edit; the deltas, the "Current → proposed" chip and the slider step are the old ones; a failed
   backtest toasts "Backtest failed". Shown by unit or component tests written from the old code.
+
+### Criteria agreed (RISC-Q120, rajat.manik, 2026-12-22)
+
+AC1, AC2, AC5, AC6 from "Proposed criteria" and AC3, AC4 from "Proposed criteria, after the fresh reader" are the
+card's criteria, as written. Change readiness's "mitigate first": proceed (the failing-first tests are the
+mitigation). Consequence: contained, one verifier.
