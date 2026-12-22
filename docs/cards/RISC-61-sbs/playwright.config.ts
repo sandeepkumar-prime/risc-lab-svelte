@@ -20,6 +20,7 @@ export default defineConfig({
     { name: 'old-phone', testMatch: '**/mobile.spec.ts', grep, use: { ...phone, baseURL: OLD } },
     { name: 'new-phone', testMatch: '**/mobile.spec.ts', grep, use: { ...phone, baseURL: NEW } },
     { name: 'probe-old', testMatch: '**/probe.ts', use: { ...desktop, baseURL: OLD } },
+    { name: 'probe-new', testMatch: '**/probe.ts', use: { ...desktop, baseURL: NEW } },
     { name: 'old2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: OLD } },
     { name: 'new2', testMatch: '**/probe2.ts', use: { ...desktop, baseURL: NEW } }
   ],

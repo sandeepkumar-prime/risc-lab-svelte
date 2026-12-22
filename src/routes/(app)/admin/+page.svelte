@@ -85,8 +85,8 @@
 									<div class="cell-entity">
 										<Avatar name={u.name} size={32} />
 										<div>
-											<strong>{u.name}</strong>
-											{#if u.id === me}<span class="chip chip--sm">You</span>{/if}
+											<!-- No space before the chip: Angular dropped the old template's. -->
+											<strong>{u.name}</strong>{#if u.id === me}<span class="chip chip--sm">You</span>{/if}
 											<div class="muted small">{u.email}</div>
 										</div>
 									</div>

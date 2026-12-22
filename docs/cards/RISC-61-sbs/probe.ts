@@ -56,6 +56,7 @@ test('failed load and retry', async ({ page, app }) => {
 
 test('slow write', async ({ page, app }) => {
   await openWith(page, app, { minLatency: 600, maxLatency: 600, failureRate: 0, persist: true });
+  await page.getByRole('heading', { name: 'Permission matrix' }).waitFor(); // the two apps mount at different speeds
   log('loading', { skeleton: await page.locator('app-skeleton').count(), matrix: await page.getByRole('heading', { name: 'Permission matrix' }).count() });
   await role(page, 'Priya Sharma').waitFor();
   await role(page, 'Priya Sharma').selectOption('investigator');
