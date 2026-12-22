@@ -40,6 +40,8 @@ test.describe('RISC-57 screening history, focus and scroll', () => {
 	});
 
 	test('AC3 Back from another page returns to the top of the list', async ({ page, app }) => {
+		// A short window, so that the page can scroll while its skeleton still stands in for the list.
+		await page.setViewportSize({ width: 1440, height: 400 });
 		await app.open('analyst', '/screening/history');
 		await expect(app.rows()).toHaveCount(20);
 		await page.evaluate(() => window.scrollTo(0, 60));
