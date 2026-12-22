@@ -481,3 +481,46 @@ The sweep covers these three files only, not the shared components they use, and
 - **Known differences**: none found.
 
 Scripts and logs are scratch: `sweep5.py`, `sweep5.jsonl`, `final5.py`, `logs/f-*`.
+
+## Build after the fifth review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The blind reviewer sent the card back a fifth time: with the Enter check dropped, any key on a focused row of the history page opens the run, and no test fails. The finding is right. The page behaved correctly, so this round changes tests only, no source.
+
+**Why the last sweep missed it**: it swapped `&&` for `||` and `===` for `!==`, but never dropped one part of a condition. The second sweep below makes that kind of break, and others the first did not.
+
+### Tests added
+
+| What | Test |
+|---|---|
+| Tab, Space, a letter, Arrow down and Escape on a row open nothing; Enter does (the finding) | `AC3-history-other-keys.svelte.spec.ts` (5 unit), `e2e/risc-57-history-keys.spec.ts` (1 browser, real keys; Tab also moves to the next row) |
+| A top score above 95 is red, like 95 (found by the sweep) | `AC3-history-edges.svelte.spec.ts` (1 unit) |
+| `@ : $ , ;` stay unencoded in the address each time they occur, not only the first (found by the sweep) | The same file (5 unit) |
+
+### Proof
+
+- The tests passed as soon as they were written, so they were never red on the branch; the mutants below are their proof.
+- This machine: `npm run check` and `npm run typecheck:e2e`: 0 errors. The card's eleven own browser tests pass on the old app (`cba2465`) and on the new one, the new one included. The ten old tests were not rerun against the old app this round.
+- All unit tests: the first full run had 1 failure in 2,358, a click timeout in the onboarding wizard's `page-submit.svelte.spec.ts` ("Onboard another"), which this card does not touch. That file then passed alone, and a second full run passed 2,358 of 2,358. The cause was not looked into.
+- No test from an earlier round is edited. The pipeline run on the final commit is linked in the done comment.
+
+### Sensitivity check
+
+**The second sweep**: 156 generated mutants of the same three files, against the card's unit tests with the five key tests in: each part of a condition dropped, each branch of a choice, whole conditions, relaxed comparisons, emptied handlers, dropped object fields, weakened patterns. 131 killed, 22 survived, 3 ran no test to a verdict.
+
+| Not killed in the sweep | What it is |
+|---|---|
+| 6 survivors | Real gaps: the score above 95, and the five repeated characters. Tests added; rerun, killed |
+| 3 survivors | Scroll and focus, which the unit tests stub. Run against the card's browser tests: killed |
+| 13 survivors | Judged, by reading, to change nothing a person can see: guards whose case cannot arise (3), clean-up of a timer or listener as the page goes away (3), upper or lower case of an encoding that is always upper case (3), empty first filters left out (3), a page number that is set anyway (1) |
+| 3 without a verdict | 2 do not compile. 1 lets the search form reload the page, which breaks the test run |
+
+**The final tests**, rerun one break at a time: the reviewer's break fails 4 unit tests, and separately the browser test; the score and character breaks (7) and the scroll and focus breaks (3) are all killed. Of the five keys, Escape alone does not catch the reviewer's break in the unit test, probably because the dialog it opens closes again on the same key.
+
+Both sweeps make only the kinds of change listed, in these three files; they do not show that no other gap exists.
+
+### Side by side, corrected
+
+- **Compared**, added: Space, a letter, Arrow down, Escape and Tab on a focused row.
+- **Known differences**: none found.
+
+Scripts and logs are scratch: `sweep6.py`, `sweep6.jsonl`, `final6.py`, `e2e6.py`, `logs/g-*`.
