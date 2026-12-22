@@ -194,7 +194,7 @@ pattern for `dirty` and `confirmLeave`. The reference's fifteen specs then run u
   The result stays until Discard, a publish or a load, as the old one did. Publish: if invalid, mark the
   description touched and send nothing; else `saving`, `rules.save(id, { severity, description, params:
   proposed })`, then load the saved rule and toast success `Rule published`, `<code> is now v<version>`; a failure
-  clears `saving`. Leave guard: `confirmLeave(() => dirty)`. Document title `Rule · RiskGuard` as on main.
+  clears `saving`. Leave guard: `confirmLeave(() => dirty)`. Document title exactly `Rule`, as the reference and main have it (pinned by `e2e/risc-15-routes.spec.ts:38`).
 - `e2e/rules.spec.ts`: byte-identical copy of the reference's.
 - `playwright.config.ts`: the desktop project's `testIgnore` gets `**/rules.spec.ts`, as RISC-53 and -56 did for
   theirs (RISC-15's test reads the list and lets it grow). The `deferredSpecs` list stays as it is (pinned).
@@ -257,4 +257,59 @@ no file matches the consequence paths.
   or a load), which is Angular's `dirty`.
 - The specs get their own projects and grep, because earlier cards' acceptance tests pin the other lists and the
   `test:e2e` script.
-- Change readiness's "mitigate first" is answered by Test design (AC1 to AC4 failing first); asked as item 2.
+- Change readiness's "mitigate first" is answered by Test design (AC1 to AC4 failing first); asked as item 2 of
+  Plan's question (it was item 1 of Assess's list).
+- On a change of `id` the editor keeps the old behaviour (fresh reader, finding 10): no known difference.
+
+### Fresh reader (exit criterion)
+
+Archie (fresh context, started by the card lead) read the design and criteria against the old code (risc-lab
+`cba2465`); thirteen findings, all resolved here. The design above is read with these additions, which take
+precedence where they differ:
+1. Editor document title is exactly `Rule` (old `rules.module.ts:14`; pinned `e2e/risc-15-routes.spec.ts:38`).
+   Fixed in the design.
+2. Every number in the editor uses the `number` pipe (en-US grouping, at most 3 decimals): the Range line, "Must be
+   between 1,000 and 100,000.", both values of the chip "Current 10,000 → proposed 1,000", "<n> transactions
+   evaluated." Reuse `ruleNumber` (`src/routes/(app)/alerts/[id]/alert-detail.ts:94`), moved to `format.ts` if
+   shared. AC4 names the grouping.
+3. Backtest panel, all as old `html:61-90`: the select `aria-label="Lookback period"` with options "Last <d> days";
+   before a run the empty state "No backtest yet" (icon activity, "Adjust thresholds, then run a backtest to see the
+   alert volume impact before publishing."); the button reads "Running…" while running; the `%` on the
+   false-positive row; the h3 "Sample alerts (proposed)"; the sample list's empty state "No alerts" ("The proposed
+   thresholds would not fire in this period."); each sample `money` amount and "<count> txns".
+4. The description message is "A description of up to 400 characters is required." (old `html:52`); in AC4.
+5. Backtest "current" is the loaded rule's saved params, "proposed" is `proposed(rule, values)`, both full
+   `RuleParam` objects, with the lookback as `days` (old `ts:88-94`); in AC4.
+6. Stat cards: shown only once rules are loaded; icons and tones sliders/blue, bell/amber, activity/(red above 60
+   else green), alert/violet; the average card's hint "Closed as false positive" (old `rule-list.component.ts:14-18`).
+7. The switch saves `PUT /api/rules/<id>` with `{ enabled }` and nothing else (old `ts:94`); in AC3.
+8. For a non-editor: the switch label gets `title="Only compliance officers and admins can change rules"` and class
+   `is-disabled` (not a "title row"); the editor's banner reads "Read-only. Only compliance officers and
+   administrators can change detection logic." (old `html:14`).
+9. The editor's load error draws `ErrorState` "Could not load rule" with its always-present "Try again" button and
+   no `onretry` (the old one bound nothing); no reload is wired.
+10. On a change of `id` the old behaviour is kept: the skeleton shows only while no rule has loaded; the previous
+    rule stays on screen until the new one arrives; `error` is set on a failure and never cleared (old `ts:36-48`,
+    `:124`). Kept, so no known difference.
+11. AC4 says "any edit, even one typed back to the saved value" (Angular `dirty`).
+12. Item numbering fixed in "Decisions I took".
+13. Editor fields as old `html:24-46`: the number input `id="p-<key>"` (for `getByLabel`), `min`/`max` on both
+    inputs, severity option class `is-active` when selected, the form `novalidate`.
+Checked with no finding: the service, the list rules, the switch, the editor rules, the leave guard, the mock API,
+every pinned acceptance test against the config changes, the smoke and phone rows, AC1, AC2, AC5 and AC6.
+
+### Proposed criteria, after the fresh reader (these replace the AC3 and AC4 above; AC1, AC2, AC5, AC6 unchanged)
+
+- AC3 The rule library's rules give the old code's results for the same rules: the four summary figures, their
+  hints and tones, the false-positive bar's colour; enabling sends `PUT /api/rules/<id>` with `{ enabled }` alone
+  at once; disabling asks "Disable <code>?" first and sends nothing on Cancel; a failed save puts the switch back;
+  the toasts' text. Shown by unit or component tests written from the old code.
+- AC4 The rule editor sends the old component's requests and follows its rules: Publish sends severity,
+  description and every threshold at its proposed value; Run backtest sends the saved thresholds (current) and the
+  proposed ones with the chosen lookback (30, 60, 90 or 180 days, 90 by default); an empty threshold or one outside
+  its range shows "Must be between <min> and <max>." (numbers with en-US grouping) and blocks Publish and Run
+  backtest; the description is required and at most 400 characters, else "A description of up to 400 characters is
+  required."; Publish and Discard need an edit, any edit even one typed back to the saved value; Discard restores
+  the saved rule and clears the backtest; leaving after an edit asks "Discard unsaved changes?", and a lookback
+  change is not an edit; the deltas, the "Current → proposed" chip and the slider step are the old ones; a failed
+  backtest toasts "Backtest failed". Shown by unit or component tests written from the old code.
