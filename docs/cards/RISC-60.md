@@ -319,3 +319,57 @@ every pinned acceptance test against the config changes, the smoke and phone row
 AC1, AC2, AC5, AC6 from "Proposed criteria" and AC3, AC4 from "Proposed criteria, after the fresh reader" are the
 card's criteria, as written. Change readiness's "mitigate first": proceed (the failing-first tests are the
 mitigation). Consequence: contained, one verifier.
+
+## Test design, Tess (tess, for the card lead ripley), 2026-12-22
+
+Tests commit `fe202fa` (no app code), pushed to `card/RISC-60`; draft pull request
+https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/28, linked from the card.
+
+| Criterion | Test | How it is shown |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-60-AC1-rules-specs.test.mjs` (5), helper `tests/acceptance/risc60-rules.mjs`: `e2e/rules.spec.ts` blob `a92504e3…` (`git rev-parse cba2465:e2e/rules.spec.ts` in risc-lab) and its eleven titles; `ruleSpecs` is anchored with `$` and selects the eleven; project `rules-desktop` greps `ruleSpecs` alone on the desktop device and runs `rules.spec.ts`; no other list, project or run selects them (the main desktop project's `testIgnore` has `**/rules.spec.ts`); RISC-15's `deferredSpecs` rows for `/rules` and `/rules/R001` stay, and so do the other projects and `test:e2e` | file checks; the eleven e2e specs in the pipeline's E2E step |
+| AC2 | `tests/acceptance/RISC-60-AC2-smoke-phone-specs.test.mjs` (4): `resilience.spec.ts` and `ref-mobile.spec.ts` are still byte-identical; `ruleSpecs` selects exactly the `/rules` and `/rules/R001` smoke and phone rows out of all 20 and 17; smoke rows in `rules-desktop`, phone rows in `rules-phone` (the main config's mobile device); no other list selects them | file checks; the four rows in the E2E step |
+| AC3 | `src/acceptance/risc-60/AC3-rule-list-rules.spec.ts` (15, server): `enabledCount`, `totalAlerts`, `avgFp`, `noisiest` against the old getters over the seed's ten rules and 9 edge sets (none with alerts, rounding at 60.5 and 60.33, exactly 60, ties in list order, disabled rules); `avgFpTone` and `fpColour` at the boundaries; `rules.save(id, { enabled })` is `PUT /api/rules/<id>` with that patch alone; `rules.list` / `rules.get`. `AC3-rule-list-page.svelte.spec.ts` (10, Chromium, real `api` over the mock back end as the compliance officer): the four cards' value, hint and tone (seed, red above 60, exactly 60 green, none with alerts gives `0%` and `–`, first of a tie); each row's bar colour at 0/44/45/46/60/70/71/72/100; enabling sends only `['/api/rules/R009', { enabled: true }]` with no question and toasts `Rule enabled` / `TM-VEL-02 saved as v2`; disabling asks `{ title: 'Disable TM-CASH-01?', message: <regulators>, confirmLabel: 'Disable rule', danger: true }`, Cancel sends nothing and the switch is back on; confirmed sends `{ enabled: false }` and toasts `Rule disabled`; a failed enable or disable puts the switch back | Unit step |
+| AC4 | `src/acceptance/risc-60/AC4-rule-editor-rules.spec.ts` (11, server): `paramError` (null and `''` invalid; min-1, min, max, max+1 and fractions over the seed's parameters), `changed`, `proposed`, `delta`, `rangeStep` (span 1000 gives 1, 1001 gives 100), `descriptionError` (0 and 401 invalid, 400 and spaces valid), `LOOKBACKS`, `formFrom`, `rules.save` and `rules.backtest` (`POST /api/rules/<id>/backtest` with `{ params, days }`). `AC4-rule-editor-page.svelte.spec.ts` (25, Chromium): Publish v2 / Discard disabled until an edit, enabled after an edit typed back or a severity choice; the Publish body for R001 and for R002 (all four params, severity `critical`), the toast `Rule published` / `TM-CASH-01 is now v2`, then `Publish v3` and no leave question; `500`, `100001` and empty give `Must be between 1,000 and 100,000.`, no chip, Publish and Run backtest disabled; R006 gives `Must be between 1,000 and 500,000.`; the boundaries are valid; the description message `A description of up to 400 characters is required.` once left, at 0 and 401 characters, not at 400, and it does not block Run backtest; the chip `Current 10,000 → proposed 1,000`; range steps on R001, R002 and R009; the lookback select (four options, `Last 90 days` by default) and the two backtest requests (saved params and proposed, `days` 90, or 30 after choosing it, which is not an edit); the comparison rows with `+43`, `-5`, `±0`, `text-danger` / `text-success`, `12,345 transactions evaluated.`, the sample link and `3 txns`, `No alerts`; a failed backtest toasts `Backtest failed` with `errorMessage`; Discard restores 10000 and Medium and clears the backtest; leaving after an edit is held and asks `Discard unsaved changes?`, and not without one | Unit step |
+| AC5 | `tests/acceptance/RISC-60-AC5-reference-gates.test.mjs` (3), as RISC-56's: strict `tsconfig.json` and `src/lib/core/tsconfig.json` in `npm run check`, the 4 kB style test over `src/`, both pipeline steps, both pages under `src/routes` | gate checks; the pipeline's Check and Build output steps |
+| AC6 | `tests/acceptance/RISC-60-AC6-tests-unchanged.test.mjs` (2), as RISC-56's: no test file changed or removed against main's tip; the eight card test files present, every test named `AC<n> ` | Acceptance step; the whole pipeline on the last commit |
+
+Contract the tests set for Build (from the Plan's design; `src/acceptance/risc-60/modules.ts`): `rule-list.ts` exports
+`enabledCount(rules)`, `totalAlerts(rules)`, `avgFp(rules)`, `avgFpTone(avg)` (returns `'red'` or `'green'`), `noisiest(rules)`,
+`fpColour(rate)` (a hex colour); `[id]/rule-editor.ts` exports `paramError(p, value)` and `descriptionError(d)` (true
+means invalid), `changed(p, value)`, `proposed(rule, values)`, `delta(a, b)`, `rangeStep(p)`, `LOOKBACKS`, and `formFrom(rule)`
+(severity, description and exactly one array, the param values); `src/lib/core/services/rules.ts` exports `rules` with
+`list`, `get`, `save`, `backtest`. The toggle's toast and the disable prompt are checked only on the page, so their
+helpers' names are Build's choice. The page tests read the old DOM: `.stat-card` (StatCard), `.bar-list__fill` with an
+inline background, `input[type=checkbox][aria-label="Enable <code>"]`, `input[type=number]#p-<key>`, `input[type=range]`
+with `aria-label` and `step`, severity `label`s holding a radio with `is-active`, one `textarea`, the select's
+`aria-label="Lookback period"`, the buttons `Discard`, `Publish v<n>`, `Run backtest`, and the backtest `table tbody tr`.
+
+How step 3 was done (tests can pass): AC1 and AC2 run green locally (9 of 9); six config mutants in a scratch copy
+(`/rules` row unanchored, `rules-desktop` without its grep, one title dropped, main desktop running `rules.spec.ts`, one
+byte of the spec changed, the phone project on the desktop device) each fail a named AC1 or AC2 test. `playwright test
+-c playwright.pages.config.ts --list --project rules-desktop --project rules-phone` lists exactly the fifteen;
+`playwright test --list` lists no `rules.spec.ts`. For AC3 and AC4 a throwaway port (service, both rule modules and two
+bare pages written from the old components, in the worktree only for the run, then deleted and the placeholders
+restored) passed all 61 AC3 and AC4 tests; five mutants of it (enable without the question, backtest "current" sent
+with the proposed params, the lookback marked as an edit, `rangeStep` at `>= 1000`, the tone at `>= 60`) each failed
+their tests (11 failures in all). Against the placeholders, every AC3 and AC4 test fails: the 26 server tests with
+"... is missing (the RISC-60 port is not built yet)", the 35 page tests with "timed out waiting for the rule table and
+its four cards / the thresholds and "Publish" (RISC-60 is not built yet)". Locally: 196 of 196 acceptance checks,
+`npm run check` 0 errors, `npm run typecheck:e2e` clean.
+
+Red: pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50992406394 on `fe202fa`:
+Acceptance checks, Check, Type check e2e, Build and Build output pass; Unit tests fail with exactly the 61 AC3 and AC4
+tests (2,385 others pass, as on main), each for the missing port: 13 "`rule-list.ts` is missing", 9 "`rule-editor.ts`
+is missing", 4 "`services/rules.ts` is missing", 10 "timed out waiting for the rule table and its four cards" and 25
+"timed out waiting for the thresholds and "Publish"". Gap: the pipeline stops at Unit, so the E2E step was skipped on
+`fe202fa`; the fifteen e2e rows were not rerun there (the pages are unchanged from main, where Assess's side-by-side
+showed all fifteen fail on the placeholders). Build's first green run is their proof.
+
+Sensitivity check Build must run (each on the real port, in a scratch copy, the named test must fail): (a) enable
+without asking for a disable (AC3 "disabling asks …" and e2e "disabling a rule needs explicit confirmation"); (b) send
+the proposed params as "current" in the backtest (AC4 "by default 90 days …"); (c) let the lookback select set the
+form dirty (AC4 "Last 30 days … not an edit"); (d) `rangeStep` with `>=` (AC4 slider step, R009); (e) the average tone
+at `>= 60` (AC3 "an average of exactly 60 is green"); (f) drop the `$` from the `/rules` smoke row (AC1 anchored).
+
+Note: the shared repository was already shallow when this stage began (an earlier `AC… tests unchanged` fetch).
