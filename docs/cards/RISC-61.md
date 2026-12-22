@@ -260,3 +260,31 @@ that exit criterion is met only by this stand-in.
 - Next step: on the answer, record it here with the `Consequence:` line, adjust AC4's failed-save test and `restore` if
   item 2 is answered otherwise, finish Plan and go on to Test design, task 1.
 - Waits on: a person's answer; no card.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-22, after the answer
+
+Answer to RISC-Q125 (sandeep.kumar, 2026-12-22, on the card):
+
+1. Criteria: AC1 to AC6 as written above. They are now the person's.
+2. After a failed save: **keep today's behaviour**. The new page keeps showing the role or switch position that was
+   not saved, as the old page does. So Known difference 1 is not a difference, and AC4's test asserts the unsaved value.
+3. Contained, one verifier.
+
+Consequence: contained (only the in-browser mock back end's users change; no real accounts, data, money or other teams' code)
+
+### Design, changed by the answer (replaces the lines above that it contradicts)
+
+- `apply(user, patch, message)` has no `restore`. On failure it clears `busyId` and nothing else. Finding 2 falls away.
+- `users` is `$state.raw` and the rows are keyed by the user **object**, not by id. The old list has no `trackBy`, so
+  Angular keeps a row while its object is the same and rebuilds it when a save returns a new one. That matters once
+  the unsaved value stays: after a failed role change and then a successful switch on the same row, the old page shows
+  the stored role again, because the row is rebuilt. Keyed by id, the new page would go on showing the unsaved role.
+- This also answers finding 6: the row is rebuilt after a successful save, as in the old app. Task 5's side by side
+  covers both sequences.
+
+### Exit criteria
+
+- Numbered criteria by a person: the answer above, on the card.
+- Design and roadmap committed: this section and the one before; tasks 1 to 5 on the card.
+- Fresh reader: not met. No helper was available (no specialists in the brief). The stand-in is the author's second
+  read, plus this session's reading of the design against the old component, which found the row key fault above.
