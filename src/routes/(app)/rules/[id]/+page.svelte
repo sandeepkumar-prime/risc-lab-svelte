@@ -85,12 +85,17 @@
 		const r = rule;
 		backtesting = true;
 		// As the old forkJoin: the first request to fail drops the other, so its failure is not toasted too.
+		// Each request starts on a task of its own, as the old fake back end's `timer(0)` answered: at zero mock
+		// latency the mock settles without a timer, and without this both would fail before either could drop the other.
 		const drop = new AbortController();
-		const send = (params: RuleParam[]) =>
-			ruleService.backtest(r.id, params, lookback, { signal: drop.signal }).catch((err: unknown) => {
+		const send = async (params: RuleParam[]) => {
+			await new Promise((resolve) => setTimeout(resolve, 0));
+			if (drop.signal.aborted) throw new DOMException('The request was cancelled.', 'AbortError');
+			return ruleService.backtest(r.id, params, lookback, { signal: drop.signal }).catch((err: unknown) => {
 				drop.abort();
 				throw err;
 			});
+		};
 		try {
 			const [current, next] = await Promise.all([send(r.params), send(proposed(r, form.params))]);
 			backtest = { current, proposed: next };
