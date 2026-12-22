@@ -83,3 +83,43 @@ The $40 budget should cover it; RISC-56 ported about the same number of lines. N
 - Next step: Plan. Ask one question with the three items above, then write the design, roadmap and `Consequence:` line after the answer.
 - Stopped because the lead's context passed half its budget. The card is released in Ready to plan.
 - Waits on: no card.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+Standing answers read (`.prime/answers.yaml` SA-1 to SA-4; Relay: none). SA-2 covers the existing tests. Nothing covers the criteria, the readiness verdict or the consequence mark, so they are one question with three items.
+
+### Known differences
+
+None proposed. I read both old components and the shared pieces on main again and found no behaviour the new pages should change. Two old behaviours that may look like faults are kept: a run opened from a `?q=SCR-...` link opens again after its decision reloads the list, and Try again on the watchlist returns to page 1. If the build meets a difference, it is written here and goes to the person.
+
+Not compared, because the old app has no test for it: the phone layout of the two pages.
+
+### Proposed criteria (the default of the question)
+
+- AC1 The old app's four "Screening history" and three "Watchlists" end-to-end tests (`e2e/screening.spec.ts`, unchanged) pass on the new app in the pipeline.
+- AC2 The old app's smoke rows for `/screening/history` and `/screening/watchlists` (`resilience.spec.ts`) and its transactions test "details link to screening the counterparty" (`transactions.spec.ts`) pass unchanged in the pipeline.
+- AC3 Screening history behaves as the old page: search, decision filter, sort and page live in the URL with the old defaults left out, and any change but a page change returns to page 1; a click or Enter on a row opens its run; a link with `?q=SCR-...` that finds one run opens it, again after each load; the three decisions show only for a pending run with matches; Re-screen carries the name and country.
+- AC4 A decision on the history page sends the run, the decision and the rationale, then shows "Decision recorded", closes the run and reloads the list with the same filters; a cancelled prompt sends nothing; a failed decision leaves the run open with no "Decision recorded" message.
+- AC5 Watchlists behaves as the old page: the five source cards each switch one source on and off; search, type, sort and page size return to page 1; changes within 200 ms make one request; the entry count shows "…" until loaded; Test opens the search with the name and country. Its state is not in the URL.
+- AC6 On both pages a newer load wins over an older one that answers late, and a failed load shows its message with Try again in place of the table.
+- AC7 Reference gates: `npm run check` (strict TypeScript) and the component style budget (4 kB, `tests/build/RISC-11-AC7-component-styles.test.mjs`) pass. Lint and coverage threshold: not carried over, the old app has none.
+- AC8 The existing tests are unchanged and pass (SA-2), and the new tests pass, in the pipeline on the final commit.
+
+Readiness verdict (item 2): "mitigate first", because no test covers the two placeholder pages. Proposed: go on, with this card's tests committed failing before the build as the mitigation.
+
+Consequence (proposed, item 3): contained, two pages over the in-browser mock back end; the only write is a decision, which stays in the browser.
+
+### Draft design (not final until the answer; not yet read fresh)
+
+- `history/+page.svelte`: the transaction list's load pattern (RISC-53): filters derived from the URL, an effect that loads on a change of the query string or a retry and drops an overtaken answer, `untrack` round the request, `goto(..., { reset: false })`. Derive from `page.url.search` as a string, so that navigating to the same URL does not load again (the old router ignored it). Modal `size="lg"`, `HitList`, `decisionPrompt` and `decisionToast` from RISC-56.
+- `history/history.ts`: pure `parse` and `updateSearch` with the old defaults (`at`, `desc`, 1, 20).
+- `watchlists/+page.svelte`: local query state, one 200 ms timer in front of every load, the first included. An older request still in flight is dropped only when the next one starts, not when the timer does, as `debounceTime` before `switchMap` did. The timer is cleared on leaving the page.
+- Both keep their present titles ("Screening history · RiskGuard", "Watchlists · RiskGuard"; RISC-15's routes test) and add no `<style>`.
+- `playwright.pages.config.ts`: a list and a desktop project of this card's own, since earlier cards' tests pin the existing lists.
+
+### Checkpoint (Plan)
+
+- Learned: nothing on main is missing for the two pages; no known difference.
+- Open: the Plan question (criteria, readiness verdict, consequence).
+- Next step, on the answer: record it here with the `Consequence:` line, finish the design, write the roadmap and add its tasks to the card, have the design read fresh, then move to Ready for test design.
+- Waits on: no card.
