@@ -512,3 +512,52 @@ rerun: the only source change is the tab condition.
   hand-edited browser storage gets there. Not fixed here, and no person has accepted it.
 - The Screening tabs on main have the same query-string difference. Another card's code: raised on the card as a risk.
 - Keyboard focus after a tab or menu click: the whole app, already raised by Verify.
+
+## Verify, Tess, 2026-12-22 (second pass, head 4cfa3c4)
+
+Verdict: every criterion holds. Checked: main `2459cfa`, head `4cfa3c4`, old app risc-lab `cba2465`. This section is the only change in the commit that adds it.
+
+What I worked from: the card's description and the person's answers (the criteria as summarised in the answered question; I did not read this file), the pipeline, the tests, the old source, and my own runs. I did not read the change as a whole. I saw its test-configuration diff, the names of its changed files, and single lines of the page and tab layout used as edit points for the breaks below.
+
+My scratch folder held an earlier Verify run's clones and scripts. I read and reused the scripts, rebuilt the head, made all outputs again, and left that run's verdict and section unopened. The old and main builds are the ones that run made; both checkouts are clean and on the commits above.
+
+### Criteria
+
+Pipeline on `4cfa3c4`: [run 51096460677](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51096460677), all steps green (208 acceptance checks, 2497 unit tests; end-to-end runs of 127, 102, 16, 19 and 15). Red before the build: [run 51064233502](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51064233502), 19 of this card's tests failing because the page was missing. Red before the query-string fix: [run 51095138149](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51095138149), 2 failing.
+
+| Criterion | Tests | Result on 4cfa3c4 |
+|---|---|---|
+| AC1 the old page's end-to-end tests | `e2e/admin.spec.ts`, 5 "Users & roles" specs, byte for byte the old file; `RISC-61-AC1-*` | pass |
+| AC2 smoke, phone, redirects | `/admin` smoke row, `/admin` phone row, the two redirect specs; `RISC-61-AC2-*` | pass |
+| AC3 texts and permissions | `AC3-user-management-rules` (5), the two AC3 tests in `AC4-visible-details` | pass |
+| AC4 requests and failure handling | `AC4-page-behaviour` (14), the eight AC4 tests in `AC4-visible-details` | pass |
+| AC5 type check and size budgets | Check, Type check e2e, Build output, both first-load budget specs; `RISC-61-AC5-*` | pass |
+| AC6 existing tests unchanged, pipeline green | `RISC-61-AC6-*`, the whole run | pass |
+
+The person's answer on failed saves (keep today's behaviour) holds: after a failed role change or switch, the unsaved value stays shown in both apps, nothing is stored, and later saves on the same or another row leave the same state in both.
+
+### Side by side, old build against head build
+
+87 scenarios, 228 page and stored-data snapshots plus 87 lists of page errors, 31 full-page screenshots. Covered: administrator and officer at five sizes and in the dark theme; five other locales and time zones; four roles and signed out at five addresses; every role change and every switch for the seven other users; cancel, Escape and backdrop; slow and failed loads; saves in flight; failed saves; ten kinds of altered stored data; an account switched off or demoted meanwhile. Compared: address, title, element tree, classes, attributes, positions, control states, toasts, dialogs, focus, stored users and the six newest audit entries.
+
+Not compared: framework-generated classes and attributes; `class`, `style`, `name`, `size`, `kind`, `rows`, `title` and `subtitle` as raw attributes (classes are compared as a sorted list, `title` is kept on ordinary elements); minutes and seconds of stored times. Clock and random numbers are fixed, and the country and currency services are answered from the fixtures. A one-letter change planted in a snapshot was found.
+
+18 of 315 snapshots and lists differ in content:
+
+- 12 are pages other cards own: the dashboard (where a refused role lands) and the audit and system placeholders the person agreed until RISC-62. Address, title and toasts are the same in all 12.
+- 3 are keyboard focus after a click on a tab: the old app keeps it on the link, the new one puts it on the page body. Main already does this on the screening tabs and the sidebar, so this card did not cause it.
+- 1 is the return address when the signed-in account was switched off meanwhile: the old one nests the sign-in address inside itself, the new one returns to `/admin`. Main already does this.
+- 2 are one scenario: two stored users given the same id by hand. The old page carries on after a save; the new one shows "500 Internal Error" (`each_key_duplicate`). This card's page causes it. The app cannot create such data: the ids come from the fixed data set and no screen adds a user. No criterion covers it, so it goes into the accept question.
+
+Screenshots: 28 of 31 byte-identical; the other three differ in at most 4 pixels by 1 of 255.
+
+### Sensitivity
+
+18 breaks of one fault each, every one on a fresh copy with a green baseline, run against `src/acceptance/risc-61`. All 18 were caught by the test named for them: page undone; own role unlocked; own switch unlocked; switch not locked while saving; officer may edit; Cancel leaves the switch off; no question asked; rows keyed by id; row left locked after a failure; saved row ignored; tab match not exact; tab match ignores the query string; locked look removed; last sign-in blank; avatar size; error not cleared on retry; "You" on every row; officer added to "Manage users".
+
+A first round was inconclusive (the copies had no installed packages, so the baseline was red) and is not counted.
+
+### Gaps
+
+- Only Chromium was run, here and in the pipeline.
+- The duplicate-id case above has no test.
