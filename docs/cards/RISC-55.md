@@ -265,3 +265,29 @@ Differences, none reachable through the app, so not findings:
 ### Sensitivity
 18 mutants of my own applied: 16 killed, 2 survived (finding 1). Three patterns found no match on the first try: the greeting and risk colour ones were rewritten and rerun (in the counts), the "overdue tone" one never matched, so it was not tested as a mutant (`AC3 with 0/3 overdue cases` covers both tones). Recipes, results and harness: `docs/cards/RISC-55-verify/`.
 
+
+## Build after Verify, the card lead (ripley, lead-hardayal), 2026-12-22
+
+Verify found the page right but no test that notices a greeting which changes while the page is open (finding 1). The page is unchanged; the test is added.
+
+- New file `src/acceptance/risc-55/AC2-greeting-fixed.svelte.spec.ts` (2 tests, both AC2), beside the others, which are unchanged. AC4's list of card files is left as it was, so it does not name this file.
+  - Opened at 11:59, the clock moved to 12:30, then Refresh: the heading stays "Good morning, Priya". Opened again: "Good afternoon, Priya", which shows the moved clock does reach the page.
+  - The signed-in user's name changed through `auth.refreshProfile()`: the heading is unchanged, before and after Refresh.
+- Only `Date` is faked, so a page that followed the clock with a timer would still do so. Each summary answer has its own open alert count, so the test knows Refresh finished.
+- Main `2459cfa` (RISC-57) merged in, with no conflict.
+
+### Sensitivity
+
+In the Playwright image, on a scratch copy of the merged branch: the unchanged page passes 37 of 37 card unit tests. Script `.prime/tmp/RISC-55/mutants3.mjs` and log `mutants3.log` in the programme folder.
+
+| Mutant | Result |
+|---|---|
+| Greeting derived from the user (Verify's) | killed, 1 test |
+| Greeting recomputed on an interval (Verify's) | killed, 2 tests |
+| Greeting recomputed on Refresh (added here) | killed, 2 tests |
+
+The new tests pass on the page as it was already built, so they have no red run in the pipeline; the mutants are what show they can fail.
+
+### Pipeline
+
+`npm run check` has 0 errors in the same image. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
