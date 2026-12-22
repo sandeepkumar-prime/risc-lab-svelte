@@ -431,3 +431,53 @@ The earlier mutants were not rerun; no source line changed.
 Main has moved on since this branch started (RISC-52 merged). The pull request has no conflict; the branch is not updated here.
 
 Scripts and logs are scratch: `sens4.py`, `sens/19*` to `sens/23*`, `logs/e-*.log`.
+
+## Build after the fourth review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The blind reviewer sent the card back a fourth time: seven kinds of kept behaviour could break unnoticed. All seven findings are right. The pages behaved correctly, so this round changes tests only, no source. Because four reviews in a row found untested lines, I also broke both pages and `history.ts` mechanically, line by line, instead of testing only what was named.
+
+### Findings
+
+Expected values are written from the old templates. Unit tests are in `AC3-history-list.svelte.spec.ts` and `AC5-watchlists-list.svelte.spec.ts` (24 tests, with `markup.ts` as their helper).
+
+| Finding | Test |
+|---|---|
+| Sort keys, history and watchlists | One unit test for each of the 12 sortable columns: descending, ascending, the request, the marked header, and on history the address |
+| When shows the raw timestamp | Unit: "5m ago", "3h ago", "2d ago" |
+| `hide-sm` and `hide-md` dropped | Unit: the classes of every header and cell. Browser: `e2e/risc-57-columns.spec.ts` (2 tests), the columns in view at 1440, 900 and 412 px |
+| The flag dropped (watchlists) | Unit: flag and country |
+| `pageSize` fixed at 20 (watchlists) | Unit: summary and page count at 20 and 50 a page |
+| `loading` alone shows the skeleton on every reload | Unit, both pages: old rows stay, dimmed, no skeleton |
+
+Also added: exact titles, toolbar, cards, icons, buttons and empty states, and the skeleton on Try again after a failed first load.
+
+### Proof
+
+- The tests passed as soon as they were written, so they were never red on the branch; the mutants below are their proof.
+- This machine: the card's 72 unit tests pass; `npm run check` and `npm run typecheck:e2e`: 0 errors.
+- The card's ten own browser tests pass on the old app (`cba2465`) and on the new one, and so do the ten old tests.
+- No test from an earlier round is edited. The pipeline run on the final commit is linked in the done comment.
+
+### Sensitivity check
+
+**The reviewer's breaks**, one at a time against the final unit tests: 22 mutants covering all seven findings, ten of them dropped column classes; all killed. The browser test also fails when a column class is dropped (one tried on each page).
+
+**The sweep**: 527 generated mutants (operators, numbers, strings, deleted statements, classes, attributes, texts, bindings, conditions) against the card's unit tests. 475 killed, 47 survived, 5 ran no test to a verdict.
+
+| Not killed in the sweep | What it is |
+|---|---|
+| 3 survivors | Extra letters in an empty state's text. The tests now compare the exact text; rerun, killed |
+| 4 survivors | Focus and scroll, which the unit tests stub. Run against the card's browser tests: killed |
+| 22 survivors | Type declarations only; nothing changes at run time |
+| 18 survivors | Judged, by reading, to change nothing a person can see: a first value overwritten at once, a guard whose case cannot arise, a sideways scroll of 1 px on a page that does not scroll sideways, text in a dialog that is already closing |
+| 5 without a verdict | 2 crashed the test browser and were rerun: killed. 2 let the search form reload the page, which breaks the test run. 1 does not compile |
+
+The sweep covers these three files only, not the shared components they use, and only the kinds of change listed.
+
+### Side by side, corrected
+
+- **Compared**, added: the columns in view on both lists at the three widths.
+- **Not compared**, still: pixels and colours; the rest of the phone layout.
+- **Known differences**: none found.
+
+Scripts and logs are scratch: `sweep5.py`, `sweep5.jsonl`, `final5.py`, `logs/f-*`.

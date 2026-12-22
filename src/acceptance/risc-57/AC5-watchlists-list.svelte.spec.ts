@@ -122,6 +122,7 @@ describe('RISC-57 AC5 the watchlists list', () => {
 			['entity', 'Entities']
 		]);
 		expect(icon(c.querySelector('.toolbar > .chip'))).toStrictEqual(['database', '14']);
+		expect(Array.from(c.querySelectorAll('app-empty-state h3, app-empty-state p')).map((x) => text(x))).toStrictEqual(['No list entries match']);
 		expect(icon(c.querySelector('app-empty-state'))).toStrictEqual(['database', '28']);
 		expect(c.querySelector('section')!.className).toBe('card card--flush mt');
 		expect(document.title).toBe('Watchlists · RiskGuard');

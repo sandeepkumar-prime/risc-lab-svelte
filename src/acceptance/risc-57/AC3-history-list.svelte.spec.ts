@@ -120,6 +120,7 @@ describe('RISC-57 AC3 the history list', () => {
 		expect([box.parentElement!.className, box.form!.className]).toStrictEqual(['input-icon', 'toolbar']);
 		const decision = field<HTMLSelectElement>(c, 'Decision');
 		expect([decision.name, decision.className]).toStrictEqual(['decision', 'input']);
+		expect(Array.from(c.querySelectorAll('app-empty-state h3, app-empty-state p')).map((x) => text(x))).toStrictEqual(['No screenings found', 'Run a screening or change the filters.']);
 		expect(icon(c.querySelector('app-empty-state'))).toStrictEqual(['clock', '28']);
 		expect(c.querySelector('section')!.className).toBe('card card--flush');
 		expect(document.title).toBe('Screening history · RiskGuard');
