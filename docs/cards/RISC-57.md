@@ -524,3 +524,38 @@ Both sweeps make only the kinds of change listed, in these three files; they do 
 - **Known differences**: none found.
 
 Scripts and logs are scratch: `sweep6.py`, `sweep6.jsonl`, `final6.py`, `e2e6.py`, `logs/g-*`.
+
+## Verify, Verify (Tess), 2026-12-22
+
+Verdict: every criterion holds. Checked main `edc88bd`, head `04c3912`; the old app is risc-lab `cba2465`. One verifier, as the person chose. I did not read the change, or this file above this section.
+
+**Limit of this check.** The wording of AC1 to AC8 is only in this file's Plan section, which a verifier may not read. I took the criteria from the person's answer on the tracker (the ten old tests, the old behaviour of both pages, the type and style checks, existing tests unchanged; no difference proposed), from the test names, and from the old app itself.
+
+Pipeline on the head: [run 51032236231](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51032236231), green. It tested the head merged into main `edc88bd`. Red run, tests before the build: [run 50949881437](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50949881437) on `198e628`: 38 unit tests of AC3 to AC6 failed; the e2e step was skipped, so AC1 and AC2 have no red pipeline run (my undo mutants show them failing instead).
+
+| Criterion | Test | Result in run 51032236231 |
+|---|---|---|
+| AC1 seven old specs | `e2e/screening.spec.ts` in `screening-lists-desktop`; `RISC-57-AC1` | passed, 7 of 7 |
+| AC2 three old specs | two smoke rows, "details link to screening the counterparty"; `RISC-57-AC2` | passed, 3 of 3 |
+| AC3 history page | `AC3-*` unit files; `e2e/risc-57-history-*`, `risc-57-columns` | passed |
+| AC4 decision | `AC4-history-decision`, `AC4-run-stays-open` | passed |
+| AC5 watchlists page | `AC5-*` unit files; `e2e/risc-57-watchlists-back`, `risc-57-columns` | passed |
+| AC6 load states | `AC6-load-states` | passed |
+| AC7 type and style checks | `RISC-57-AC7`; steps Check and Build output | passed |
+| AC8 existing tests unchanged | `RISC-57-AC8`; whole run (2468 unit tests; e2e 127, 95, 16, 19, 15) | passed |
+
+**Side by side**, production builds in Chromium, old app against head. 85 scenarios in the default environment (en-US, UTC, 1440 px) and 17 in each of three more (ar-EG in Tokyo; de-DE in New York at 900 px; a 412 px phone window): 527 page states. Inputs: 52 history addresses (valid, malformed, out of range), 13 searches with special characters, every filter, sort header and page size, all nine watchlist pages, each history run opened, the three decisions (cancelled, failed, recorded, reloaded), failed and slow loads, Back, Forward and reload. Compared: address, title, scroll, history length, focus, visible text, and each visible element's classes, attributes, position and ten computed styles; for decisions also the stored decisions and audit entries. Separately, a slow load overtaken by a fast one gave the same result on both pages.
+
+Not compared: framework wrapper elements and framework class names, invisible elements, focus when it is on the page body. Clock, latency and random failures were fixed; the two public APIs were served from the repository's fixtures.
+
+Differences found, none caused by this change:
+
+1. The "Screen a name" tab is marked active at `/screening?name=...` (after Re-screen or Test); in the old app it is not. Main does the same without this card.
+2. An address typed with `+` for a space keeps the `+`; the old app rewrites it to `%20`. The list is the same. Main does the same, also on `/alerts`.
+3. Whitespace between the parts of a match row in the markup. The visible text is the same.
+
+On main both pages are placeholders with no list, so main against head differs everywhere on them by design; I probed main and did not sweep it.
+
+**Sensitivity**, 35 mutants of my own on a scratch clone, unmutated baseline green (83 unit, 11 e2e, 10 old specs). Putting back main's version of each page failed the card's tests and the old specs. Of 33 single edits, 32 were caught: defaults, page reset, red score limit, opening by link, keys, decisions offered, confirmation, cancelled loads, scroll to top (e2e only), dimming, hidden columns, 200 ms wait, card toggle, formats, Test link. One survived and is equivalent: dropping `page: 1` from the watchlists page-size change, because every change but a page change already goes back to page 1. I placed the edits by searching for short tokens taken from the old source, without reading the files.
+
+Not tested: browsers other than Chromium; a screen reader.
