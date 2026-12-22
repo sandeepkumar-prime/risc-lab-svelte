@@ -594,3 +594,29 @@ so AC6's pipeline run is still to come.
 ### Sensitivity check
 
 Not run: owed before an accept, not before a send-back. No test of this branch sees difference A (the pipeline is green).
+
+## Build, after the second Verify, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+Verify's second run (15be9fb) sent back difference A; the person accepted B as intended (RISC-Q127), so focus after
+a keyboard toggle is unchanged. The operator's note asked for a failing test at zero latency first, a test forcing
+both backtest requests to fail, and the `playwright.pages.config.ts` conflict with main resolved keeping both lists.
+
+1. **Failing first** (`5aaeef3`, `src/acceptance/risc-60/AC4-rule-editor-zero-latency.svelte.spec.ts`, latency 0):
+   both requests forced to fail (failure rate 1), three runs, toasts exactly "Action failed", "Backtest failed"; the
+   first backtest's `MockApi.handle` throws, and the other must never reach `handle`; neither failing, both reach it
+   and the comparison shows. Red on `805d186`: 4 of 5 fail (three runs toast "Action failed" twice; `handle` called
+   twice for backtest), the success case passes.
+2. **Cause.** At latency 0 the mock answers with no timer, so both requests failed (and toasted, in `api.ts`'s
+   error step) before the editor's `catch` could abort the other. The old fake back end always answered through
+   `timer(latency)`, a task later, so forkJoin's unsubscribe cleared the other's timer.
+3. **Fix** (`7a6c67e`, the editor page only): each backtest request starts on a task of its own
+   (`setTimeout(0)`), and one whose signal is already aborted is not sent. A first try in `api.ts` (every request
+   with a signal waits a task at latency 0) broke RISC-36's "a failed escalation to an existing case keeps the dialog
+   open" (the case list's loads carry a signal), so it was reverted; `api.ts` is unchanged by this round.
+4. **Merge of main** (`762603c`): `playwright.pages.config.ts` keeps RISC-57's `screeningListSpecs` and project
+   `screening-lists-desktop` beside `ruleSpecs`, `rules-desktop` and `rules-phone`; nothing else conflicted.
+
+Sensitivity: with the delay kept and `drop.abort()` removed, 5 tests fail (the four new failure tests and the
+earlier 30 ms one). Locally on `762603c`: acceptance 208/208 (RISC-57's and RISC-60's AC6 included), build tests 2/2,
+`npm run check` 0 errors, `typecheck:e2e` and `build` clean; RISC-60, RISC-36 and `src/lib/core` unit tests
+503/503; `rules-desktop`, `rules-phone` and `screening-lists-desktop` 25/25.
