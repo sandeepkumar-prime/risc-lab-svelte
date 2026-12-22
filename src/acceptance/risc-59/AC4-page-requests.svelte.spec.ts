@@ -41,7 +41,8 @@ function signIn(role: Role, name: string): void {
 	vi.spyOn(auth, 'user', 'get').mockReturnValue({ id: 'U1', name, email: 'u@example.test', role } as never);
 }
 
-const heading = (c: HTMLElement) => c.querySelector('h1')?.textContent?.trim() ?? '';
+// The h1's own title text: the status badge is drawn inside the h1 after it, as the old page-header's [header-badge].
+const heading = (c: HTMLElement) => c.querySelector('h1')?.firstChild?.textContent?.trim() ?? '';
 const buttons = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>('button')];
 const button = (c: HTMLElement, label: string) => buttons(c).find((b) => b.textContent?.trim() === label);
 const mustButton = (c: HTMLElement, label: string) => {
