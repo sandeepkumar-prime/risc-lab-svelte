@@ -430,3 +430,50 @@ A first attempt was inconclusive: the copy had no `node_modules`, so its baselin
 
 - Pipeline passes on the latest commit, acceptance tests unchanged: see the done comment.
 - Pull request ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/29
+
+## Verify, the verifier (Tess), 2026-12-22
+
+**Sent back to Build.** Checked: main `2459cfa`, head `c36752d`. Pipeline on that head: [run 51069180775](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51069180775), green, no retries. Red run: [51064233502](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51064233502) on `611e1f3`, 19 failed (5 AC3, 14 AC4). I did not read this file, the comments or the commit bodies. The criteria are as the person's answer states them.
+
+| Criterion | Test | Result on `c36752d` | Holds |
+|---|---|---|---|
+| AC1 old end-to-end tests | the five "Users & roles" specs, byte for byte the old file; AC1 file checks | pass | yes |
+| AC2 smoke, phone, redirects | smoke `/admin`, phone `/admin`, two redirects; AC2 file checks | pass | yes |
+| AC3 texts and permissions | AC3 spec (5), AC4 "what the page shows" (4) | pass | **not fully tested**: findings 1 and 2 |
+| AC4 requests and failures | AC4 spec (14) | pass | yes, also by side-by-side |
+| AC5 type check, size budgets | `npm run check`, `typecheck:e2e`, 4 kB style and 1.5 MB load tests | pass | yes |
+| AC6 existing tests unchanged, pipeline green | AC6 file checks; 208 + 2 checks, 2487 unit, 279 e2e | pass | yes |
+
+### For the builder
+
+1. **No test notices a blank "Last sign-in" cell.** Replace `{relativeTime(u.lastLogin)}` in `admin/+page.svelte` with nothing: all of `src/acceptance/risc-61` passes. Only the column's heading is checked. The page itself is right today. Add an AC-numbered test of the text.
+2. **No test notices a locked switch that does not look locked.** Remove `class:is-disabled={!isAdmin || u.id === me}`: all pass. Add a check for the admin's own row and for the officer's rows.
+3. **`/admin?x=1`: "Users & roles" is highlighted; in the old app it is not** (Angular's exact match includes the query string; `/admin#y` is highlighted in both). Reached only by a hand-typed address. No answer accepts it: match the old app, or put it to the person as a difference. The Screening tabs on main differ the same way.
+
+### Side by side
+
+Old: risc-lab `cba2465`, built on Node 18 (main's `/admin` is only a placeholder). New: the head's production build. Same Chromium, 87 scenarios, 228 snapshots: element tree, texts, attributes, control states, position and size of every element, toasts, dialogs, focus, address, title, stored users and audit entries; 31 full-page screenshots.
+
+Inputs: administrator and officer at five sizes and in dark theme; five locales and time zones (de, ar, hi, fa, Honolulu); four roles and signed-out at five addresses; every user to every role; every switch off, on, cancelled, Escape, backdrop; slow and failed loads with Try again; saves in flight, two rows at once, leaving mid-save; failed role and switch saves followed by saves on the same and another row; stored data that is hostile, long, blank, missing, odd-dated, reordered, single-user, 68 users; refused saves and an ended session.
+
+After a failed save the unsaved role or switch position stays on show, as the person asked, in every order tried.
+
+Result: 220 of 228 agree. The other eight:
+
+| Difference | Snapshots | From this change |
+|---|---|---|
+| Tab highlighted with a query string | 2 | yes, finding 3 |
+| After a tab click, focus is on the page body; old: on the link | 3 | no: every tab and menu link on main does it |
+| Session ended while opening `/admin`: the sign-in address carries `/admin`; old: a nested sign-in address | 1 | no: main does it at `/alerts` too |
+| Two stored users with one id, then a save: error page; old: carries on | 1 | yes, but only by hand-editing browser storage |
+| Loading bar in one snapshot taken near its 120 ms start | 1 | no: timing; which app showed it swapped between runs |
+
+Screenshots: 28 of 31 byte-identical; three differ in at most 4 pixels by 1 step of 255.
+
+Main against head: every other page's built file keeps its content hash; only the admin page, its layout and the app entry change.
+
+Not compared: page bodies of the dashboard, audit and system pages (placeholders, agreed). Masked: Angular and Svelte generated class and attribute names, component wrapper elements, repeated spaces, stored times below the hour, and the content of a focused `body`. The clock and random numbers were fixed. Attribute order was ignored.
+
+### Sensitivity
+
+15 mutants of my own with `prime-sensitivity`, each on a fresh copy. To write them I looked at the page's markup and single lines of the script, after the side-by-side runs. **13 killed:** page undone, own role unlocked, own switch unlocked, switch not locked while saving, officer may edit, Cancel leaves it off, no question, rows keyed by id, row left locked after a failure, saved row ignored, tab not exact, old error kept on retry, wrong role in the matrix. **2 survived:** findings 1 and 2.
