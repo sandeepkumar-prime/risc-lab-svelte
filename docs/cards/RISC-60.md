@@ -409,3 +409,58 @@ Sensitivity check (Test design's list), each mutant in a scratch copy (`git arch
 Main had not moved (`edc88bd`), so no merge was needed. Unusual: the read-only banner and disabled inputs for a
 non-editor are ported but unreachable (the route guard), as Plan said; for them the form is neither invalid nor
 valid, as Angular's `form.disable()`, so no message or chip shows.
+
+## Build, after the blind review, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+The blind review (8ff68cb) found two gaps in the tests, not in the code: (1) nothing tested the non-editor path, and
+(2) nothing tested that the newest rule load wins over an older late answer. The operator's note asked for both, and
+for a test of every guard and user control on both pages. The pages are unchanged; two test files are added beside
+the card's acceptance tests (Tess's eight files are unchanged, AC6):
+
+- `src/acceptance/risc-60/AC3-rule-list-guards.svelte.spec.ts` (15): read-only user (analyst, investigator): every
+  switch disabled, label `is-disabled` and titled "Only compliance officers and admins can change rules", a click
+  sends nothing; editors (compliance officer, admin): enabled, no title; the busy guard (only the saving switch is
+  disabled, enabled again after success or failure); the skeleton while loading; a failed load's error and
+  "Try again"; each row's link to `/rules/<id>`, disabled rows muted and the mute following the switch; the role
+  guard of `/rules` (`+layout.ts`, which covers the editor too): analyst and investigator refused with "Access
+  restricted" and a 307 to `/dashboard`, officer and admin let in, the sign-in guard first.
+- `src/acceptance/risc-60/AC4-rule-editor-guards.svelte.spec.ts` (23): read-only user: the banner, no Publish or
+  Discard, all 13 form controls of R002 disabled, no message or chip, lookback and Run backtest enabled, the backtest
+  sending the saved thresholds as current and proposed, leaving not held; editors: no banner, controls enabled;
+  newest load wins (an older answer, and an older error, arriving last are dropped; the previous rule stays until
+  the new one answers, which loads with nothing to discard); the skeleton; a failed load ("Could not load rule");
+  Publish and Discard disabled while publishing; a failed publish keeps the edit; Enter in a threshold publishes
+  nothing; "Running…" and the skeleton while the backtest runs, and a failed backtest; the slider and the number
+  input bound both ways; an emptied description not yet left shows no message; "View alerts", the breadcrumb, the
+  status badge; the leave question goes on when confirmed, stays when cancelled.
+
+Sensitivity check, each mutant applied to the page in this worktree, the RISC-60 page tests run, the page restored:
+
+| Mutant | Fails |
+|---|---|
+| L1 list `canEdit` always true (finding 1) | 2: read-only analyst, investigator |
+| L2 list switch not disabled while busy | 2: busy guard tests |
+| L3 list "Try again" does nothing | 1: failed load |
+| L4 list rows never muted | 2 |
+| L5 list switch title dropped | 2: read-only tests |
+| L6 list skeleton never shown | 1 |
+| L7 list row link to `/rules` | 1 |
+| E1 editor `canEdit` always true (finding 1) | 2: read-only analyst, investigator |
+| E2 editor answer without `run === loadRun` (finding 2) | 1: "an older load that answers last is dropped" |
+| E3 editor error without `run === loadRun` | 1: "an older load that fails last shows no error" |
+| E4, E5, E6 textarea, severity, slider enabled for a non-editor | 2 each |
+| E7 banner gone | 2 |
+| E8 Publish not disabled while saving | 2 |
+| E9 Discard not disabled while saving | 1 |
+| E10 Run backtest not disabled while running | 1 |
+| E11 a failed publish leaves `saving` set | 1 |
+| E12 slider unbound | 1 |
+| E13 failed load hidden | 1 |
+| E14 "View alerts" without the code | 1 |
+| E15 no "Running…" label | 1 |
+| E16 a failed backtest leaves it running | 2 |
+| E17 Run backtest disabled for a non-editor | 4 |
+| G1 `+layout.ts` without `requireRole` | 2 |
+| G2 `requireRole` before `await parent()` | 1 |
+
+Locally: the RISC-60 page tests 73/73 (35 before, 38 new), twice; `npm run check` 0 errors; acceptance 196/196.
