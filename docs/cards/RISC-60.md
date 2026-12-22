@@ -507,3 +507,24 @@ Instrument: main against head on the rules pages reports the placeholder, so the
 Not done: the mutant check, which is owed before acceptance and not before a send-back. Not tested: a change of rule id inside the open editor (no link in the app does it; unit tests cover it).
 
 For Build: fix 1 and 2, each with a test that fails first. Leave 3 and 4 until the person answers.
+
+## Build, after Verify, the card lead (ripley, lead-rajat.manik), 2026-12-22
+
+Verify (75a3825) sent back findings 1 and 2; the person accepted 3 and 4 as intended (RISC-Q121, hardayal), so
+the slider and box staying in step and the shared leave guard are unchanged. Each fix has a test that failed first
+(`4934938`, red: 5 of 5 failing for the right reason), then the fix (`e2bb725`):
+
+1. **Empty threshold footer.** `.param__foot` held a whitespace text node, so `:empty` never matched and the 8px grid
+   gap stayed. The footer now has no whitespace inside; with no message and no chip it matches `:empty`, as the old.
+   Tests (`src/acceptance/risc-60/AC4-rule-editor-verify.svelte.spec.ts`): every footer `:empty` on R001 and R002
+   before any edit; not empty with the chip or the range message, empty again once undone.
+2. **One "Action failed".** The two backtest requests ran in `Promise.all`; with both failing, each toasted
+   "Action failed". The first to fail now aborts the other through an `AbortController`, as `forkJoin`
+   unsubscribed it. `api.post` takes the `RequestOptions` that `api.get` already took (RISC-24);
+   `rules.backtest` passes them only when given, so Tess's service test of the two-argument post holds. Test: latency
+   30 ms, failure rate 1, Run backtest: the toasts are exactly "Action failed", "Backtest failed".
+
+Sensitivity: the footer's old markup is the red run (4 footer tests fail); removing `drop.abort()` fails the
+backtest test (1). Locally on `e2bb725`: `npm run check` 0 errors; acceptance 196/196; build and build tests pass;
+RISC-60 and `src/lib/core` unit tests 468/468; `rules-desktop` + `rules-phone` 15/15. Acceptance tests of Test design
+unchanged.
