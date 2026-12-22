@@ -7,8 +7,11 @@ import { toQuery } from './http-params';
 
 export const screening = {
 	search: (req: ScreeningRequest) => api.post<ScreeningRun>('/api/screening/search', req),
-	history: (query: ListQuery) => api.get<Paged<ScreeningRun>>(`/api/screening/history${toQuery(query as Record<string, unknown>)}`),
+	/** A newer list load cancels an older one through `signal`, as the old pages' switchMap did (RISC-57). */
+	history: (query: ListQuery, signal?: AbortSignal) =>
+		api.get<Paged<ScreeningRun>>(`/api/screening/history${toQuery(query as Record<string, unknown>)}`, signal ? { signal } : undefined),
 	decide: (id: string, decision: ScreeningRun['decision'], comment?: string) =>
 		api.patch<ScreeningRun>(`/api/screening/history/${id}`, { decision, comment }),
-	watchlist: (query: ListQuery) => api.get<Paged<WatchlistEntry>>(`/api/watchlist${toQuery(query as Record<string, unknown>)}`)
+	watchlist: (query: ListQuery, signal?: AbortSignal) =>
+		api.get<Paged<WatchlistEntry>>(`/api/watchlist${toQuery(query as Record<string, unknown>)}`, signal ? { signal } : undefined)
 };
