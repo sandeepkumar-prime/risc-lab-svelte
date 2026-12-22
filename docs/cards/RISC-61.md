@@ -367,3 +367,66 @@ main's history. I restored it with `git fetch --unshallow origin`. Fetch main be
   and new (`.prime/tmp/RISC-61/sbs`), and the pipeline.
 - Command: `npx --prefix <worktree> playwright test -c <scratch>/sbs/playwright.config.ts --project=<name>`.
 - Open: nothing for a person. Not moved: Ready to build is full (2 of 2: RISC-55, RISC-58), so the card stays in Test design, finished. When a place frees, move it (prime-done, Test design to Ready to build) and go on to Build. Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The page, the admin area's header and tabs, the service and the helper are built as designed, with the plan's answer
+(a failed save keeps showing the unsaved value). No acceptance test or existing test was changed. Main had not moved
+since Test design. The source started from the draft Test design describes, reviewed against the old component.
+
+One fault found by the side by side and fixed in `e3b2e5d`: the page had a space between a name and its "You" chip;
+the old page has none. The acceptance tests had passed with it, so they do not look at that space.
+
+### Compared
+
+Old build of `cba2465` and new build of `e3b2e5d`'s source, Chromium, en-US, UTC
+(`docs/cards/RISC-61-sbs/`: config, `probe.ts`, `probe2.ts`, `shot.ts`).
+
+- The nine old-app checks (five Users & roles, smoke, phone, two redirects): pass on both. Run on `69f8841`'s build,
+  before the space fix; the pipeline runs them again on the final commit.
+- 19 printed values from eight probe tests: page text for an administrator and an officer, title, role options, active
+  tab, failed role change, failed switch on and off, stored users, failed load and retry, loading, one and two saves
+  in flight, a save after a failed one, focus. All equal (`build-values.txt`).
+- Screenshots at 1440 x 900, administrator and officer: the PNG files are identical (same SHA-1).
+
+`probe.ts` was changed once: it counted the skeleton before the new app had mounted (0 against 1); it now waits for the
+matrix heading first, on both apps.
+
+### Not compared
+
+- Other browsers, locales and time zones; screenshots at phone width (only the no-horizontal-scroll check ran there).
+- HTML markup, beyond text, roles and labels. Nothing was masked in what was compared.
+- A session that ends during a save (shared request layer, RISC-11).
+- `/admin/audit` and `/admin/system`: RISC-62.
+
+### Known differences
+
+- The "Audit trail" and "System & mock API" tabs open placeholders until RISC-62 (agreed at Plan).
+
+### Sensitivity check
+
+`prime-sensitivity`, each change alone in a scratch copy, baseline green, all six KILLED by the test Test design named.
+Records: `docs/cards/RISC-61-sensitivity/`.
+
+| Change | Test that failed |
+|---|---|
+| Rows keyed by id | the unsaved role stays while another row saves... |
+| Rows rebuilt from stored values after a failed save | a failed role change... |
+| Box not set back after Cancel | switching off asks first... |
+| Row left locked after a failure | a failed role change... |
+| Cached user list | the users are read afresh... |
+| Own row's role select unlocked | an administrator sees every user... |
+
+A first attempt was inconclusive: the copy had no `node_modules`, so its baseline was red. The recorded runs copy them in.
+
+### Pipeline
+
+- `69f8841`, the whole feature before the space fix: success,
+  https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51067370944
+- The final commit is the one that adds this section, so its run cannot be linked here: it is in the done comment on
+  the card and under the pull request's checks. The pipeline runs every acceptance test; none runs outside it.
+
+### Exit criteria
+
+- Pipeline passes on the latest commit, acceptance tests unchanged: see the done comment.
+- Pull request ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/29
