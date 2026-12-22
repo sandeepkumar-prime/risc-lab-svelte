@@ -197,3 +197,31 @@ Each mutant applied to the finished page, its test file run, the file restored (
 ### Local runs
 
 In the Playwright image: `npm run check` 0 errors, `typecheck:e2e` and `build` pass, RISC-55 and RISC-24 unit files 63 of 63. The full local unit run shows 11 failures in earlier cards' files that read git history or golden files through git: the worktree's `.git` points to a host path the container cannot see. They pass in the pipeline (2273 of 2273); not a fault of this card.
+
+## Build after the blind review, the card lead (ripley, lead-hardayal), 2026-12-22
+
+The blind reviewer found the page faithful to the old one but six faults put into it left the card's 27 unit tests green. The page is unchanged; the tests were short.
+
+- New file `src/acceptance/risc-55/AC3-dashboard-bindings.svelte.spec.ts` (8 tests, all AC3), beside the others, which are unchanged. AC4's list of six card files is left as it was, so it does not name this seventh.
+- Main `edc88bd` merged in (`f86bf75`): the pull request conflicted in `playwright.config.ts` and `playwright.pages.config.ts` (RISC-52's, RISC-56's and other cards' lists beside this one's); both sides kept. AC1's 7 node checks pass on the result.
+
+### Findings and the test that now fails
+
+| Reviewer's fault | Test |
+|---|---|
+| No cancel on leaving the page | "leaving while the first load is in flight …", "leaving while a Refresh is in flight …" |
+| Chart fed the case pipeline | "Alert volume: the chart draws the daily alert trend, and its tooltip counts "alerts"" |
+| Chart unit "cases" | the same |
+| SLA badge from status, not priority | "SLA at risk: the badge shows the priority of the alert, in its tone" |
+| Avatar named by action, not actor | "Recent activity: each avatar is named for the actor, 28 pixels wide" |
+| Changed page subtitle | "the page header: subtitle, Refresh and My queue with their icons, and the document title" |
+
+Two more tests cover faults of the same kind the reviewer did not name: the panels' rows, headings, subtitles and columns; the icons.
+
+### Sensitivity
+
+`.prime/tmp/RISC-55/mutants2.mjs` in the programme folder, run in the Playwright image over a scratch copy of the page: the unchanged page passes 35 of 35 card unit tests; each of 17 faults (the reviewer's seven and ten more: avatar size, My queue link and icon, chip, stat card and empty-state icons, a panel subtitle, a column heading, the document title, a grid class) fails at least one. Log `mutants2.log` there.
+
+### Pipeline
+
+`npm run check` has 0 errors locally. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
