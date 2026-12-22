@@ -351,3 +351,38 @@ The earlier mutants were not rerun; their lines are unchanged.
 The same scroll difference was measured on four merged lists: customers, alerts, cases and transactions. Next page and Back go to the top in the old app and not in the new one. Raised as a risk on the card; those pages are not touched here.
 
 Scripts and logs are scratch: `sens2.py`, `sbs/focus.mjs`, `sbs/back.mjs`, `logs/c-*.log`.
+
+## Build after the second review, the card lead (ripley, lead-sandeep.kumar), 2026-12-22
+
+The blind reviewer sent the card back once more: Back to the watchlists page did not land at the top. The finding is right, and reproduced exactly (269 on a 412x839 window). The section above had named this difference and left it as "the shell's behaviour, not measured there"; it is behaviour AC5's page keeps, so it belonged to this card.
+
+### Finding
+
+| Finding | What was done |
+|---|---|
+| Back to the watchlists page lands where SvelteKit remembers, the old app at the top | The page scrolls to the top once on arrival (`34b4904`); `e2e/risc-57-watchlists-back.spec.ts` (2 tests: leaving by Alerts in a 1440x400 window, by a row's Test link in a 412x839 one) |
+
+### Order and proof
+
+- Test first: `5733827`, pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50979457378: the two new tests fail, on the retry too, and the other 120 of that step pass. Unit and the steps before it pass.
+- With the fix, on this machine: this card's six own browser tests pass on the old app and on the new one, and so do the ten old tests. `npm run check`: 0 errors.
+- No test from an earlier commit is edited.
+- The pipeline run on the final commit is linked in the done comment.
+- A first run after the fix failed 16 of 16 on the new app: rebuilding had stopped its preview server (connection refused). It was restarted and both sets rerun; logs `d-back-green-new`, `d-sbs-new`.
+
+### Sensitivity check
+
+| Mutant | Result |
+|---|---|
+| 17 watchlists: no scroll to the top | killed |
+| 18 watchlists: scroll without waiting for SvelteKit's own restore | killed |
+
+The earlier mutants were not rerun; their lines are unchanged.
+
+### Side by side, corrected
+
+- **Compared**, added: on the watchlists page, scroll after Back in the two windows above; scroll and focused element after five changes made on the page (next page, source card, type, sort, search) in the same two windows. Both apps keep the scroll and the focus in all ten: those changes are not navigations.
+- **Not compared**, still: scroll and focus in the run dialog; the phone layout beyond this scroll check; the other items of Build's list.
+- **Known differences**: none on either page. The other merged pages remain as the two risk notes on the card describe.
+
+Scripts and logs are scratch: `sens3.py`, `sbs/watch.mjs`, `logs/d-*.log`.
