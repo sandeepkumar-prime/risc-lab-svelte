@@ -171,6 +171,19 @@ export const ruleSpecs: RegExp[] = [
 	/Mobile layout \/rules\/R001 has no horizontal page scroll$/
 ];
 
+// RISC-61, user management: e2e/admin.spec.ts's five "Users & roles" specs and the /admin smoke and phone rows, in two
+// projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
+// acceptance tests. "Audit trail", "System & mock API" and the /admin/audit and /admin/system rows wait for RISC-62.
+export const userManagementSpecs: RegExp[] = [
+	/Users & roles admins see every user with editable roles, except their own$/,
+	/Users & roles compliance officers get a read-only view$/,
+	/Users & roles promoting a user changes what they can access$/,
+	/Users & roles deactivating a user needs confirmation and blocks their sign-in$/,
+	/Users & roles reactivating a user restores access$/,
+	/Smoke: every route renders without errors \/admin$/,
+	/Mobile layout \/admin has no horizontal page scroll$/
+];
+
 // RISC-57, screening history and watchlists: e2e/screening.spec.ts's four "Screening history" and three "Watchlists"
 // specs, their two smoke rows, and transactions' "details link to screening the counterparty", in a project of
 // their own because earlier cards' acceptance tests pin the lists above. The old app has no phone row for them.
@@ -215,6 +228,8 @@ export default defineConfig({
 		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
 		{ name: 'rules-desktop', testMatch: ['**/rules.spec.ts', '**/resilience.spec.ts'], grep: ruleSpecs, use: project('desktop').use },
 		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use },
+		{ name: 'admin-users-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: userManagementSpecs, use: project('desktop').use },
+		{ name: 'admin-users-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: userManagementSpecs, use: project('mobile').use },
 		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use }
 	]
 });

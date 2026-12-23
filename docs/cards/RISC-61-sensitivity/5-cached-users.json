@@ -1,0 +1,25 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/admin/+page.svelte",
+    "search": "admin.users().then(",
+    "replace": "referenceData.users().then("
+   },
+   {
+    "file": "src/routes/(app)/admin/+page.svelte",
+    "search": "import { admin } from '../../../lib/core/services/admin';",
+    "replace": "import { admin } from '../../../lib/core/services/admin';\n\timport { referenceData } from '../../../lib/core/services/reference-data';"
+   }
+  ],
+  "test": "cp -Rc /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-61/work/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-61",
+  "test_name": "the users are read afresh"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'the users are read afresh'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +159ms         -  src/acceptance/risc-61/AC4-page-behaviour.svelte.spec.ts:55:16\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af"
+ ]
+}
