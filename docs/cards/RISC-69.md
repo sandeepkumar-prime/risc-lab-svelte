@@ -213,3 +213,14 @@ Locally: `npm run check` and `npm run typecheck:e2e` clean; the RISC-69 spec and
 | focus reset after each navigation | 16 failed: every AC1 test that checks the focus |
 
 Each part of the rule is needed and each is caught; AC3's file test also fails on the first and second mutants.
+
+## Checkpoint, 2026-12-23 (ripley, lead-rajat.manik)
+
+- Build is done: every exit criterion holds on 9cca4e3 (pipeline green,
+  https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51270428651; acceptance tests unchanged since
+  4847f9b; PR #32 ready for review). All four roadmap tasks are ticked with their proof.
+- The move to Ready for review was refused: that stage is full (2 of 2: RISC-58, RISC-60). The Build done comment is
+  already posted on the card.
+- Next step, nothing else: when Ready for review has room, claim the card and run
+  `relay card move RISC-69 "Ready for review" --note "Build done; waited for room"` (or `prime-done` Build to Ready for
+  review with `--release`), then release. No code or test work is open. Waits on no card.
