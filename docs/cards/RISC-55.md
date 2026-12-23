@@ -370,3 +370,25 @@ Scripts and output: verifier scratch folder (`.prime/tmp/RISC-55/verifier-1/`, s
 Verify asked only for main to be merged. Main (RISC-58 SAR list, RISC-60 rules, RISC-62 audit and system) merged in, commit `657b926`. The one conflict was the desktop project's `testIgnore` in `playwright.config.ts`: it now ignores `sar.spec.ts`, `rules.spec.ts` (main's) and `dashboard.spec.ts` (this card's), with `admin.spec.ts` as before. `playwright.pages.config.ts` merged without conflict: main's sar, rules and admin-system projects beside the two dashboard ones. No page code or test changed.
 
 Local: `node --test tests/acceptance/*.test.mjs` 262 of 262 pass (AC1 and AC4 checks included; log `.prime/tmp/RISC-55/node-acc-merge.log` in the programme folder). The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
+
+
+## Verify, Verify (Tess), 2026-12-23 (second check, after main merged)
+
+Checked main 5822543 against head ddc06dc, source-blind, in fresh clones in my own scratch folder. Criteria from the person's answer on the tracker (AC1 to AC4 as written; no known differences, old quirks kept; contained, one verifier).
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 the old app's 15 dashboard checks pass unchanged | e2e dashboard/auth/resilience/ref-mobile (byte-identical to the reference), RISC-55-AC1 acceptance checks | [51347083617](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51347083617) | pass 15/15; my run: reference 15/15, head 15/15, main 1/15 |
+| AC2 greeting matches at the hour edges | src/acceptance/risc-55/AC2-* and local-time/AC2-* (New York, Adelaide, Kiritimati) | 51347083617 | pass |
+| AC3 loading, error, data and role rules match the old page | src/acceptance/risc-55/AC3-* | 51347083617 | pass |
+| AC4 existing tests unchanged, pipeline green | RISC-55-AC4 acceptance check; whole pipeline | 51347083617 | pass; no test file on main modified or deleted |
+
+Red run: [50785133269](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50785133269) (9db174b, failure, before the build).
+
+Merge with main: clean (main is an ancestor of head).
+
+Side-by-side, reference Angular build against head build: 40 scenarios (6 personas; greeting at 00:00, 11:59:59, 12:00, 17:59:59, 18:00, 23:59:59 UTC and at the edges in Kolkata, New York, Kiritimati, Adelaide; locales ar-EG, hi-IN, fa-IR, de-DE, ja-JP, tr-TR; phone; error and Try again; loading and Refresh skeletons; mock data: seed, no or one overdue case, no SLA risk, SLA edges, FP rate 70/70.01/69.99/71/0, empty, single-word and double-spaced names, long and HTML-like texts, one of each). Compared: normalised DOM of the main region, page title, computed colours, console errors. Masked: framework wrapper elements, ng-/svelte- classes and attributes, routerlink and aria-current attributes. 40 same, 0 differ. Instrument check: reference against main differs.
+
+Sensitivity: 13 mutants of my own on head (greeting edges 12 and 18, full name, risk colour order, FP threshold, overdue colour, Overdue/Due swapped, rule link role, audit role, cases tone, no cancel on Refresh, three skeletons, alert hint text): 13 of 13 killed. Undoing the change (main) fails 14 of the 15 old checks.
+
+Gaps: none found.
