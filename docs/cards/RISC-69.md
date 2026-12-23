@@ -163,3 +163,28 @@ Findings of my second reading, each resolved:
 
 RISC-Q140, answered by rajat.manik 2026-12-23: AC1-AC4 as written above (default accepted); consequence contained,
 one verifier (default accepted).
+
+## Test design, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+Tests committed before any build, in 4847f9b; draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/32.
+
+| Criterion | Test |
+|---|---|
+| AC1 | `e2e/risc-69-scroll.spec.ts`, "AC1 ..." (20 tests): on customers, alerts, cases (all statuses) and transactions, Next page, Previous page, a filter, a sort and a page size used from the foot of the page in a 1440x400 window end at scrollY 0, focus still on the control (not for Previous page: it is disabled on page 1, as in the old app) and the page still tall enough to scroll |
+| AC2 | same file, "AC2 Back to the earlier page of ..." (customers, alerts, cases, transactions, screening history, admin audit) and "AC2 Back to ... from another page" (those and watchlists) |
+| AC3 | `tests/acceptance/RISC-69-AC3-one-rule.test.mjs`: no scroll call under `src/routes` but the onboarding wizard (and the root layout); the helper `src/lib/layout/scroll-to-top.ts` has `afterNavigate`, a `popstate` listener added and removed, no focus call; the root layout alone calls it, once |
+| AC4 | `tests/acceptance/RISC-69-AC4-tests-unchanged.test.mjs` (as RISC-57's AC8: no test on main's tip changed or removed; card tests named by criterion) and the pipeline itself |
+
+How the tests use the page: controls are focused with `preventScroll` and pressed by script, so Playwright's scrolling
+into view cannot reach the top for them; each AC1/AC2 test checks the page can still scroll after the navigation, so a
+top reached only because the page grew short does not count.
+
+Red, before the build:
+
+- Pipeline on 4847f9b: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51267580378, failure at
+  "Acceptance checks" on the two AC3 tests (AC4 passes); the later steps, e2e among them, are skipped by the pipeline
+  after a failed step, so the e2e red is shown locally.
+- Locally on 4847f9b, `npx playwright test e2e/risc-69-scroll.spec.ts --project=desktop`: 28 failed, 5 passed. Every
+  failure is the scroll (`scrollY` 284 to 1750, expected 0). The 5 that pass are screening history and admin audit
+  (Back within and from another page) and watchlists (Back from another page): those pages patch the scroll on their
+  own today, and the tests guard them when the patches go in Build.
