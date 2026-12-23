@@ -24,6 +24,9 @@ export function relativeTime(value: string | number | Date | null | undefined): 
 	return 'just now';
 }
 
+/** The old `number` pipe (digitsInfo 1.0-3, en-US): the alert's rule parameters (RISC-47) and the rule editor (RISC-60). */
+export const ruleNumber = (value: number): string => value.toLocaleString('en-US', { maximumFractionDigits: 3 });
+
 /** A currency amount in en-US form, whole units (one decimal when compact); a dash for no value. */
 export function money(value: number | null | undefined, currency = 'USD', compact = false): string {
 	if (value === null || value === undefined || isNaN(value)) return '—';

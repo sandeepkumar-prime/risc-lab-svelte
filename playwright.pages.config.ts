@@ -180,6 +180,28 @@ export const sarEditorSpecs: RegExp[] = [
 	/Mobile layout \/sar\/SAR-00501 has no horizontal page scroll$/
 ];
 
+// RISC-60, detection rules: e2e/rules.spec.ts's eleven specs (three "Detection rule library", eight "Rule editor") and
+// the /rules and /rules/R001 smoke and phone rows, in two projects of their own (each with this list as its grep),
+// because the lists above are pinned by earlier cards' acceptance tests. Each row is anchored with $, so /rules does
+// not select /rules/R001 (docs/cards/RISC-60.md, Plan).
+export const ruleSpecs: RegExp[] = [
+	/Detection rule library lists all ten rules with summary KPIs$/,
+	/Detection rule library enabling a rule versions it$/,
+	/Detection rule library disabling a rule needs explicit confirmation; cancelling keeps it on$/,
+	/Rule editor shows thresholds, definition and an empty backtest$/,
+	/Rule editor out-of-range thresholds are rejected and block publishing$/,
+	/Rule editor backtesting compares current and proposed thresholds without changing the rule$/,
+	/Rule editor publishing creates a new version$/,
+	/Rule editor discard reverts unsaved threshold changes$/,
+	/Rule editor navigating away with unsaved changes asks first$/,
+	/Rule editor "View alerts" opens the queue filtered by rule code$/,
+	/Rule editor multi-parameter rules render every threshold$/,
+	/Smoke: every route renders without errors \/rules$/,
+	/Smoke: every route renders without errors \/rules\/R001$/,
+	/Mobile layout \/rules has no horizontal page scroll$/,
+	/Mobile layout \/rules\/R001 has no horizontal page scroll$/
+];
+
 // RISC-61, user management: e2e/admin.spec.ts's five "Users & roles" specs and the /admin smoke and phone rows, in two
 // projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
 // acceptance tests. "Audit trail", "System & mock API" and the /admin/audit and /admin/system rows wait for RISC-62.
@@ -262,6 +284,8 @@ export default defineConfig({
 		{ name: 'sar-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarListSpecs, use: project('mobile').use },
 		{ name: 'sar-editor-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarEditorSpecs, use: project('desktop').use },
 		{ name: 'sar-editor-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarEditorSpecs, use: project('mobile').use },
+		{ name: 'rules-desktop', testMatch: ['**/rules.spec.ts', '**/resilience.spec.ts'], grep: ruleSpecs, use: project('desktop').use },
+		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use },
 		{ name: 'admin-users-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: userManagementSpecs, use: project('desktop').use },
 		{ name: 'admin-users-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: userManagementSpecs, use: project('mobile').use },
 		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use },

@@ -90,5 +90,5 @@ const encodeQuery = (s: string): string =>
 export const screeningLink = (name: string, country: string): string =>
 	`/screening?name=${encodeQuery(name)}&country=${encodeQuery(country)}`;
 
-/** The old `number` pipe (digitsInfo 1.0-3, en-US), for the rule's parameters. */
-export const ruleNumber = (value: number): string => value.toLocaleString('en-US', { maximumFractionDigits: 3 });
+/** The old `number` pipe, for the rule's parameters: now in format.ts, shared with the rule editor (RISC-60). */
+export { ruleNumber } from '../../../../lib/format';
