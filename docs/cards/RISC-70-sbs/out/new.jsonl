@@ -1,0 +1,37 @@
+{"name":"sidebar click Dashboard","focus":"body","url":"/dashboard","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Alerts","focus":"body","url":"/alerts","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Transactions","focus":"body","url":"/transactions","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Screening","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"sidebar click Cases","focus":"body","url":"/cases","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Customers","focus":"body","url":"/customers","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click SAR filings","focus":"body","url":"/sar","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Detection rules","focus":"body","url":"/rules","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar click Administration","focus":"body","url":"/admin","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Administration","focus":"body","url":"/admin","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Detection rules","focus":"body","url":"/rules","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter SAR filings","focus":"body","url":"/sar","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Customers","focus":"body","url":"/customers","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Cases","focus":"body","url":"/cases","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Screening","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"sidebar Enter Transactions","focus":"body","url":"/transactions","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Alerts","focus":"body","url":"/alerts","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"sidebar Enter Dashboard","focus":"body","url":"/dashboard","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab click /screening Screening history","focus":"body","url":"/screening/history","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab Enter again /screening Screening history","focus":"body","url":"/screening/history","scrollY":0}
+{"name":"tab click /screening Watchlists","focus":"body","url":"/screening/watchlists","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab Enter again /screening Watchlists","focus":"body","url":"/screening/watchlists","scrollY":0}
+{"name":"tab click /screening Screen a name","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"tab Enter again /screening Screen a name","focus":"body","url":"/screening","scrollY":0}
+{"name":"tab click /admin Audit trail","focus":"body","url":"/admin/audit","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab Enter again /admin Audit trail","focus":"body","url":"/admin/audit","scrollY":0}
+{"name":"tab click /admin System & mock API","focus":"body","url":"/admin/system","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab Enter again /admin System & mock API","focus":"body","url":"/admin/system","scrollY":0}
+{"name":"tab click /admin Users & roles","focus":"body","url":"/admin","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"tab Enter again /admin Users & roles","focus":"body","url":"/admin","scrollY":0}
+{"name":"account menu My open alerts","focus":"body","url":"/alerts?assignee=me&status=open","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"account menu My active cases","focus":"body","url":"/cases?assignee=me&status=active","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"global search result","focus":"body","url":"/customers/C10051","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"scrolled alerts, click Cases","before":300,"focus":"body","url":"/cases","scrollY":0}
+{"name":"then Back to alerts","focus":"body","url":"/alerts","scrollY":184}
+{"name":"then Forward to cases","focus":"body","url":"/cases","scrollY":0}
+{"name":"body link /alerts?status=open&assignee=me","focus":"body","url":"/alerts?status=open&assignee=me","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}

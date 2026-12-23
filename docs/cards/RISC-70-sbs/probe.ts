@@ -1,0 +1,138 @@
+// RISC-70 Assess: where keyboard focus and the window's scroll are after each kind of navigation, old app against new.
+// Each scenario writes one JSON line to out/<project>.jsonl; compare.mjs diffs the two files.
+import { appendFileSync, mkdirSync } from 'fs';
+import { join } from 'path';
+import type { Page } from '@playwright/test';
+import { test } from '../../../e2e/support/fixtures';
+
+const OUT = join(__dirname, 'out');
+mkdirSync(OUT, { recursive: true });
+
+async function where(page: Page) {
+	return page.evaluate(() => {
+		const el = document.activeElement as HTMLElement | null;
+		const d = (e: Element | null) =>
+			!e
+				? 'null'
+				: e === document.body
+					? 'body'
+					: `${e.tagName.toLowerCase()}${e.getAttribute('aria-label') ? `[${e.getAttribute('aria-label')}]` : ''} "${(e.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)}"${e.getAttribute('href') ? ` ${e.getAttribute('href')}` : ''}`;
+		return { focus: d(el), url: location.pathname + location.search, scrollY: Math.round(window.scrollY) };
+	});
+}
+
+async function afterTab(page: Page) {
+	await page.keyboard.press('Tab');
+	return (await where(page)).focus;
+}
+
+function record(project: string, name: string, data: unknown) {
+	appendFileSync(join(OUT, `${project}.jsonl`), JSON.stringify({ name, ...(data as object) }) + '\n');
+}
+
+const settle = (page: Page) => page.waitForTimeout(400);
+
+const SIDEBAR = ['Dashboard', 'Alerts', 'Cases', 'Customers', 'Transactions', 'Screening', 'SAR', 'Rules', 'Admin'];
+
+test.describe.configure({ mode: 'serial' });
+
+test.describe('focus after navigation', () => {
+	test('sidebar links, mouse click', async ({ page, app }, info) => {
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		const links = app.nav().getByRole('link');
+		const n = await links.count();
+		for (let i = 0; i < n; i++) {
+			const link = links.nth(i);
+			const label = (await link.textContent())?.trim();
+			await link.click();
+			await settle(page);
+			const w = await where(page);
+			record(info.project.name, `sidebar click ${label}`, { ...w, nextTab: await afterTab(page) });
+		}
+	});
+
+	test('sidebar links, keyboard Enter', async ({ page, app }, info) => {
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		const links = app.nav().getByRole('link');
+		const n = await links.count();
+		for (let i = n - 1; i >= 0; i--) {
+			const link = links.nth(i);
+			const label = (await link.textContent())?.trim();
+			await link.focus();
+			await page.keyboard.press('Enter');
+			await settle(page);
+			record(info.project.name, `sidebar Enter ${label}`, { ...(await where(page)), nextTab: await afterTab(page) });
+		}
+	});
+
+	for (const [area, tabs] of [
+		['/screening', ['Screening history', 'Watchlists', 'Screen a name']],
+		['/admin', ['Audit trail', 'System & mock API', 'Users & roles']]
+	] as const) {
+		test(`section tabs ${area}`, async ({ page, app }, info) => {
+			await app.open('admin', area);
+			await settle(page);
+			for (const t of tabs) {
+				await page.getByRole('link', { name: t }).click();
+				await settle(page);
+				record(info.project.name, `tab click ${area} ${t}`, { ...(await where(page)), nextTab: await afterTab(page) });
+				await page.getByRole('link', { name: t }).focus();
+				await page.keyboard.press('Enter');
+				await settle(page);
+				record(info.project.name, `tab Enter again ${area} ${t}`, await where(page));
+			}
+		});
+	}
+
+	test('account menu links', async ({ page, app }, info) => {
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		for (const name of ['My open alerts', 'My active cases']) {
+			await page.getByRole('button', { name: 'Account menu' }).click();
+			await page.getByRole('link', { name }).click();
+			await settle(page);
+			record(info.project.name, `account menu ${name}`, { ...(await where(page)), nextTab: await afterTab(page) });
+		}
+	});
+
+	test('global search result link', async ({ page, app }, info) => {
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		await page.getByLabel('Global search').fill('ALT');
+		await page.waitForTimeout(800);
+		await page.locator('.dropdown--search a').first().click();
+		await settle(page);
+		record(info.project.name, 'global search result', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('scroll after a sidebar click from a scrolled page, and Back', async ({ page, app }, info) => {
+		await page.setViewportSize({ width: 1440, height: 500 });
+		await app.open('admin', '/alerts');
+		await settle(page);
+		await page.evaluate(() => window.scrollTo(0, 300));
+		const before = await where(page);
+		await app.nav().getByRole('link', { name: 'Cases' }).evaluate((a: HTMLElement) => a.click());
+		await settle(page);
+		record(info.project.name, 'scrolled alerts, click Cases', { before: before.scrollY, ...(await where(page)) });
+		await page.goBack();
+		await settle(page);
+		record(info.project.name, 'then Back to alerts', await where(page));
+		await page.goForward();
+		await settle(page);
+		record(info.project.name, 'then Forward to cases', await where(page));
+	});
+
+	test('a link in the page body', async ({ page, app }, info) => {
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		const link = page.locator('main a[href^="/"]').first();
+		const href = await link.getAttribute('href');
+		await link.click();
+		await settle(page);
+		record(info.project.name, `body link ${href}`, { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+});
+
+void SIDEBAR;

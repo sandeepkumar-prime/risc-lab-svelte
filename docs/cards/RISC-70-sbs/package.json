@@ -1,0 +1,4 @@
+{
+	"//": "As e2e/package.json: the probe and the e2e fixtures it imports use __dirname. RISC-70 Assess.",
+	"type": "commonjs"
+}
