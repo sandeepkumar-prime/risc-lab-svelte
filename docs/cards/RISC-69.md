@@ -83,3 +83,78 @@ focus. I did not repeat it; Test design's tests will show the new app failing fi
 One outcome a person can try on its own: lists open at the top after Next page or Back, on every page. Removing the
 three page patches and fixing two comments only serve it: tasks, not cards. Small: one helper, a shell line, three
 deletions, tests.
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+### What SvelteKit 3 does today (read in `node_modules/@sveltejs/kit/src/runtime/client/client.js`)
+
+- A full navigation (link, `goto`, Back to a full entry) restores or resets the scroll in `finish_navigation`, and only
+  then runs the `afterNavigate` callbacks. With `reset: false` it leaves the scroll alone.
+- A shallow `goto` (alerts, cases) also ends in `finish_navigation`, so `afterNavigate` runs, but `page.url` is not
+  updated (only `page.state`): a rule keyed on `page.url` would miss it.
+- Back or Forward between two shallow entries (alerts, cases) does not navigate: SvelteKit puts back the remembered
+  scroll synchronously in its `popstate` handler and runs no `afterNavigate`.
+
+### Design
+
+One helper, `src/lib/layout/scroll-to-top.ts`, `scrollToTopOnNavigation()`, called once from the root layout
+`src/routes/+layout.svelte`, so it covers every route as the old router-wide option did:
+
+1. `afterNavigate(() => window.scrollTo(0, 0))`: every SvelteKit navigation, `reset: false` and shallow ones included,
+   ends at the top, after SvelteKit's own restore.
+2. A `popstate` listener on `window` that scrolls to 0,0 one timer tick later (as Angular's own `setTimeout` before its
+   `Scroll` event): covers Back and Forward between shallow entries, after SvelteKit's synchronous restore. Removed on
+   destroy.
+3. Focus is not touched: `reset: false` stays on every list page, so the kept focus the old app had stays.
+
+Then the three page patches go (screening history, watchlists, admin audit) and the two wrong comments are corrected
+(customers, transactions). The onboarding wizard's step scroll stays: it is not a navigation.
+
+Decisions I took (SA-3 covers tool choice):
+
+- Root layout, not only the signed-in shell: the old option was router-wide; `/login` and the not-found page then match
+  too. No difference a person would see from the agreed "app shell" wording.
+- No in-page `#hash` links exist in either app (searched), so a `popstate` from a hash change does not arise.
+
+### Known differences
+
+None expected. The new app ends at the top on every navigation, as the old one. Not covered: the moment of the
+scroll (the old app one tick after the navigation, the new one at once for full navigations); nobody can see it.
+
+### Criteria proposed (for the person, RISC-69 Plan question)
+
+- AC1 On customers, alerts, cases and transactions, Next page, a filter, a sort or a page-size change made from low on
+  the page ends with the window at the top and the focus still on the control used, as in the old app.
+- AC2 Back to an earlier page or filter of a list (kept in the address), and Back to a list from another page, end at
+  the top of the page, on those four pages and on screening history and admin audit; on watchlists (its paging is not
+  in the address), Back from another page.
+- AC3 One shared rule does it: the scroll code in the screening history, watchlists and admin audit pages is removed,
+  and no page under `src/routes` scrolls the window itself except the onboarding wizard's step change.
+- AC4 The existing tests are unchanged and pass (RISC-57's scroll tests included), the new tests pass, and the
+  pipeline on the pull request is green.
+
+Reference gates (facts.md): type checking (`npm run check`, `typecheck:e2e`) and e2e stay as they are in the pipeline;
+no lint or coverage gate exists to carry. Consequence proposed: contained (window scroll only; no data, security,
+money or other teams' code).
+
+### Roadmap
+
+1. Tests first: `e2e/risc-69-scroll.spec.ts` (AC1, AC2; desktop project, 400 px high window as RISC-57) and
+   `tests/acceptance/RISC-69-AC3-one-rule.test.mjs` (AC3); draft pull request; pipeline shows them red.
+2. The shared rule: `src/lib/layout/scroll-to-top.ts` and its call in `src/routes/+layout.svelte`.
+3. Remove the three page patches; correct the customers and transactions comments.
+4. Sensitivity check (drop the `afterNavigate` line, drop the `popstate` listener, reset focus too: each must fail a
+   test), pipeline green, pull request ready.
+
+### Fresh reader
+
+My brief lists no specialists, so no fresh reader was available. I read the design again against the criteria in a
+later turn: findings below.
+
+Findings of my second reading, each resolved:
+
+1. Watchlists pages without changing the address, so "Back to an earlier page" cannot apply there: AC2 now says so.
+2. On a full Back the `popstate` timer may fire before SvelteKit restores the old position; `afterNavigate` then puts
+   the window at the top again. Both paths end at 0. The sensitivity check in step 4 proves each path is needed.
+3. "Previous page" is a navigation like Next page; AC1's tests include it under "a page change". No criterion change.
+4. RISC-55 (dashboard, in Review) is linked to the risk; it has no list paging, so no overlap with this change.
