@@ -6,6 +6,9 @@
 //   and only then;
 // - *ngIf="error", "loading && !result", "!error && result", [class.is-loading], the empty state, Clear, and the row's
 //   optional lines.
+// The third blind review (head 3bb063c) found two more: the page must read the address a shallow navigation reached
+// even when it is empty (`??`, not `||`, over the address it was opened at), and the sort headers must show the sort
+// of that address (the old [state]="sortState" bound to the filters), not a fixed one.
 // Same stand-ins as AC4-page-requests.svelte.spec.ts: `api.get` answered by hand, `goto` recorded, `$app/state` from
 // page-state.svelte.ts. In Chromium.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -372,5 +375,48 @@ describe('RISC-58 AC4 the row', () => {
 		expect(cells(c, 1)[1]).toBe('Subject of SAR-2No typology selected');
 		expect(bare[2]!.querySelector('.mono')).toBeNull();
 		expect(cells(c, 1)[5]).toBe('Ivan Investigator');
+	});
+});
+
+describe('RISC-58 AC4 the page follows the address a shallow navigation reached, not the one it was opened at', () => {
+	const header = (c: HTMLElement, label: string) =>
+		[...c.querySelectorAll<HTMLButtonElement>('th button.sort-header')].find((b) => b.textContent?.trim() === label)!;
+	const sortMarks = (c: HTMLElement) =>
+		Object.fromEntries([...c.querySelectorAll('thead th[aria-sort]')].map((th) => [th.textContent?.trim(), th.getAttribute('aria-sort')]));
+
+	it('AC4 opened at /sar?status=draft, Clear lands on /sar and shows every SAR again, unfiltered', async () => {
+		const c = await shown('?status=draft', 'SAR-1');
+		expect(strip(c).filter((b) => b.classList.contains('is-active'))).toHaveLength(1);
+		button(c, 'Clear')!.click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/sar']);
+		await land(navs[0]!);
+		expect(lists()).toHaveLength(2);
+		expect(lists()[1]!.url).not.toContain('status');
+		lists()[1]!.resolve(paged('SAR-1', 'SAR-2'));
+		await settle();
+		expect(ids(c)).toEqual(['SAR-1', 'SAR-2']);
+		expect(strip(c).filter((b) => b.classList.contains('is-active'))).toHaveLength(0);
+		expect(button(c, 'Clear')).toBeUndefined();
+	});
+
+	it('AC4 a column clicked twice sorts descending, then ascending, and its header is the one marked each time', async () => {
+		const c = await shown('', 'SAR-1');
+		expect(sortMarks(c)).toEqual({ SAR: 'none', Subject: 'none', Status: 'none', Amount: 'none', Updated: 'descending' });
+		header(c, 'Amount').click();
+		await settle();
+		await land(navs[0]!);
+		lists()[1]!.resolve(paged('SAR-1'));
+		await settle();
+		expect(sortMarks(c)).toEqual({ SAR: 'none', Subject: 'none', Status: 'none', Amount: 'descending', Updated: 'none' });
+		header(c, 'Amount').click();
+		await settle();
+		expect(navs.map((n) => n.url)).toEqual(['/sar?sort=amount', '/sar?sort=amount&dir=asc']);
+		await land(navs[1]!);
+		lists()[2]!.resolve(paged('SAR-1'));
+		await settle();
+		expect(sortMarks(c)).toEqual({ SAR: 'none', Subject: 'none', Status: 'none', Amount: 'ascending', Updated: 'none' });
+		expect(header(c, 'Amount').querySelector('.sort-header__icon--idle')).toBeNull();
+		expect(header(c, 'Updated').querySelector('.sort-header__icon--idle')).not.toBeNull();
 	});
 });
