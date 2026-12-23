@@ -250,8 +250,44 @@ the three AC2 tests and the AC3 tests' "at the top" step must then fail. Record 
 
 ### Pipeline
 
-See the pull request's run on the test commit, linked below once read.
+Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/33, linked on the card. Run
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51384319077 on `a0303aa` (the test commit):
+every step before end-to-end passed; end-to-end **143 passed, 15 failed**, and the 15 are exactly the RISC-70 tests
+that failed locally (AC1 7, AC3 7, phone 1), for the same reasons; the three AC2 tests pass (kept behaviour). AC4
+runs outside the pipeline (needs the old build) and fails before the build, as above.
+
+### Exit criteria
+
+- Every criterion has an acceptance test whose name starts with its number: AC1 to AC4 yes; AC5 is observed (pipeline
+  and file list), as written above.
+- Tests committed before any build (`a0303aa`, no source change), draft pull request linked: yes.
+- The pipeline on that commit shows the new tests failing: yes, run 51384319077.
 
 ## Checkpoint
 
-None yet.
+Written at the end of Test design, 2026-12-23, because the card lead's context passed half its budget. Card left in
+Ready to build, claim released.
+
+- Learned: SvelteKit 3's link option is `data-sveltekit-reset="false"` (values `''`, `true`, `false`; not `off`).
+  With `reset` off, Kit neither blurs, nor resets focus, nor scrolls. `afterNavigate` runs after Kit's scroll and
+  focus reset. The pages' autofocus is the `use:autofocus` action (setTimeout), not the `autofocus` attribute, so
+  turning `reset` off does not lose it.
+- **Decision for Build (design 2 changed, machinery):** existing unit tests assert `goto` was called with one argument
+  (`src/acceptance/risc-48/AC2-page-requests.svelte.spec.ts:141`, `risc-48/AC4-sar-busy.svelte.spec.ts:92`,
+  `risc-52/AC3-case-create-submit.svelte.spec.ts:119`: `toHaveBeenCalledWith('/sar/...')`), so the helper must not
+  call `goto(url, { reset: false })`: that changes existing tests' outcome. Instead the helper calls `goto(url)` (Kit
+  scrolls to the top) and then puts the place back: focus on the control if still in the page, else a stand-in
+  focused at the control's old spot and removed (Chromium keeps the Tab starting point there), else the start of
+  `main` (a button disabled while its request runs no longer holds focus). The old app's next Tab after an in-page
+  button lands on the new page's breadcrumb, at the start of `main`.
+- Unfinished work, not committed: `.prime/tmp/RISC-70/build-wip.patch` (the shell rule in `+layout.svelte` and
+  `src/lib/layout/keep-place.ts` with `scrollToTopAfterLink` and `openPage`). Not yet run. Apply with
+  `git -C <worktree> apply <patch>`.
+- Next steps: (1) apply the patch, `npm run build`, run `e2e/risc-70-focus.spec.ts` (script
+  `.prime/tmp/RISC-70/td-run.sh <base url> <label>`, serving the build with `docs/cards/RISC-53-verify/spa-serve.mjs`
+  on 4772); (2) swap the seven `goto(...)` calls for `openPage(...)` (Topbar `openNotification`, alerts/[id]
+  `confirmEscalate`, cases/[id] `draftSar`, cases/new submit, customers/[id] `openCase`, onboarding "View customer
+  profile", sar list `open(event, s)` passing `event.target`); (3) full suite (`.prime/tmp/RISC-70/baseline.sh`),
+  sensitivity check for AC2 (above), side by side and AC4 (`.prime/tmp/RISC-70/sbs-run.sh <label>`, stops any server
+  on 4771/4772 first); (4) pull request ready, card to Ready for review.
+- Waits on no card.
