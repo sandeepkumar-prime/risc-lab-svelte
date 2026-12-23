@@ -238,7 +238,7 @@ real accounts, data, money or other teams' code.
   - Export is disabled only when there are no rows held; its file name uses the page in the address. Rows are keyed by
     the entry object, as the old list without `trackBy`.
 - `src/routes/(app)/admin/system/system-settings.ts`, pure: `PRESETS`, `isInvalid(draft)`, `toSettings(draft)` (each
-  number through `Number`, so an emptied box is 0), `appliedMessage(rate)`, `counts(state)`, `BUILD`, `RESET_PROMPT`.
+  number through `Number`, so an emptied box is 0), `appliedMessage(rate)`, `percentLabel(rate)`, `counts(state)`, `BUILD`, `RESET_PROMPT`.
 - `src/routes/(app)/admin/system/+page.svelte`: `draft` is a `$state` copy of `mockDb.settings`, bound to the fields.
   `mockDb` is a plain object, so the values it shows are a `$state` snapshot (`counts`, `seededAt`, `version`,
   `storageKb`, `theme`) taken by `refresh()`, which reads now and once more 400 ms later (after the 300 ms delayed
@@ -288,3 +288,34 @@ reader, so that exit criterion is met only by this stand-in.
 - Next step: on the answer, record it here with the `Consequence:` line, adjust `BUILD` if item 2 is answered otherwise,
   finish Plan and go on to Test design, task 1.
 - Waits on: a person's answer; no card.
+
+### The answer (RISC-Q136, sandeep.kumar, 2026-12-22 18:56 UTC)
+
+All three defaults accepted. So the criteria are AC1 to AC6 as written under "Proposed criteria" above; the Build line
+reads "SvelteKit 3 · Svelte 5", an intended difference (Known differences 1); the card is contained.
+
+Consequence: contained (Reset and Apply act only on the demo data and settings in the user's own browser)
+
+### Fresh read of the design (a later session, 2026-12-23)
+
+This run's brief lists no specialists, so no helper could be started. The reader is a new session of the card lead
+that did not write the design and started with no context of it; it read the design against the criteria, both old
+components, `screening/history`, `reference-data.ts`, `reference.ts` and `format.ts`. That is still not a separate
+helper, so the exit criterion is met by this stand-in only. Findings:
+
+8. The failure-rate label is `failureRate * 100 | number: '1.0-0'`, and the steps of 0.05 give values such as
+   15.000000000000002. Resolved: the helper gets `percentLabel(rate)` (rounded, no decimals) and AC4's rule test checks
+   every step from 0 to 0.5.
+9. The counts use the `number` pipe ("2,656"). Resolved: `counts` returns the en-US grouped text; AC1 already reads
+   "2,656".
+10. `formatDate` has the named pattern `medium` and the tokens of 'MMM d, HH:mm' and 'MMM d, y, h:mm a'. Answered:
+    nothing to add to `format.ts`.
+11. Svelte's `bind:value` on a number box gives `null` when emptied, as Angular's number accessor did, so `isInvalid`
+    and `toSettings` see the same values (`Number(null)` is 0). Answered; finding 4's test stands.
+12. The search box's `value={filters.q}` is set again only when `filters.q` changes, as the old `[value]` binding, so
+    text typed and not submitted stays after another filter change and after Clear, as the probe saw. Answered: keep
+    the binding one-way, as `screening/history` has it.
+13. The old `update()` navigated even to the same address, which Angular's router then ignored. Resolved: `sameSearch`
+    skips it, as `screening/history` does.
+
+No finding is left open.
