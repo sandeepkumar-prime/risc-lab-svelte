@@ -121,6 +121,81 @@ again, phone included. Estimate well under the slice limits (tens of lines) and 
 4. Screen-reader announcement: SvelteKit announces the new page title in a live region on each navigation; the old
    app announced nothing. Default: keep it (it helps and does not move focus).
 
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+### Proposed criteria (the person's once agreed; the answer to Plan's question is their record)
+
+- **AC1** After a click, or Enter, on a link inside the signed-in app (sidebar, section tabs, account menu, global
+  search results, links in pages), keyboard focus is where the old app leaves it: on the link while the link is still
+  on the page; when the link goes away (a menu that closes), focus is on the page and the next Tab goes on from
+  where the link was, not from the top of the page.
+- **AC2** After those navigations the window still goes to the top, as in the old app and today.
+- **AC3** AC1 and AC2 also hold for buttons that open another page after a click: a notification, confirming "Escalate" on an
+  alert, "Draft SAR" on a case, a row of the SAR list, "New case" on a customer, the onboarding submit and the
+  new-case submit.
+- **AC4** Old and new agree on the side by side of `docs/cards/RISC-70-sbs` for every scenario but Back and Forward
+  scroll (see Known differences), comparing the focused element, the address, the scroll position and where the
+  next Tab lands, with nothing masked; scenarios for AC3 and the phone menu are added to it.
+- **AC5** The existing tests are unchanged and pass, the new tests pass, `npm run check` and `npm run typecheck:e2e`
+  report no errors, and the pipeline is green on the pull request.
+
+Reference gates (`.prime/facts.md`): type checking (reference `tsconfig.json` strict; the new app's `npm run check`
+and `typecheck:e2e`) is in AC5; the bundle budgets are held by the existing build-output and first-load tests
+(AC5, unchanged and pass); linting and coverage thresholds: none in the reference, none carried over.
+
+### Known differences
+
+| Group | Scenarios (of 37) | Proposed category |
+|---|---|---|
+| Focus after a click or Enter on a sidebar link or section tab | 27 | fixed by this card (AC1) |
+| Next Tab after a link that goes away (menu, search result, page link) | 4 | fixed by this card (AC1) |
+| Scroll after Back and Forward: old goes to the top, new restores the position | 1 | keep today's behaviour; raised as a risk on the card, outside this card |
+| SvelteKit announces the new page's title to screen readers on each navigation; the old app announced nothing | not measured by the probe; in `@sveltejs/kit` `root.svelte` | intended: keep it |
+| The sign-in page (outside the signed-in app): focus after signing in | not compared | keep today's behaviour |
+
+### Design
+
+1. The shell (`src/routes/(app)/+layout.svelte`) puts `data-sveltekit-reset="off"` on its outer element, so SvelteKit
+   neither blurs the clicked link nor sends focus and the Tab starting point to `body` for any link inside the
+   signed-in app. Kit 3 ties the scroll to the top to the same option, so the shell's `afterNavigate` scrolls the
+   window to the top when `navigation.type === 'link'`. Back and Forward (`popstate`) keep SvelteKit's default.
+2. The seven script navigations of AC3 use one small helper beside the shell rule (for example
+   `src/lib/navigation.ts`, `openPage(url)`: `goto(url, { reset: false })`, then scroll to the top), so they keep
+   the place in the same way. The list filters' existing `goto(..., { reset: false })` calls are left alone: they
+   already keep focus and scroll themselves.
+3. Nothing else changes: the pages' autofocus still takes focus on "Screen a name" and new case, as in the old app.
+
+### Roadmap (tasks, in order)
+
+1. Acceptance tests, AC-numbered, from the probe's scenarios (end-to-end, desktop and phone), committed and failing
+   before the build; the probe extended for AC3 and the phone menu.
+2. The shell rule (design 1).
+3. The helper and the seven script navigations (design 2).
+4. Side by side again (AC4), pipeline green (AC5).
+
+Estimate: tens of lines of source, well within the slice limits and the card's 40 dollar budget.
+
+### Fresh reader
+
+No Specialists line in the brief, so no fresh reader could be started. I read the design again against the
+criteria in a later turn: see "Design read again" below.
+
+### Design read again (the card lead, a later turn, against AC1 to AC5)
+
+1. AC1's second half (next Tab after a link that goes away) rests on Chromium's own focus starting point once
+   SvelteKit no longer sends it to `body`; the old app relied on the same. Expected, not yet shown: the first
+   acceptance test of task 1 shows it. If it does not hold, it comes back to the person as a known difference, not a
+   change of criterion. Answered.
+2. The scroll in `afterNavigate` for `link` only: no in-app link has a `#hash` (searched `src/`, 0), so "to the
+   top" is always right; a guard's redirect during a link navigation still ends at the top. Resolved.
+3. AC3's escalate and onboarding buttons sit in a dialog or form that goes away, like the menus: same rule, same
+   test shape. Resolved.
+4. Phone: the menu closes on navigation and the kept focus stays on an off-screen sidebar link, as in the old app's
+   identical CSS; AC4 adds the phone scenarios to prove it. Resolved.
+
+Consequence (proposed, for the person): contained (focus and scroll in the browser only; no data, security, money
+or other teams' code).
+
 ## Checkpoint
 
-None: Assess done in one run.
+None yet.
