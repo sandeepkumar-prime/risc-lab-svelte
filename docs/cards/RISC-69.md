@@ -208,7 +208,7 @@ Locally: `npm run check` and `npm run typecheck:e2e` clean; the RISC-69 spec and
 
 | Mutant | Result |
 |---|---|
-| no `afterNavigate` scroll | 27 failed, 6 passed (the 6: Back between shallow entries on alerts and cases is the `popstate` path; the rest are the Back-from-another-page and filter cases the popstate timer also reaches) |
+| no `afterNavigate` scroll | 27 failed: every AC1 test and AC2 Back from another page; the 6 that pass are AC2 Back to the earlier page of a list, which the `popstate` timer alone also brings to the top |
 | no `popstate` listener | 2 failed: AC2 Back to the earlier page of alerts and of cases (shallow entries) |
 | focus reset after each navigation | 16 failed: every AC1 test that checks the focus |
 
