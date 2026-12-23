@@ -230,3 +230,12 @@ From the checkpoint at `edd0b90`, on the operator's note (RISC-58's fix is on `c
 ### Merge order (RISC-Q133 item 3)
 
 This branch now carries RISC-58's commits up to `e9dd2f1`. RISC-58 should merge first; once it lands, main is merged in here again before acceptance, as agreed in RISC-Q133.
+
+## Build after the blind review, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+Sent back from Review on `fec4c6f` with two findings; the operator's note: merge main, keep both sides' lists and projects, add a failing test first for the Name blur, fix nothing else.
+
+1. Behind main (RISC-58 #26 and RISC-60 #28 landed), conflicts in the Playwright configs. `0a14ab8` merges main `5822543`. `playwright.pages.config.ts` keeps `sarEditorSpecs` and the `sar-editor-*` projects beside RISC-60's `ruleSpecs` and `rules-*` projects; `playwright.config.ts` merged on its own and ignores both `sar.spec.ts` and `rules.spec.ts`. RISC-58 is now on main, so the merge order (RISC-Q133 item 3) holds.
+2. Removing the subject Name's `onblur` (page line 324) went unnoticed. `274bfe3` adds one AC4 test: an empty subject Name shows no message, still none on focus, then "Name is required." after blur, and no request sent (old template `sar-editor.component.html` line 78). Red with the `onblur` removed (`expected [] to deeply equal [ 'Name is required.' ]`), green on the page as built. No source changed.
+
+Proof on `274bfe3`: acceptance 270 of 270 (`node --test tests/acceptance/*.test.mjs`, AC6 against main's tip included); unit `src/acceptance/risc-59` 43 of 43; `npm run check` 0 errors; e2e pages config, SAR list, SAR editor and rules projects 34 of 34; PR #30 mergeable.
