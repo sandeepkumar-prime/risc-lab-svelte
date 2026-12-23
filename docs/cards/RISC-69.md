@@ -263,3 +263,33 @@ The card's own spec run against the old app passes 33/33, so the tests describe 
 Unit and e2e runs on this machine's Windows disk time out under load; a container run of the whole pipeline on head merged with main failed 23 e2e tests in alert detail, routes and queue specs and 2 unit tests by timeout. Rerun locally at two workers, those five e2e files pass 56/56 on head merged with main. Not counted against the card.
 
 Evidence folder: `.prime/tmp/RISC-69-tess/` in the programme folder (`scripts/` for my specs, `out/` for results).
+
+## Build again, after Verify's send-back, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+Finding (Verify): Back to `/transactions` from a customer opened from a row ended 133 px down at 700 px (562 at 400).
+
+Cause, traced in the browser (every scroll call and document load logged): the customer link in a transactions row
+calls `e.stopPropagation()`, so SvelteKit's link handler never sees the click and the browser loads the customer page as
+a new document. Back then loads `/transactions` as a new document too (navigation type `back_forward`). SvelteKit's
+start-up runs the `enter` navigation, our `afterNavigate` puts the window at 0, and only then SvelteKit's
+`restore_reload_scroll` puts back the position it kept for that history entry (1450, clamped by the page height at that
+moment). The same holds for any link inside a dialog (`Modal.svelte` stops the click too): Back to screening history from
+its Re-screen link failed the same way (343 px at 400, 43 at 700), a path Verify's probe skipped (the link is in a
+dialog, not in the row).
+
+Fix (5c7cc6d), in the one shared helper only: after an `enter` navigation the rule goes to the top again one timer tick
+later, after SvelteKit's restore (the timer the `popstate` path already used). No page changed; AC3 still holds.
+
+New AC2 tests (e342b40, committed before the fix): "AC2 Back to <list> from a page opened from a row's link ends at the
+top", on customers, alerts, cases, transactions, screening history (row, then Re-screen in its dialog), watchlists (Test)
+and admin audit, at 1440x400 and 1440x700; each waits 1.5 s past the top and checks the window is still there.
+
+- Red before the fix (old helper, built from 7442bfc): 4 of 14 failed: transactions 562 / 133, screening history 343 /
+  43. This is also the sensitivity check of the new line: without it, those four fail.
+- Green after the fix, on head merged with main b2ee9d3: the RISC-69 spec (47) and RISC-57's watchlists-back and
+  history-focus specs, 52 of 52; `node --test tests/acceptance/*.test.mjs` 241 of 241; `npm run check` clean.
+- main merged in (899bcf5, clean): the acceptance checks that no test changed compare with main's tip, which moved.
+
+Left as it is (outside the criteria, on main too): a click on that transactions link, or on any link in a dialog, loads
+the next page as a new document instead of a client-side navigation. The window now ends at the top either way; whether
+those links should stay in the app is a separate question for a person (a card of its own, if wanted).
