@@ -465,3 +465,14 @@ over the programme's 400 (above); a reviewer should expect two pages that follow
 
 - Pipeline on the latest commit passes, acceptance tests unchanged except the one line the person asked for (RISC-Q137).
 - Pull request ready for review.
+
+Pipeline on `db6518c`, success: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51242586442.
+
+### Checkpoint (Build done, the move waits)
+
+- Why: the move to Ready for review was refused, the stage is full (2 of 2). The done comment is posted; the card stays
+  in Build, released.
+- Open: only the move. Nothing else is left to do.
+- Next step: when Ready for review has room, check that the pipeline on the branch's last commit is green, then move the
+  card there (no new work).
+- Waits on: room in Ready for review; no card.
