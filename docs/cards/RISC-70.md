@@ -149,7 +149,7 @@ and `typecheck:e2e`) is in AC5; the bundle budgets are held by the existing buil
 |---|---|---|
 | Focus after a click or Enter on a sidebar link or section tab | 27 | fixed by this card (AC1) |
 | Next Tab after a link that goes away (menu, search result, page link) | 4 | fixed by this card (AC1) |
-| Scroll after Back and Forward: old goes to the top, new restores the position | 1 | keep today's behaviour; raised as a risk on the card, outside this card |
+| Scroll after Back and Forward: old goes to the top, new restores the position | 1 | outside this card: RISC-69 covers the scroll-to-top issues (person's answer, RISC-Q147); no risk needed |
 | SvelteKit announces the new page's title to screen readers on each navigation; the old app announced nothing | not measured by the probe; in `@sveltejs/kit` `root.svelte` | intended: keep it |
 | The sign-in page (outside the signed-in app): focus after signing in | not compared | keep today's behaviour |
 
@@ -195,6 +195,19 @@ criteria in a later turn: see "Design read again" below.
 
 Consequence (proposed, for the person): contained (focus and scroll in the browser only; no data, security, money
 or other teams' code).
+
+### Answer and exit criteria (the card lead, after RISC-Q147 was answered)
+
+The person (sandeep.kumar, 2026-12-23 16:10) answered RISC-Q147: (1) AC1 to AC5 agreed as written above; (2) scroll
+after Back and Forward is covered by RISC-69, so it is not a difference left by this card and needs no risk; the
+page-title announcement stays; (3) consequence: contained.
+
+- Numbered criteria written by a person: holds, AC1 to AC5 above, agreed in RISC-Q147.
+- Design and roadmap committed on the branch: holds, commit `11c190a` and this one; roadmap also on the card's
+  checklist (tasks 1 to 4).
+- A helper with fresh context read the design: **gap**. The brief gives no Specialists line, so the card lead cannot
+  start another agent. The design was read again by the card lead against each criterion (above), each finding
+  resolved or answered. Recorded here and in the done comment.
 
 ## Checkpoint
 
