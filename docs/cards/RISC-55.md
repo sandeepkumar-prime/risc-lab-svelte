@@ -364,3 +364,9 @@ Existing tests: `git diff --name-status origin/main...HEAD` shows no test file p
 **Sensitivity** (prime-sensitivity on a copy of head, `npx vitest --run src/acceptance/risc-55`): 13 of 13 KILLED: morning edge `<= 12`, afternoon edge `< 17`, full name for first name, risk colours high/critical swapped, FP rate marked at `>= 70`, overdue never red, Overdue/Due swapped, rule links for admin only, Audit trail for every role, Active cases always red, no cancellation on Refresh, three card skeletons, open-alerts hint text. Making the mutants meant locating those lines in `+page.svelte` and `dashboard.ts` by search; I read no more of the change.
 
 Scripts and output: verifier scratch folder (`.prime/tmp/RISC-55/verifier-1/`, scripts/, sbs/, sens-*.log).
+
+## Build after Verify's second send-back, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Verify asked only for main to be merged. Main (RISC-58 SAR list, RISC-60 rules, RISC-62 audit and system) merged in, commit `657b926`. The one conflict was the desktop project's `testIgnore` in `playwright.config.ts`: it now ignores `sar.spec.ts`, `rules.spec.ts` (main's) and `dashboard.spec.ts` (this card's), with `admin.spec.ts` as before. `playwright.pages.config.ts` merged without conflict: main's sar, rules and admin-system projects beside the two dashboard ones. No page code or test changed.
+
+Local: `node --test tests/acceptance/*.test.mjs` 262 of 262 pass (AC1 and AC4 checks included; log `.prime/tmp/RISC-55/node-acc-merge.log` in the programme folder). The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
