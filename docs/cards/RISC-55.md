@@ -339,3 +339,28 @@ Full `vitest --run`: 151 files, 2545 tests pass. `npm run check`: 0 errors. `nod
 ### Pipeline
 
 The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
+
+## Verify, Verify (Tess), 2026-12-23
+
+Verdict: send back to Ready to build. Checked main b2ee9d3 against head afd2607, source-blind, from the card's description and the person's answers (AC1 to AC4 as written; no known differences, old quirks kept; contained, one verifier). No Note line in the brief.
+
+**Why it goes back.** Main moved after the last pipeline run (RISC-60 merged at 08:55 UTC; run 51234226715 ran at 03:05 UTC on the merge with the older main). `git merge-tree origin/main HEAD` now reports a CONFLICT in `playwright.config.ts`, the desktop project's `testIgnore`: main adds `'**/rules.spec.ts'`, this branch adds `'**/dashboard.spec.ts'`. The pull request cannot merge, and no pipeline has run the change with current main, so AC4 (pipeline green) is not shown for what would be merged. Builder: merge main, keep both entries in `testIgnore`, push, and get the pipeline green; nothing else is asked.
+
+**Per criterion, on head afd2607** (pipeline run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51234226715, success):
+
+| Criterion | Test | Result |
+|---|---|---|
+| AC1 the old app's 15 dashboard checks pass unchanged | e2e dashboard.spec.ts (11), auth.spec.ts (2), resilience /dashboard, ref-mobile /dashboard, projects dashboard-desktop and dashboard-phone; tests/acceptance/RISC-55-AC1-dashboard-specs.test.mjs | pass in the run; 15/15 in my own run on head, 15/15 on the reference, 1/15 on main |
+| AC2 greeting at the hour edges | src/acceptance/risc-55/AC2-greeting.spec.ts, AC2-greeting-fixed, AC2-page-greeting, local-time/AC2-greeting-local-hour (Adelaide, New York, Kiritimati) | pass |
+| AC3 loading, error, data and role rules | src/acceptance/risc-55/AC3-dashboard-page (14), -bindings (8), -roles (4), -rows (2) | pass |
+| AC4 existing tests unchanged, pipeline green | tests/acceptance/RISC-55-AC4-tests-unchanged.test.mjs; whole pipeline | pass on head; not shown on head merged with current main (conflict) |
+
+Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50785133269 (9db174b): 20 RISC-55 tests failed before the build.
+
+Existing tests: `git diff --name-status origin/main...HEAD` shows no test file present on main modified or deleted. The reference specs in e2e/ (dashboard, auth, resilience, mobile as ref-mobile, support/) are byte-identical to risc-lab.
+
+**Side-by-side** (my own harness, reference Angular build against head build, served statically from fresh clones): 40 scenarios, compared the normalised DOM of `<main>`, the page title and console errors; 40 same, 0 differ. Normalisation, and why: framework wrapper elements (custom tags), `ng-*`/`svelte-*` classes, `_ng*`, `routerlink` and `aria-current` attributes dropped, whitespace collapsed (framework markup only). Clock frozen with Playwright `setFixedTime`. Inputs: 6 personas; greeting at 00:00, 11:59:59, 12:00, 17:59:59, 18:00, 23:59:59 UTC; Kolkata, New York, Kiritimati, Adelaide at their hour edges; locales ar-EG, hi-IN, fa-IR, de-DE, ja-JP, tr-TR; phone (Pixel 7); error state and Try again; loading skeletons and skeletons again on Refresh; mock DB variants (the reference's seed injected into both): seed, no overdue cases, one overdue case, no SLA risk, SLA due edges (-1 ms, 0, +1 s, 23 h, 24 h, -40 d), FP rate 70, 70.01, 69.99, 71, 0, empty data, single-word name, double-spaced name, long and HTML-like texts, one of each. Not covered by the sweep: which answer shows when two loads race (data is identical); the mutant below covers it.
+
+**Sensitivity** (prime-sensitivity on a copy of head, `npx vitest --run src/acceptance/risc-55`): 13 of 13 KILLED: morning edge `<= 12`, afternoon edge `< 17`, full name for first name, risk colours high/critical swapped, FP rate marked at `>= 70`, overdue never red, Overdue/Due swapped, rule links for admin only, Audit trail for every role, Active cases always red, no cancellation on Refresh, three card skeletons, open-alerts hint text. Making the mutants meant locating those lines in `+page.svelte` and `dashboard.ts` by search; I read no more of the change.
+
+Scripts and output: verifier scratch folder (`.prime/tmp/RISC-55/verifier-1/`, scripts/, sbs/, sens-*.log).
