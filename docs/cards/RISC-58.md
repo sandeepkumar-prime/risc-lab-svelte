@@ -319,3 +319,15 @@ All 14 killed: M1 page and service reverted to main (100 fail); M2 count request
 ### For the builder
 
 Merge main (b2ee9d3 or later) into card/RISC-58, keep both cards' entries in the two Playwright configs, and get the pipeline green on that commit. Nothing else failed.
+
+## Build, fifth round, after Verify's send-back, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Verify found every criterion holding on `e9dd2f1` but the branch conflicting with main `b2ee9d3` (RISC-60 merged). Only that was asked; no source or test line of this card changed.
+
+1. **Merge of main**, `60400c6`. Conflicts only in `playwright.config.ts` (the main project's `testIgnore`: both `sar.spec.ts` and `rules.spec.ts` kept, plus `admin.spec.ts`) and `playwright.pages.config.ts` (`sarListSpecs` and RISC-60's `ruleSpecs` both kept, with their projects `sar-list-*` and `rules-*`; RISC-62's `auditSystemSpecs` and `admin-system-*` came in from main unchanged). The clone was not shallow this time.
+2. **Tests unchanged**: `git diff --diff-filter=MDRT b2ee9d3 60400c6 -- e2e tests src/acceptance` is empty; the card's acceptance tests are as at `57c54b4`, except AC1's lines narrowed by RISC-Q135 (`15e7dcf`, the person's request).
+
+### Runs
+
+- Local on `60400c6`: acceptance 253 of 253 (`node --test tests/acceptance/*.test.mjs`); `npm run check` 0 errors, 0 warnings.
+- Pipeline on `60400c6` (pull_request event): see the done comment and PR 26's checks; it is the proof for AC6.
