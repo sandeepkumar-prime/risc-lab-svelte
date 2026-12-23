@@ -4,7 +4,16 @@
 // the card's last commit (docs/cards/RISC-59.md, Test design).
 import assert from 'node:assert/strict';
 import { text } from './files.mjs';
-import { CONFIGS, PAGES_CONFIG, block, patterns, pick, projectNames, runsIn } from './risc58-sar-list.mjs';
+import { PAGES_CONFIG, patterns, pick, runsIn } from './risc47-case-detail.mjs';
+import { block } from './risc58-sar-list.mjs';
+
+// Every Playwright config, and a config's project names: kept here since RISC-58's helper dropped them (RISC-Q135).
+const CONFIGS = ['playwright.config.ts', PAGES_CONFIG, 'playwright.onboarding.config.ts', 'playwright.alert-detail.config.ts', 'playwright.profile.config.ts'];
+
+/** The project names of a config, in order. */
+function projectNames(file) {
+	return [...text(file).matchAll(/name:\s*'([^']+)'/g)].map((m) => m[1]);
+}
 
 export const DESKTOP = 'sar-editor-desktop';
 export const PHONE = 'sar-editor-phone';
