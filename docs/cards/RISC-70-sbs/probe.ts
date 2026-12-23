@@ -135,4 +135,62 @@ test.describe('focus after navigation', () => {
 	});
 });
 
+// RISC-70 Test design: the buttons of AC3 and the phone menu, added for AC4.
+test.describe('focus after a button opens another page (AC3)', () => {
+	test('notification', async ({ page, app }, info) => {
+		await app.open('analyst', '/alerts');
+		await settle(page);
+		await page.getByRole('button', { name: 'Notifications' }).click();
+		await page.getByRole('button', { name: /Case awaiting review/ }).first().click();
+		await settle(page);
+		record(info.project.name, 'AC3 notification', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('escalate', async ({ page, app }, info) => {
+		await app.open('analyst', '/alerts/AL-00051');
+		await settle(page);
+		await page.getByRole('button', { name: 'Escalate to case' }).click();
+		const modal = app.dialog('Escalate to investigation');
+		await modal.getByLabel('Case title *').fill('Cash deposits above threshold – James Rossi');
+		await modal.getByRole('button', { name: 'Escalate', exact: true }).focus();
+		await page.keyboard.press('Enter');
+		await settle(page);
+		record(info.project.name, 'AC3 escalate', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('draft SAR', async ({ page, app }, info) => {
+		await app.open('investigator', '/cases/CS-02051');
+		await settle(page);
+		await page.getByRole('button', { name: 'Draft SAR' }).click();
+		await settle(page);
+		record(info.project.name, 'AC3 draft SAR', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('SAR row', async ({ page, app }, info) => {
+		await app.open('investigator', '/sar');
+		await settle(page);
+		await app.rows().nth(2).locator('td').nth(2).click();
+		await settle(page);
+		record(info.project.name, 'AC3 SAR row', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('open case on a customer', async ({ page, app }, info) => {
+		await app.open('investigator', '/customers/C10063');
+		await settle(page);
+		await page.getByRole('button', { name: 'Open case' }).click();
+		await settle(page);
+		record(info.project.name, 'AC3 open case', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+
+	test('phone menu link', async ({ page, app }, info) => {
+		await page.setViewportSize({ width: 412, height: 839 });
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		await page.getByRole('button', { name: 'Open menu' }).click();
+		await app.nav().getByRole('link', { name: 'Cases', exact: true }).click();
+		await settle(page);
+		record(info.project.name, 'phone menu Cases', { ...(await where(page)), nextTab: await afterTab(page) });
+	});
+});
+
 void SIDEBAR;

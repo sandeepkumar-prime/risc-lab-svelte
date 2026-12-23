@@ -209,6 +209,49 @@ page-title announcement stays; (3) consequence: contained.
   start another agent. The design was read again by the card lead against each criterion (above), each finding
   resolved or answered. Recorded here and in the done comment.
 
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+### Tests, one or more per criterion
+
+`e2e/risc-70-focus.spec.ts` (main config, desktop project; the phone test sets a Pixel 7 screen itself), 18 tests:
+
+| Criterion | Tests | Shows |
+|---|---|---|
+| AC1 | 7: sidebar click, sidebar Enter, section tabs of screening and admin (click and Enter), account menu links, global search result, a link in the page, phone menu link | focus stays on the link; where the link goes away, the next Tab is not in the sidebar and comes after the control used |
+| AC2 | 3: sidebar click and Enter, a section tab, each from a scrolled window (400 px high) | the next page opens at `scrollY` 0 |
+| AC3 | 7: notification, Escalate (confirm), Draft SAR, SAR list row, Open case on a customer, Create case, View customer profile after onboarding | each from a scrolled window: next page at the top, the next Tab goes on from where the person was (not the sidebar) |
+| AC4 | `docs/cards/RISC-70-sbs/ac4.test.mjs` (node), outside the pipeline, after the probe | old and new agree on every field of every scenario (43, nothing masked) but `then Back to alerts | scrollY` (RISC-69's) |
+| AC5 | observed: the pull request's pipeline on the last commit, and `git diff --name-status origin/main` showing no existing test file changed | |
+
+The "seven buttons" of AC3 are the seven `goto()` calls after a click in `src`: Topbar notification, alert escalate,
+case Draft SAR, cases/new submit (Create case), customer Open case, onboarding "View customer profile", SAR list row.
+The probe (`probe.ts`) gained six scenarios for AC4: five of those buttons and the phone menu.
+
+### How step 3 was done (each test can pass)
+
+Expected outputs exist: the old app. The spec ran against the old build (`risc-lab cba2465`, served on 4771,
+`BASE_URL`): **18 of 18 pass**, and 54 of 54 with `--repeat-each=3` (`.prime/tmp/RISC-70/logs/td-old2.log`,
+`td-old-repeat.log`). One fault found and fixed this way: the escalate test scrolled before the alert had loaded on
+the new app; it now waits for the heading. Where the old app's next Tab lands after an in-page button: the breadcrumb
+link at the top of the new page ("SAR filings", "Cases"), inside the page, as the test expects.
+
+### Against the new app before the build (`aab0b83` build, 4772)
+
+15 fail, 3 pass (`logs/td-new.log`). Every failure is the missing behaviour, read one by one: AC1 and the phone test
+"expected focused, received inactive" on the link; the menu, search, page-link and all seven AC3 tests "the next Tab
+must not start again from the top of the page (it landed on Dashboard)". The three AC2 tests pass: the scroll to the
+top is kept behaviour. AC4: the side by side (`summary.txt`) differs in 60 fields over 43 scenarios, and
+`ac4.test.mjs` fails on them.
+
+### Sensitivity check Build must run (AC2, kept behaviour)
+
+With the shell rule in, remove the scroll to the top from the shell's `afterNavigate` (and from the helper for AC3):
+the three AC2 tests and the AC3 tests' "at the top" step must then fail. Record it in Build.
+
+### Pipeline
+
+See the pull request's run on the test commit, linked below once read.
+
 ## Checkpoint
 
 None yet.

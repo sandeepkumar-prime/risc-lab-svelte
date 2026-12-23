@@ -51,4 +51,11 @@ DIFF account menu My active cases | nextTab | old: "button \"Table\"" | new: "a 
 DIFF global search result | nextTab | old: "button[Switch to dark theme] \"\"" | new: "a \"Dashboard\" /dashboard"
 DIFF then Back to alerts | scrollY | old: 0 | new: 184
 DIFF body link /alerts?status=open&assignee=me | nextTab | old: "button \"Refresh\"" | new: "a \"Dashboard\" /dashboard"
-scenarios: old 37, new 37; differing fields: 53
+DIFF AC3 notification | nextTab | old: "button[Account menu] \"PSPriya SharmaL1 Analyst\"" | new: "a \"Dashboard\" /dashboard"
+DIFF AC3 escalate | nextTab | old: "a \"Cases\" /cases" | new: "a \"Dashboard\" /dashboard"
+DIFF AC3 draft SAR | nextTab | old: "a \"SAR filings\" /sar" | new: "a \"Dashboard\" /dashboard"
+DIFF AC3 SAR row | nextTab | old: "a \"SAR filings\" /sar" | new: "a \"Dashboard\" /dashboard"
+DIFF AC3 open case | nextTab | old: "a \"Cases\" /cases" | new: "a \"Dashboard\" /dashboard"
+DIFF phone menu Cases | focus | old: "a \"Cases\" /cases" | new: "body"
+DIFF phone menu Cases | nextTab | old: "a \"Customers\" /customers" | new: "a \"Dashboard\" /dashboard"
+scenarios: old 43, new 43; differing fields: 60

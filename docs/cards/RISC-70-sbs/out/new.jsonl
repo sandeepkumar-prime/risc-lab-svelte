@@ -35,3 +35,9 @@
 {"name":"then Back to alerts","focus":"body","url":"/alerts","scrollY":184}
 {"name":"then Forward to cases","focus":"body","url":"/cases","scrollY":0}
 {"name":"body link /alerts?status=open&assignee=me","focus":"body","url":"/alerts?status=open&assignee=me","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"AC3 notification","focus":"body","url":"/cases/CS-02053","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"AC3 escalate","focus":"body","url":"/cases/CS-02056","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"AC3 draft SAR","focus":"body","url":"/sar/SAR-00530","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"AC3 SAR row","focus":"body","url":"/sar/SAR-00502","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"AC3 open case","focus":"body","url":"/cases/new?customerId=C10063","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
+{"name":"phone menu Cases","focus":"body","url":"/cases","scrollY":0,"nextTab":"a \"Dashboard\" /dashboard"}
