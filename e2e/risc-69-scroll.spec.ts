@@ -166,3 +166,55 @@ test.describe('RISC-69 scroll to the top on every navigation', () => {
 		});
 	}
 });
+
+// Back to a list from a page opened by a link reached from one of its rows, the link at the foot of the page. A link
+// whose click handler stops the event (transactions' customer link, a link inside a dialog) loads the next page as a new
+// document, and Back then loads the list again: SvelteKit puts back the scroll it kept, after the navigation. The
+// window must end at the top and stay there, so the check waits past that restore.
+interface RowLink {
+	path: string;
+	persona: Persona;
+	link: string;
+	/** For a list whose rows open a dialog: the row is clicked first, and the link is in the dialog. */
+	inDialog?: boolean;
+}
+
+const rowLinks: RowLink[] = [
+	{ path: '/customers', persona: 'analyst', link: 'main table tbody a[href^="/customers/C"]' },
+	{ path: '/alerts', persona: 'analyst', link: 'main table tbody a[href^="/alerts/AL"]' },
+	{ path: '/cases?status=all', persona: 'analyst', link: 'main table tbody a[href^="/cases/CS"]' },
+	{ path: '/transactions', persona: 'analyst', link: 'main table tbody a[href^="/customers/C"]' },
+	{ path: '/screening/history', persona: 'analyst', link: '[role="dialog"] a:has-text("Re-screen")', inDialog: true },
+	{ path: '/screening/watchlists', persona: 'analyst', link: 'main table tbody a:has-text("Test")' },
+	{ path: '/admin/audit', persona: 'admin', link: 'main table tbody a[href^="/"]' }
+];
+
+/** The window is at the top now and is still there a while later, after any restore SvelteKit does. */
+async function expectToStayAtTop(page: Page, what: string): Promise<void> {
+	await expectAtTopOfAScrollablePage(page, what);
+	await page.waitForTimeout(1500);
+	expect(await top(page), `${what}, and stays there`).toBe(0);
+}
+
+for (const size of [{ width: 1440, height: 400 }, { width: 1440, height: 700 }]) {
+	test.describe(`RISC-69 Back from a row's link, ${size.width}x${size.height}`, () => {
+		for (const { path, persona, link, inDialog } of rowLinks) {
+			test(`AC2 Back to ${path} from a page opened from a row's link ends at the top (${size.height} px)`, async ({ page, app }) => {
+				await page.setViewportSize(size);
+				await app.open(persona, path);
+				await expect(app.rows().first()).toBeVisible();
+				await toFoot(page);
+				// Clicks by script: Playwright's own click could scroll the page first.
+				if (inDialog) await app.rows().last().evaluate((row: HTMLElement) => row.click());
+				const target = page.locator(link).last();
+				await expect(target).toBeAttached();
+				await target.evaluate((a: HTMLElement) => a.click());
+				await expect(page).not.toHaveURL((url) => `${url.pathname}${url.search}` === path);
+				await page.goBack();
+				await expect(page).toHaveURL((url) => `${url.pathname}${url.search}` === path);
+				await expect(app.rows().first()).toBeVisible();
+				await expectToStayAtTop(page, 'after Back');
+			});
+		}
+	});
+}
