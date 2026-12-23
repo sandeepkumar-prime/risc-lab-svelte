@@ -158,3 +158,8 @@ Findings of my second reading, each resolved:
    the window at the top again. Both paths end at 0. The sensitivity check in step 4 proves each path is needed.
 3. "Previous page" is a navigation like Next page; AC1's tests include it under "a page change". No criterion change.
 4. RISC-55 (dashboard, in Review) is linked to the risk; it has no list paging, so no overlap with this change.
+
+### Criteria agreed
+
+RISC-Q140, answered by rajat.manik 2026-12-23: AC1-AC4 as written above (default accepted); consequence contained,
+one verifier (default accepted).
