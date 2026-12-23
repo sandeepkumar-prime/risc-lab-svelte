@@ -319,3 +319,50 @@ helper, so the exit criterion is met by this stand-in only. Findings:
     skips it, as `screening/history` does.
 
 No finding is left open.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Commit `85c90a7` (tests only, before any build), draft pull request
+https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/31, linked from the card.
+
+| Criterion | Test |
+|---|---|
+| AC1 | `tests/acceptance/RISC-62-AC1-audit-and-system-specs.test.mjs` (file checks); the eleven specs of `e2e/admin.spec.ts` run in the new `admin-system-desktop` project |
+| AC2 | `tests/acceptance/RISC-62-AC2-smoke-phone-outage-redirect-specs.test.mjs`; the two smoke rows and the outage test in `admin-system-desktop`, the two phone rows in `admin-system-phone`, the redirect in the main config (already running) |
+| AC3 | `src/acceptance/risc-62/AC3-audit-rules.spec.ts` (7, against the old lines), `AC3-audit-page.svelte.spec.ts` (14) |
+| AC4 | `src/acceptance/risc-62/AC4-system-rules.spec.ts` (6, against the old lines), `AC4-system-page.svelte.spec.ts` (9) |
+| AC5 | `tests/acceptance/RISC-62-AC5-reference-gates.test.mjs`; the gates are the pipeline's own steps |
+| AC6 | `tests/acceptance/RISC-62-AC6-tests-unchanged.test.mjs`; the rest is the pipeline on the last commit |
+
+`playwright.pages.config.ts` gets the list `auditSystemSpecs` and the two projects; nothing else in it changes.
+
+How step 3 was done: no recorded outputs of the old pages exist to replay, so each assertion was read against the old
+component and the probe, and the set-up and checking code of each kind ran here: the node file checks (223 of 223 pass,
+the new ones included, since they check the config and the old specs), and the four unit files (36 of 36 fail, each with
+"... is missing" or "timed out waiting for the first audit load" or "no counts", all "RISC-62 is not built yet").
+`npm run check` and `npm run typecheck:e2e` pass. The rule tests compare with the old lines copied into the test, so
+their expected values are the old component's by construction.
+
+Pipeline on `85c90a7`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51226038536, failure at the
+"Unit tests" step: 4 files failed (exactly the four RISC-62 files, 36 tests, the reasons above), 141 passed. The
+acceptance step before it passed. The step stops the job, so the E2E step did not run on this commit; the eleven
+admin specs and the outage test were seen failing on the placeholders in Assess's side by side.
+
+Sensitivity check for Build (each change must make the named test fail, then be undone):
+
+1. `recordHref` links `screening` entries too: AC3 rules "alert, case, customer, SAR and rule entries link…".
+2. `updateSearch` keeps the page on a filter change: AC3 rules "a change writes the same address…" and the page test.
+3. The page does not cancel the older load: AC3 page "a newer load cancels an older one…".
+4. `toSettings` drops `Number()`: AC4 rules "Apply stores each number…".
+5. `refresh()` runs once, without the 400 ms second reading: AC4 page "storage used reads 0 KB at once…".
+6. The Build line copied from the old page: AC4 rules "the Build line is as answered…".
+
+### Checkpoint (Test design done)
+
+- Why: the context hook reported half of the 300k budget; Test design is finished, so the card stops at this boundary.
+- Decided: tests as above; nothing in the criteria changed.
+- Open: Build, tasks 2 to 5 on the card.
+- Next step: Build from the design (Plan). Task 2 first: `admin.audit`, the `MockDb.state` types, `audit-trail.ts` and
+  `system-settings.ts`, until the two rule files pass; then the two pages, then the sensitivity check above, a side by
+  side again (`docs/cards/RISC-62-sbs/`), the pipeline green and the pull request ready.
+- Waits on: no card.
