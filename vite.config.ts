@@ -29,8 +29,9 @@ export default defineConfig({
 						instances: [{ browser: 'chromium', headless: true }]
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					// RISC-28's browser tests run in the project below, in UTC.
-					exclude: ['src/lib/server/**', 'src/acceptance/risc-28/**']
+					// RISC-28's browser tests run in the project below, in UTC; RISC-55's local-hour greeting tests in
+					// the three zone projects.
+					exclude: ['src/lib/server/**', 'src/acceptance/risc-28/**', 'src/acceptance/risc-55/local-time/**']
 				}
 			},
 
@@ -53,7 +54,7 @@ export default defineConfig({
 
 			// RISC-28: the same date text outside UTC, where local time and UTC differ (UTC+14, a zone with
 			// daylight saving, and a half-hour offset, so local minutes differ from UTC's), against Angular's own
-			// output in that zone.
+			// output in that zone. RISC-55: the dashboard greeting by the local hour, in the same zones.
 			...['Pacific/Kiritimati', 'America/New_York', 'Australia/Adelaide'].map((timezoneId) => ({
 				extends: './vite.config.ts',
 				test: {
@@ -63,7 +64,7 @@ export default defineConfig({
 						provider: playwright({ contextOptions: { timezoneId, locale: 'en-US' } }),
 						instances: [{ browser: 'chromium' as const, headless: true }]
 					},
-					include: ['src/acceptance/risc-28/local-time/**/*.svelte.{test,spec}.{js,ts}']
+					include: ['src/acceptance/risc-28/local-time/**/*.svelte.{test,spec}.{js,ts}', 'src/acceptance/risc-55/local-time/**/*.svelte.{test,spec}.{js,ts}']
 				}
 			})),
 

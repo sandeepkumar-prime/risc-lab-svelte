@@ -5,7 +5,8 @@ import type { DashboardSummary, AppNotification, SearchResults } from '../models
 import { toQuery } from './http-params';
 
 export const dashboard = {
-	summary: () => api.get<DashboardSummary>('/api/dashboard/summary'),
+	/** A Refresh cancels the load before it through `signal`, as the old page's switchMap did (RISC-55). */
+	summary: (signal?: AbortSignal) => api.get<DashboardSummary>('/api/dashboard/summary', { signal }),
 	/** A newer search cancels an older one through `signal`, as the old shell's switchMap did. */
 	search: (q: string, signal?: AbortSignal) => api.get<SearchResults>(`/api/search${toQuery({ q })}`, { signal }),
 	notifications: () => api.get<AppNotification[]>('/api/notifications'),

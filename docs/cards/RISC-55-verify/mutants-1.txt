@@ -1,0 +1,19 @@
+baseline 0 Tests  35 passed (35)
+KILLED | greeting: 12 is still morning | 1 match(es) | unit | Tests  7 failed | 28 passed (35) | AC2 at the hour edges: 11:59 morning, 12:00 afternoon, 17:59 afternoon, 18:00 evening ; AC2 every hour of the day matches the old code for the name Priya Sharma 
+KILLED | greeting: 18 is still afternoon | 1 match(es) | unit | Tests  5 failed | 30 passed (35) | AC2 at the hour edges: 11:59 morning, 12:00 afternoon, 17:59 afternoon, 18:00 evening ; AC2 every hour of the day matches the old code for the name Priya Sharma 
+KILLED | greeting: whole name | 1 match(es) | unit | Tests  7 failed | 28 passed (35) | AC2 at the hour edges: 11:59 morning, 12:00 afternoon, 17:59 afternoon, 18:00 evening ; AC2 the greeting, as the old buildGreeting > AC2 at midnight and the last hour of the day 
+NOT APPLIED greeting follows the clock instead of fixed at open
+KILLED | fp rate marked from 70 | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 Top rules: code, name, alerts and FP rate per rule, the rate marked only over 70 
+NOT APPLIED one risk colour
+KILLED | hint uses the wrong count | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 the data > AC3 the four stat cards: label, value, hint, tone and link as the old template 
+KILLED | high-risk link loses critical | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 the data > AC3 the four stat cards: label, value, hint, tone and link as the old template 
+KILLED | officer loses its links | 2 match(es) | unit | Tests  2 failed | 33 passed (35) | AC3 a compliance_officer sees each rule code as a link to its rule, and the Audit trail link ; AC3 an investigator sees rule codes as plain text and no Audit trail link 
+NOT APPLIED overdue tone swapped
+KILLED | Overdue/Due swapped | 2 match(es) | unit | Tests  1 failed | 34 passed (35) |  
+KILLED | SLA empty state never shown | 1 match(es) | unit | Tests  2 failed | 33 passed (35) | AC3 the icons of the stat cards, the handling chip and the SLA empty state ; AC3 the data > AC3 SLA at risk with none: the "No SLA risks" empty state 
+KILLED | SLA link loses its sort | 1 match(es) | unit | Tests  1 failed | 34 passed (35) |  
+KILLED | case list fed the scenarios | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 the data > AC3 Alerts by scenario and Case pipeline: each label and value 
+KILLED | service drops the signal | 2 match(es) | unit | Tests  4 failed | 31 passed (35) | AC3 leaving the page > AC3 leaving while the first load is in flight cancels its request ; AC3 leaving the page > AC3 leaving while a Refresh is in flight cancels that request 
+KILLED | time shown for the wrong field: activity entity | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 Recent activity: avatar, actor, details, and action · entity · relative time per event 
+KILLED | subtitle text | 1 match(es) | unit | Tests  1 failed | 34 passed (35) | AC3 the page header: subtitle, Refresh and My queue with their icons, and the document title 
+KILLED | alert ids not linked | 1 match(es) | unit | Tests  1 failed | 34 passed (35) |  

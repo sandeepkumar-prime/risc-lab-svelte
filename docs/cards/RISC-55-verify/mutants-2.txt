@@ -1,0 +1,5 @@
+baseline 0 Tests  35 passed (35)
+SURVIVED | greeting recomputed when the hour changes, not fixed at open | 1 match(es) | unit and e2e | Tests  35 passed (35) |  e2e passed 15 passed (12.2s)
+SURVIVED | greeting follows the signed-in user | 1 match(es) | unit and e2e | Tests  35 passed (35) |  e2e passed 15 passed (11.7s)
+KILLED | one risk colour | 1 match(es) | unit | Tests  1 failed | 34 passed (35) |  
+NOT APPLIED overdue tone always red
