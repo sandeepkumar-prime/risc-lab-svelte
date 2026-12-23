@@ -366,3 +366,68 @@ Sensitivity check for Build (each change must make the named test fail, then be 
   `system-settings.ts`, until the two rule files pass; then the two pages, then the sensitivity check above, a side by
   side again (`docs/cards/RISC-62-sbs/`), the pipeline green and the pull request ready.
 - Waits on: no card.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Main has not moved (`366b1a3`). Built from the design: commits `6fb18a7` (audit read, `MockDbState` types, the two
+rule modules) and `1f10d92` (the two pages). Source change 482 lines, 6 files, over the programme's 400 and the
+340 guessed in Plan: the two pages carry the old templates nearly line for line, so I did not cut them.
+
+### Runs here (Node 24, Chromium), on `1f10d92`
+
+| Check | Result |
+|---|---|
+| `npm run check`, `npm run typecheck:e2e` | pass |
+| node acceptance and build tests | 225 of 225 |
+| `npm run test:unit` | 2532 of 2533; the one failure is below |
+| AC3 rules and page | 7 of 7, 14 of 14 |
+| AC4 rules and page | 6 of 6, 8 of 9 |
+| `npm run test:e2e`, five configs | 127, 118, 16, 19, 15, all pass (118 = 102 before + the 16 of this card) |
+| new projects `admin-system-desktop`, `admin-system-phone`, rerun on clean source | 16 of 16 |
+
+Pipeline on `1f10d92`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51238406029, failure at
+"Unit tests": the same one test, 144 files pass. The E2E step did not run there; it passed here.
+
+### The test that looks wrong (asked on the card)
+
+`AC4-system-page.svelte.spec.ts`, "storage used reads 0 KB at once ...", fails at its line 165:
+`expect(dd(c, 'Storage used')).not.toBe('0 KB')` right after opening. Its own `beforeEach` runs `mockDb.reset()`,
+which deletes the stored demo data, and nothing is stored again until the next write, in the old app as in the new
+(Assess: "Reset ... Nothing is stored until the next write"). So the page rightly shows 0 KB at that moment, and line
+164 (`toBe(kb())`, the true size) passes. The test was never run against a built page (Test design saw it fail with
+"no counts"). The stage rule is not to edit an acceptance test that looks wrong but to ask.
+
+Proposed default: two set-up lines at the top of that test, before `open()`, so the data is stored first:
+`mockDb.updateSettings({ persist: true }); mockDb.flush();`. Nothing it asserts changes. With them, an uncommitted
+copy of the file passed 9 of 9 on `1f10d92` (`.prime/tmp/RISC-62/proposed-AC4-system-page.spec.ts.txt`,
+`b-system-proposed.log`).
+
+### One markup choice made for a test
+
+"AC4 the four cards ..." reads the persist row's text as "... browser Saves ...", with a space. The old template has
+no whitespace between `<strong>` and `<small>`. I put a space there: the span is a grid, so the space is not drawn,
+and nothing else reads it. Recorded here, not asked: nothing a person sees changes.
+
+### Sensitivity check (Test design's plan), each undone after
+
+| Change | Caught by |
+|---|---|
+| 1. `screening` entries get a link | AC3 rules "alert, case ... link", AC3 page "each row shows the old cells" |
+| 2. a filter change keeps the page | AC3 rules "a change writes the same address", AC3 page "the record type and the user ...", "the pager ..." |
+| 3. the older load is not cancelled | AC3 page "a newer load cancels an older one" |
+| 4. `toSettings` without `Number()` | AC4 rules "Apply stores each number", AC4 page "Apply stores numbers" |
+| 5. `refresh()` without the 400 ms second reading | the proposed copy of the storage test (`expected '0 KB' to be '1,615 KB'`); the committed test fails before it gets there |
+| 6. the old Build line | AC4 rules "the Build line is as answered", AC4 page "the four cards" |
+
+Logs: `.prime/tmp/RISC-62/b-mut12.log`, `b-mut346.log`, `b-mut5.log`.
+
+Not done yet: the side by side again (task 5), which waits on the answer only because the pipeline must be green last.
+
+### Checkpoint (Build, waiting for the answer)
+
+- Done: tasks 2 to 4; the sensitivity check; every test here passes except the one above.
+- Open: one question, the storage test's set-up.
+- Next step: on "OK", a person or the lead adds the two lines (the answer is the consent to edit the test), commit,
+  rerun the side by side (`docs/cards/RISC-62-sbs/`), pipeline green, pull request ready, move to Ready for review.
+  If the person says otherwise, follow it.
+- Waits on: a person's answer; no card.
