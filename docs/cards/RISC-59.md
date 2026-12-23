@@ -216,3 +216,17 @@ Score: 62 of 62 non-equivalent mutants killed.
 - Open: task 4's first half (merge in RISC-58's fixed head, or main once RISC-58 lands); task 5.
 - Next step: when RISC-58's narrowed test is on its branch or on main, merge it into `card/RISC-59` (a config conflict in `playwright.pages.config.ts` is likely: keep both lists and project sets), run `node --test tests/acceptance/*.test.mjs`, push, read the pipeline, then mark PR #30 ready and move to Ready for review with `--release`.
 - Waits on: RISC-58 (no `blocks` link, by the person's choice): its narrowed AC1 test.
+
+## Build resumed, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+From the checkpoint at `edd0b90`, on the operator's note (RISC-58's fix is on `card/RISC-58` at `e9dd2f1`).
+
+- `febcb33` merges `card/RISC-58` (`e9dd2f1`), RISC-58's narrowed AC1 test (RISC-Q135). The expected conflict in `playwright.pages.config.ts` held only this card's `sarEditorSpecs` and its two projects, with nothing on RISC-58's side: kept as they were.
+- `bca3e8c` merges main (RISC-62 landed, `75c35fe`): the "no existing test is changed or removed" checks of earlier cards compare against main as it is now, so they failed (18) until main came in.
+- `ef7a67e` changes this card's AC1 and AC2 helper `tests/acceptance/risc59-sar-editor.mjs` only: RISC-58's narrowing removed `CONFIGS` and `projectNames` from `risc58-sar-list.mjs`, which this helper imported. The same code now lives in this card's helper; `PAGES_CONFIG`, `patterns`, `pick` and `runsIn` come from `risc47-case-detail.mjs`, as RISC-58's helper takes them. No check changed, none weakened.
+- Acceptance checks locally on `ef7a67e`: 256 of 256 (`.prime/tmp/RISC-59/logs/acc-final.log`).
+- Note for the next run: the "tests unchanged" checks run `git fetch --depth=1 origin main`, which makes a full clone shallow; `git fetch --unshallow origin` before merging.
+
+### Merge order (RISC-Q133 item 3)
+
+This branch now carries RISC-58's commits up to `e9dd2f1`. RISC-58 should merge first; once it lands, main is merged in here again before acceptance, as agreed in RISC-Q133.
