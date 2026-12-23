@@ -32,7 +32,9 @@ const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 export const percentLabel = (rate: number) => whole.format(rate * 100);
 export const kbLabel = (kb: number) => whole.format(kb);
 
-const COUNTED: [string, keyof MockDbState][] = [
+type Counted = 'customers' | 'transactions' | 'alerts' | 'cases' | 'sars' | 'watchlist' | 'screenings' | 'audit' | 'users';
+
+const COUNTED: [string, Counted][] = [
 	['Customers', 'customers'],
 	['Transactions', 'transactions'],
 	['Alerts', 'alerts'],
@@ -45,8 +47,8 @@ const COUNTED: [string, keyof MockDbState][] = [
 ];
 
 /** The nine counts, as the old `| number` showed them. */
-export function counts(state: Record<string, unknown[]>): { label: string; value: string }[] {
-	return COUNTED.map(([label, key]) => ({ label, value: (state[key as string]?.length ?? 0).toLocaleString('en-US') }));
+export function counts(state: Pick<MockDbState, Counted>): { label: string; value: string }[] {
+	return COUNTED.map(([label, key]) => ({ label, value: state[key].length.toLocaleString('en-US') }));
 }
 
 export const BUILD = 'SvelteKit 3 · Svelte 5';
