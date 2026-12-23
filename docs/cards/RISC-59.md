@@ -278,3 +278,11 @@ All 24 were killed:
 - **AC1, AC2, AC5 and AC6**: a blank line added to `e2e/sar.spec.ts` (AC1; and AC6 once committed); investigator dropped from the SAR area roles; the smoke row taken out of the list; the check step dropped from the pipeline; a type error (`npm run check` fails); 5 kB of component styles (the style budget test fails).
 
 Instrument: every reference e2e spec, helper and fixture is byte-identical to its copy in `e2e/`, checked with `cmp`.
+
+## Verify after the person's answer, Verify (Tess), 2026-12-23
+
+- The earlier verdict stands: main is still aab0b83 and the head moved only by the verifier's own evidence commit 82b4d8b (docs/cards only), so steps 2 and 3 were not repeated on the same code.
+- The person answered RISC-Q148 (rajat.manik, 2026-12-23): the one open difference (Save draft with an empty activity date: the old version logs the RangeError as a console error through Angular, the new one leaves it as an uncaught page error; the screen is the same) is **intended, a platform difference**. With that, nothing is left unaccepted.
+- Pipeline on 82b4d8b: ci SUCCESS, run https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51407520786. AC1 to AC6 hold as in the Verify section above.
+- Merge order (RISC-Q133 item 3): RISC-58 is merged (PR 26) and Done, and main is contained in the head.
+- Card moved to Offered with the accept question.
