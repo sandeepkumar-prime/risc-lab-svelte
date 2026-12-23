@@ -1,0 +1,24 @@
+## dates ..2025-01-05 saved
+   .errors[0] | "console:ERRORRangeError:InvalidtimevalueatDate.toISOString(<anonymous>)atSarEditorComponent.persist(http://localhost:4400/src_app_features_sar_sar_module_ts.js:862:48)atSarEditorCompon" => "Invalidtimevalue"
+## dates 2025-01-05.. saved
+   .errors[0] | "console:ERRORRangeError:InvalidtimevalueatDate.toISOString(<anonymous>)atSarEditorComponent.persist(http://localhost:4400/src_app_features_sar_sar_module_ts.js:863:44)atSarEditorCompon" => "Invalidtimevalue"
+## life filed
+   .banners[0][1] | "FiledwithFIU-IND(India)onDec23,2026,5:46PM·referenceFIUIND-31044709" => "FiledwithFIU-IND(India)onDec23,2026,5:46PM·referenceFIUIND-31027850"
+   .toasts[0] | "SARfiledRegulatorreferenceFIUIND-31044709" => "SARfiledRegulatorreferenceFIUIND-31027850"
+## life filed sar
+   .referenceNo | "FIUIND-31044709" => "FIUIND-31027850"
+## typ saved
+    | ["Sanctionsevasion", "Terroristfinancing", "Elderfinancialexploitation"] => ["Unexplainedwealth", "Funnelaccountactivity"]
+## view admin SAR-00509
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onDec1,2026,9:20PM·referenceBSA-31242850" => "FiledwithAUSTRAC(AU)onDec1,2026,9:19PM·referenceBSA-31242850"
+## view investigator2 SAR-00519
+   .banners[0][1] | "FiledwithFIU-IND(India)onNov9,2026,7:32PM·referenceBSA-31999374" => "FiledwithFIU-IND(India)onNov9,2026,7:31PM·referenceBSA-31999374"
+## view investigator2 SAR-00520
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onNov13,2026,12:35AM·referenceBSA-31929767" => "FiledwithAUSTRAC(AU)onNov13,2026,12:34AM·referenceBSA-31929767"
+## view officer SAR-00508
+   .banners[0][1] | "FiledwithFinCEN(US)onNov26,2026,4:10AM·referenceBSA-31729543" => "FiledwithFinCEN(US)onNov26,2026,4:09AM·referenceBSA-31729543"
+## view officer SAR-00512
+   .banners[0][1] | "FiledwithFinCEN(US)onNov24,2026,10:57PM·referenceBSA-31952177" => "FiledwithFinCEN(US)onNov24,2026,10:56PM·referenceBSA-31952177"
+## view officer SAR-00522
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onNov6,2026,6:37PM·referenceBSA-31760722" => "FiledwithAUSTRAC(AU)onNov6,2026,6:36PM·referenceBSA-31760722"
+keys 247 differ 11

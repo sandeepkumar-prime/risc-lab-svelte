@@ -239,3 +239,42 @@ Sent back from Review on `fec4c6f` with two findings; the operator's note: merge
 2. Removing the subject Name's `onblur` (page line 324) went unnoticed. `274bfe3` adds one AC4 test: an empty subject Name shows no message, still none on focus, then "Name is required." after blur, and no request sent (old template `sar-editor.component.html` line 78). Red with the `onblur` removed (`expected [] to deeply equal [ 'Name is required.' ]`), green on the page as built. No source changed.
 
 Proof on `274bfe3`: acceptance 270 of 270 (`node --test tests/acceptance/*.test.mjs`, AC6 against main's tip included); unit `src/acceptance/risc-59` 43 of 43; `npm run check` 0 errors; e2e pages config, SAR list, SAR editor and rules projects 34 of 34; PR #30 mergeable.
+
+## Verify, Verify (Tess), 2026-12-23
+
+Checked source-blind: head `60d3886`, main `aab0b83` (RISC-58 merged in main, and main is in the head). I read the card's description and the person's answers (RISC-Q133, RISC-Q135), not this file's other sections or the builder's comments. The answer to RISC-Q133 accepts the criteria "as proposed in the card file". I did not read that section, so I checked each criterion from the answer's one-line summary and the tests named after it. My brief had no `Note:` line. Scripts and results: `docs/cards/RISC-59-verify/`.
+
+### Criteria
+
+| Criterion (from RISC-Q133's summary) | Test | Pipeline run on 60d3886 | Result |
+|---|---|---|---|
+| AC1: the 11 old editor e2e tests pass unchanged | `e2e/sar.spec.ts` "SAR drafting" (6) and "SAR four-eyes review and filing" (5), project sar-editor-desktop; `tests/acceptance/RISC-59-AC1-*.test.mjs` (6) | [51361361147](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51361361147) | pass, 11 of 11 |
+| AC2: the /sar/SAR-00501 smoke and phone rows pass unchanged; SAR roles kept | resilience row (sar-editor-desktop), mobile row (sar-editor-phone), risc-15 role rows; `RISC-59-AC2-*.test.mjs` (6) | same run | pass |
+| AC3: the editor rules match the old code | `src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts` (22) | same run, Unit tests step | pass |
+| AC4: the page's requests match the old code | `src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts` (21) | same run, Unit tests step | pass |
+| AC5: strict check and style budget | `RISC-59-AC5-*.test.mjs` (3); pipeline steps Check and Build output | same run | pass |
+| AC6: existing tests unchanged | `RISC-59-AC6-*.test.mjs` (2) | same run | pass |
+
+All steps passed: acceptance checks 279 of 279, unit 3,033 of 3,033, e2e 140 + 167 + 16 + 19 + 15, all passed, none flaky.
+Red run: the runs on the test-design commits ([51141885273](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51141885273) and the four after it) are red, but only because of RISC-58's two checks (the RISC-Q135 clash). The job stopped at the acceptance step, so no pipeline run shows this card's unit and e2e tests failing. My mutants below are the proof that they can fail.
+
+### Side by side
+
+Old: the reference (risc-lab `cba2465`, Angular development build, Node 18 in a container). Main: `aab0b83`. New: the head. Each was built in a fresh clone and served the same way.
+- The reference's own e2e specs, byte-identical to the copies in `e2e/`: sar, resilience, mobile, cases, shell-navigation and auth, 123 tests, with zero retries. Reference 123 passed and head 123 passed, the same tests. Main passed 110 and failed or timed out the 13 tests this card ports (11 editor tests, the smoke row and the phone row). No other test changed between main and head (`e2e-ref-main-head.txt`).
+- My sweep through the real app, comparing the reference with the head (`sweep.mjs`). 155 page views: the 29 SARs plus an unknown id and a lower-case id, each as investigator, second investigator, officer, admin and analyst. 92 form scenarios: narrative at 0, 1, 199, 200, 201, 7999, 8000 and 8001 characters, padded and all-space; 10 amounts; 7 date pairs; subject names; typology order; the full submit, approve, return and file flow with the saved records; leaving with unsaved edits. Each was run in three environments: UTC/en-US, Pacific/Kiritimati/ar-EG and America/Los_Angeles/de-DE.
+- What I compared: the visible text, the buttons with their disabled state and title, the stepper, the banners, the controls with their values and disabled state, the chips, the counter, the errors, the checklist, the toasts, the dialogs, the stored SAR records and the page errors.
+- Masks: ISO timestamps; whitespace between elements; Angular's `ng-star-inserted` class; the filing time of seeded SARs, which the mock seeds relative to page-load time (a probe gave the same offset in both, 1887829.4 to 1887829.7 s); and the regulator reference number, which the mock draws with Math.random.
+- Result: no difference in anything a user sees, in any environment. One difference remains, below.
+
+**Difference needing a category.** When someone clicks Save draft with an activity date empty, both versions throw RangeError "Invalid time value", and the page looks the same afterwards. The old version reports the error through Angular's error handler as a console error ("ERROR RangeError…"). The new one leaves it uncaught in the browser (a page error that window.onerror sees). Direction: different. Source: the platform. Reach: the developer console and any error monitoring, not the screen. No answer on the card accepts it, so I ask the person for its category.
+
+### Sensitivity (my own mutants, `mutants.json`)
+
+All 24 were killed:
+- **Undo** (the page set back to main's): all 13 ported e2e tests fail (`e2e-mutant-E1-undo.txt`).
+- **AC3** (`sar-editor.ts`): narrative minimum 200 to 199; maximum 8000 to 8001; amount minimum 0.01 to 0; counter not trimmed; investigator cannot edit; investigator counted as reviewer; preparer never matches; a returned SAR not editable; minimum length checked on the trimmed value.
+- **AC4** (page): saves when nothing changed; Save enabled on a clean form; four-eyes check off (also fails e2e "an officer cannot approve a SAR they prepared"); no leave guard; an incomplete Submit not refused; an older id's late answer not ignored; an older id's late failure not ignored.
+- **AC1, AC2, AC5 and AC6**: a blank line added to `e2e/sar.spec.ts` (AC1; and AC6 once committed); investigator dropped from the SAR area roles; the smoke row taken out of the list; the check step dropped from the pipeline; a type error (`npm run check` fails); 5 kB of component styles (the style budget test fails).
+
+Instrument: every reference e2e spec, helper and fixture is byte-identical to its copy in `e2e/`, checked with `cmp`.
