@@ -476,3 +476,29 @@ Pipeline on `db6518c`, success: https://github.com/sandeepkumar-prime/risc-lab-s
 - Next step: when Ready for review has room, check that the pipeline on the branch's last commit is green, then move the
   card there (no new work).
 - Waits on: room in Ready for review; no card.
+
+
+## Verify, Verify (Tess), 2026-12-23
+
+Source-blind: I read the criteria and the person's answers through the tracker filter, the tests, the build files and the pipeline; not the change, nor earlier sections of this file. Checked main `366b1a3` against head `c9014d8` (PR #31).
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 old audit and system e2e specs | e2e/admin.spec.ts, 11 specs in admin-system-desktop; tests/acceptance/RISC-62-AC1-*.test.mjs | [51243926427](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51243926427) | passed |
+| AC2 smoke, phone, outage, redirect | resilience.spec.ts (2 smoke rows, outage), ref-mobile.spec.ts (2 phone rows), shell-navigation.spec.ts analyst redirect; RISC-62-AC2-*.test.mjs | 51243926427 | passed |
+| AC3 audit page as the old one | src/acceptance/risc-62/AC3-audit-rules.spec.ts (7), AC3-audit-page.svelte.spec.ts (14) | 51243926427 | passed |
+| AC4 system page as the old one | AC4-system-rules.spec.ts (6), AC4-system-page.svelte.spec.ts (9) | 51243926427 | passed |
+| AC5 type check and budgets | npm run check, typecheck:e2e, RISC-11 style test, risc-15 budget spec; RISC-62-AC5-*.test.mjs | 51243926427 | passed |
+| AC6 existing tests unchanged, all green | RISC-62-AC6-*.test.mjs; unit 2533/2533; every e2e run | 51243926427 | passed |
+
+Red run: [51226038536](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51226038536) on the test commit `85c90a7`: the 4 AC3/AC4 files failed, 36 tests. After Test design one test changed, the AC4 storage check now expects 0 KB, exactly as the person answered (RISC-Q137).
+
+Side by side (own Playwright probe, scratch only): risc-lab `cba2465` (Node 18.16.1 container) against the head build, signed in as each persona. 23 audit addresses (defaults, filters, odd and past-the-end pages, encodings, repeated keys), 13 audit interactions (filters, pager, size, search, Clear, back and forward), 3 exports, role access for 3 personas, the system page (presets, 8 latency pairs, 5 failure rates, Apply and what it stores, persistence off and reload, Reset dialog, cancel and confirm, theme, offline sources, 100% failure), phone widths. 77 records: 34 identical, the rest differ only by:
+- the Build line, "Angular 15 · NgModules · RxJS 7" to "SvelteKit 3 · Svelte 5": intended, accepted (RISC-Q136 item 2);
+- whitespace between adjacent elements in raw text content (Record cell ID and type, toasts, dialog): rendered text and cell width identical, no visible effect; platform (template whitespace), not a criterion's behaviour;
+- the dashboard heading for investigator and analyst after the redirect: another card's page; the redirect address is the same.
+Masks: the When cell text and title and ISO timestamps in the CSV (seed times are relative to now), the generated date, the KB value, the FX time. Environment axis: ar-EG with Asia/Kolkata, hi-IN with America/St_Johns, fa-IR with Pacific/Kiritimati: same output apart from the seconds of the seed times. Main against head: main shows placeholders on both pages, and 12 of the 16 AC1/AC2 e2e specs fail there.
+
+Sensitivity (own mutants, head clone, each undone): 19 run, all killed. M00 the change undone: 36/36 card unit tests fail. Literal edits: CSV file name, rule link, quote doubling, default page size, slow preset, applied message, Reset confirm label, latency error text, Build line, Export label, empty-state text, latency check loosened (< to <=), newer load not cancelling the older, label rounding, a record type dropped: each killed by at least one AC3 or AC4 test. Built-app mutants: a 3000 px block kills both phone rows; a console error while rendering kills both smoke rows; Reset that neither resets nor reloads kills "reset discards all changes and reseeds". One literal mutant (skeleton row count) did not apply.
+
+Gaps: none inside a criterion. The probe found no customer audit entry to click in either app; the customer link is covered by the AC3 rule and page tests.
