@@ -10,6 +10,8 @@ declare global {
 			alertSearch?: string;
 			/** The case list's query string after a filter change (RISC-51: the same pattern, routes/(app)/cases). */
 			caseSearch?: string;
+			/** The SAR list's query string after a filter change (RISC-58: the same pattern, routes/(app)/sar). */
+			sarSearch?: string;
 		}
 		// interface Platform {}
 	}

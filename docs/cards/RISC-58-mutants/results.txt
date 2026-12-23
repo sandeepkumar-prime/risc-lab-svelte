@@ -1,0 +1,71 @@
+baseline: 298 passed, 0 failed
+KILLED       address from page.state ignored | 11 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       address opened at ignored | 43 failed | AC4 the paging shows the page and size of the address and the total of the answer
+KILLED       sort state ignores dir | 1 failed | AC4 a click on the sorted header of an ascending sort turns it descending (dir left out)
+KILLED       count request smaller | 98 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       retry does not reload | 3 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       loading not raised on a reload | 5 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       error not cleared on a reload | 4 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       request outside untrack | 58 failed | AC4 on open: one count request of 1000 and one list request with the default filters, both GET /api/sars
+KILLED       signal not passed | 2 failed | AC4 leaving the page cancels the list request in flight
+KILLED       superseded answer shown | 2 failed | AC4 its answer arriving before the newer one does not show and does not end the loading
+KILLED       loading not lowered on an answer | 3 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       REVIEW 1 superseded error shown | 2 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       error not shown | 4 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       loading not lowered on an error | 1 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       older load not aborted | 5 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       same address not ignored | 3 failed | AC4 the "search" event and the submit that Enter fires write one address, not two
+KILLED       same address: pending not looked at | 2 failed | AC4 the same status clicked twice before the first click lands filters, then clears
+KILLED       same address: shown state not looked at | 1 failed | AC4 once the search has landed, Enter again with the same text writes no address and sends no request
+KILLED       same address: opened address not looked at | 2 failed | AC4 Clear empties every filter: the address /sar, as a shallow navigation
+KILLED       pending never set | 4 failed | AC4 an earlier change landing does not lose a later one still on its way
+KILLED       REVIEW 2 pending never reset | 2 failed | AC4 a filter, Back, then the same filter again filters again
+KILLED       pending reset by any landing | 1 failed | AC4 an earlier change landing does not lose a later one still on its way
+KILLED       not shallow | 13 failed | AC4 Clear empties every filter: the address /sar, as a shallow navigation
+KILLED       state not written | 13 failed | AC4 Clear empties every filter: the address /sar, as a shallow navigation
+KILLED       change ignores pending | 3 failed | AC4 an earlier change landing does not lose a later one still on its way
+KILLED       clear does nothing | 1 failed | AC4 Clear empties every filter: the address /sar, as a shallow navigation
+KILLED       submit not prevented | 1 failed | AC4 the jurisdiction and the search write the old addresses, a second change before the first lands building o
+KILLED       search ignores the box | 7 failed | AC4 after Back, another control builds on the address shown, not on the one left
+KILLED       row also opens on the link | 1 failed | AC4 a click on the SAR id link reaches the document (SvelteKit's router) and the row does not open it again
+KILLED       row does not open | 1 failed | AC4 a click on the row opens /sar/<id>, a full navigation
+KILLED       search event not wired | 4 failed | AC4 after Back, another control builds on the address shown, not on the one left
+KILLED       header link href | 1 failed | AC4 the header link "Cases awaiting SAR decision" goes to the cases pending review or escalated
+KILLED       strip not marked | 2 failed | AC4 a failed list shows its error with Try again and keeps the filters; Try again sends the same request
+KILLED       strip click dead | 3 failed | AC4 an earlier change landing does not lose a later one still on its way
+KILLED       strip toggles on the shown status | 1 failed | AC4 the same status clicked twice before the first click lands filters, then clears
+KILLED       strip: no dash before counts | 2 failed | AC4 the strip shows '–' until the count request answers, then each status's count (0 when none)
+KILLED       strip: no 0 for none | 1 failed | AC4 the strip shows '–' until the count request answers, then each status's count (0 when none)
+KILLED       form submit dead | 1 failed | AC4 the jurisdiction and the search write the old addresses, a second change before the first lands building o
+KILLED       box does not show q | 2 failed | AC4 a failed list shows its error with Try again and keeps the filters; Try again sends the same request
+KILLED       jurisdiction not shown | 1 failed | AC4 a failed list shows its error with Try again and keeps the filters; Try again sends the same request
+KILLED       jurisdiction dead | 4 failed | AC4 a filter, Back, then the same filter again filters again
+KILLED       Clear always shown | 2 failed | AC4 does not show on "/sar", with no search, status or jurisdiction
+KILLED       Clear not for q | 1 failed | AC4 shows with only ?q=Acme set
+KILLED       Clear not for status | 1 failed | AC4 shows with only ?status=draft set
+KILLED       Clear not for jurisdiction | 1 failed | AC4 shows with only ?jurisdiction=NCA%20(UK) set
+KILLED       Clear dead | 1 failed | AC4 Clear empties every filter: the address /sar, as a shallow navigation
+KILLED       error state hidden | 3 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       Try again dead | 3 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       skeleton without loading | 1 failed | AC4 a failed first load shows the error without the skeleton; Try again brings the skeleton back
+KILLED       skeleton on a reload | 1 failed | AC4 a reload keeps the rows shown, dimmed, with no skeleton
+KILLED       skeleton rows | 2 failed | AC4 the first load shows eight skeleton rows and nothing else, until its answer
+KILLED       REVIEW 3 old table beside the error | 2 failed | AC4 a failed reload hides the rows and paging of the load before; Try again shows them dimmed, then the answer
+KILLED       empty state always | 1 failed | AC4 no SAR found shows "No SARs match" and no table; a SAR found shows the table and not the message
+KILLED       empty state never | 2 failed | AC4 a failed reload after an empty result hides "No SARs match"
+KILLED       empty table drawn | 1 failed | AC4 no SAR found shows "No SARs match" and no table; a SAR found shows the table and not the message
+KILLED       table not dimmed | 4 failed | AC4 its abort shows no error and does not end the loading of the newer one
+KILLED       sort Subject dead | 1 failed | AC4 the "Subject" header sorts by customerName, descending, from page 1
+KILLED       sort Updated dead | 1 failed | AC4 a click on the active sort header (Updated, descending) turns it ascending
+KILLED       row click dead | 1 failed | AC4 a click on the row opens /sar/<id>, a full navigation
+KILLED       link stops its click | 1 failed | AC4 a click on the SAR id link reaches the document (SvelteKit's router) and the row does not open it again
+KILLED       no typology text | 1 failed | AC4 shows the reference, the reviewer and the typologies when the SAR has them, and not when it does not
+KILLED       reference always | 1 failed | AC4 shows the reference, the reviewer and the typologies when the SAR has them, and not when it does not
+KILLED       reference never | 1 failed | AC4 shows the reference, the reviewer and the typologies when the SAR has them, and not when it does not
+KILLED       reviewer always | 1 failed | AC4 shows the reference, the reviewer and the typologies when the SAR has them, and not when it does not
+KILLED       reviewer never | 1 failed | AC4 shows the reference, the reviewer and the typologies when the SAR has them, and not when it does not
+KILLED       paging page | 3 failed | AC4 the paging shows the page and size of the address and the total of the answer
+KILLED       paging size | 1 failed | AC4 the paging shows the page and size of the address and the total of the answer
+KILLED       paging total | 2 failed | AC4 the paging shows the page and size of the address and the total of the answer
+KILLED       page change dead | 2 failed | AC4 Next page writes the next page, keeping the other filters
+KILLED       page size change dead | 1 failed | AC4 the page size writes pageSize, from page 1

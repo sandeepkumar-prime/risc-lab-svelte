@@ -166,7 +166,7 @@ async function readBody(response: Response): Promise<unknown> {
 
 export const api = {
 	get: <T = unknown>(url: string, options?: RequestOptions) => request<T>('GET', url, undefined, options),
-	post: <T = unknown>(url: string, body?: unknown) => request<T>('POST', url, body ?? null),
+	post: <T = unknown>(url: string, body?: unknown, options?: RequestOptions) => request<T>('POST', url, body ?? null, options),
 	put: <T = unknown>(url: string, body?: unknown) => request<T>('PUT', url, body ?? null),
 	patch: <T = unknown>(url: string, body?: unknown) => request<T>('PATCH', url, body ?? null),
 	delete: <T = unknown>(url: string) => request<T>('DELETE', url)

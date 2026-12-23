@@ -1,0 +1,70 @@
+  ✓   1 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/shell-navigation.spec.ts:33:5 › Role-based navigation › analyst deep-linking to /admin/audit is redirected with an explanation (1.2s)
+  ✓   2 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:28:5 › Smoke: every route renders without errors › /admin/audit (1.2s)
+  ✓   4 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:66:3 › Audit trail › records sign-ins and business actions, newest first (1.4s)
+  ✓   5 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:28:5 › Smoke: every route renders without errors › /admin/system (686ms)
+  ✓   6 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:76:3 › Audit trail › filters by user, record type and free text (771ms)
+  ✓   7 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:28:5 › Smoke: every route renders without errors › /admin/audit (684ms)
+  ✓   8 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:40:3 › Fault tolerance › API outages show a recoverable error state, and the admin can restore service (949ms)
+  ✓   9 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:94:3 › Audit trail › exports the current page as CSV (715ms)
+  ✓  10 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:28:5 › Smoke: every route renders without errors › /admin/system (671ms)
+  ✓  11 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:102:3 › Audit trail › audit records link back to the affected entity (633ms)
+  ✓  14 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:111:3 › System & mock API › shows dataset counts from the deterministic seed (686ms)
+  ✓  12 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/shell-navigation.spec.ts:33:5 › Role-based navigation › analyst deep-linking to /admin/audit is redirected with an explanation (738ms)
+  ✓  15 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:119:3 › System & mock API › public data sources report live data when the APIs respond (590ms)
+  ✓  16 [old-phone] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/mobile.spec.ts:28:5 › Mobile layout › /admin/audit has no horizontal page scroll (613ms)
+  ✓  17 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:125:3 › System & mock API › presets fill the latency and failure fields (733ms)
+  ✓  18 [old-phone] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/mobile.spec.ts:28:5 › Mobile layout › /admin/system has no horizontal page scroll (590ms)
+  ✓  19 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:136:3 › System & mock API › rejects max latency below min latency (579ms)
+  ✘   3 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:66:3 › Audit trail › records sign-ins and business actions, newest first (6.3s)
+  ✓  20 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:144:3 › System & mock API › applied settings are saved for the next session (633ms)
+  ✓  21 [new-phone] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/mobile.spec.ts:28:5 › Mobile layout › /admin/audit has no horizontal page scroll (662ms)
+  ✓  24 [new-phone] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/mobile.spec.ts:28:5 › Mobile layout › /admin/system has no horizontal page scroll (605ms)
+  ✓  23 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:154:3 › System & mock API › reset discards all changes and reseeds (1.5s)
+  ✓  26 [old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:170:3 › System & mock API when public APIs are unreachable › falls back to bundled countries and FX rates (706ms)
+PROBE audit title: "Audit trail · RiskGuard"
+PROBE audit head: "WHEN\tUSER\tACTION\tRECORD\tDETAILS\n"
+PROBE audit first row: "Dec 22, 18:23\tArjun Mehta\tLOGIN\tU008\nSession\n\tSigned in"
+PROBE audit when tooltip: "Dec 22, 2026, 6:23:10 PM"
+PROBE audit rows: 25
+PROBE audit range: "1–25 of 850"
+PROBE audit types: ["All record types","Alert","Case","Customer","SAR","Rule","Screening","User","Session"]
+PROBE audit users: ["All users","Priya Sharma","Daniel Okafor","Elena Petrova","Mei Lin","Carlos Mendes","Tom Becker","Sarah Whitfield","Arjun Mehta","System"]
+  ✓  25 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:13:1 › audit: text, title, options (673ms)
+  ✘  13 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/resilience.spec.ts:40:3 › Fault tolerance › API outages show a recoverable error state, and the admin can restore service (5.7s)
+PROBE deep link: {"range":"51–100 of 599","type":"alert"}
+PROBE after a filter: {"url":"/admin/audit?entityType=alert&actor=System&pageSize=50","text":"AL-00171\nAlert\n\tAlert generated by TM-RMF-01 (score 86)\nDec 10, 14:01\tSystem\tALERT_CREATED\tAL-00100\nAlert\n\tAlert generated by TM-GEO-01 (score 78)\n1–50 of 249\n25 / page\n50 / page\n100 / page\nPage 1 / 5"}
+PROBE page past the end: "em & mock API\nAll record types\nAlert\nCase\nCustomer\nSAR\nRule\nScreening\nUser\nSession\nAll users\nPriya Sharma\nDaniel Okafor\nElena Petrova\nMei Lin\nCarlos Mendes\nTom Becker\nSarah Whitfield\nArjun Mehta\nSystem\nExport page\nNo audit entries match\n249951–850 of 850\n25 / page\n50 / page\n100 / page\nPage 9999 / 34"
+PROBE odd values: {"rows":7,"size":""}
+  ✓  27 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:26:1 › audit: address (2.2s)
+  ✘  22 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:76:3 › Audit trail › filters by user, record type and free text (20.0s)
+  ✘  28 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:41:1 › audit: export (20.0s)
+PROBE audit failed load: {"main":"Administration\n\nAccess control, the immutable audit trail and demo environment settings.\n\nUsers & roles\nAudit trail\nSystem & mock API\nAll record types\nAlert\nCase\nCustomer\nSAR\nRule\nScreening\nUser\nSession\nAll users\nSystem\nExport page\nCould not load data\n\nSimulated outage (failure injection is enabled in Administration → System & mock API).\n\nTry again","users":2}
+PROBE audit after retry: {"rows":25,"users":2}
+  ✓  30 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:49:1 › audit: failed load and retry (1.9s)
+PROBE system title: "System · RiskGuard"
+PROBE system text: "Administration\n\nAccess control, the immutable audit trail and demo environment settings.\n\nUsers & roles\nAudit trail\nSystem & mock API\nMock API behaviour\n\nEvery /api/* call is served in the browser by an HTTP interceptor. Tune it to exercise loading and error states.\n\nMin latency (ms)\nMax latency (ms)\nRandom failure rate: 0%\nFails that share of requests with HTTP 503 so you can see error and retry states.\nPersist demo data in this browser\nSaves changes to localStorage so they survive a reload.\nInstant\nSlow network\nFlaky\nApply settings\nDemo data\n\nGenerated deterministically on Dec 22, 2026, 6:23 PM. Seed version 3.\n\nCUSTOMERS\n140\nTRANSACTIONS\n2,656\nALERTS\n249\nCASES\n55\nSARS\n29\nWATCHLIST ENTRIES\n180\nSCREENINGS\n25\nAUDIT ENTRIES\n850\nUSERS\n8\nReset demo data\n\nDiscards every alert decision, case, SAR, onboarding and setting change, then reseeds.\n\nReset\nPublic data sources\nCountry reference data\njsDelivr · world-countries dataset, with a bundled fallback list\n47 countries\nFX rates\nopen.er-api.com · base USD · Dec 7, 00:02\nLive\nSession\nBuild\nAngular 15 · NgModules · RxJS 7\nStorage used\n1,615 KB\nTheme\nLight"
+  ✓  31 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:62:1 › system: text (595ms)
+PROBE officer apply enabled: true
+PROBE officer reset enabled: true
+  ✓  32 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:69:1 › system: officer (551ms)
+PROBE stored before apply: {"minLatency":0,"maxLatency":0,"failureRate":0,"persist":true}
+PROBE flaky: {"toast":"Mock API updated\n\n25% of requests will fail.","stored":{"minLatency":150,"maxLatency":550,"failureRate":0.25,"persist":true}}
+PROBE empty fields: {"enabled":true}
+PROBE empty applied: {"minLatency":0,"maxLatency":0,"failureRate":0,"persist":true}
+PROBE persist off: {"stored":{"minLatency":0,"maxLatency":0,"failureRate":0,"persist":false},"dbKept":false}
+  ✓  33 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:76:1 › system: apply (1.8s)
+PROBE reset question: "Reset all demo data?\n\nThis cannot be undone. The app will reload with freshly generated data.\n\nCancel\nReset and reload"
+PROBE after cancel: {"dbKept":true}
+PROBE after reset: {"path":"/admin/system","dbStored":false,"text":["AUDIT ENTRIES\n849"]}
+  ✓  34 [probe-old] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/probe.ts:96:1 › system: reset (2.3s)
+  ✘  29 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:94:3 › Audit trail › exports the current page as CSV (20.0s)
+  ✘  35 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:102:3 › Audit trail › audit records link back to the affected entity (20.0s)
+  ✘  36 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:111:3 › System & mock API › shows dataset counts from the deterministic seed (5.5s)
+  ✘  37 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:119:3 › System & mock API › public data sources report live data when the APIs respond (5.5s)
+  ✘  38 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:125:3 › System & mock API › presets fill the latency and failure fields (20.0s)
+  ✘  39 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:136:3 › System & mock API › rejects max latency below min latency (20.0s)
+  ✘  40 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:144:3 › System & mock API › applied settings are saved for the next session (20.0s)
+  ✘  41 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:154:3 › System & mock API › reset discards all changes and reseeds (20.0s)
+  ✘  42 [new] › ../risc-lab-migration-programme/.prime/tmp/RISC-62/sbs/e2e/admin.spec.ts:170:3 › System & mock API when public APIs are unreachable › falls back to bundled countries and FX rates (5.5s)
+  13 failed
+  29 passed (2.8m)

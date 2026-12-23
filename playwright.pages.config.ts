@@ -170,6 +170,40 @@ export const transactionDetailSpecs: RegExp[] = [
 	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
 ];
 
+// RISC-58, SAR filings list: e2e/sar.spec.ts's four "SAR register" specs and the /sar smoke and phone rows, in two
+// projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
+// acceptance tests. "SAR drafting", "SAR four-eyes review and filing" and the /sar/SAR-00501 rows wait for RISC-59.
+export const sarListSpecs: RegExp[] = [
+	/SAR register status strip counts every SAR by workflow state$/,
+	/SAR register clicking a status filters; clicking again clears$/,
+	/SAR register filters by jurisdiction and search$/,
+	/SAR register links to cases awaiting a SAR decision$/,
+	/Smoke: every route renders without errors \/sar$/,
+	/Mobile layout \/sar has no horizontal page scroll$/
+];
+
+// RISC-60, detection rules: e2e/rules.spec.ts's eleven specs (three "Detection rule library", eight "Rule editor") and
+// the /rules and /rules/R001 smoke and phone rows, in two projects of their own (each with this list as its grep),
+// because the lists above are pinned by earlier cards' acceptance tests. Each row is anchored with $, so /rules does
+// not select /rules/R001 (docs/cards/RISC-60.md, Plan).
+export const ruleSpecs: RegExp[] = [
+	/Detection rule library lists all ten rules with summary KPIs$/,
+	/Detection rule library enabling a rule versions it$/,
+	/Detection rule library disabling a rule needs explicit confirmation; cancelling keeps it on$/,
+	/Rule editor shows thresholds, definition and an empty backtest$/,
+	/Rule editor out-of-range thresholds are rejected and block publishing$/,
+	/Rule editor backtesting compares current and proposed thresholds without changing the rule$/,
+	/Rule editor publishing creates a new version$/,
+	/Rule editor discard reverts unsaved threshold changes$/,
+	/Rule editor navigating away with unsaved changes asks first$/,
+	/Rule editor "View alerts" opens the queue filtered by rule code$/,
+	/Rule editor multi-parameter rules render every threshold$/,
+	/Smoke: every route renders without errors \/rules$/,
+	/Smoke: every route renders without errors \/rules\/R001$/,
+	/Mobile layout \/rules has no horizontal page scroll$/,
+	/Mobile layout \/rules\/R001 has no horizontal page scroll$/
+];
+
 // RISC-61, user management: e2e/admin.spec.ts's five "Users & roles" specs and the /admin smoke and phone rows, in two
 // projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
 // acceptance tests. "Audit trail", "System & mock API" and the /admin/audit and /admin/system rows wait for RISC-62.
@@ -197,6 +231,29 @@ export const screeningListSpecs: RegExp[] = [
 	/Smoke: every route renders without errors \/screening\/history$/,
 	/Smoke: every route renders without errors \/screening\/watchlists$/,
 	/Transaction explorer details link to screening the counterparty$/
+];
+
+// RISC-62, audit trail and system settings: e2e/admin.spec.ts's four "Audit trail", six "System & mock API" and one
+// "…when public APIs are unreachable" specs, resilience's outage spec (it ends on /admin/system), and the /admin/audit
+// and /admin/system smoke and phone rows, in two projects of their own (each with this list as its grep), because
+// RISC-61's AC1 test requires `userManagementSpecs` to select none of the eleven.
+export const auditSystemSpecs: RegExp[] = [
+	/Audit trail records sign-ins and business actions, newest first$/,
+	/Audit trail filters by user, record type and free text$/,
+	/Audit trail exports the current page as CSV$/,
+	/Audit trail audit records link back to the affected entity$/,
+	/System & mock API shows dataset counts from the deterministic seed$/,
+	/System & mock API public data sources report live data when the APIs respond$/,
+	/System & mock API presets fill the latency and failure fields$/,
+	/System & mock API rejects max latency below min latency$/,
+	/System & mock API applied settings are saved for the next session$/,
+	/System & mock API reset discards all changes and reseeds$/,
+	/System & mock API when public APIs are unreachable falls back to bundled countries and FX rates$/,
+	/Fault tolerance API outages show a recoverable error state, and the admin can restore service$/,
+	/Smoke: every route renders without errors \/admin\/audit$/,
+	/Smoke: every route renders without errors \/admin\/system$/,
+	/Mobile layout \/admin\/audit has no horizontal page scroll$/,
+	/Mobile layout \/admin\/system has no horizontal page scroll$/
 ];
 
 const project = (name: string) => {
@@ -227,8 +284,14 @@ export default defineConfig({
 		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use },
 		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
 		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
+		{ name: 'sar-list-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarListSpecs, use: project('desktop').use },
+		{ name: 'sar-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarListSpecs, use: project('mobile').use },
+		{ name: 'rules-desktop', testMatch: ['**/rules.spec.ts', '**/resilience.spec.ts'], grep: ruleSpecs, use: project('desktop').use },
+		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use },
 		{ name: 'admin-users-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: userManagementSpecs, use: project('desktop').use },
 		{ name: 'admin-users-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: userManagementSpecs, use: project('mobile').use },
-		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use }
+		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use },
+		{ name: 'admin-system-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: auditSystemSpecs, use: project('desktop').use },
+		{ name: 'admin-system-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: auditSystemSpecs, use: project('mobile').use }
 	]
 });
