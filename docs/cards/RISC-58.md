@@ -331,3 +331,34 @@ Verify found every criterion holding on `e9dd2f1` but the branch conflicting wit
 
 - Local on `60400c6`: acceptance 253 of 253 (`node --test tests/acceptance/*.test.mjs`); `npm run check` 0 errors, 0 warnings.
 - Pipeline on `60400c6` (pull_request event): see the done comment and PR 26's checks; it is the proof for AC6.
+
+## Verify, Tess (verifier 1 of 1), 2026-12-23
+
+Note line: none in the brief. Lessons file: none exists.
+
+Pipeline: PR 26, CI run 51299054452 on 4e573da, success (acceptance, check, typecheck:e2e, build, unit 2942/2942 in 157 files, e2e 140+139+16+19+15 passed).
+Red run: 50876094912 on 57c54b4, failure (AC3 rules spec 198 of 200 failing before the build).
+
+| Criterion | Tests | Run | Result |
+|---|---|---|---|
+| AC1 old SAR register specs | e2e/sar.spec.ts SAR register x4 in sar-list-desktop; RISC-58-AC1 file checks x6 | 51299054452 | pass |
+| AC2 /sar smoke, phone row, role guard | resilience /sar smoke, ref-mobile /sar phone, shell-navigation role tests, risc-58-sar-navigation guards x5; RISC-58-AC2 x5 | 51299054452 | pass |
+| AC3 filter rules | src/acceptance/risc-58/AC3-sar-list-rules.spec.ts (200) | 51299054452 | pass |
+| AC4 requests and failure handling | AC4-page-guards (24), AC4-page-requests (58), AC4-page-wiring (18), e2e risc-58 deep-link/sort, filter-again, navigation | 51299054452 | pass |
+| AC5 strict type check, style budget | RISC-58-AC5 x3, Check step | 51299054452 | pass |
+| AC6 existing tests unchanged | RISC-58-AC6 x2, full suite | 51299054452 | pass |
+
+Side by side (old reference cba2465 build against head 4e573da build, driven in Chromium): 99 cases (60 addresses, 28 user actions, 4 personas, signed out, every request failing, slow back end) in en-US/UTC and ar-EG/Asia/Kolkata; compared URL, title, h1, status strip, search box, selects, visible buttons, table headers with aria-sort, rows, alert, toasts, main text, page errors. No mask. Same 15 differing fields in both locales:
+- SAR id link and row click open the editor placeholder: accepted (Plan answer item 2).
+- Analyst sent to /dashboard sees the dashboard placeholder: the dashboard's own card, not this one.
+- Not accepted on this card: (1) /sar?q=a+b stays as typed; old rewrote it to q=a%20b. Same search and rows. (2) Every request failing: old logs an uncaught "ERROR" to the console, new logs nothing; screen identical.
+Extra probe, focus, scroll and history over 8 steps: same, except (3) Next page from the bottom of the list: old scrolls to the top (0), new keeps the position (442). The same holds on cases, alerts, customers and transactions on main.
+Main against head (b2ee9d3 vs 4e573da): /sar/SAR-00501, /sar/SAR-00999, /cases, /cases/CS-02051, /dashboard and Draft SAR from CS-02046: same.
+Instrument: three AC3 golden address entries (search a b, a+b, a&b=c) match my own recording from the old app, raw.
+
+Sensitivity (blind mutants, scripts in my scratch folder):
+- Undo page and service: AC4 suites fail (100 of 300). Undo service alone: 100 fail.
+- List rules module, 20 operator mutants against AC3: 14 killed; 2 type-only, killed by npm run check; 4 survive with no change over 292 public-API calls and the 99-case run (equivalent over that sweep).
+- Page, 24 operator mutants against the card's unit tests: 20 killed; 4 survive with no change over the 99-case run and the focus/scroll probe.
+
+For the accept question: nothing beyond the three differences above.
