@@ -627,3 +627,20 @@ Build's exit criteria hold on `c13e76e` (pipeline 51076956598 green: acceptance 
 + 19 + 15; the pull request is mergeable with main). The move to Ready for review was refused: that stage is full
 (RISC-58, RISC-61). Decisions: the fix stays in the editor page, not `api.ts`. Open items: none. Next step: when
 Ready for review has room, move RISC-60 there with no further work. Waits on no card.
+
+## Build, after the blind review, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+The blind reviewer sent back one fault: AC6 (`tests/acceptance/RISC-60-AC6-tests-unchanged.test.mjs`) diffs main's
+tip against HEAD, so once RISC-61 merged (main `366b1a3`) it listed `e2e/admin.spec.ts` and `src/acceptance/risc-61/*`
+as removed. The test is left unchanged (acceptance tests stay as Test design wrote them); the branch is brought up to
+date instead, which is what the test expects.
+
+1. **Merge of main** (`657ef75`): `playwright.config.ts` ignores both `rules.spec.ts` and RISC-61's `admin.spec.ts`;
+   `playwright.pages.config.ts` keeps `ruleSpecs`, `rules-desktop`, `rules-phone` beside RISC-61's
+   `userManagementSpecs`, `admin-users-desktop`, `admin-users-phone`. Nothing else conflicted.
+2. **Proof.** Locally on `657ef75`: `node --test tests/acceptance/*.test.mjs` 222/222, AC6 included. Pipeline run
+   51257270707 on `657ef75` green: acceptance 222, build 2, unit 2606 (149 files), e2e 127 + 117 + 16 + 19 + 15.
+   Pull request 28 is ready for review and MERGEABLE.
+
+Note for later cards: AC6 compares with main's current tip, so it goes red whenever main gains a test file this
+branch lacks; a branch waiting in review needs main merged again before it is accepted.
