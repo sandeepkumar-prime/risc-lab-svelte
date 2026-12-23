@@ -1,0 +1,20 @@
+{
+ "verdict": "KILLED",
+ "recipe": {
+  "patch": null,
+  "edits": [
+   {
+    "file": "src/routes/(app)/admin/+page.svelte",
+    "search": "\t\t\t// The request layer has shown the error.\n\t\t\t() => (busyId = '')",
+    "replace": "\t\t\t() => {\n\t\t\t\tbusyId = '';\n\t\t\t\tusers = users!.map((u) => ({ ...u }));\n\t\t\t}"
+   }
+  ],
+  "test": "cp -Rc /Users/sandeep.kumar/Prime/risc-lab-migration-programme/.prime/tmp/RISC-61/work/node_modules node_modules && npx svelte-kit sync && npx vitest --run src/acceptance/risc-61",
+  "test_name": "a failed role change toasts"
+ },
+ "details": [
+  "baseline: passes on the unmodified copy",
+  "guard removed: the run failed (exit 1) and names 'a failed role change toasts'",
+  "      step           locator   start  duration  location\n      svelte.render  page     +156ms         -  src/acceptance/risc-61/AC4-page-behaviour.svelte.spec.ts:55:16\n    \n    \u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af"
+ ]
+}
