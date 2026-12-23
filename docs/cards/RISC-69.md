@@ -247,7 +247,7 @@ Spec `tess-repro3.spec.ts` in my evidence folder, against any build with `BASE_U
 ### Side by side (old app cba2465, main b2ee9d3, head merged with main)
 
 18 pages, each: open, a tab, first link in the content then Back and Forward, sidebar link then Back; window 1440 x 400 (`tess-probe.spec.ts`). Head matches the old app on every Back and Forward, apart from the transactions case above and two that main shares:
-- Clicking a link to the page already shown (the Users link on `/admin`, Screening on `/screening`): old app keeps the scroll, new app goes to the top. On main too, so not this change; outside every criterion.
+- Clicking a link to the page already shown (the first link in the content of `/admin` and of `/screening` points to the page itself): old app keeps the scroll, new app goes to the top. On main too, so not this change; outside every criterion.
 - Dashboard and SAR pages are not built yet (empty in main and head).
 Main against head: head reaches the top after Back and Forward on every page where main stayed low (customers, alerts, cases, transactions, rules, admin, screening, detail pages).
 The card's own spec run against the old app passes 33/33, so the tests describe the old behaviour.
