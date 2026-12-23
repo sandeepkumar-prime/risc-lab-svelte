@@ -452,3 +452,16 @@ Runs here on the source of `1f10d92` with that test (Node 24, Chromium); logs in
 
 The E2E suites were last run here on `1f10d92` (all pass, above); the source has not changed since, and the pipeline on
 the final commit runs them.
+
+Pipeline on `f174e59` (the test change), success, every step:
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51241104703. Acceptance 223 and build output 2;
+unit 2533 in 145 files; E2E 127 + 118 + 16 + 19 + 15 = 295 (279 before + this card's 16). This note is the only change
+after it; the pipeline on that last commit is linked in the done comment.
+
+Pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/31 marked ready for review. Source 482 lines,
+over the programme's 400 (above); a reviewer should expect two pages that follow the old templates line for line.
+
+### Exit criteria (Build)
+
+- Pipeline on the latest commit passes, acceptance tests unchanged except the one line the person asked for (RISC-Q137).
+- Pull request ready for review.
