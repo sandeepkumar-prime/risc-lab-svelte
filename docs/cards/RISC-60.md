@@ -647,3 +647,103 @@ date instead, which is what the test expects.
 
 Note for later cards: AC6 compares with main's current tip, so it goes red whenever main gains a test file this
 branch lacks; a branch waiting in review needs main merged again before it is accepted.
+
+## Verify, Verify (Tess), 2026-12-23, third run
+
+Checked main `75c35fe` against the pull request head `2430eaa` (PR #28, mergeable, head contains main). Briefed from the
+card description, the person's three answered questions, `.prime/facts.md` and the build files. The criteria text was
+read from this file's two "Proposed criteria" sections only, the ones the person's first answer names. No `Note:` line
+was in the brief. Verdict: every criterion holds, accept.
+
+Disclosure: while making the "change undone" mutant, a `git diff` I meant to write to a file printed the rules pages'
+change to my screen. The side-by-side runs below were finished before that. Only the mutants came after, and mutants
+may be written from the source.
+
+### Criteria (pipeline run 51260168276 on `2430eaa`, success)
+
+| Criterion | Test | Result |
+|---|---|---|
+| AC1 | `e2e/rules.spec.ts` (byte-identical to risc-lab `cba2465`, checked with `cmp`), 11 tests in `rules-desktop` | 11 passed |
+| AC2 | `/rules`, `/rules/R001` smoke rows (`rules-desktop`) and phone rows (`rules-phone`) | 4 passed |
+| AC3 | `src/acceptance/risc-60/AC3-*` (rules, page, guards) | passed (unit step 2642/2642) |
+| AC4 | `src/acceptance/risc-60/AC4-*` (rules, page, guards, verify, zero latency) | passed |
+| AC5 | `npm run check`, component style budget, `RISC-60-AC5-reference-gates` | passed |
+| AC6 | `RISC-60-AC6-tests-unchanged`, whole pipeline | passed. Only test configs changed among existing files: `rules.spec.ts` is added to `testIgnore` and two `rules-*` projects are added |
+
+Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50993350462 (AC3 and AC4 tests failing
+before the build). Local rerun of the card's unit and component tests on the head: 109/109.
+
+### Side by side (my own probe, Playwright, desktop 1440x900)
+
+- The old app was risc-lab `cba2465`'s production build. The new app was the head's production build, made in a fresh
+  clone. Each was served by its own server.
+- Inputs: 46 scenarios, 187 snapshots, all run on both apps.
+  - Role guard for four personas.
+  - Every switch on the list: enable, and disable with Cancel and then confirm. Escape on the question. Reload.
+  - Failed enable, failed disable and failed list load. A fault was forced by holding `Math.random` at 0 with a
+    failure rate of 0.5, and at 0.99 otherwise.
+  - Each of the ten editors and R999.
+  - R001 threshold sweep over 14 values: empty, 0, -1, 999, 1000, 1001, 9999.5, 10000, 99999, 100000, 100001, 1e3,
+    1e6 and 0010000.
+  - min-1, min, max and max+1 for every threshold of every rule.
+  - Description lengths 0, space, 399, 400, 401. A severity change, and a value typed back to the saved one.
+  - A backtest for each of 30, 60, 90 and 180 days, untouched, then Discard. A failed backtest.
+  - Publish of every field on R002, then reload. A failed publish. Publish twice.
+  - Leave after a lookback change only, and after an edit. "View alerts".
+- Compared, separately for each snapshot: the main region's text, toasts, dialogs, number inputs and sliders (value,
+  min, max, step), switches, the main region's buttons with enabled state, selects, and the stored mock database (the
+  rules and the last three audit records).
+- Masks: month-name dates, clock times and "n ago" in text. ISO timestamps in stored data. Runs of spaces collapsed.
+- Result: text, toasts, dialogs, buttons, switches and stored data match in every snapshot. The differences, by kind:
+  1. The slider follows the number box (108 snapshots). Moving the slider by keyboard also moves the box (3
+     snapshots). This is accepted: answer 2, item 1.
+  2. The select's DOM option values read "2: 90" in Angular and "90" in Svelte. This is Angular's hidden value
+     encoding. The labels, the chosen option and the requests sent are the same, and no user sees it.
+  3. An analyst or investigator sent to `/dashboard` sees main's placeholder dashboard. The "Access restricted" toast
+     and the URL are the same. The dashboard is not part of this card.
+- Environment: the same 5 scenarios under locale ar-EG and time zone Asia/Kolkata on both apps. The same differences,
+  kinds 1 and 2, and nothing else.
+- Main against head on pages outside the rules area that the change touches through shared code (`api.ts`,
+  `format.ts`, alert detail): 13 routes and 40 alert detail pages, for admin, officer and analyst, 159 pages in all.
+  They are identical once clock times are masked. Without the mask, seed times differ by one minute, because the two
+  runs were a minute apart.
+- Instrument: the card's tests compare with no expected files, so there was nothing to regenerate.
+- Not probed: browser Back with unsaved changes, and keyboard focus after a switch. Both are accepted (answer 2, item 2,
+  and answer 3).
+
+### Sensitivity check (mutants of my own, in a fresh clone, `npx vitest --run src/acceptance/risc-60`)
+
+All 23 were killed:
+
+- M0, the change undone, with the rules pages and the rule service as on main: 104 tests fail. The head's
+  `rules-desktop` and `rules-phone` e2e projects run against main's build: 15 of 15 fail.
+- AC3 mutants:
+  - The enable toast title.
+  - The disable question title.
+  - Enabling sends more than `{ enabled }`.
+  - Disabling without asking.
+  - A failed save keeps the switch.
+  - Cancel leaves the switch off.
+  - The colour boundary at 70.
+  - The tone boundary at 60.
+- AC4 mutants:
+  - The "Backtest failed" text.
+  - The description limit at 401.
+  - The description not required.
+  - The slider step boundary.
+  - Lookback default 30.
+  - The backtest ignores the lookback.
+  - Current uses proposed.
+  - The range message without grouping.
+  - Publish drops the description.
+  - Discard keeps the backtest.
+  - A lookback change counts as an edit.
+  - An empty threshold is accepted.
+  - A value typed back is not an edit.
+  - Publish sends the saved thresholds.
+
+The clone is restored. The recipes and failing test names are kept in my scratch folder (`sens-results.json`).
+
+### Gaps
+
+None inside a criterion. Outside them: nothing to name in the accept question.
