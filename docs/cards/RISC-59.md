@@ -180,3 +180,39 @@ Tests committed at `e73175d`, before any build; main merged in at `a8b5e56` (RIS
 - Pipeline on `a8b5e56`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51141885273, failure at its first step, "Acceptance checks", on exactly the two RISC-58 AC1 checks of the clash (RISC-Q135). The pipeline stops there, so it cannot show the unit and e2e red: **exempt for that reason**, shown locally instead. It turns green only once RISC-58's narrowed test is merged in here.
 - AC3's expected values are read from the old code; every validation and checklist value was cross-checked against the real `@angular/forms` 15.2.10 building the old form (`docs/cards/RISC-59-sbs/angular-forms-check.mjs`, output `angular-forms-check.json`, installed in the scratch folder only): all agree, including load clearing touched (fresh read 1).
 - Contract for the build: `src/acceptance/risc-59/modules.ts` (the module's exports) and `harness.svelte.ts` (what the page calls).
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+Earlier runs (lead-rajat.manik) built tasks 2 and 3 (`aebbec5` service and module, `f7b8e0a` page) and the sensitivity check (`0527f32`, `fe834ec`) and wrote no Build section; this run reads them, records them here and checks the final commit.
+
+### Sensitivity check (task 4, second half)
+
+`docs/cards/RISC-59-mutants/run.py`, 66 hand-picked mutants of `sar-editor.ts` and `+page.svelte` against the AC3 and AC4 unit specs. Round 1 (`results-round1.txt`): 56 killed, 10 survived. Six closed by new AC4 tests (`0527f32`; `results-rerun.txt`: 34, 35, 37, 38, 56, 66 all killed). Four equivalent:
+- 12 (amount's NaN guard) and 64 (`!disabled` on a touched message): conditions no input reaches; removed from the code in `0527f32`.
+- 30 (`i === index` to `i <= index` in `stepClass`): the line before already returns for `i < index`, so both read the same.
+- 47 (`if (!saved) return;` in Submit): without it `saved.id` throws inside the `try`, which returns, so still no submit request is sent. Kept for clarity.
+Score: 62 of 62 non-equivalent mutants killed.
+
+### Changes to the acceptance tests after Test design
+
+- AC3 spec: one `beforeAll` that warms the module's first import with a 60 s timeout (a slow first transform timed out at 5 s); no assertion changed.
+- AC4 spec: four tests added for the sensitivity gaps (a stale failed load, a fresh form on a new id, the approved SAR's reviewer buttons, the error state's title); none of the earlier tests changed.
+
+### The final commit `fe834ec`
+
+- Pipeline: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51169507935, **failure** at its first step, "Acceptance checks", on exactly the two RISC-58 AC1 checks of the clash (RISC-Q135); 239 of 241 otherwise pass. The steps after it did not run. Log: `.prime/tmp/RISC-59/logs/ci-fe834ec.log` in the programme folder.
+- Local stand-in for the rest (macOS, Node in `npm ci`'d worktree, the pipeline's own commands, not a clean container): acceptance 239 of 241 (the same two); `npm run check`, `typecheck:e2e`, build pass; build output 2 of 2; unit 2,837 of 2,837 in 147 files (this card's AC3 and AC4 among them); e2e main 138, pages 121 (this card's 13 editor, smoke and phone specs among them), onboarding 16, alert detail 19, profile 15, none failed. Logs: `.prime/tmp/RISC-59/logs/` (`standin-summary.txt`, one log per step).
+- So every one of this card's tests passes on `fe834ec`; what fails is RISC-58's own test, which this card may not change (SA-2, AC6).
+
+### Exit criteria
+
+- Pipeline passes on the latest commit, acceptance tests unchanged: **not met**, for a reason outside this card: RISC-58's AC1 test (above). RISC-58 is in Ready to build with the person's instruction to narrow lines 69 and 74 (rajat.manik, 2026-12-22 18:38); its branch head is still `3bb063c`, without the fix.
+- Pull request ready for review: not done, on purpose. AC6 needs the pipeline green on the final commit, and the merge order (RISC-Q133 item 3) offers this card only after RISC-58 merges, so PR #30 stays a draft.
+
+### Checkpoint
+
+- Learned: build and sensitivity are complete; all of this card's tests pass on `fe834ec`; the only red is RISC-58's two AC1 checks.
+- Decided: stop in Build rather than move to Ready for review with a red pipeline that a reviewer would send back.
+- Open: task 4's first half (merge in RISC-58's fixed head, or main once RISC-58 lands); task 5.
+- Next step: when RISC-58's narrowed test is on its branch or on main, merge it into `card/RISC-59` (a config conflict in `playwright.pages.config.ts` is likely: keep both lists and project sets), run `node --test tests/acceptance/*.test.mjs`, push, read the pipeline, then mark PR #30 ready and move to Ready for review with `--release`.
+- Waits on: RISC-58 (no `blocks` link, by the person's choice): its narrowed AC1 test.
