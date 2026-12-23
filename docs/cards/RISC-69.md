@@ -188,3 +188,28 @@ Red, before the build:
   failure is the scroll (`scrollY` 284 to 1750, expected 0). The 5 that pass are screening history and admin audit
   (Back within and from another page) and watchlists (Back from another page): those pages patch the scroll on their
   own today, and the tests guard them when the patches go in Build.
+
+## Build, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+Built in 1c9040d, as the design: `src/lib/layout/scroll-to-top.ts` (`afterNavigate` to 0,0; a `popstate` listener to
+0,0 one tick later, removed on destroy; no focus call), called once from `src/routes/+layout.svelte`. The scroll code in
+screening history, watchlists and admin audit is gone (and watchlists' now unused `onMount` import); the comments in
+customers, transactions, alerts, screening history and admin audit now say `reset: false` keeps the focus and the
+shell's rule takes the scroll. The onboarding wizard's step scroll is untouched. No test file changed.
+
+Proof, pipeline on 1c9040d, success: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51268765026
+
+- acceptance 227 (223 + RISC-69's 4), build output 2, unit 2533 in 145 files, all passing;
+- e2e 160 + 118 + 16 + 19 + 15 = 328 passing (main config's 127 + RISC-69's 33), RISC-57's scroll tests among them.
+
+Locally: `npm run check` and `npm run typecheck:e2e` clean; the RISC-69 spec and RISC-57's two scroll specs 38 of 38.
+
+### Sensitivity check (each mutant of the helper, against `e2e/risc-69-scroll.spec.ts`, desktop)
+
+| Mutant | Result |
+|---|---|
+| no `afterNavigate` scroll | 27 failed, 6 passed (the 6: Back between shallow entries on alerts and cases is the `popstate` path; the rest are the Back-from-another-page and filter cases the popstate timer also reaches) |
+| no `popstate` listener | 2 failed: AC2 Back to the earlier page of alerts and of cases (shallow entries) |
+| focus reset after each navigation | 16 failed: every AC1 test that checks the focus |
+
+Each part of the rule is needed and each is caught; AC3's file test also fails on the first and second mutants.
