@@ -641,6 +641,9 @@ date instead, which is what the test expects.
 2. **Proof.** Locally on `657ef75`: `node --test tests/acceptance/*.test.mjs` 222/222, AC6 included. Pipeline run
    51257270707 on `657ef75` green: acceptance 222, build 2, unit 2606 (149 files), e2e 127 + 117 + 16 + 19 + 15.
    Pull request 28 is ready for review and MERGEABLE.
+3. **Main moved again** (RISC-62 merged, `75c35fe`) while that ran; merged with no conflict. Locally after it:
+   acceptance 237/237 (RISC-62's included). The pipeline on the commit with this line is the final proof; its run
+   is named in the done comment.
 
 Note for later cards: AC6 compares with main's current tip, so it goes red whenever main gains a test file this
 branch lacks; a branch waiting in review needs main merged again before it is accepted.
