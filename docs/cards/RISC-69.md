@@ -224,3 +224,42 @@ Each part of the rule is needed and each is caught; AC3's file test also fails o
 - Next step, nothing else: when Ready for review has room, claim the card and run
   `relay card move RISC-69 "Ready for review" --note "Build done; waited for room"` (or `prime-done` Build to Ready for
   review with `--release`), then release. No code or test work is open. Waits on no card.
+
+## Verify, Verify (tess, lead-rajat.manik), 2026-12-23
+
+Verdict: SEND BACK to Ready to build. AC2 fails on one path: Back to the transactions list from a customer opened from a row does not end at the top.
+Checked: main b2ee9d3, head 61848d2 (pull request #32), one verifier (contained, RISC-Q140 item 2).
+Source-blind: I did not read the change, the earlier sections of this file, the builder's comments or the pull request description. Criteria from RISC-Q140 (answered "as written", the criteria block of the Plan section) and RISC-Q122.
+
+### Per criterion
+
+| Criterion | Test | Pipeline on head 61848d2 | My own runs | Result |
+|---|---|---|---|---|
+| AC1 lists go to the top after Next/Previous page, filter, sort, page size, focus kept | `e2e/risc-69-scroll.spec.ts` AC1 (20 tests) | run 51272414232: pass | pass on head+main; same 20 fail on main (change undone); pass on the old app | holds |
+| AC2 Back ends at the top on the list pages | `e2e/risc-69-scroll.spec.ts` AC2 (13 tests) | pass | **fails** on a path the tests do not take: `/transactions`, open a customer from a row, Back: window ends at 562 px (400 px high window) or 133 px (700 px high); old app 0. 6 of 6 runs, Playwright's own click too. 900 px high: 0 | **fails** |
+| AC3 one shared rule, no page scrolls on its own except onboarding | `tests/acceptance/RISC-69-AC3-one-rule.test.mjs` | pass | my own search of `src`: only the helper and the onboarding page scroll (main: audit, history, watchlists, onboarding) | holds |
+| AC4 existing tests unchanged and pass, pipeline green | `RISC-69-AC4-tests-unchanged.test.mjs`, whole pipeline | run 51272414232: every step green; red runs 51267580378, 51267836369 (AC3 checks only; acceptance step stops the job before e2e) | acceptance 241/241 on head merged with main b2ee9d3 (local); check, typecheck, build, build output pass | holds on head; main has moved since the run (RISC-60 merged), merge is clean |
+
+### The AC2 failure (reproduce)
+
+Spec `tess-repro3.spec.ts` in my evidence folder, against any build with `BASE_URL`: log in as analyst, window 1440 x 700, `/transactions`, click the customer link in the last row, Back, wait 2.5 s: `window.scrollY` is 133 (old app 0). The window is at 0 for about 0.6 s after Back, then moves down; focus is on the body, so it is not focus restoration. The same happens on main, so the cause predates this card, but AC2 names transactions among the four lists, and the card's AC2 test only goes Back from the dashboard. Customers, alerts, cases, screening history and admin audit end at the top on the same path, at 400, 700 and 900 px.
+
+### Side by side (old app cba2465, main b2ee9d3, head merged with main)
+
+18 pages, each: open, a tab, first link in the content then Back and Forward, sidebar link then Back; window 1440 x 400 (`tess-probe.spec.ts`). Head matches the old app on every Back and Forward, apart from the transactions case above and two that main shares:
+- Clicking a link to the page already shown (the Users link on `/admin`, Screening on `/screening`): old app keeps the scroll, new app goes to the top. On main too, so not this change; outside every criterion.
+- Dashboard and SAR pages are not built yet (empty in main and head).
+Main against head: head reaches the top after Back and Forward on every page where main stayed low (customers, alerts, cases, transactions, rules, admin, screening, detail pages).
+The card's own spec run against the old app passes 33/33, so the tests describe the old behaviour.
+
+### Sensitivity
+
+- Change undone (main build + the card's tests): 28 of 33 e2e fail, all on the scroll position; AC3 checks fail 2/2.
+- Mutant 1, the root layout's call removed: 33 of 33 e2e fail; AC3 fails.
+- Mutant 2, the Back-and-Forward listener line commented out: 2 e2e fail (Back to the earlier page of alerts and of cases); the AC3 check passes, because its pattern also matches a commented-out line (instrument note, not a criterion failure).
+
+### Environment notes
+
+Unit and e2e runs on this machine's Windows disk time out under load; a container run of the whole pipeline on head merged with main failed 23 e2e tests in alert detail, routes and queue specs and 2 unit tests by timeout. Rerun locally at two workers, those five e2e files pass 56/56 on head merged with main. Not counted against the card.
+
+Evidence folder: `.prime/tmp/RISC-69-tess/` in the programme folder (`scripts/` for my specs, `out/` for results).
