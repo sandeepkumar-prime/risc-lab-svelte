@@ -20,10 +20,25 @@ export interface MockSettings {
 	persist: boolean;
 }
 
+/** The demo data the mock back end holds: the system page reads its seed line and the nine counts (RISC-62). */
+export type MockDbState = {
+	version: number;
+	seededAt: string;
+	users: User[];
+	customers: unknown[];
+	transactions: unknown[];
+	alerts: unknown[];
+	cases: unknown[];
+	sars: unknown[];
+	watchlist: unknown[];
+	screenings: unknown[];
+	audit: unknown[];
+} & Record<string, unknown>;
+
 /** The in-browser database behind the mock back end. */
 export interface MockDb {
 	settings: MockSettings;
-	state: { users: User[] } & Record<string, unknown>;
+	state: MockDbState;
 	reset(): void;
 	updateSettings(patch: Partial<MockSettings>): void;
 	flush(): void;
