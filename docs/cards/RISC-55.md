@@ -319,3 +319,23 @@ The new tests pass on the page as it was already built, so they have no red run 
 ### Pipeline
 
 `npm run check` has 0 errors in the same image. The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
+
+## Build after the fourth blind review, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+The blind reviewer found that greeting by the UTC hour (`getUTCHours()`) left all 39 card unit tests green, because every page test ran in a UTC browser. The page is unchanged; a test is added.
+
+- New file `src/acceptance/risc-55/local-time/AC2-greeting-local-hour.svelte.spec.ts` (3 tests, AC2). It runs in the three zone projects of `vite.config.ts` that RISC-28 made (Pacific/Kiritimati UTC+14, America/New_York UTC-4, Australia/Adelaide UTC+9:30), so 9 runs. At 09:00, 14:00 and 20:00 local time it expects morning, afternoon and evening, and first asserts that the UTC hour would give another greeting, so each run can tell the two clocks apart.
+- `vite.config.ts`: the zone projects also include `src/acceptance/risc-55/local-time/**`, and the plain `client` project leaves it out. No other project changes.
+- Main (RISC-61, user management) merged in, commit `1f95273`: `playwright.config.ts` ignores both `dashboard.spec.ts` and `admin.spec.ts`; `playwright.pages.config.ts` keeps main's projects and adds the two dashboard ones, as the reviewer asked.
+
+### Sensitivity
+
+On this machine: the page as built passes 9 of 9; with `getHours()` changed to `getUTCHours()` all 9 fail (for example Kiritimati 09:00 shows "Good evening, Priya"); restored afterwards.
+
+### Local runs
+
+Full `vitest --run`: 151 files, 2545 tests pass. `npm run check`: 0 errors. `node --test tests/acceptance/*.test.mjs`: pass. Logs in `.prime/tmp/RISC-55/` in the programme folder.
+
+### Pipeline
+
+The pipeline on the branch's last commit, which carries this section, is linked from the card's Build comment and from pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/23.
