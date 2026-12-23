@@ -200,6 +200,24 @@ describe('AC4 Save draft only when the form changed', () => {
 	});
 });
 
+describe('AC4 a subject name is checked once it is left', () => {
+	// The old template shows "Name is required." under a subject's name once that control is touched (blurred) and
+	// empty, before any submit (risc-lab cba2465, sar-editor.component.html line 78). After the blind review (finding 2).
+	it('AC4 blurring an empty subject Name shows "Name is required.", and nothing shows before the blur', async () => {
+		const c = await shown(sar({ subjects: [{ name: '', role: 'Primary subject', idNumber: 'P-123' }] }));
+		const name = field<HTMLInputElement>(c, 'Name *');
+		expect(name.value).toBe('');
+		expect(errorTexts(c)).toEqual([]);
+		name.focus();
+		await settle();
+		expect(errorTexts(c)).toEqual([]);
+		name.blur();
+		await settle();
+		expect(errorTexts(c)).toEqual(['Name is required.']);
+		expect(stub.log).toEqual(['get']);
+	});
+});
+
 describe('AC4 Submit', () => {
 	it('AC4 an incomplete form is refused before any request, with the toast and every message shown', async () => {
 		const error = vi.spyOn(toast, 'error');
