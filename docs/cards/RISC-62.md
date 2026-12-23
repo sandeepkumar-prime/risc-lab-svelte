@@ -431,3 +431,24 @@ Not done yet: the side by side again (task 5), which waits on the answer only be
   rerun the side by side (`docs/cards/RISC-62-sbs/`), pipeline green, pull request ready, move to Ready for review.
   If the person says otherwise, follow it.
 - Waits on: a person's answer; no card.
+
+### The answer (RISC-Q137, sandeep.kumar, 2026-12-23 03:39 UTC), and the rest of Build
+
+The default was declined: "Do not add the set-up lines. Change the storage test to expect what the old app shows (0 KB
+after the demo data is deleted), so the card matches the old app". So line 165 of `AC4-system-page.svelte.spec.ts` now
+reads `expect(dd(c, 'Storage used')).toBe('0 KB')`, with a comment naming the answer; nothing else in any test changed.
+That answer is the person's consent to change this one acceptance test. Main has not moved (`366b1a3`).
+
+Runs here on the source of `1f10d92` with that test (Node 24, Chromium); logs in `.prime/tmp/RISC-62/b2-*.log`:
+
+| Check | Result |
+|---|---|
+| `npm run check` | 0 errors |
+| node acceptance and build tests | 225 of 225 |
+| `npm run test:unit` | 2533 of 2533, 145 files (RISC-62's four: 36 of 36) |
+| Sensitivity 5 again (`refresh()` without the 400 ms reading) | the storage test fails, `expected '0 KB' to be '1,615 KB'` (its line 178), so it is now caught by the committed test; undone after |
+| Side by side, the 17 reference checks (`old`, `new`, `old-phone`, `new-phone`) | 17 of 17 on each side |
+| Side by side, the 16 probes of Assess and Plan (`probe-old`, `probe-new`) | every output the same, except the Build line (known difference 1, intended) |
+
+The E2E suites were last run here on `1f10d92` (all pass, above); the source has not changed since, and the pipeline on
+the final commit runs them.

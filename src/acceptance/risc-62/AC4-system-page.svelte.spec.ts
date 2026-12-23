@@ -161,8 +161,10 @@ describe('RISC-62 AC4 the system page, the form', () => {
 
 	it('AC4 storage used reads 0 KB at once when persistence is turned off and applied, and comes back after the delayed save', async () => {
 		const c = await open();
+		// The set-up's mockDb.reset() deleted the stored demo data and nothing is stored until the next write, so the old
+		// page reads 0 KB here too (RISC-Q137: expect what the old app shows).
 		expect(dd(c, 'Storage used')).toBe(kb());
-		expect(dd(c, 'Storage used')).not.toBe('0 KB');
+		expect(dd(c, 'Storage used')).toBe('0 KB');
 		persist(c).click();
 		await settle();
 		button(c, 'Apply settings').click();
