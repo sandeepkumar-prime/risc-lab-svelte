@@ -1,14 +1,15 @@
 // RISC-58 AC1, the part a file check can prove: the old app's e2e/sar.spec.ts is in the app byte for byte (git blob
 // hash at risc-lab cba2465); the pages run's `sar-list-desktop` project, whose grep is `sarListSpecs`, selects its
 // four "SAR register" specs; the eleven "SAR drafting" and "SAR four-eyes review and filing" specs and the
-// /sar/SAR-00501 smoke and phone rows stay deferred for RISC-59 (no list of any run selects them, and the main run
-// leaves sar.spec.ts out); no other list or project selects the four, so each runs once. That the four pass is the
-// pipeline's "E2E tests" step on the card's last commit.
+// /sar/SAR-00501 smoke and phone rows stay deferred for RISC-59 (neither of this card's projects selects them, and
+// the main run leaves sar.spec.ts out); within this card's own list and projects each of the four runs once. Other
+// cards' lists and projects are theirs to check (RISC-Q135: RISC-59 runs the editor specs in projects of its own).
+// That the four pass is the pipeline's "E2E tests" step on the card's last commit.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { packageJson, text } from './files.mjs';
 import { blob } from './risc29-pages.mjs';
-import { CONFIGS, DESKTOP, LIST, PAGES_CONFIG, PHONE, block, otherSelectingLists, patterns, pick, projectNames, runsIn, selected } from './risc58-sar-list.mjs';
+import { DESKTOP, LIST, PAGES_CONFIG, PHONE, block, patterns, runsIn, selected } from './risc58-sar-list.mjs';
 
 const SPEC = 'e2e/sar.spec.ts';
 const REFERENCE_BLOB = '75e4422dfd862869641c79a6d9729c8d26e91e12'; // risc-lab cba2465 e2e/sar.spec.ts
@@ -66,19 +67,19 @@ test('AC1 sarListSpecs selects the four register specs, every pattern anchored',
 	for (const p of list) assert.match(p.source, /\$$/, `${p} is anchored with $`);
 });
 
-test('AC1 the editor specs and the /sar/SAR-00501 rows stay deferred for RISC-59: no list of any run selects them', () => {
+test('AC1 the editor specs and the /sar/SAR-00501 rows stay deferred for RISC-59: neither of this card\'s projects selects them', () => {
 	assert.deepEqual(selected(DEFERRED), [], LIST);
-	for (const [name, list] of otherSelectingLists()) assert.deepEqual(pick(list, DEFERRED), [], name);
+	for (const project of [DESKTOP, PHONE]) {
+		assert.match(block(project), new RegExp(`grep:\\s*${LIST}\\s*,`), `${project} selects by ${LIST} alone`);
+		assert.doesNotMatch(block(project), /grepInvert/, `${project} sets no grepInvert`);
+	}
 });
 
-test('AC1 no other list or project runs the four, so each runs once', () => {
-	for (const [name, list] of otherSelectingLists()) assert.deepEqual(pick(list, REGISTER), [], name);
-	for (const file of CONFIGS) {
-		for (const project of projectNames(file)) {
-			if (file === PAGES_CONFIG && project === DESKTOP) continue;
-			assert.equal(runsIn(file, project, SPEC), false, `${file}, ${project}: not ${SPEC}`);
-		}
-	}
+test('AC1 within this card\'s own list and projects, each of the four runs once', () => {
+	const list = patterns(PAGES_CONFIG, LIST);
+	for (const t of REGISTER) assert.equal(list.filter((p) => p.test(t)).length, 1, `${LIST}: one pattern for ${t}`);
+	assert.equal(runsIn(PAGES_CONFIG, DESKTOP, SPEC), true, `${DESKTOP}: ${SPEC}`);
+	assert.equal(runsIn(PAGES_CONFIG, PHONE, SPEC), false, `${PHONE}: not ${SPEC}`);
 });
 
 test('AC1 the pages run is part of npm run test:e2e, and every run must pass', () => {
