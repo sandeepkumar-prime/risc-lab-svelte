@@ -209,6 +209,29 @@ export const screeningListSpecs: RegExp[] = [
 	/Transaction explorer details link to screening the counterparty$/
 ];
 
+// RISC-62, audit trail and system settings: e2e/admin.spec.ts's four "Audit trail", six "System & mock API" and one
+// "…when public APIs are unreachable" specs, resilience's outage spec (it ends on /admin/system), and the /admin/audit
+// and /admin/system smoke and phone rows, in two projects of their own (each with this list as its grep), because
+// RISC-61's AC1 test requires `userManagementSpecs` to select none of the eleven.
+export const auditSystemSpecs: RegExp[] = [
+	/Audit trail records sign-ins and business actions, newest first$/,
+	/Audit trail filters by user, record type and free text$/,
+	/Audit trail exports the current page as CSV$/,
+	/Audit trail audit records link back to the affected entity$/,
+	/System & mock API shows dataset counts from the deterministic seed$/,
+	/System & mock API public data sources report live data when the APIs respond$/,
+	/System & mock API presets fill the latency and failure fields$/,
+	/System & mock API rejects max latency below min latency$/,
+	/System & mock API applied settings are saved for the next session$/,
+	/System & mock API reset discards all changes and reseeds$/,
+	/System & mock API when public APIs are unreachable falls back to bundled countries and FX rates$/,
+	/Fault tolerance API outages show a recoverable error state, and the admin can restore service$/,
+	/Smoke: every route renders without errors \/admin\/audit$/,
+	/Smoke: every route renders without errors \/admin\/system$/,
+	/Mobile layout \/admin\/audit has no horizontal page scroll$/,
+	/Mobile layout \/admin\/system has no horizontal page scroll$/
+];
+
 const project = (name: string) => {
 	const found = base.projects?.find((p) => p.name === name);
 	if (!found) throw new Error(`playwright.config.ts has no ${name} project`);
@@ -241,6 +264,8 @@ export default defineConfig({
 		{ name: 'sar-editor-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarEditorSpecs, use: project('mobile').use },
 		{ name: 'admin-users-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: userManagementSpecs, use: project('desktop').use },
 		{ name: 'admin-users-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: userManagementSpecs, use: project('mobile').use },
-		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use }
+		{ name: 'screening-lists-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/transactions.spec.ts'], grep: screeningListSpecs, use: project('desktop').use },
+		{ name: 'admin-system-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: auditSystemSpecs, use: project('desktop').use },
+		{ name: 'admin-system-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: auditSystemSpecs, use: project('mobile').use }
 	]
 });
