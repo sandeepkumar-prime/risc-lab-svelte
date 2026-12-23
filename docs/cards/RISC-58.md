@@ -362,3 +362,66 @@ Sensitivity (blind mutants, scripts in my scratch folder):
 - Page, 24 operator mutants against the card's unit tests: 20 killed; 4 survive with no change over the 99-case run and the focus/scroll probe.
 
 For the accept question: nothing beyond the three differences above.
+
+## Verify, Verify (tess, lead-rajat.manik), 2026-12-23
+
+Verdict: ACCEPT. Main b2ee9d3, head 57291fa (pull request #26). Every criterion holds in the pipeline on the head; the side-by-side run against the old app finds only the three differences the person accepted on 2026-12-23 (RISC-Q143); 15 mutants of my own, all killed.
+
+Checked source-blind: from the card's description, the person's answers (RISC-Q117, RISC-Q143), the criteria text AC1 to AC6 as the person took them, `.prime/facts.md`, the README, `ci.yml`, the pipeline logs and my own runs. I did not read the change's source beyond the lines my mutants edit. While opening the branch I saw the last two lines of this file by accident (an earlier Verify section); my results below are my own runs.
+
+### Criteria
+
+| Criterion | Test (in the pipeline) | Run on 57291fa | Result |
+|---|---|---|---|
+| AC1 the old 4 SAR register e2e tests pass; editor tests deferred | `e2e/sar.spec.ts` (byte-identical to risc-lab's, checked with `cmp`), 4 tests in `sar-list-desktop`; `tests/acceptance/RISC-58-AC1-*` (6 checks) | [51321838761](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51321838761) | pass |
+| AC2 `/sar` smoke and phone rows; role guard investigator, officer, admin | `resilience.spec.ts` /sar, `ref-mobile.spec.ts` /sar (both byte-identical to the old specs), `shell-navigation.spec.ts` analyst row, `e2e/risc-58-sar-navigation.spec.ts` AC2 guards (5), `RISC-58-AC2-*` (5 checks) | 51321838761 | pass |
+| AC3 the page's rules give the old results | `src/acceptance/risc-58/AC3-sar-list-rules.spec.ts`, 200 tests against `AC3-sar-list-golden.json` | 51321838761 | pass |
+| AC4 the old requests; failure with Retry keeps filters; Clear empties | `AC4-page-requests` (58), `AC4-page-wiring` (18), `AC4-page-guards` (24), `e2e/risc-58-*` AC4 (8) | 51321838761 | pass |
+| AC5 strict type check and style budget | pipeline step `npm run check`; `RISC-58-AC5-*` (3 checks) | 51321838761 | pass |
+| AC6 existing tests unchanged and pass; new tests pass | `RISC-58-AC6-*` (2 checks); whole pipeline green | 51321838761 | pass |
+
+Red run (new tests failing before the build): [50876094912](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/50876094912) on 57c54b4, 256 unit tests of AC3 and AC4 failing.
+
+AC6, my own check: against main the change adds test files and modifies no existing test file (only `playwright.config.ts` and `playwright.pages.config.ts`). Every test title main's pipeline ([51291809455](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51291809455)) ran, 310 e2e and 237 acceptance checks, is also run and passes on the head (329 e2e, 253 checks).
+
+### Side-by-side (old risc-lab cba2465 against head 57291fa, through the browser)
+
+- Real artifact: the old app (`ng serve`) and the head's production build, both signed in, driven by Playwright, read through the page (address, heading, status strip and its active mark, search box, jurisdiction and page-size selects, table headers with sort marks, every row's text, range label, Clear, error and empty states, horizontal scroll, scroll position, console errors). No masks.
+- 95 cases: 67 addresses (the 48 of the golden file plus 19 of mine: page 999, pageSize 1000 and -5, an unknown sort, status FILED, a jurisdiction not in the list, a double-encoded search, no-match and unicode searches, and more), 20 user interaction sequences (each status twice, each jurisdiction, searches with spaces, plus, ampersand, emptied and no match, each sortable column twice, a non-sortable header, next and previous page, every page size, page 2 then a filter, Clear after filters, Back and Forward, row and id clicks, the cases link, scroll then next page), all requests failing then Retry, four roles and signed out, and two phone cases.
+- The old app twice: 0 differences between its runs, so the comparison is steady.
+- Differences, 3 groups, all accepted by the person in RISC-Q143: a search in the address as `q=a+b` stays as typed (old rewrote it to `q=a%20b`); with every request failing the old app logs one console error, the new none (screen identical); Next page keeps the scroll position (old jumped to the top), 4 cases. Same direction and width as accepted.
+- A fourth case differed outside this change: an analyst sent away from `/sar` lands on a dashboard headed "Dashboard" (old: a greeting). Main shows the same, so the dashboard card owns it.
+- Environment axis: the 67 addresses again under ar-EG with Asia/Kolkata and de-DE with America/Los_Angeles: only the accepted `q=a+b` difference.
+- Main against head on what the change can also reach (the SAR detail placeholder for three ids, two cases, the cases list from the header link, the dashboard, Draft SAR from a case): 9 cases, 0 differences, no console errors.
+
+### The golden file, checked as raw bytes
+
+I regenerated `AC3-sar-list-golden.json` from the running old app by my own path: its real component, Router and HttpClient in the browser (`window.ng`), recording each `/api/sars` request's parameters and the address the old Router wrote, for every input the golden file names. Byte-identical to the committed file (sha256 999e0d6a...). One reading choice: for the two changes that leave the address as it is ("an update that changes nothing", "clear on the defaults") the old app sends no new request, and the golden file's request is the page's current one; I recorded it that way. No UI path reaches either change (Clear is hidden on the defaults; the selects fire no change for the same value).
+
+### Sensitivity check (my own mutants, each undone after its run)
+
+| Mutant | Test run | Result |
+|---|---|---|
+| M1 undo the change: main's page, service and `app.d.ts`, `sar-list.ts` removed | e2e sar-list projects; `e2e/risc-58-*` | killed: 6 of 6 old tests and 12 of 13 card e2e tests fail (the signed-out guard test stays green, as on main) |
+| M2 page and pageSize lose the default fallback | AC3 | killed (10) |
+| M3 dir accepts any case of "asc" | AC3 | killed (4) |
+| M4 a filter change keeps the page | AC3 | killed (16) |
+| M5 defaults written into the address | AC3 | killed (41) |
+| M6 comma percent-encoded in the address | AC3 | killed (1) |
+| M7 the status strip never toggles off | AC3 | killed (5) |
+| M8 counts start at one | AC3 | killed (5) |
+| M9 count request of 100, not 1000 | AC4 | killed (100) |
+| M10 a newer list request no longer aborts the older | AC4 | killed (5) |
+| M11 Retry does nothing | AC4 | killed (3) |
+| M12 Clear keeps the filters | AC4 | killed (2) |
+| M13 a stale (aborted) response is shown | AC4 | killed (2) |
+| M14 the SAR role guard lets analysts in | e2e guards and shell navigation | killed (2: both analyst rows) |
+| M15 the SAR role guard drops admin | e2e guards and shell navigation | killed (1: admin row) |
+
+Baselines green before the mutants: AC3 200 of 200, AC4 100 of 100, e2e guards and shell navigation 27 of 27. No equivalent mutants.
+
+### Gaps
+
+None inside a criterion. Outside every criterion: none beyond the three accepted differences.
+
+For the accept question: nothing
