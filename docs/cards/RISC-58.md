@@ -289,3 +289,33 @@ Sensitivity: each of the reviewer's two breaks, applied alone to the page, fails
 ### Runs
 
 - Local on `c4ef736`: acceptance 224 of 224; `npm run check` 0 errors; the card's unit tests 300 of 300; the new e2e file 2 of 2 (main config, desktop). A full local unit run had 41 timeouts in other cards' browser tests (RISC-24, 30, 48, 52, 57, onboarding; none of this card's) while the machine's load average was above 30; no source file changed in this round. The pipeline on this section's commit is the proof, in the PR's checks and the done comment.
+
+## Verify, Verify (tess, lead-rajat.manik), 2026-12-23
+
+Verdict: SEND BACK to Ready to build. Checked head e9dd2f1 against main 75c35fe. Every criterion holds on those commits; while I verified, main moved to b2ee9d3 (RISC-60 merged) and pull request #26 no longer merges: `git merge origin/main` on card/RISC-58 conflicts in `playwright.config.ts` and `playwright.pages.config.ts`. AC6 needs the pipeline green on the final commit, so main must be merged and the pipeline rerun.
+
+Sources: the card's description, the person's answers (RISC-Q117: AC1 to AC6 as written, the placeholder at /sar/<id> intended until RISC-59, contained; RISC-Q135: narrow the AC1 checks to this card's own list and projects), the person's comments on the card, the criteria and known-differences lines of this file at 8cf3d34 (the text the person accepted, read alone), build files, README, tests, `.prime/facts.md`. Not read: the change's source beyond single grep lines to place mutants, the rest of this file, builder comments, commit bodies, the PR description. No `Note:` line was in my brief.
+
+### Criteria (pipeline run 51253662701, pull_request event on e9dd2f1, job `ci`, success)
+
+| AC | Test | Result |
+|---|---|---|
+| AC1 | `tests/acceptance/RISC-58-AC1-*.test.mjs` (6); `sar-list-desktop` runs the 4 SAR register specs of `e2e/sar.spec.ts` | pass. My own: `e2e/sar.spec.ts` blob 75e4422 equals risc-lab cba2465; the reference's own Playwright (1.48) with BASE_URL on the head build passes the 4 register specs, and fails all 4 on main's build. The AC1 checks name only this card's list and projects (RISC-Q135 done). |
+| AC2 | `RISC-58-AC2-*.test.mjs` (5); `/sar` smoke and phone rows; shell role tests; `e2e/risc-58-sar-navigation.spec.ts` guards | pass. My own: reference smoke `/sar`, mobile `/sar`, shell-navigation analyst redirect pass on head. |
+| AC3 | `src/acceptance/risc-58/AC3-sar-list-rules.spec.ts` (200) | pass |
+| AC4 | `AC4-page-requests` (58), `AC4-page-guards` (24), `AC4-page-wiring` (18), three `e2e/risc-58-*.spec.ts` (13) | pass |
+| AC5 | `RISC-58-AC5-reference-gates.test.mjs` (3); pipeline steps Check, Type check e2e | pass |
+| AC6 | `RISC-58-AC6-tests-unchanged.test.mjs` (2); whole pipeline green (224 acceptance checks, 2797 unit, e2e 140+108+16+19+15) | pass on e9dd2f1 against 75c35fe; open: main has moved and the branch conflicts with it. Locally against b2ee9d3, AC6's first test fails because head lacks main's new RISC-60 and RISC-62 tests (expected until main is merged). |
+
+### Side-by-side (old Angular app at risc-lab cba2465, `ng serve`, against the head build, `vite preview`)
+
+My own Playwright script, 112 inputs per environment: 49 deep links on /sar (each status, empty and unknown status, each jurisdiction and an unknown one, searches incl. case, space, `&`, no match; each sort and dir incl. unknown; page and pageSize 0, -1, abc, 1.5, 99, 1000; duplicate and unknown keys; a combination), 49 interaction steps (each status clicked twice, two statuses, each jurisdiction, search with Enter incl. blank and empty, typed without Enter, every column header clicked twice, next and previous page, every page size, Clear, Back, Forward, row click, SAR id link, the cases link), 4 roles, signed out, and every request failing then Try again. Compared per step: address, heading, status strip and its active item, range label, rows in order, header sort state, Clear shown, empty and error state, select values, page errors. Masked: the Updated column (relative time); whitespace collapsed in rendered text (innerText). Environments: en-US/UTC and ar-EG/Pacific/Kiritimati.
+Result: 1 of 112 differs in each environment: an analyst sent away from /sar lands on a dashboard headed "Dashboard" (old: "Good morning, Priya"). Main's build shows the same, so this card did not cause it (the dashboard is another card's). Instrument note: with raw textContent, every row and strip item differed only by a whitespace text node (Svelte keeps a space between elements, Angular drops it); rendered text is equal.
+
+### Sensitivity (my own mutants, fresh clone of e9dd2f1, `npx vitest --run src/acceptance/risc-58`, baseline 300 of 300 green)
+
+All 14 killed: M1 page and service reverted to main (100 fail); M2 count request 999 (AC4 "on open: one count request of 1000" fails); M3 default sort id; M4 no default for page 0 or NaN; M5 dir non-desc read as asc; M6 filter change keeps the page; M7 defaults written to the address; M8 status toggle never clears; M9 counts +2; M10 Clear keeps a status; M11 Try again does nothing; M12 list request drops q; M13 list request ignores pageSize (all fail AC3 or AC4 tests named for them); M14 analysts allowed into /sar (`nav.ts`), reference shell-navigation "analyst deep-linking to /sar is redirected" fails. Every mutant undone, clone clean.
+
+### For the builder
+
+Merge main (b2ee9d3 or later) into card/RISC-58, keep both cards' entries in the two Playwright configs, and get the pipeline green on that commit. Nothing else failed.
