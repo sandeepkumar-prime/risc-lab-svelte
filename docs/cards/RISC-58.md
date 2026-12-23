@@ -274,3 +274,18 @@ RISC-57 had landed, so AC6 would have failed against main's tip. `c59bff2` merge
 - Pipeline on `0bab557`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51074885033, success (acceptance, check, builds, unit, e2e). The run on this section's commit is in the PR's checks and the done comment.
 - Local, on the same tests: acceptance 210 of 210; the card's unit tests 298 of 298; the main e2e config's desktop project 128 of 128.
 - No existing test and no earlier acceptance test of this card changed.
+
+## Build, fourth round, after the third blind review and RISC-Q135, the card lead (ripley, lead-rajat.manik), 2026-12-23
+
+The third blind review (send-back of 2026-12-22 21:04, head `3bb063c`) found two guards breakable with every test passing, and PR 26 conflicting with main. The person's note (RISC-Q135, raised from RISC-59) asked for AC1's checks at lines 69 and 74 to be narrowed to this card's own list and projects. The page was right in both places; no source line changed.
+
+1. **RISC-Q135**, `15e7dcf`. AC1's "deferred for RISC-59" and "each runs once" checks read every list and project of every Playwright config, so RISC-59's own project for the editor specs would have broken them. They now check `sarListSpecs` and `sar-list-desktop` / `sar-list-phone` only: the list selects none of the deferred titles, both projects select by that list alone with no `grepInvert`, each register spec is matched by exactly one pattern, desktop runs `sar.spec.ts` and phone does not. AC1 as agreed is unchanged. The unused helpers (`otherSelectingLists`, `projectNames`, `CONFIGS`) left `risc58-sar-list.mjs`. Checked: a RISC-59-like project added to the pages config passes; the phone project running `sar.spec.ts`, the list selecting an editor spec, or a second pattern for a register spec each fail two AC1 tests.
+2. **`+page.svelte:36`, `??` over `||`**, `c4ef736`. Unit: "opened at /sar?status=draft, Clear lands on /sar and shows every SAR again, unfiltered". In the app: `e2e/risc-58-sar-deep-link-and-sort.spec.ts`, same case.
+3. **`+page.svelte:37`, the sort state from the address**, `c4ef736`. Unit: "a column clicked twice sorts descending, then ascending, and its header is the one marked each time" (`aria-sort` of every header, and the idle arrow). In the app: the same, by `aria-sort`.
+4. **Conflict with main**, `32f91b2`. RISC-61 landed; both cards add a list and two projects to `playwright.pages.config.ts`, and an ignore to `playwright.config.ts`: both kept. The clone was shallow again (RISC-65); unshallowed.
+
+Sensitivity: each of the reviewer's two breaks, applied alone to the page, fails exactly its new unit test (299 of 300 pass otherwise); both applied together fail both new e2e tests. Logs in the scratch folder, not kept.
+
+### Runs
+
+- Local on `c4ef736`: acceptance 224 of 224; `npm run check` 0 errors; the card's unit tests 300 of 300; the new e2e file 2 of 2 (main config, desktop). A full local unit run had 41 timeouts in other cards' browser tests (RISC-24, 30, 48, 52, 57, onboarding; none of this card's) while the machine's load average was above 30; no source file changed in this round. The pipeline on this section's commit is the proof, in the PR's checks and the done comment.
