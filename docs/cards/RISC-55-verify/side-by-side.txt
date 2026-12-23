@@ -1,0 +1,36 @@
+DIFF user U006 investigator line 1 
+  old <app-root> | <app-login> | <div class="login"> | <section class="login__hero"> 
+  new <div style="display: contents;"> | <script>{ __sveltekit_7ru9ei = { base: "", version: "1797941939901" }; const element = document.currentScript.parentElement; import("/_app/immutable/entry/start.B8qWIy3R.js").then(async (kit) =>{ kit.init(__sveltekit_7ru9ei); const app = await import("/_app/immutable/entry/app.CaMRjSu4.js"); kit.start(app, element); }); }</> | <div class="login"> | <section
+DIFF user with no name line 1 
+  old </> 
+  new <app-page-header> | <div class="page-header"> | <div class="page-header__text"> | <h1>Good morning,</>
+DIFF rules missing line 36 
+  old <p>M is not iterable</> | <button class="btn btn--secondary"> | <app-icon> | <svg aria-hidden="true" fill="none" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="16"> 
+  new <p>i is not iterable</> | <button class="btn btn--secondary"> | <app-icon> | <svg aria-hidden="true" fill="none" height="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="16">
+DIFF alert id <i>a</i> & "q" line 361 
+  old <a class="list__item" href="/alerts/%3Ci%3Ea%3C%2Fi%3E%20&%20%22q%22 []"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot"> 
+  new <a class="list__item" href="/alerts/%3Ci%3Ea%3C/i%3E%20&%20%22q%22 []"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot">
+DIFF alert id a/b?c=d#e f line 361 
+  old <a class="list__item" href="/alerts/a%2Fb%3Fc%3Dd%23e%20f []"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot"> 
+  new <a class="list__item" href="/alerts/a/b [["c","d"]]"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot">
+DIFF alert id null line 361 
+  old <a class="list__item" href="/alerts/null []"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot"> 
+  new <a class="list__item" href="/alerts/ []"> | <app-badge> | <span class="badge badge--orange"> | <span class="badge__dot">
+DIFF rule id <i>a</i> line 348 
+  old <a href="/rules/%3Ci%3Ea%3C%2Fi%3E []">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</> 
+  new <a href="/rules/%3Ci%3Ea%3C/i%3E []">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</>
+DIFF rule id a/b?c d#e line 348 
+  old <a href="/rules/a%2Fb%3Fc%20d%23e []">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</> 
+  new <a href="/rules/a/b [["c d",""]]">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</>
+DIFF rule id null line 348 
+  old <a href="/rules/null []">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</> 
+  new <a href="/rules/ []">TM-CASH-01</> | <div class="muted small">Large cash transaction</> | </> | <td class="num">10000000</>
+DIFF token of unknown user line 1 
+  old <app-root> | <app-login> | <div class="login"> | <section class="login__hero"> 
+  new <div style="display: contents;"> | <script>{ __sveltekit_7ru9ei = { base: "", version: "1797941939901" }; const element = document.currentScript.parentElement; import("/_app/immutable/entry/start.B8qWIy3R.js").then(async (kit) =>{ kit.init(__sveltekit_7ru9ei); const app = await import("/_app/immutable/entry/app.CaMRjSu4.js"); kit.start(app, element); }); }</> | <div class="login"> | <section
+DIFF deactivated user line 1 
+  old <app-root> | <app-login> | <div class="login"> | <section class="login__hero"> 
+  new <div style="display: contents;"> | <script>{ __sveltekit_7ru9ei = { base: "", version: "1797941939901" }; const element = document.currentScript.parentElement; import("/_app/immutable/entry/start.B8qWIy3R.js").then(async (kit) =>{ kit.init(__sveltekit_7ru9ei); const app = await import("/_app/immutable/entry/app.CaMRjSu4.js"); kit.start(app, element); }); }</> | <div class="login"> | <section
+inputs 153 dom differs 11 text equal 148 png bytes equal 151
+loading dom same
+refresh: loading dom same
