@@ -68,20 +68,12 @@
 		const search = updateSearch(parse(new URLSearchParams(current)), patch);
 		if (sameSearch(search, current)) return;
 		pendingSearch = search;
-		// The old router.navigate([], { queryParams }) left the focus where it was. `reset: false` leaves the scroll
-		// too, which the effect below puts back to the top.
+		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
+		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
 		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
 			if (pendingSearch === search) pendingSearch = null;
 		});
 	}
-
-	// The old router's scrollPositionRestoration 'top': every navigation, Back included, ends at the top of the page.
-	// The timer lets SvelteKit first restore the position it remembers, on Back from another page.
-	$effect(() => {
-		void query;
-		const timer = setTimeout(() => window.scrollTo(0, 0));
-		return () => clearTimeout(timer);
-	});
 
 	function search(event?: Event): void {
 		event?.preventDefault();

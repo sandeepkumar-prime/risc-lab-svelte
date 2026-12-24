@@ -100,7 +100,8 @@
 
 	function navigate(search: string): void {
 		pendingSearch = search;
-		// The old router.navigate([], { queryParams }) left scroll and focus where they were.
+		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
+		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
 		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
 			if (pendingSearch === search) pendingSearch = null;
 		});

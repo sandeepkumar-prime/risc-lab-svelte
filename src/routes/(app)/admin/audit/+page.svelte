@@ -63,8 +63,8 @@
 		const current = pendingSearch ?? page.url.search;
 		if (sameSearch(search, current)) return;
 		pendingSearch = search;
-		// The old router.navigate([], { queryParams }) left the focus and, with `reset: false`, the scroll where they
-		// were; the effect below puts the scroll back to the top.
+		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
+		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
 		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
 			if (pendingSearch === search) pendingSearch = null;
 		});
@@ -76,13 +76,6 @@
 
 	// The old clear(): queryParams {}, so the page size goes too.
 	const clear = () => navigate('');
-
-	// The old router's scrollPositionRestoration 'top'.
-	$effect(() => {
-		void query;
-		const timer = setTimeout(() => window.scrollTo(0, 0));
-		return () => clearTimeout(timer);
-	});
 
 	function search(event?: Event): void {
 		event?.preventDefault();
