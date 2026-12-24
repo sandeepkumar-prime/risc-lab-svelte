@@ -1,0 +1,36 @@
+## dates ..2025-01-05 saved
+   .errors[0] | "console:ERRORRangeError:InvalidtimevalueatDate.toISOString(<anonymous>)atSarEditorComponent.persist(http://localhost:4400/src_app_features_sar_sar_module_ts.js:862:48)atSarEditorCompon" => "Invalidtimevalue"
+## dates 2025-01-05.. saved
+   .errors[0] | "console:ERRORRangeError:InvalidtimevalueatDate.toISOString(<anonymous>)atSarEditorComponent.persist(http://localhost:4400/src_app_features_sar_sar_module_ts.js:863:44)atSarEditorCompon" => "Invalidtimevalue"
+## life filed
+   .banners[0][1] | "FiledwithFIU-IND(India)onDec24,2026,8:10AM·referenceFIUIND-31314771" => "FiledwithFIU-IND(India)onDec24,2026,8:10AM·referenceFIUIND-31762280"
+   .toasts[0] | "SARfiledRegulatorreferenceFIUIND-31314771" => "SARfiledRegulatorreferenceFIUIND-31762280"
+## life filed sar
+   .referenceNo | "FIUIND-31314771" => "FIUIND-31762280"
+## view admin SAR-00508
+   .banners[0][1] | "FiledwithFinCEN(US)onNov26,2026,6:31PM·referenceBSA-31729543" => "FiledwithFinCEN(US)onNov26,2026,6:30PM·referenceBSA-31729543"
+## view admin SAR-00511
+   .banners[0][1] | "FiledwithFinCEN(US)onNov27,2026,8:35PM·referenceBSA-31662264" => "FiledwithFinCEN(US)onNov27,2026,8:34PM·referenceBSA-31662264"
+## view admin SAR-00512
+   .banners[0][1] | "FiledwithFinCEN(US)onNov25,2026,1:18PM·referenceBSA-31952177" => "FiledwithFinCEN(US)onNov25,2026,1:17PM·referenceBSA-31952177"
+## view admin SAR-00516
+   .banners[0][1] | "FiledwithFIU-IND(India)onNov16,2026,12:04AM·referenceBSA-31759767" => "FiledwithFIU-IND(India)onNov16,2026,12:03AM·referenceBSA-31759767"
+## view admin SAR-00518
+   .banners[0][1] | "FiledwithNCA(UK)onNov11,2026,5:11AM·referenceBSA-31368180" => "FiledwithNCA(UK)onNov11,2026,5:10AM·referenceBSA-31368180"
+## view admin SAR-00522
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onNov7,2026,8:58AM·referenceBSA-31760722" => "FiledwithAUSTRAC(AU)onNov7,2026,8:57AM·referenceBSA-31760722"
+## view investigator2 SAR-00513
+   .banners[0][1] | "FiledwithFIU-IND(India)onNov20,2026,10:18AM·referenceBSA-31569349" => "FiledwithFIU-IND(India)onNov20,2026,10:17AM·referenceBSA-31569349"
+## view investigator2 SAR-00519
+   .banners[0][1] | "FiledwithFIU-IND(India)onNov10,2026,9:52AM·referenceBSA-31999374" => "FiledwithFIU-IND(India)onNov10,2026,9:51AM·referenceBSA-31999374"
+## view investigator2 SAR-00520
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onNov13,2026,2:55PM·referenceBSA-31929767" => "FiledwithAUSTRAC(AU)onNov13,2026,2:54PM·referenceBSA-31929767"
+## view investigator2 SAR-00523
+   .banners[0][1] | "FiledwithFIU-IND(India)onNov1,2026,12:47PM·referenceBSA-31007608" => "FiledwithFIU-IND(India)onNov1,2026,12:46PM·referenceBSA-31007608"
+## view officer SAR-00509
+   .banners[0][1] | "FiledwithAUSTRAC(AU)onDec2,2026,11:40AM·referenceBSA-31242850" => "FiledwithAUSTRAC(AU)onDec2,2026,11:39AM·referenceBSA-31242850"
+## view officer SAR-00515
+   .banners[0][1] | "FiledwithFinCEN(US)onNov12,2026,9:59AM·referenceBSA-31293186" => "FiledwithFinCEN(US)onNov12,2026,9:58AM·referenceBSA-31293186"
+## view officer SAR-00517
+   .banners[0][1] | "FiledwithFinCEN(US)onNov12,2026,5:03AM·referenceBSA-31819290" => "FiledwithFinCEN(US)onNov12,2026,5:02AM·referenceBSA-31819290"
+keys 247 differ 17

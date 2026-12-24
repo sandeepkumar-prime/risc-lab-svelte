@@ -1,0 +1,197 @@
+{
+ "M16 existing e2e spec edited": {
+  "verdict": "KILLED",
+  "cmd": "node --test tests/acceptance/RISC-59-*.test.mjs",
+  "failing": [
+   "AC1 the old SAR e2e spec is in e2e/ byte for byte, with the eleven editor specs and no others but the register "
+  ],
+  "tail": ""
+ },
+ "M17 SAR area drops investigator": {
+  "verdict": "KILLED",
+  "cmd": "node --test tests/acceptance/RISC-59-*.test.mjs",
+  "failing": [
+   "AC2 /sar and /sar/[id] still ask for the SAR area roles: investigator, compliance officer and admin "
+  ],
+  "tail": ""
+ },
+ "M18 smoke row not selected": {
+  "verdict": "KILLED",
+  "cmd": "node --test tests/acceptance/RISC-59-*.test.mjs",
+  "failing": [
+   "AC1 sarEditorSpecs selects the eleven editor specs and none of the four register specs, every pattern anchored ",
+   "AC2 sarEditorSpecs selects the /sar/SAR-00501 smoke and phone rows, and no other row "
+  ],
+  "tail": ""
+ },
+ "M19 check step dropped from pipeline": {
+  "verdict": "KILLED",
+  "cmd": "node --test tests/acceptance/RISC-59-*.test.mjs",
+  "failing": [
+   "AC5 strict TypeScript over the routes and the services runs as npm run check, a pipeline step "
+  ],
+  "tail": ""
+ },
+ "M1 narrative min 200->199": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 checklist items fail on their own inputs 2ms",
+   "AC3 checklist labels and a complete enabled form all ticked ",
+   "AC3 each field's validation, as Angular 15's validators > AC3 narrative: required when empty, then minlength 200 ",
+   "AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies 10ms",
+   "AC3 narrative: required when empty, then minlength 200 and maxlength 8000 on the raw length 1ms",
+   "AC3 the narrative counter and the filing checklist > AC3 checklist items fail on their own inputs",
+   "AC3 the narrative counter and the filing checklist > AC3 checklist labels and a complete enabled form all ticked ",
+   "AC3 the old constants > AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies"
+  ],
+  "tail": ""
+ },
+ "M2 narrative max 8000->8001": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 each field's validation, as Angular 15's validators > AC3 invalid: any error, a field or the date range",
+   "AC3 each field's validation, as Angular 15's validators > AC3 narrative: required when empty, then minlength 200 ",
+   "AC3 invalid: any error, a field or the date range 1ms",
+   "AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies 11ms",
+   "AC3 narrative: required when empty, then minlength 200 and maxlength 8000 on the raw length 2ms",
+   "AC3 the old constants > AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies"
+  ],
+  "tail": ""
+ },
+ "M3 amount min 0.01->0": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 amount: required when empty, min 0.01 otherwise 26ms",
+   "AC3 checklist items fail on their own inputs 8ms",
+   "AC3 each field's validation, as Angular 15's validators > AC3 amount: required when empty, min 0.01 otherwise",
+   "AC3 the narrative counter and the filing checklist > AC3 checklist items fail on their own inputs"
+  ],
+  "tail": ""
+ },
+ "M4 counter not trimmed": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 checklist items fail on their own inputs 3ms",
+   "AC3 narrativeLength is the trimmed length ",
+   "AC3 the narrative counter and the filing checklist > AC3 checklist items fail on their own inputs",
+   "AC3 the narrative counter and the filing checklist > AC3 narrativeLength is the trimmed length "
+  ],
+  "tail": ""
+ },
+ "M5 investigator cannot edit": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 editable: a draft or returned SAR, for an investigator, compliance officer or admin ",
+   "AC3 who may edit, review and approve > AC3 editable: a draft or returned SAR, for an investigator, compliance off"
+  ],
+  "tail": ""
+ },
+ "M6 investigator is reviewer": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 reviewer: a compliance officer or admin ",
+   "AC3 who may edit, review and approve > AC3 reviewer: a compliance officer or admin "
+  ],
+  "tail": ""
+ },
+ "M7 preparer never matches": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 preparer: the SAR's preparedBy is the signed-in user's name, by strict equality ",
+   "AC3 who may edit, review and approve > AC3 preparer: the SAR's preparedBy is the signed-in user's name, by strict"
+  ],
+  "tail": ""
+ },
+ "M8 returned SAR not editable": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 editable: a draft or returned SAR, for an investigator, compliance officer or admin ",
+   "AC3 who may edit, review and approve > AC3 editable: a draft or returned SAR, for an investigator, compliance off"
+  ],
+  "tail": ""
+ },
+ "M13 minlength on trimmed value": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC3-sar-editor-rules.spec.ts",
+  "failing": [
+   "AC3 each field's validation, as Angular 15's validators > AC3 each subject's name: required when empty, minlength",
+   "AC3 each field's validation, as Angular 15's validators > AC3 narrative: required when empty, then minlength 200 ",
+   "AC3 each subject's name: required when empty, minlength 2 on the raw value ",
+   "AC3 narrative: required when empty, then minlength 200 and maxlength 8000 on the raw length 1ms"
+  ],
+  "tail": ""
+ },
+ "M9 save even when unchanged": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 Submit > AC4 a complete, unchanged form submits without a save, then shows the answer",
+   "AC4 a complete, unchanged form submits without a save, then shows the answer 2338ms"
+  ],
+  "tail": ""
+ },
+ "M10 Save enabled when clean": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 Save draft only when the form changed > AC4 an untouched draft has Save disabled; an edit enables it and Save",
+   "AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form ",
+   "AC4 an untouched draft has Save disabled; an edit enables it and Save sends one PUT with the old record 36ms",
+   "AC4 one load per SAR id > AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form"
+  ],
+  "tail": ""
+ },
+ "M11 four-eyes off": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 Approve is disabled, with the four-eyes title, for the officer who prepared the SAR 186ms",
+   "AC4 the reviewer actions ask first > AC4 Approve is disabled, with the four-eyes title, for the officer who prepa"
+  ],
+  "tail": ""
+ },
+ "M12 no leave guard": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 an edit holds the navigation and asks; after a save it does not 111ms",
+   "AC4 leaving with unsaved edits asks first > AC4 an edit holds the navigation and asks; after a save it does not"
+  ],
+  "tail": ""
+ },
+ "M20 submit not refused": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 Submit > AC4 an incomplete form is refused before any request, with the toast and every message shown",
+   "AC4 an incomplete form is refused before any request, with the toast and every message shown 114ms"
+  ],
+  "tail": ""
+ },
+ "M21 late answer not ignored": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 a new id loads again, and the older id's late answer is ignored 216ms",
+   "AC4 one load per SAR id > AC4 a new id loads again, and the older id's late answer is ignored"
+  ],
+  "tail": ""
+ },
+ "M22 late failure not ignored": {
+  "verdict": "KILLED",
+  "cmd": "npx vitest --run src/acceptance/risc-59/AC4-page-requests.svelte.spec.ts",
+  "failing": [
+   "AC4 one load per SAR id > AC4 the older id's late failure is ignored too: no error state over the newer SAR",
+   "AC4 the older id's late failure is ignored too: no error state over the newer SAR 211ms"
+  ],
+  "tail": ""
+ }
+}

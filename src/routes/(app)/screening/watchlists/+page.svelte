@@ -2,7 +2,6 @@
 	// The old watchlist browser (risc-lab cba2465, features/screening/watchlist.component.ts): local state, not in the
 	// URL. Every load, the first included, waits 200 ms from the last change and then cancels the one before it (the
 	// old debounceTime and switchMap).
-	import { onMount } from 'svelte';
 	import EmptyState from '../../../../lib/components/EmptyState.svelte';
 	import ErrorState from '../../../../lib/components/ErrorState.svelte';
 	import Icon from '../../../../lib/components/Icon.svelte';
@@ -73,13 +72,6 @@
 	}
 
 	schedule();
-
-	// The old router's scrollPositionRestoration 'top': arriving here, by Back included, lands at the top of the page.
-	// The timer lets SvelteKit first restore the position it remembers. Changes on the page are not navigations.
-	onMount(() => {
-		const timer = setTimeout(() => window.scrollTo(0, 0));
-		return () => clearTimeout(timer);
-	});
 </script>
 
 <svelte:head>

@@ -1,0 +1,16 @@
+ref Counter({'passed': 123})
+main Counter({'passed': 110, 'timedOut': 7, 'failed': 6})
+head Counter({'passed': 123})
+passed | failed | passed | desktop resilience.spec.ts Smoke: every route renders without errors :: /sar/SAR-00501
+passed | failed | passed | desktop sar.spec.ts SAR drafting :: a draft shows the editor, stepper, checklist and narrative counter
+passed | timedOut | passed | desktop sar.spec.ts SAR drafting :: leaving with unsaved edits asks for confirmation
+passed | timedOut | passed | desktop sar.spec.ts SAR drafting :: saves a draft and keeps it after reload
+passed | timedOut | passed | desktop sar.spec.ts SAR drafting :: subjects can be added and removed
+passed | timedOut | passed | desktop sar.spec.ts SAR drafting :: submitting an incomplete SAR is refused with guidance
+passed | timedOut | passed | desktop sar.spec.ts SAR drafting :: validates the activity date range and narrative length
+passed | failed | passed | desktop sar.spec.ts SAR four-eyes review and filing :: an approved SAR can be filed straight away and links to its case
+passed | failed | passed | desktop sar.spec.ts SAR four-eyes review and filing :: an officer cannot approve a SAR they prepared
+passed | failed | passed | desktop sar.spec.ts SAR four-eyes review and filing :: an unknown SAR shows an error state
+passed | timedOut | passed | desktop sar.spec.ts SAR four-eyes review and filing :: full lifecycle: investigator submits, officer approves and files
+passed | timedOut | passed | desktop sar.spec.ts SAR four-eyes review and filing :: returning a SAR requires a reason and re-opens it for the preparer
+passed | failed | passed | mobile mobile.spec.ts Mobile layout :: /sar/SAR-00501 has no horizontal page scroll

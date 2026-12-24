@@ -65,6 +65,7 @@ interface ReferenceDataModule {
 	COUNTRIES: Country[];
 	INDUSTRIES: string[];
 	OCCUPATIONS: string[];
+	TYPOLOGIES: string[];
 }
 /** calculateRisk's input (utils/risk-scoring.ts, RiskInput). */
 export interface RiskInput {
@@ -136,6 +137,7 @@ export const COUNTRIES = referenceDataModule.COUNTRIES;
 /** The old onboarding wizard's industry and occupation lists (RISC-13). */
 export const INDUSTRIES = referenceDataModule.INDUSTRIES;
 export const OCCUPATIONS = referenceDataModule.OCCUPATIONS;
+export const TYPOLOGIES = referenceDataModule.TYPOLOGIES;
 /** The old risk scoring, which the onboarding wizard's preliminary risk panel runs as the form changes (RISC-13). */
 export const calculateRisk = get<RiskScoringModule>('./utils/risk-scoring.ts').calculateRisk;
 /** The old FATF high-risk and sanctioned country list, which the transaction explorer marks (RISC-53). */

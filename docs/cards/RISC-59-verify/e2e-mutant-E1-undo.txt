@@ -1,0 +1,14 @@
+E1-undo Counter({'timedOut': 7, 'passed': 6, 'failed': 6})
+failed | desktop resilience.spec.ts Smoke: every route renders without errors :: /sar/SAR-00501
+failed | desktop sar.spec.ts SAR drafting :: a draft shows the editor, stepper, checklist and narrative counter
+timedOut | desktop sar.spec.ts SAR drafting :: leaving with unsaved edits asks for confirmation
+timedOut | desktop sar.spec.ts SAR drafting :: saves a draft and keeps it after reload
+timedOut | desktop sar.spec.ts SAR drafting :: subjects can be added and removed
+timedOut | desktop sar.spec.ts SAR drafting :: submitting an incomplete SAR is refused with guidance
+timedOut | desktop sar.spec.ts SAR drafting :: validates the activity date range and narrative length
+failed | desktop sar.spec.ts SAR four-eyes review and filing :: an approved SAR can be filed straight away and links to its case
+failed | desktop sar.spec.ts SAR four-eyes review and filing :: an officer cannot approve a SAR they prepared
+failed | desktop sar.spec.ts SAR four-eyes review and filing :: an unknown SAR shows an error state
+timedOut | desktop sar.spec.ts SAR four-eyes review and filing :: full lifecycle: investigator submits, officer approves and files
+timedOut | desktop sar.spec.ts SAR four-eyes review and filing :: returning a SAR requires a reason and re-opens it for the preparer
+failed | mobile mobile.spec.ts Mobile layout :: /sar/SAR-00501 has no horizontal page scroll

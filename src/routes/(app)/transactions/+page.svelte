@@ -22,6 +22,7 @@
 	import { toast } from '../../../lib/core/services/toast.svelte';
 	import { HIGH_RISK_COUNTRIES, referenceData } from '../../../lib/core/reference';
 	import { countryName, flag, formatDate, money } from '../../../lib/format';
+	import { sameSearch } from '../../../lib/same-search';
 	import {
 		CHANNELS,
 		EXPORT_LIMIT,
@@ -99,8 +100,11 @@
 	let pendingSearch: string | null = null;
 
 	function navigate(search: string): void {
+		// The old Router ignored a navigation to the address it was at, or on its way to.
+		if (sameSearch(search, pendingSearch ?? page.url.search)) return;
 		pendingSearch = search;
-		// The old router.navigate([], { queryParams }) left scroll and focus where they were.
+		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
+		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
 		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
 			if (pendingSearch === search) pendingSearch = null;
 		});
@@ -109,6 +113,12 @@
 	function update(patch: Partial<TransactionFilters>): void {
 		const current = pendingSearch === null ? filters : parse(new URLSearchParams(pendingSearch));
 		navigate(updateSearch(current, patch));
+	}
+
+	/** The old row click: a click on the row's link is the link's own. */
+	function open(event: MouseEvent, t: Transaction): void {
+		if ((event.target as Element | null)?.closest('a')) return;
+		selected = t;
 	}
 
 	function clearFilters(): void {
@@ -343,10 +353,10 @@
 					<tbody>
 						{#each result.items as t (t.id)}
 							<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-							<tr onclick={() => (selected = t)} tabindex="0" onkeydown={(e) => isPlainEnter(e) && (selected = t)}>
+							<tr onclick={(e) => open(e, t)} tabindex="0" onkeydown={(e) => isPlainEnter(e) && (selected = t)}>
 								<td><strong>{formatDate(t.date, 'MMM d')}</strong><div class="muted small">{formatDate(t.date, 'HH:mm')}</div></td>
 								<td class="mono hide-sm">{t.id}</td>
-								<td><a href="/customers/{t.customerId}" onclick={(e) => e.stopPropagation()}>{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
+								<td><a href="/customers/{t.customerId}">{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
 								<td class="hide-sm"><span class="chip chip--sm">{t.channel.toUpperCase()}</span></td>
 								<td class="hide-md">
 									{t.counterparty}

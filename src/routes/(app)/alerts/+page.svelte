@@ -23,6 +23,7 @@
 	import { toast } from '../../../lib/core/services/toast.svelte';
 	import { SCENARIO_LABEL, referenceData } from '../../../lib/core/reference';
 	import { formatDate, money, relativeTime, statusLabel } from '../../../lib/format';
+	import { sameSearch } from '../../../lib/same-search';
 	import {
 		STATUS_OPTIONS,
 		activeFilterCount,
@@ -96,10 +97,13 @@
 	let pending: string | null = null;
 
 	function navigate(search: string): void {
+		// The old Router ignored a navigation to the address it was at, or on its way to.
+		if (sameSearch(search, pending ?? page.state.alertSearch ?? page.url.search)) return;
 		pending = search;
 		// A change of query string is a shallow navigation, as the old router.navigate([], { queryParams }) ran
-		// no guard again and left scroll and focus where they were. A full goto writes the address only after
-		// loading the route again (about 20 ms), so a reload just after a click could miss the change.
+		// no guard again and left the focus where it was (the shell's rule takes the scroll to the top). A full goto
+		// writes the address only after loading the route again (about 20 ms), so a reload just after a click could
+		// miss the change.
 		void goto(`${page.url.pathname}${search}`, { reset: false, shallow: true, state: { alertSearch: search } }).finally(() => {
 			if (pending === search) pending = null;
 		});
