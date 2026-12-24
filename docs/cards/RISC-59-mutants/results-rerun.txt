@@ -1,0 +1,7 @@
+baseline: 42 passed, 0 failed
+KILLED       34 +page.svelte 'if (mine === run) error = errorMessage(err);' | 1 failed | AC4 the older id's late failure is ignored too: no error state over the newer SAR
+KILLED       35 +page.svelte "\t\tsar = null;\n\t\terror = '';\n" | 1 failed | AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form (the old loa
+KILLED       37 +page.svelte '\t\tdirty = false;\n\t\ttouched = {};' | 1 failed | AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form (the old loa
+KILLED       38 +page.svelte '\t\ttouched = {};\n\t\ttouchedNames' | 1 failed | AC4 a new id starts afresh: the skeleton until its answer, then a clean, untouched form (the old loa
+KILLED       56 +page.svelte "{#if sar.status === 'in_review' || sar.status === " | 1 failed | AC4 an approved SAR offers the reviewer Return to preparer and File, not Approve (template lines 8-1
+KILLED       66 +page.svelte '<ErrorState title="Could not load SAR"' | 1 failed | AC4 the error state is titled "Could not load SAR" and shows the reason
