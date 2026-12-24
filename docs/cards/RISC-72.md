@@ -109,3 +109,57 @@ tasks. No separate card, no other repository. Budget: well inside $40.
    from "new tests failing", and a sensitivity check (the RISC-36 fault put back) shows the test fails when a space
    goes.
 3. Consequence mark: contained (tests only, unless a fix is found; no data, security or money).
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+### Design
+
+- One spec, `e2e/risc-72-visible-text.spec.ts`, in the shape RISC-30's profile-text spec already uses: it drives a
+  fixed list of page states and reads the visible text of each (`document.body.innerText`, every rendered space kept,
+  no whitespace normalised). With `RISC72_CAPTURE=1` and `BASE_URL` at the old build it writes the record
+  `e2e/fixtures/risc-72-visible-text.json`; otherwise it compares the new app's text with the record, state by state
+  (`expect.soft`, so one run names every state that differs, with the line that differs).
+- The states, from Assess's sweeps: every route as each of three personas (officer, admin, analyst), each tab, the
+  account and notification menus, each dialog, panel or sort a button in `main` opens, login and form errors,
+  global search, screening, empty lists, the transaction drawer; desktop in the `desktop` project, the page loads and
+  the mobile menu again in the `mobile` project (its `testMatch` gains the file).
+- Masked, and only these: the SvelteKit route announcer (`#svelte-announcer` is removed before reading, it is
+  visually hidden), the framework line on Admin > System (RISC-62), and the countdown on the transaction drawer
+  (digits of `mm:ss` only). The clock is fixed at one instant, except for the states that need the old app's
+  debounce (Watchlists, global search), which hold no relative time.
+- Fixes: none known today. If the record, once taken in full, shows a state that differs, the fix goes in the
+  markup that draws it (`{' '}` where Svelte trims an edge space, abutting tags where Angular dropped a
+  whitespace-only node), one commit per fix, and the state stays in the test.
+- Existing tests are not touched (SA-2). The record is taken once from risc-lab `cba2465` and committed; how to
+  take it again is in the spec's header.
+
+### Known differences
+
+| Group | Example | Proposed category |
+|---|---|---|
+| SvelteKit's hidden route announcer reads the page title after a client-side navigation | `/alerts` sort, new text ends `Alerts · RiskGuard` | Keep today's behaviour (not visible; it helps screen readers); left out of the comparison |
+| Framework line on Admin > System | old `Angular 15 · NgModules · RxJS 7`, new `SvelteKit 3 · Svelte 5` | Intended (RISC-62) |
+| A running countdown on the transaction drawer | `05:00` / `04:59` | Outside the agreed inputs (time passes); digits masked |
+| Not compared | multi-step case and SAR workflows, onboarding past step 1, faded toasts, hover tooltips, injected faults, dark theme, other locales and zones | Outside this card |
+
+### Criteria proposed (for the person, RISC-72 Plan question)
+
+- AC1 A committed test compares the visible text of the new app, every space kept, with a record taken from the old
+  app (risc-lab `cba2465`) for the page states listed in this file (every route at desktop and mobile size, each tab,
+  the account and notification menus, what each button in a page's main area opens, login and form errors, search,
+  empty lists). It leaves out only the hidden route announcer, the framework line on Admin > System and the digits of
+  a running countdown. It passes in the pipeline.
+- AC2 Every state where the new text differs from the record is fixed in the new app, so it shows the old text.
+- AC3 The test fails when a space the old page shows is taken away: shown by a sensitivity check that puts back the
+  RISC-36 fault (the counterparty country chips) and sees the test fail.
+- AC4 The existing tests are unchanged and pass, and the pipeline passes on the pull request.
+
+Reference gates (`.prime/facts.md`): type checking of the e2e tests carries over (`npm run typecheck:e2e`, the
+new spec is under `e2e/tsconfig.json`); unit runner, linting and coverage are not touched by a test-only change.
+
+### Roadmap
+
+1. Write the spec with its capture mode and the state list; take the record from the old build; commit both.
+2. Run it against the new app; fix each state that differs, one commit each (none expected).
+3. Sensitivity check: put back the RISC-36 fault in a scratch copy and see the test fail; record it here.
+4. Pipeline green on the pull request; mark it ready for review.
