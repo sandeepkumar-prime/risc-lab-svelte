@@ -1,0 +1,1140 @@
+[
+	{
+		"name": "customer link, row 1, click",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/customers/C10026",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10026",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 6, click",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/customers/C10123",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10123",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 25, click",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/customers/C10039",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10039",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 1, click",
+		"start": "/transactions?direction=in",
+		"same": false,
+		"old": {
+			"address": "/customers/C10093",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10093",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 6, click",
+		"start": "/transactions?direction=in",
+		"same": false,
+		"old": {
+			"address": "/customers/C10077",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10077",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 25, click",
+		"start": "/transactions?direction=in",
+		"same": false,
+		"old": {
+			"address": "/customers/C10117",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10117",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 1, click",
+		"start": "/transactions?sort=amount&dir=asc&page=2",
+		"same": false,
+		"old": {
+			"address": "/customers/C10122",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10122",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 6, click",
+		"start": "/transactions?sort=amount&dir=asc&page=2",
+		"same": false,
+		"old": {
+			"address": "/customers/C10023",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10023",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, row 25, click",
+		"start": "/transactions?sort=amount&dir=asc&page=2",
+		"same": false,
+		"old": {
+			"address": "/customers/C10053",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10053",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"sort\",\"amount\"],[\"dir\",\"asc\"],[\"page\",\"2\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, Enter key",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/customers/C10026",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10026",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "row click opens the details",
+		"start": "/transactions",
+		"same": true,
+		"old": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": true
+		},
+		"new": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": true
+		}
+	},
+	{
+		"name": "row Enter opens the details",
+		"start": "/transactions",
+		"same": true,
+		"old": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": true
+		},
+		"new": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": true
+		}
+	},
+	{
+		"name": "customer link in the details",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/customers/C10026",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10026",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "\"Related alerts\" in the details",
+		"start": "/transactions?flagged=true",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"q\",\"James Rossi\"],[\"status\",\"all\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"q\",\"James Rossi\"],[\"status\",\"all\"]]",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "\"Screen counterparty\" in the details",
+		"start": "/transactions?flagged=true",
+		"same": false,
+		"old": {
+			"address": "/screening [[\"name\",\"Family Transfer\"],[\"country\",\"MX\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/screening [[\"name\",\"Family Transfer\"],[\"country\",\"MX\"]]",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "\"All activity for customer\" in the details",
+		"start": "/transactions?flagged=true",
+		"same": false,
+		"old": {
+			"address": "/transactions [[\"customerId\",\"C10063\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"customerId\",\"C10063\"]]",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"flagged\",\"true\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link in the banner",
+		"start": "/transactions?customerId=C10001",
+		"same": true,
+		"old": {
+			"address": "/customers/C10001",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"customerId\",\"C10001\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10001",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"customerId\",\"C10001\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "customer link, click",
+		"start": "/cases",
+		"same": true,
+		"old": {
+			"address": "/customers/C10058",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers/C10058",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "case link, click",
+		"start": "/cases",
+		"same": true,
+		"old": {
+			"address": "/cases/CS-02051",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases/CS-02051",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"CS-0\" with Enter",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"CS-0\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"CS-0\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"CS-0\"]]",
+			"boxAfterBack": "CS-0"
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"CS-0\" with Enter twice",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"CS-0\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"CS-0\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"CS-0\"]]",
+			"boxAfterBack": "CS-0"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/cases?view=board",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"view\",\"board\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/cases?view=board",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"view\",\"board\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/cases?view=board",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"view\",\"board\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"],[\"view\",\"board\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/cases?status=closed",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"closed\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/cases?status=closed",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases [[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"closed\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/cases?status=closed",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"closed\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"],[\"status\",\"closed\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/cases?status=active",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"active\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/cases?status=active",
+		"same": false,
+		"old": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"active\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/cases?status=active",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"active\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/transactions",
+		"same": true,
+		"old": {
+			"address": "/transactions [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/transactions",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/transactions [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/transactions [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/transactions?direction=in",
+		"same": true,
+		"old": {
+			"address": "/transactions [[\"q\",\"a\"],[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"a\"],[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/transactions?direction=in",
+		"same": false,
+		"old": {
+			"address": "/transactions [[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/transactions [[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/transactions?direction=in",
+		"same": false,
+		"old": {
+			"address": "/transactions [[\"q\",\"a\"],[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions [[\"direction\",\"in\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"a\"],[\"direction\",\"in\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/transactions [[\"q\",\"a\"],[\"direction\",\"in\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/alerts",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/alerts",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/alerts [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/alerts",
+		"same": false,
+		"old": {
+			"address": "/alerts",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/alerts",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/alerts",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/alerts",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/alerts",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/alerts [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/customers",
+		"same": true,
+		"old": {
+			"address": "/customers [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/customers",
+		"same": false,
+		"old": {
+			"address": "/customers",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/customers",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/customers",
+		"same": false,
+		"old": {
+			"address": "/customers [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/customers [[\"q\",\"a\"]]",
+			"boxAfterBack": "a"
+		}
+	},
+	{
+		"name": "search \"SAR\" with Enter",
+		"start": "/sar",
+		"same": true,
+		"old": {
+			"address": "/sar [[\"q\",\"SAR\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/sar",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/sar [[\"q\",\"SAR\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/sar",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/sar",
+		"same": true,
+		"old": {
+			"address": "/sar",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/sar",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		}
+	},
+	{
+		"name": "search \"SAR\" with Enter twice",
+		"start": "/sar",
+		"same": true,
+		"old": {
+			"address": "/sar [[\"q\",\"SAR\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/sar",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/sar [[\"q\",\"SAR\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/sar",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/screening/history",
+		"same": true,
+		"old": {
+			"address": "/screening/history [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/screening/history [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/screening/history",
+		"same": true,
+		"old": {
+			"address": "/screening/history",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/screening/history",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/screening/history",
+		"same": true,
+		"old": {
+			"address": "/screening/history [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/screening/history [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"a\" with Enter",
+		"start": "/admin/audit",
+		"same": true,
+		"old": {
+			"address": "/admin/audit [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/admin/audit",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/admin/audit [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/admin/audit",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box",
+		"start": "/admin/audit",
+		"same": true,
+		"old": {
+			"address": "/admin/audit",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/admin/audit",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		}
+	},
+	{
+		"name": "search \"a\" with Enter twice",
+		"start": "/admin/audit",
+		"same": true,
+		"old": {
+			"address": "/admin/audit [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/admin/audit",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/admin/audit [[\"q\",\"a\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/admin/audit",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Table button while on the table",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Board button while on the board",
+		"start": "/cases?view=board",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"view\",\"board\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Board button",
+		"start": "/cases",
+		"same": true,
+		"old": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"view\",\"board\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Status closed",
+		"start": "/cases",
+		"same": true,
+		"old": {
+			"address": "/cases [[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"status\",\"closed\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		}
+	}
+]
