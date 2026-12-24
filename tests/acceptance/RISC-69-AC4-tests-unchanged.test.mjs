@@ -13,6 +13,7 @@ const TEST_PATHS = ['e2e', 'tests', 'src/acceptance', 'src/testing', 'src/test-h
 
 const CARD_TESTS = [
 	'e2e/risc-69-scroll.spec.ts',
+	'e2e/risc-69-cancelled-back.spec.ts',
 	'tests/acceptance/RISC-69-AC3-one-rule.test.mjs',
 	'tests/acceptance/RISC-69-AC4-tests-unchanged.test.mjs'
 ];
