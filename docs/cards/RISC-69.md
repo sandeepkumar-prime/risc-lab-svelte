@@ -331,3 +331,46 @@ Sensitivity of the new check (RISC-69 AC2 tests, both spec files, 30 tests):
 
 Instrument note: the AC4 file check fetches main with `--depth=1`, which leaves a full clone shallow; a later
 `git merge` then reports "unrelated histories". `git fetch --unshallow origin` fixes it. Not a criterion matter.
+
+## Verify, Verify (Tess), 2026-12-24
+
+Verdict: ACCEPT. Checked main `abd9c3dc` against the pull request head `4b0d098a` (pull request #32). One verifier, as the person decided in RISC-Q140. Worked source-blind from the card's description, the person's answer to RISC-Q140, `.prime/facts.md`, the README, the build files and the card's test files; I did not read the change, this file's earlier sections, the comments of the card lead or the pull request text. My brief carried no `Note:` line.
+
+Criteria as the person accepted them in RISC-Q140 (item 1, the defaults): AC1 list pages go to the top after Next page, filter, sort or page size, with the focus kept; AC2 Back goes to the top; AC3 one shared rule replaces the three page patches; AC4 existing tests unchanged, pipeline green. "No other difference expected."
+
+| Criterion | Tests | Pipeline on `4b0d098a` | Red before the build | My own runs |
+|---|---|---|---|---|
+| AC1 | 20 tests `AC1 ...` in `e2e/risc-69-scroll.spec.ts` (4 lists x Next, Previous, filter, sort, page size) | passed, run 51535101730 | all 20 fail against main's build (my run) | 20/20 pass on head's build |
+| AC2 | 27 tests `AC2 ...` in `e2e/risc-69-scroll.spec.ts`, 3 in `e2e/risc-69-cancelled-back.spec.ts` | passed, run 51535101730 | 14 fail against main's build; the rest guard what main already did (Back on the three patched pages, a cancelled Back) and are killed by mutants below | 30/30 pass |
+| AC3 | 2 tests `AC3 ...` in `tests/acceptance/RISC-69-AC3-one-rule.test.mjs` | passed, run 51535101730 | failed in run 51267580378 (`4847f9b5`) | pass |
+| AC4 | 2 tests `AC4 ...` in `tests/acceptance/RISC-69-AC4-tests-unchanged.test.mjs`, and the whole pipeline | run 51535101730 green: 283 + 2 acceptance checks, 3,033 unit tests, e2e 190 + 167 + 16 + 19 + 15, none flaky | n/a | pass; `git diff --diff-filter=MDRT main HEAD` over test paths is empty (only 4 files added) |
+
+Every test name starts with its criterion. Proof for the latest commit is run 51535101730 on `4b0d098a`; my own runs were on the same commit, in fresh clones.
+
+### Side by side, main against head
+
+Both built with `npm ci && npm run build` (Node 24.22.1), served with `vite preview`, driven by my own Playwright probe (controls used by script with `preventScroll`, so Playwright's scrolling into view cannot move the window). 224 scenarios, 1,053 recorded steps per side; each step records the address, `scrollY`, the scroll room and the focused element, 1 s after the action.
+
+- Inputs: 8 list pages (customers, alerts, cases, transactions, SAR, screening history, watchlists, audit) x Next, Next from mid-page, Previous, every filter, 2-3 sorts each twice, page sizes 50/10/100/25/20, search typing, Back within the list, Back from another page and Forward, reload, row click and Escape, row link then Back and Forward, row checkbox; 11 other pages (dashboard, screening, rules, admin, system, 5 detail pages, onboarding) x their links then Back, up to 12 buttons each, their selects; the 3 guarded forms x Back and sidebar link x Cancel and Discard; onboarding steps; global search.
+- Environment axis: windows 1440x400, 1440x900 and 412x839 (phone width). Locale, charset and time zone do not bear on scrolling, so I did not vary them.
+- Result: on head, 423 of 423 steps that changed the address ended at the top; on main 245 of them did not. Every difference between main and head is of that one kind: after a navigation (Next, Previous, filter, sort, page size, search, Back, Forward, reload, a link) head is at the top where main kept or restored the scroll. No difference in the address, in the focus, or in any step that did not navigate (dialogs, tabs, checkboxes, backtest, screening, settings, onboarding steps, a Back or link the leave guard cancels keeps the scroll on both).
+- Seen and set aside: in the first sweep 7 button steps differed; a focused rerun (9 cases x 4 repeats, 2.5 s settle) gave identical results on both, so they were harness timing under load (a scroll made within about 250 ms of a page load can be undone on main and on head alike). The focus text of `BODY` holds the build's own id, so I compared it as `BODY`. A difference of 1 px or less in `scrollY` was not counted.
+- Within what the person accepted ("every page change ... and Back end at the top, as the old app did"): Forward and reload now end at the top too, as the reference's router does (`scrollPositionRestoration: 'top'`, risc-lab `cba2465`). Watchlists' Next page keeps the scroll on main and head alike: its paging is not in the address, in the reference either, so the old app did not scroll there.
+
+### Sensitivity
+
+Mutants of my own, each built and served alone and run against the card's two e2e spec files (50 tests); the unmodified copy passed 50/50 first.
+
+| Mutant | Result |
+|---|---|
+| Undo the whole change (main's build, the card's specs) | 34 of 50 fail: all 20 AC1, 14 AC2 |
+| The navigation hook in the shared rule made a no-op | KILLED: 42 fail (20 AC1, 19 AC2 Back, 3 cancelled Back) |
+| The Back (popstate) listener never fires | KILLED: 2 fail (AC2 Back to the earlier page of /alerts, /cases) |
+| The rule also blurs the focus after each navigation | KILLED: 16 fail, every AC1 test that checks the focus |
+| A Back the leave guard cancels also scrolls to the top | KILLED: 3 fail, the three cancelled-Back tests |
+| One list page scrolls the window itself (AC3) | KILLED: `AC3 no page under src/routes scrolls the window itself` |
+| An existing test edited and committed (AC4) | KILLED: `AC4 no existing test is changed or removed` |
+
+Gaps: none inside a criterion. The red run of Test design shows only the AC3 file checks red (the pipeline stops at its first step); the e2e tests' red is my run against main's build above.
+
+Evidence folder: `.prime/tmp/RISC-69-tess/v2/` in the programme folder (probe, summary, mutant logs and records).
