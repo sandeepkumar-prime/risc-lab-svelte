@@ -4,7 +4,7 @@
 	// as the old page did; a new load (another id) replaces it again. The active tab is kept across ids, as the
 	// reused old component kept it. The markup is the old template's, on the shared components; the logic is in
 	// profile.ts.
-	import { goto } from '$app/navigation';
+	import { openPage } from '../../../../lib/layout/keep-place';
 	import Badge from '../../../../lib/components/Badge.svelte';
 	import BarChart from '../../../../lib/components/BarChart.svelte';
 	import BarList from '../../../../lib/components/BarList.svelte';
@@ -117,7 +117,7 @@
 	}
 
 	function openCase(): void {
-		void goto(`/cases/new?customerId=${encodeURIComponent(c.id)}`);
+		void openPage(`/cases/new?customerId=${encodeURIComponent(c.id)}`);
 	}
 </script>
 

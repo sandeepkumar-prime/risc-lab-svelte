@@ -3,8 +3,8 @@
 	// RISC-13. The reactive form is one $state object; its rules are in src/lib/customers/onboarding.ts. As in
 	// the old forms, a field shows its error once it lost focus (touched) or the user changed it (dirty);
 	// Continue marks the step's fields touched. The leave guard asks while the form is dirty and not submitted.
-	import { goto } from '$app/navigation';
 	import { onDestroy, untrack } from 'svelte';
+	import { openPage } from '../../../../lib/layout/keep-place';
 	import Badge from '../../../../lib/components/Badge.svelte';
 	import Icon from '../../../../lib/components/Icon.svelte';
 	import PageHeader from '../../../../lib/components/PageHeader.svelte';
@@ -171,7 +171,7 @@
 	}
 
 	function view(): void {
-		if (result) void goto(`/customers/${result.customer.id}`);
+		if (result) void openPage(`/customers/${result.customer.id}`);
 	}
 
 	const barColor = (score: number) => (score >= 80 ? '#ef4444' : score >= 50 ? '#f97316' : score >= 25 ? '#f59e0b' : '#10b981');

@@ -4,6 +4,7 @@
 	// components; this frame holds the collapse and phone-menu state, the progress bar and the page.
 	import { afterNavigate } from '$app/navigation';
 	import { createLoadingIndicator } from '../../lib/core/services/loading.svelte';
+	import { scrollToTopAfterLink } from '../../lib/layout/keep-place';
 	import Sidebar from '../../lib/layout/Sidebar.svelte';
 	import Topbar from '../../lib/layout/Topbar.svelte';
 	import type { LayoutProps } from './$types';
@@ -21,12 +22,14 @@
 		localStorage.setItem(SIDEBAR_KEY, collapsed ? 'collapsed' : 'expanded');
 	}
 
-	afterNavigate(() => {
+	afterNavigate((navigation) => {
 		sidebarOpen = false;
+		scrollToTopAfterLink(navigation);
 	});
 </script>
 
-<div class="shell" class:shell--collapsed={collapsed} class:shell--menu-open={sidebarOpen}>
+<!-- RISC-70: links in the signed-in app leave focus where the person was, as the old app did (keep-place.ts). -->
+<div class="shell" class:shell--collapsed={collapsed} class:shell--menu-open={sidebarOpen} data-sveltekit-reset="false">
 	{#if loading.visible}<div class="progress"><div class="progress__bar"></div></div>{/if}
 
 	<Sidebar {collapsed} onToggleCollapsed={toggleCollapsed} />
