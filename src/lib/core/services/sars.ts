@@ -1,9 +1,14 @@
 // The reference's SarService (core/services/compliance.service.ts), ported for RISC-47 (get) and RISC-48
-// (createFromCase): one request each through RISC-11's `api`. The SAR pages add the rest.
+// (createFromCase): one request each through RISC-11's `api`. The SAR pages add the rest: RISC-58 the list, with the
+// old toParams rules (toQuery), as cases.list.
 import { api } from '../http/api';
-import type { Sar } from '../models';
+import type { ListQuery, Paged, Sar } from '../models';
+import { toQuery } from './http-params';
 
 export const sars = {
+	/** A newer load cancels an older one through `signal`, as the old list page's switchMap did. */
+	list: (query: ListQuery, signal?: AbortSignal) =>
+		api.get<Paged<Sar>>(`/api/sars${toQuery(query as Record<string, unknown>)}`, signal ? { signal } : undefined),
 	get: (id: string) => api.get<Sar>(`/api/sars/${id}`),
 	createFromCase: (caseId: string) => api.post<Sar>('/api/sars', { caseId })
 };

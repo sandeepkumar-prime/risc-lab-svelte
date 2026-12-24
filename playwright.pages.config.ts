@@ -86,6 +86,27 @@ export const caseDetailActionSpecs: RegExp[] = [
 	/Keyboard and accessibility basics confirmation dialogs focus their comment box$/
 ];
 
+// RISC-55, dashboard page: e2e/dashboard.spec.ts's eleven "Dashboard" specs, auth's two tests that land on the
+// dashboard, the /dashboard smoke row and the /dashboard phone row. They run in the two dashboard projects below,
+// each with this list as its own grep, as RISC-47's and RISC-51's do, so no earlier card's pinned list changes.
+export const dashboardSpecs: RegExp[] = [
+	/Dashboard greets the signed-in user by first name$/,
+	/Dashboard shows the headline KPIs from the seeded dataset$/,
+	/Dashboard renders every analytics panel$/,
+	/Dashboard customer risk distribution matches the seed$/,
+	/Dashboard case pipeline counts each workflow stage$/,
+	/Dashboard the open-alerts KPI drills into the filtered alert queue$/,
+	/Dashboard the high-risk KPI drills into customers filtered to high and critical$/,
+	/Dashboard "My queue" opens my open alerts$/,
+	/Dashboard SLA panel links to the alert queue sorted by due date$/,
+	/Dashboard refresh reloads without losing data$/,
+	/Dashboard analysts see rule codes as plain text, officers as links to the rule editor$/,
+	/Authentication signs in with e-mail and password and lands on the dashboard$/,
+	/Authentication a persona button signs in with one click$/,
+	/Smoke: every route renders without errors \/dashboard$/,
+	/Mobile layout \/dashboard has no horizontal page scroll$/
+];
+
 // RISC-52, open a new case: e2e/cases.spec.ts's three "Opening a case" specs, the /cases/new smoke row and the
 // profile's "Open case" spec (RISC-30's profile run keeps leaving it out; RISC-Q105 item 2). They run in a project of
 // their own, with this list as its grep, as RISC-47's, -48's and -51's do. The reference has no /cases/new phone row.
@@ -147,6 +168,18 @@ export const transactionDetailSpecs: RegExp[] = [
 	/Transaction explorer advanced filters: amount range and counterparty country$/,
 	/Transaction explorer clicking a row opens the transaction details$/,
 	/Keyboard and accessibility basics table rows open with Enter and dialogs close with Escape$/
+];
+
+// RISC-58, SAR filings list: e2e/sar.spec.ts's four "SAR register" specs and the /sar smoke and phone rows, in two
+// projects of their own (each with this list as its grep), because the lists above are pinned by earlier cards'
+// acceptance tests. "SAR drafting", "SAR four-eyes review and filing" and the /sar/SAR-00501 rows wait for RISC-59.
+export const sarListSpecs: RegExp[] = [
+	/SAR register status strip counts every SAR by workflow state$/,
+	/SAR register clicking a status filters; clicking again clears$/,
+	/SAR register filters by jurisdiction and search$/,
+	/SAR register links to cases awaiting a SAR decision$/,
+	/Smoke: every route renders without errors \/sar$/,
+	/Mobile layout \/sar has no horizontal page scroll$/
 ];
 
 // RISC-60, detection rules: e2e/rules.spec.ts's eleven specs (three "Detection rule library", eight "Rule editor") and
@@ -246,9 +279,13 @@ export default defineConfig({
 		{ name: 'case-create-desktop', testMatch: ['**/cases.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: caseCreateSpecs, use: project('desktop').use },
 		{ name: 'transactions-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionListSpecs, use: project('desktop').use },
 		{ name: 'transactions-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: transactionListSpecs, use: project('mobile').use },
+		{ name: 'dashboard-desktop', testMatch: ['**/dashboard.spec.ts', '**/auth.spec.ts', '**/resilience.spec.ts'], grep: dashboardSpecs, use: project('desktop').use },
+		{ name: 'dashboard-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: dashboardSpecs, use: project('mobile').use },
 		{ name: 'transactions-details-desktop', testMatch: ['**/transactions.spec.ts', '**/resilience.spec.ts'], grep: transactionDetailSpecs, use: project('desktop').use },
 		{ name: 'screening-desktop', testMatch: ['**/screening.spec.ts', '**/resilience.spec.ts', '**/customers.spec.ts'], grep: screeningSearchSpecs, use: project('desktop').use },
 		{ name: 'screening-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: screeningSearchSpecs, use: project('mobile').use },
+		{ name: 'sar-list-desktop', testMatch: ['**/sar.spec.ts', '**/resilience.spec.ts'], grep: sarListSpecs, use: project('desktop').use },
+		{ name: 'sar-list-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: sarListSpecs, use: project('mobile').use },
 		{ name: 'rules-desktop', testMatch: ['**/rules.spec.ts', '**/resilience.spec.ts'], grep: ruleSpecs, use: project('desktop').use },
 		{ name: 'rules-phone', testMatch: ['**/ref-mobile.spec.ts'], grep: ruleSpecs, use: project('mobile').use },
 		{ name: 'admin-users-desktop', testMatch: ['**/admin.spec.ts', '**/resilience.spec.ts'], grep: userManagementSpecs, use: project('desktop').use },
