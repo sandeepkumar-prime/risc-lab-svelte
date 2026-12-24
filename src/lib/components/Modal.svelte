@@ -41,14 +41,13 @@
 <app-modal class={className || undefined}>
 	{#if open}
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-		<div class="modal-backdrop" onclick={() => onclose?.()} in:fade out:fade>
+		<div class="modal-backdrop" onclick={(e) => e.target === e.currentTarget && onclose?.()} in:fade out:fade>
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus -->
 			<div
 				class="modal modal--{size}"
 				role="dialog"
 				aria-modal="true"
 				aria-label={title}
-				onclick={(e) => e.stopPropagation()}
 			>
 				<header class="modal__header">
 					<h2>{title}</h2>

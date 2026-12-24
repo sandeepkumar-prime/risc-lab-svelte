@@ -22,6 +22,7 @@
 	import { CASE_STATUS_LABEL, referenceData } from '../../../lib/core/reference';
 	import { cases } from '../../../lib/core/services/cases';
 	import { formatDate, money, relativeTime } from '../../../lib/format';
+	import { sameSearch } from '../../../lib/same-search';
 	import {
 		BOARD_COLUMNS,
 		CASE_STATUS_ORDER,
@@ -88,6 +89,8 @@
 	let pending: string | null = null;
 
 	function navigate(search: string): void {
+		// The old Router ignored a navigation to the address it was at, or on its way to.
+		if (sameSearch(search, pending ?? page.state.caseSearch ?? page.url.search)) return;
 		pending = search;
 		void goto(`${page.url.pathname}${search}`, { reset: false, shallow: true, state: { caseSearch: search } }).finally(() => {
 			if (pending === search) pending = null;

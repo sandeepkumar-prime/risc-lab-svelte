@@ -20,6 +20,7 @@
 	import type { Customer, ListQuery, Paged } from '../../../lib/core/models';
 	import { customers } from '../../../lib/core/services/customer';
 	import { countryName, flag, formatDate, statusLabel } from '../../../lib/format';
+	import { sameSearch } from '../../../lib/same-search';
 	import {
 		FLAG_OPTIONS,
 		RISK_LEVELS,
@@ -66,10 +67,18 @@
 		return () => controller.abort();
 	});
 
+	// The address asked for and not yet reached.
+	let pending: string | null = null;
+
 	function navigate(search: string): void {
+		// The old Router ignored a navigation to the address it was at, or on its way to.
+		if (sameSearch(search, pending ?? page.url.search)) return;
+		pending = search;
 		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
 		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
-		void goto(`${page.url.pathname}${search}`, { reset: false });
+		void goto(`${page.url.pathname}${search}`, { reset: false }).finally(() => {
+			if (pending === search) pending = null;
+		});
 	}
 
 	function update(patch: Partial<CustomerFilters>): void {
