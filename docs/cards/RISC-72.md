@@ -226,11 +226,14 @@ SAR Next page) and Watchlists' sort headers and pager; login errors, global sear
 errors, screening (3), five empty lists, the transaction drawer, the mobile menu. Disabled controls (every Previous
 page, Rules Discard and Publish, SAR Save draft, SAR-00528's typology boxes) are not states: a click does nothing.
 
-How a state is read: a new context; the clock installed at NOW 2026-12-20T10:00Z and held at SEED (10:00:30Z) until
-the login page has loaded, because the mock database seeds itself from the clock when the app starts (found by the
-pipeline: transaction times one minute apart); sign in; wait for the database to be stored; load the route; wait until
-the text has not changed over four 250 ms steps of the clock; one action; the same wait; read `innerText` with the
-announcer and `.toasts` hidden; mask the framework line and, on the drawer only, `mm:ss`. The spec's describe sets
+How a state is read: a new context; the clock installed at NOW 2026-12-20T10:00Z and held at SEED (10:00:30Z),
+moved only by the test, from the login page until the user is signed in and the mock database is stored; then it runs
+(timers and the old app's RxJS debounce need a moving clock). Why: the mock database seeds itself from the clock, and
+the old app seeds at a later moment than the new one, so the pipeline's first two runs showed seed times one minute
+apart (Transactions 09:44 / 09:43; CS-02005's timeline 01:55 / 01:54). Four captures of nine sample states (old, new,
+old, new) with the clock held were identical. Then: load the route; wait until the text has not changed over four
+250 ms steps of the clock; one action; the same wait; read `innerText` with the announcer and `.toasts` hidden; mask
+the framework line and, on the drawer only, `mm:ss`. The spec's describe sets
 `retries: 0`, whatever the config says.
 
 The mobile project lists every AC1 test and skips the desktop-only states with the reason "not a mobile state"
@@ -242,7 +245,7 @@ project.
 Captured by the spec itself (`RISC72_CAPTURE=1`, `--workers=1`, `--retries=0`) from risc-lab `cba2465` served by
 `ng serve` on Node 18.20.8 from the scratch clone `.prime/tmp/RISC-72/ref` (programme folder), Chromium 159. Every
 state was reached on the old app: none failed to capture. Its `meta` holds the source, browser, command, clock and
-date. It was taken again after the SEED fix, in a commit of its own.
+date. It was taken again after each change to how the clock is held, each time in a commit of its own.
 
 ### Red run
 
