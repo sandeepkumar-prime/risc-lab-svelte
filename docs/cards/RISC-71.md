@@ -225,3 +225,70 @@ twice, on the four pages; Enter in the empty box after "My open alerts" and "Cas
 - Numbered criteria from a person: yes, RISC-Q152.
 - Design and roadmap committed on the branch: yes.
 - Read by a helper with fresh context: no, see above; every finding of the second reading is resolved or answered.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+Tests committed before any build: `3c65ec7`, then `946fa25`, which moved AC5's record check into the unit step because the
+pipeline stops at its first failing step. Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/34
+
+| Criterion | Tests |
+|---|---|
+| AC1 | `e2e/risc-71-navigation.spec.ts`, 3 |
+| AC2 | the same file, 7 |
+| AC3 | the same file, 5; `src/acceptance/risc-71/same-address.svelte.spec.ts`, 9 (requests are counted here) |
+| AC4 | the same file, 5; `same-address.svelte.spec.ts`, 18 |
+| AC5 | `docs/cards/RISC-71-sbs/run.mjs`, run by hand; `src/acceptance/risc-71/AC5-side-by-side.spec.ts`, 2, checks its record |
+| AC6 | `tests/acceptance/RISC-71-AC6-tests-unchanged.test.mjs`, 2; the rest is the pipeline itself |
+
+### Red, before the build
+
+- Pipeline on `946fa25`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51553035888. The unit step fails with
+  19 failures, all from this card: 18 page tests and AC5's record check. **The browser tests did not run there**, because
+  they come after the unit step.
+- Browser tests on this machine, same commit's test file: 17 of 20 fail. Seven because the app was loaded again, eight
+  because of an extra step after Enter or Enter again, two because of a step from Table or Board. Three pass, and guard
+  behaviour to keep: a click on the row's link opens no details, and a click inside or outside each window.
+- Side-by-side, 68 inputs: 47 differ, none could not run. This is the committed `result.json`.
+
+### The tests can pass
+
+The design was applied to the worktree, not committed, and removed again:
+
+- the 27 page tests pass; `npm run check` and `npm run typecheck:e2e` pass;
+- the whole main browser suite passes, 160 of 160, the 20 new ones included;
+- side-by-side: 68 inputs, **0 differ**. "My open alerts" and "My active cases", then Enter, add one step in both apps, as
+  finding 5 of the Plan expected.
+
+Not run on the trial: the rest of the unit tests and the four other browser configurations.
+
+### Sensitivity check for Build
+
+Each guard is removed alone in a scratch copy, and the tests named must fail:
+
+| Remove | Must fail |
+|---|---|
+| Transactions: `stopPropagation` put back on the row's link | AC1 click and Enter, "opens the customer in the app" |
+| Transactions: the row's "began inside a link" check | AC1 "does not open the details" |
+| Modal: `stopPropagation` put back on the dialog | AC2, the five links |
+| Modal: the "landed on the backdrop itself" check | AC2, "a click inside the window leaves it open" |
+| The early return, on each of the four pages in turn | that page's AC3 or AC4 tests |
+| The decoding, comparing text only | AC4 with an apostrophe, on Transactions and Customers |
+| Customers: the pending address | AC4 "one Enter" and "a search undone before it lands" on Customers |
+
+### Exit criteria
+
+- A test for every criterion, named by its number: yes.
+- Committed before any build, draft pull request linked: yes.
+- The pipeline shows the new tests failing: yes for AC3, AC4 and AC5; AC1 and AC2 were seen failing on this machine only.
+
+### Checkpoint
+
+- Why: this lead's context passed half its budget at the end of this stage. The card is released in Ready to build.
+- State: criteria agreed, tests committed and red, nothing built. No open question. It waits on no other card.
+- Next: Build, tasks 2 to 4. `trial.py <worktree>` in the card's scratch folder applies the design as tried above (seven
+  small edits and the new `src/lib/same-search.ts`); review it and commit it by task. Then build, run `run.mjs` and
+  commit `result.json` at 0 differences, run the sensitivity check, and rerun everything on the last commit.
+- Old build for `run.mjs`: `ref/dist/riskguard` in the scratch folder.
+- `playwright test risc-71` matches the scratch folder's own name and runs everything: use `risc-71-navigation`.
+- Pull request 32 (RISC-69) edits comments beside `navigate` in transactions, alerts and customers. Merge main if it lands
+  first. The pull request's text says "tests only": rewrite it at the end of Build.
