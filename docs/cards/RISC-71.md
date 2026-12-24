@@ -292,3 +292,74 @@ Each guard is removed alone in a scratch copy, and the tests named must fail:
 - `playwright test risc-71` matches the scratch folder's own name and runs everything: use `risc-71-navigation`.
 - Pull request 32 (RISC-69) edits comments beside `navigate` in transactions, alerts and customers. Merge main if it lands
   first. The pull request's text says "tests only": rewrite it at the end of Build.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+Main was merged in first (`ac90d16`, with RISC-69's scroll rule); there was no conflict. Then, one commit per task:
+
+- `f921c81` task 2: the row link and the modal no longer stop clicks (AC1, AC2).
+- `64837da` task 3: Cases, Alerts, Transactions and Customers ignore a navigation to the address they are at, compared
+  decoded and in order, in `src/lib/same-search.ts` (AC3, AC4).
+- `9c1ae27` task 4: the side-by-side record with the fix (AC5).
+
+The build is the design as agreed; nothing departs from it. The card's tests and `run.mjs` are unchanged since `946fa25`.
+
+### Results on `9c1ae27`
+
+Pipeline, success: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51563632697
+Acceptance checks 285, build output 2, unit 3,062 in 171 files, e2e 210 + 167 + 16 + 19 + 15 = 427.
+**3,776 of 3,776 pass**, no retries reported.
+
+| Criterion | Proof |
+|---|---|
+| AC1 | `e2e/risc-71-navigation.spec.ts`, 3 pass |
+| AC2 | the same file, 7 pass |
+| AC3 | the same file, 5 pass; `same-address.svelte.spec.ts`, 9 pass |
+| AC4 | the same file, 5 pass; `same-address.svelte.spec.ts`, 18 pass |
+| AC5 | side-by-side below, 0 of 68 differ; its record check, 2 pass |
+| AC6 | the pipeline above; `RISC-71-AC6-tests-unchanged.test.mjs`, 2 pass, against main's tip `ac90d16` |
+
+This section is itself a later commit. The runs repeated on it cannot be linked from inside it: they are in the pull
+request's description.
+
+### Side-by-side
+
+- **Compared:** 68 inputs, the old production build (`cba2465`) and this one in Chromium. Outputs: the address after the
+  action, whether the app was loaded again, history steps added, whether a dialog is open, and the address and the search
+  box's text after one Back. **0 differ** (47 before the fix), none could not run.
+- **Not compared:** screen content, requests, scroll and focus. Query strings are compared decoded.
+- **Known differences:** none found.
+
+### Sensitivity check
+
+Each guard was removed alone in a scratch copy of `9c1ae27`, the app built again, and the card's 27 page tests and 20
+browser tests run. With nothing removed all 47 pass. **All 10 removals are noticed, by the tests Test design named.**
+
+| Removed | Page tests failing | Browser tests failing |
+|---|---|---|
+| Row link: `stopPropagation` put back | 0 | 2 (AC1 click, Enter) |
+| Row: the "began inside a link" check | 0 | 1 (AC1 no details) |
+| Modal: `stopPropagation` put back | 0 | 5 (AC2, the five links) |
+| Modal: the "landed on the backdrop itself" check | 0 | 2 (AC2 click inside, both pages) |
+| Early return, Cases | 6 (AC3) | 5 (AC3) |
+| Early return, Alerts | 4 (AC4) | 1 (AC4) |
+| Early return, Transactions | 4 (AC4) | 2 (AC4) |
+| Early return, Customers | 4 (AC4) | 2 (AC4) |
+| Decoding, text compared only | 2 (AC4 O'Brien, Transactions and Customers) | 2 (AC4 o'b, the same pages) |
+| Customers: the pending address | 4 (AC4) | 0 |
+
+### Decisions taken
+
+- Screening history and Admin audit each hold their own identical `sameSearch`. They were left alone: this card's scope is
+  four other pages. A later clean-up can point them at `src/lib/same-search.ts`.
+
+### Exit criteria
+
+- The pipeline on the latest commit passes, acceptance tests unchanged: yes on `9c1ae27`; for this section's commit, see
+  the pull request.
+- The pull request is ready for review: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/34
+
+### Gaps
+
+- Only Chromium was used, as in the rest of the pipeline.
+- The Plan's design had no reader with fresh context (see "Design read again"). The blind review is the first one.
