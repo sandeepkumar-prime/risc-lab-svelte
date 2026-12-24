@@ -22,6 +22,7 @@
 	import { toast } from '../../../lib/core/services/toast.svelte';
 	import { HIGH_RISK_COUNTRIES, referenceData } from '../../../lib/core/reference';
 	import { countryName, flag, formatDate, money } from '../../../lib/format';
+	import { sameSearch } from '../../../lib/same-search';
 	import {
 		CHANNELS,
 		EXPORT_LIMIT,
@@ -99,6 +100,8 @@
 	let pendingSearch: string | null = null;
 
 	function navigate(search: string): void {
+		// The old Router ignored a navigation to the address it was at, or on its way to.
+		if (sameSearch(search, pendingSearch ?? page.url.search)) return;
 		pendingSearch = search;
 		// The old router.navigate([], { queryParams }) left the focus where it was: `reset: false` keeps it. The scroll
 		// goes to the top by the shell's rule (src/lib/layout/scroll-to-top.ts).
@@ -112,15 +115,15 @@
 		navigate(updateSearch(current, patch));
 	}
 
-	function clearFilters(): void {
-		navigate('');
-	}
 	/** The old row click: a click on the row's link is the link's own. */
 	function open(event: MouseEvent, t: Transaction): void {
 		if ((event.target as Element | null)?.closest('a')) return;
 		selected = t;
 	}
 
+	function clearFilters(): void {
+		navigate('');
+	}
 
 	function retry(): void {
 		refresh++;
