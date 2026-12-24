@@ -263,7 +263,88 @@ runs outside the pipeline (needs the old build) and fails before the build, as a
 - Tests committed before any build (`a0303aa`, no source change), draft pull request linked: yes.
 - The pipeline on that commit shows the new tests failing: yes, run 51384319077.
 
-## Checkpoint
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+### The change (commit `053e80f`)
+
+- `src/routes/(app)/+layout.svelte`: `data-sveltekit-reset="false"` on the shell, and `afterNavigate` calls
+  `scrollToTopAfterLink` (scrolls to the top for `link` navigations only; Back and Forward keep SvelteKit's own).
+- `src/lib/layout/keep-place.ts`: `openPage(url, from?)` calls `goto(url)` unchanged (so the existing unit tests that
+  assert `goto` was called with one argument stay as they are), then puts the place back: focus on the control if it
+  is still in the page; if it went with the page, a stand-in at the start of `main` (the old app's next Tab went on
+  from the new page's breadcrumb); if it went with a menu or dialog outside `main`, a stand-in where it was; if
+  nothing held focus (a button disabled while its request runs), the start of `main`.
+- The seven `goto()` calls after a click now call `openPage` (Topbar notification, alert Escalate, case Draft SAR,
+  cases/new Create case, customer Open case, onboarding View customer profile, SAR list row with `event.target`).
+
+### Results on `053e80f` (logs in `.prime/tmp/RISC-70/logs/`, `b-*.log`)
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 262 of 262 pass |
+| Check | 0 errors, 0 warnings, 654 files |
+| Type check e2e | pass |
+| Build, build output | pass, 2 of 2 |
+| Unit | 2990 of 2990 pass |
+| E2E main config | 156 pass, **2 fail** (both RISC-70, below); every existing test passes |
+| E2E pages, onboarding, alert detail, profile | 154, 16, 19, 15 pass, 0 fail |
+| RISC-70 spec | **16 of 18** pass (before the build: 3 of 18) |
+
+The two failures, read one by one; neither is the change's behaviour:
+
+1. **AC1 Enter on a sidebar link** (`e2e/risc-70-focus.spec.ts:76`): the test reads the sidebar's link names right
+   after `app.open`, before the new app has drawn the sidebar. A probe printed `[]` at that moment (twice), so
+   `next` is `undefined` and the locator matches all 9 links. The old app draws its sidebar before the load event,
+   which is why it passed there. The click test, which reads the names after each navigation, passes. A test fault:
+   per `stage-build.md` step 3 not edited, asked (RISC-70 question, item 1).
+2. **AC3 a row of the SAR list**: `/sar/[id]` is still the placeholder in this app (`Placeholder.svelte`, no control
+   in `main`), so after the row click there is nothing for the next Tab to land on in the page and it leaves the
+   document (`body`). Draft SAR passes only because its toast's Dismiss button follows. The filing page comes with
+   RISC-59 (pull request #30, open). Trial merge of `origin/card/RISC-59` into this branch, not committed and undone:
+   the spec gives **17 of 18** (only item 1 fails), the side by side 2 differing fields. Asked (item 2).
+
+### Sensitivity check (AC2, AC3's "at the top")
+
+Mutant, not committed and undone: `scrollToTopAfterLink` never scrolls, and `openPage` calls
+`goto(url, { reset: false })` (no scroll). Result (`logs/sens-ac2.log`): the three AC2 tests fail, and four of the
+seven AC3 tests fail (notification, Escalate, SAR row, Create case). Draft SAR, Open case and View customer profile
+still pass under the mutant: their next page is short enough at 400 px that the browser itself clamps the scroll to
+0, so their "at the top" step cannot tell. Recorded, not changed.
+
+### Side by side again (AC4)
+
+`docs/cards/RISC-70-sbs/summary.txt` on `053e80f`: 43 scenarios, **4 differing fields** (60 before the build).
+
+| Scenario | Field | Old | New | Why |
+|---|---|---|---|---|
+| tab click /screening Watchlists | nextTab | button "OFAC SDNUS Treasury…" | button "OFAC SDN US Treasury…" | same button; the probe's description is its `textContent`, and the new markup has whitespace between the child elements |
+| AC3 notification | nextTab | button[Account menu] "PSPriya SharmaL1 Analyst" | button[Account menu] "PS Priya Sharma L1 Analyst" | same button, same reason |
+| AC3 draft SAR | nextTab | a "SAR filings" | button[Dismiss] (toast) | SAR filing page is a placeholder (RISC-59) |
+| AC3 SAR row | nextTab | a "SAR filings" | body | same |
+
+With RISC-59 merged in trial, only the two whitespace rows remain. `ac4.test.mjs` fails on these (nothing masked).
+Asked (item 3).
+
+### Question to the person (RISC-70, Build), with defaults
+
+1. AC1 Enter test reads the sidebar before it is drawn. Default: add one wait (`await expect(app.nav().getByRole('link',
+   { name: 'Administration' })).toBeVisible()`) before it reads the names; no assertion changes.
+2. AC3 SAR row needs the SAR filing page. Default: this card waits on RISC-59 (`relay card link RISC-59 --blocks
+   RISC-70`); after #30 merges, the branch takes main and the test runs unchanged.
+3. AC4's two whitespace-only rows (same control, text spacing). Default: accept as known differences, and let
+   `ac4.test.mjs` compare the probe's descriptions with whitespace removed.
+
+## Checkpoint (Build, 2026-12-24)
+
+- Build is done but for the three items above; the card is parked in Build with one question.
+- Next step after the answer: apply item 1 and 3 as answered (or not), take main once RISC-59 is merged, rerun
+  the RISC-70 spec, `ac4.test.mjs` after the side by side (commands: `npx --prefix <work> playwright test -c
+  <work>/playwright.config.ts --project=desktop risc-70-focus`; side by side with
+  `docs/cards/RISC-70-sbs/playwright.config.ts`, then `compare.mjs`, then `node --test ac4.test.mjs`), full suite,
+  pipeline green, PR #33 ready, card to Ready for review.
+- Waits on: the person's answer; RISC-59 if item 2 is agreed.
+
+## Checkpoint (Test design)
 
 Written at the end of Test design, 2026-12-23, because the card lead's context passed half its budget. Card left in
 Ready to build, claim released.
