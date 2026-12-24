@@ -65,6 +65,10 @@ for (const label of ['Related alerts', 'Screen counterparty', 'All activity for 
 		await p.locator('table tbody tr').first().locator('td').first().click();
 		await p.getByRole('dialog').getByRole('link', { name: label }).click();
 	});
+add('"Re-screen" in the details', '/screening/history', async (p) => {
+	await p.locator('table tbody tr').first().locator('td').first().click();
+	await p.getByRole('dialog').getByRole('link', { name: 'Re-screen' }).click();
+});
 add('customer link in the banner', '/transactions?customerId=C10001', (p) => p.locator('.banner a[href^="/customers/"]').click());
 add('customer link, click', '/cases', (p) => customerLink(0)(p).click());
 add('case link, click', '/cases', (p) => p.locator('table tbody tr a.link-strong').first().click());
@@ -93,6 +97,22 @@ for (const [start, text] of LISTS) {
 		await box(p).press('Enter');
 	}, persona);
 }
+// An apostrophe, which the browser stores as %27 and both apps write as '.
+for (const start of ['/cases', '/alerts', '/transactions', '/customers']) {
+	add(`search "o'b" with Enter`, start, enter("o'b"));
+	add(`search "o'b" with Enter twice`, start, async (p) => {
+		await enter("o'b")(p);
+		await p.waitForTimeout(300);
+		await box(p).press('Enter');
+	});
+}
+// Addresses the app's own links write, with a filter at its default or a comma, then Enter in the box as it is.
+for (const [link, start] of [
+	['My open alerts', '/alerts?assignee=me&status=open'],
+	['My active cases', '/cases?assignee=me&status=active'],
+	['Cases awaiting SAR decision', '/cases?status=pending_review,escalated']
+])
+	add(`Enter in the empty box after "${link}"`, start, enter(''));
 // The same wiring through the case list's other controls: an address equal to the one shown.
 add('Table button while on the table', '/cases', (p) => p.getByRole('button', { name: 'Table' }).click());
 add('Board button while on the board', '/cases?view=board', (p) => p.getByRole('button', { name: 'Board' }).click());
@@ -120,7 +140,7 @@ async function run(browser, base, input) {
 		await p.getByRole('button', { name: 'Sign in', exact: true }).click();
 		await p.waitForURL(/\/dashboard/);
 		await p.goto(base + input.start);
-		await p.locator('table tbody tr, .board__card').first().waitFor();
+		await p.locator('table tbody tr, .board__card, app-empty-state').first().waitFor();
 		await p.evaluate(() => (window.riscMark = 71));
 		const before = await p.evaluate(() => history.length);
 		await input.act(p);

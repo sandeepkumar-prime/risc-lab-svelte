@@ -328,6 +328,27 @@
 		}
 	},
 	{
+		"name": "\"Re-screen\" in the details",
+		"start": "/screening/history",
+		"same": false,
+		"old": {
+			"address": "/screening [[\"name\",\"Omar Weber\"],[\"country\",\"PA\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/screening [[\"name\",\"Omar Weber\"],[\"country\",\"PA\"]]",
+			"loadedAgain": true,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/screening/history",
+			"boxAfterBack": ""
+		}
+	},
+	{
 		"name": "customer link in the banner",
 		"start": "/transactions?customerId=C10001",
 		"same": true,
@@ -1054,6 +1075,235 @@
 			"entriesAdded": 1,
 			"dialog": false,
 			"afterBack": "/admin/audit",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter twice",
+		"start": "/cases",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/cases [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter",
+		"start": "/alerts",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/alerts",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/alerts [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter twice",
+		"start": "/alerts",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/alerts",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 4,
+			"dialog": false,
+			"afterBack": "/alerts [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter",
+		"start": "/transactions",
+		"same": true,
+		"old": {
+			"address": "/transactions [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter twice",
+		"start": "/transactions",
+		"same": false,
+		"old": {
+			"address": "/transactions [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/transactions",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/transactions [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/transactions [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter",
+		"start": "/customers",
+		"same": true,
+		"old": {
+			"address": "/customers [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "search \"o'b\" with Enter twice",
+		"start": "/customers",
+		"same": false,
+		"old": {
+			"address": "/customers [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/customers",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/customers [[\"q\",\"o'b\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/customers [[\"q\",\"o'b\"]]",
+			"boxAfterBack": "o'b"
+		}
+	},
+	{
+		"name": "Enter in the empty box after \"My open alerts\"",
+		"start": "/alerts?assignee=me&status=open",
+		"same": false,
+		"old": {
+			"address": "/alerts [[\"assignee\",\"me\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/alerts [[\"assignee\",\"me\"],[\"status\",\"open\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/alerts [[\"assignee\",\"me\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/alerts [[\"assignee\",\"me\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box after \"My active cases\"",
+		"start": "/cases?assignee=me&status=active",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"assignee\",\"me\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 1,
+			"dialog": false,
+			"afterBack": "/cases [[\"assignee\",\"me\"],[\"status\",\"active\"]]",
+			"boxAfterBack": ""
+		},
+		"new": {
+			"address": "/cases [[\"assignee\",\"me\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"assignee\",\"me\"]]",
+			"boxAfterBack": ""
+		}
+	},
+	{
+		"name": "Enter in the empty box after \"Cases awaiting SAR decision\"",
+		"start": "/cases?status=pending_review,escalated",
+		"same": false,
+		"old": {
+			"address": "/cases [[\"status\",\"pending_review,escalated\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 0,
+			"dialog": false
+		},
+		"new": {
+			"address": "/cases [[\"status\",\"pending_review,escalated\"]]",
+			"loadedAgain": false,
+			"entriesAdded": 2,
+			"dialog": false,
+			"afterBack": "/cases [[\"status\",\"pending_review,escalated\"]]",
 			"boxAfterBack": ""
 		}
 	},
