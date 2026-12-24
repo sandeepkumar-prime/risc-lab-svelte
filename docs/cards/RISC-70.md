@@ -1,0 +1,426 @@
+# RISC-70: keep keyboard and screen-reader focus after tab and menu clicks
+
+Mitigation of risk RISC-66, option 1 chosen by a person (RISC-Q129): keep focus on the clicked link, one shared rule in
+the app shell, with a test. Branch `card/RISC-70`, from `main` `aab0b83`.
+
+## Assess, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+### Verdict
+
+**Proceed with review**, my judgement. `prime:change-readiness` did not run: the machine's `python3` cannot parse
+`change.py` (f-string with a backslash, line 816, needs Python 3.12), and running it with
+`~/.local/bin/python3.12` needed a permission this unattended session does not have. Pim has no readiness assessment
+for `risc-lab-svelte` (only `.prime/readiness/risc-lab`). Why proceed with review: the change is a few lines in the
+signed-in shell, the full suite is green before it, and the side-by-side below already tells old from new on every
+scenario the change is meant to fix, so a test built on it would notice a break.
+
+### Application and commands
+
+- Application: the repository root (SvelteKit 3, Svelte 5, adapter-static, Node 24 per `.nvmrc`; this machine has
+  Node 24.22.3).
+- Commands, as `.github/workflows/ci.yml` runs them and as `.prime/facts.md` already records ("Target build and
+  test"): `node --test tests/acceptance/*.test.mjs`, `npm ci`, `npm run check`, `npm run typecheck:e2e`,
+  `npm run build`, `node --test tests/build/*.test.mjs`, `npm run test:unit`, `npm run test:e2e`.
+- My run script: `.prime/tmp/RISC-70/baseline.sh`, logs in `.prime/tmp/RISC-70/logs/`.
+
+### Baseline at `aab0b83` (before any change)
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 262 of 262 pass |
+| Check (svelte-check, core tsc) | 0 errors, 0 warnings, 653 files |
+| Type check e2e | pass |
+| Build | pass |
+| Build output | 2 of 2 pass |
+| Unit (Vitest) | 2990 of 2990 pass, 167 files |
+| E2E (Playwright, five configs) | 140, 154, 16, 19 and 15 pass (344), 0 fail |
+
+### Reference gates
+
+Already in `.prime/facts.md` (RISC-6). Reference: `risc-lab` `cba2465`, built here from a scratch clone with Node
+18.20.8 (`npx -p node@18`, `.prime/tmp/RISC-70/build-old.sh`).
+
+### What runs the program, and how the old app handled focus
+
+A static site: `npm run build` writes `build/` (`index.html` fallback), served by any static server; no job,
+scheduler or files written. In the browser, SvelteKit's client router handles every in-app link and `goto()`.
+
+- Old app (`risc-lab cba2465`): Angular's router never moves focus. `app-routing.module.ts` sets
+  `scrollPositionRestoration: 'top'` (every navigation, Back and Forward included, goes to the top). The only focus
+  code is `appAutofocus` (focus in a `setTimeout(0)`), used on the case-create search, the screening name and the
+  confirm dialog's comment.
+- New app: SvelteKit 3 (`node_modules/@sveltejs/kit/src/runtime/client/client.js`, `finish_navigation`, and
+  `focus.js`, `scroll.js`). A navigation with `reset` true (the default for links and `goto`) blurs the active element
+  before the update, then, if focus is on `body`, focuses `body` (or `[autofocus]`, or the `#hash` target) and scrolls
+  to the top. **In Kit 3 one option, `reset` (link attribute `data-sveltekit-reset`), controls both the focus reset
+  and the scroll to the top**; Kit 2's separate `keepfocus` and `noscroll` are gone. Turning it off on links would
+  also stop the scroll to the top, which the old app did and which the existing test
+  `e2e/risc-57-history-focus.spec.ts` checks for the history filters. So the shared rule has to keep focus and still
+  scroll to the top. Several list pages already pass `goto(..., { reset: false })` and scroll to the top themselves
+  in a `setTimeout` (screening history, watchlists, audit).
+
+### Change map
+
+- Lands in: `src/routes/(app)/+layout.svelte` (the signed-in shell: one rule for every link inside it, for example
+  `data-sveltekit-reset="off"` on the shell and an `afterNavigate` that scrolls to the top for `link` and `goto`
+  navigations but not `popstate`). Possibly `src/lib/layout/Topbar.svelte` (notification click is a `goto`) and the
+  page `goto()` calls after a save (`alerts/[id]`, `cases/[id]`, `cases/new`, `customers/[id]`,
+  `customers/onboard`, `sar`) if Plan keeps `goto` in scope.
+- Entry points the rule covers: sidebar links (`src/lib/layout/Sidebar.svelte`), section tabs
+  (`src/routes/(app)/admin/+layout.svelte`, `src/routes/(app)/screening/+layout.svelte`), account menu and global
+  search links (`Topbar.svelte`), links in page bodies.
+- Not touched: `src/lib/components/Tabs.svelte` (in-page buttons, no navigation), the login page (outside the
+  shell), the per-page `setTimeout` scrolls (they keep working).
+- Tests to watch: `e2e/risc-57-history-focus.spec.ts`, `e2e/risc-57-watchlists-back.spec.ts`,
+  `e2e/shell-navigation.spec.ts`, `e2e/risc-15-shell.spec.ts`, `e2e/mobile.spec.ts`, `src/routes/layout.spec.ts`.
+- Phone: the sidebar is moved off screen with `transform` (`src/app.css` 640) when the menu closes after a
+  navigation, so a kept focus stays on an off-screen link. The old app's CSS is the same; Test design should compare
+  it.
+
+### Side by side, old build against new build
+
+`docs/cards/RISC-70-sbs/` (probe `probe.ts`, config `playwright.config.ts`, `compare.mjs`, output `out/`, diff
+`summary.txt`). Old: `risc-lab cba2465` built here; new: `aab0b83` build. Chromium desktop 1440x900, en-US, UTC,
+administrator. For each navigation it records the focused element, the address, `scrollY`, and where one Tab press
+lands next.
+
+**37 scenarios, 32 differ** (53 fields). Groups:
+
+| Group | Scenarios | Old | New | Example |
+|---|---|---|---|---|
+| Click or Enter on a sidebar link | 16 | focus on the link; Tab goes to the next link | focus on `body`; Tab goes to the first link, Dashboard | click Cases: old `a "Cases"`, Tab to Customers; new `body`, Tab to Dashboard |
+| Click or Enter on a section tab (screening, admin) | 11 | focus on the tab; Tab goes on into the page | `body`; Tab to Dashboard | Audit trail: old Tab to "System & mock API"; new to Dashboard |
+| A link that disappears on click (account menu, search result, a dashboard body link) | 4 | `body` in both, but Tab goes on from where the link was | Tab starts again from the top (Dashboard) | My open alerts: old Tab to "Refresh", new to Dashboard |
+| Back after a sidebar click from a scrolled page | 1 | `scrollY` 0 | `scrollY` 184 (restored) | alerts scrolled to 300, Cases, Back |
+
+Agree (5): the three that land on "Screen a name" (sidebar Screening by click and by Enter, and its tab: the page's
+autofocus takes focus in both apps), a scripted click from a scrolled page (both `body`, both scroll to 0), and
+Forward. The first three groups are this card. The fourth is the
+scroll on Back and Forward, not focus: see decisions below.
+
+### Other repositories
+
+`risc-lab` is the reference, read only; nothing there changes. No other repository, shared contract or package is
+involved.
+
+### Size
+
+One card: one outcome a person can try (Tab through the app after clicking a link and keep your place). No separate
+card proposed. Tasks for Plan's roadmap: (1) the shared rule in the shell, keeping the scroll to the top; (2) the
+`goto` calls, if in scope; (3) acceptance tests per criterion, built from the probe's scenarios; (4) side-by-side
+again, phone included. Estimate well under the slice limits (tens of lines) and the card's 40 dollar budget.
+
+### Decisions for Plan, each with my default
+
+1. Scope of "navigation": sidebar, section tabs, account menu, search results and links in pages, as the old app.
+   Default: all links inside the signed-in shell.
+2. `goto()` after a click (notification, "create case", "file SAR", onboarding submit, the case-create submit).
+   Default: in scope, so the next Tab continues from where the person was, as the old app.
+3. Back and Forward scroll: the old app goes to the top, the new one restores the position (1 scenario). It is
+   scroll, not focus. Default: not in this card; raised as a risk for a person to decide.
+4. Screen-reader announcement: SvelteKit announces the new page title in a live region on each navigation; the old
+   app announced nothing. Default: keep it (it helps and does not move focus).
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+### Proposed criteria (the person's once agreed; the answer to Plan's question is their record)
+
+- **AC1** After a click, or Enter, on a link inside the signed-in app (sidebar, section tabs, account menu, global
+  search results, links in pages), keyboard focus is where the old app leaves it: on the link while the link is still
+  on the page; when the link goes away (a menu that closes), focus is on the page and the next Tab goes on from
+  where the link was, not from the top of the page.
+- **AC2** After those navigations the window still goes to the top, as in the old app and today.
+- **AC3** AC1 and AC2 also hold for buttons that open another page after a click: a notification, confirming "Escalate" on an
+  alert, "Draft SAR" on a case, a row of the SAR list, "New case" on a customer, the onboarding submit and the
+  new-case submit.
+- **AC4** Old and new agree on the side by side of `docs/cards/RISC-70-sbs` for every scenario but Back and Forward
+  scroll (see Known differences), comparing the focused element, the address, the scroll position and where the
+  next Tab lands, with nothing masked; scenarios for AC3 and the phone menu are added to it.
+- **AC5** The existing tests are unchanged and pass, the new tests pass, `npm run check` and `npm run typecheck:e2e`
+  report no errors, and the pipeline is green on the pull request.
+
+Reference gates (`.prime/facts.md`): type checking (reference `tsconfig.json` strict; the new app's `npm run check`
+and `typecheck:e2e`) is in AC5; the bundle budgets are held by the existing build-output and first-load tests
+(AC5, unchanged and pass); linting and coverage thresholds: none in the reference, none carried over.
+
+### Known differences
+
+| Group | Scenarios (of 37) | Proposed category |
+|---|---|---|
+| Focus after a click or Enter on a sidebar link or section tab | 27 | fixed by this card (AC1) |
+| Next Tab after a link that goes away (menu, search result, page link) | 4 | fixed by this card (AC1) |
+| Scroll after Back and Forward: old goes to the top, new restores the position | 1 | outside this card: RISC-69 covers the scroll-to-top issues (person's answer, RISC-Q147); no risk needed |
+| SvelteKit announces the new page's title to screen readers on each navigation; the old app announced nothing | not measured by the probe; in `@sveltejs/kit` `root.svelte` | intended: keep it |
+| The sign-in page (outside the signed-in app): focus after signing in | not compared | keep today's behaviour |
+
+### Design
+
+1. The shell (`src/routes/(app)/+layout.svelte`) puts `data-sveltekit-reset="off"` on its outer element, so SvelteKit
+   neither blurs the clicked link nor sends focus and the Tab starting point to `body` for any link inside the
+   signed-in app. Kit 3 ties the scroll to the top to the same option, so the shell's `afterNavigate` scrolls the
+   window to the top when `navigation.type === 'link'`. Back and Forward (`popstate`) keep SvelteKit's default.
+2. The seven script navigations of AC3 use one small helper beside the shell rule (for example
+   `src/lib/navigation.ts`, `openPage(url)`: `goto(url, { reset: false })`, then scroll to the top), so they keep
+   the place in the same way. The list filters' existing `goto(..., { reset: false })` calls are left alone: they
+   already keep focus and scroll themselves.
+3. Nothing else changes: the pages' autofocus still takes focus on "Screen a name" and new case, as in the old app.
+
+### Roadmap (tasks, in order)
+
+1. Acceptance tests, AC-numbered, from the probe's scenarios (end-to-end, desktop and phone), committed and failing
+   before the build; the probe extended for AC3 and the phone menu.
+2. The shell rule (design 1).
+3. The helper and the seven script navigations (design 2).
+4. Side by side again (AC4), pipeline green (AC5).
+
+Estimate: tens of lines of source, well within the slice limits and the card's 40 dollar budget.
+
+### Fresh reader
+
+No Specialists line in the brief, so no fresh reader could be started. I read the design again against the
+criteria in a later turn: see "Design read again" below.
+
+### Design read again (the card lead, a later turn, against AC1 to AC5)
+
+1. AC1's second half (next Tab after a link that goes away) rests on Chromium's own focus starting point once
+   SvelteKit no longer sends it to `body`; the old app relied on the same. Expected, not yet shown: the first
+   acceptance test of task 1 shows it. If it does not hold, it comes back to the person as a known difference, not a
+   change of criterion. Answered.
+2. The scroll in `afterNavigate` for `link` only: no in-app link has a `#hash` (searched `src/`, 0), so "to the
+   top" is always right; a guard's redirect during a link navigation still ends at the top. Resolved.
+3. AC3's escalate and onboarding buttons sit in a dialog or form that goes away, like the menus: same rule, same
+   test shape. Resolved.
+4. Phone: the menu closes on navigation and the kept focus stays on an off-screen sidebar link, as in the old app's
+   identical CSS; AC4 adds the phone scenarios to prove it. Resolved.
+
+Consequence (proposed, for the person): contained (focus and scroll in the browser only; no data, security, money
+or other teams' code).
+
+### Answer and exit criteria (the card lead, after RISC-Q147 was answered)
+
+The person (sandeep.kumar, 2026-12-23 16:10) answered RISC-Q147: (1) AC1 to AC5 agreed as written above; (2) scroll
+after Back and Forward is covered by RISC-69, so it is not a difference left by this card and needs no risk; the
+page-title announcement stays; (3) consequence: contained.
+
+- Numbered criteria written by a person: holds, AC1 to AC5 above, agreed in RISC-Q147.
+- Design and roadmap committed on the branch: holds, commit `11c190a` and this one; roadmap also on the card's
+  checklist (tasks 1 to 4).
+- A helper with fresh context read the design: **gap**. The brief gives no Specialists line, so the card lead cannot
+  start another agent. The design was read again by the card lead against each criterion (above), each finding
+  resolved or answered. Recorded here and in the done comment.
+
+## Test design, the card lead (ripley, lead-sandeep.kumar), 2026-12-23
+
+### Tests, one or more per criterion
+
+`e2e/risc-70-focus.spec.ts` (main config, desktop project; the phone test sets a Pixel 7 screen itself), 18 tests:
+
+| Criterion | Tests | Shows |
+|---|---|---|
+| AC1 | 7: sidebar click, sidebar Enter, section tabs of screening and admin (click and Enter), account menu links, global search result, a link in the page, phone menu link | focus stays on the link; where the link goes away, the next Tab is not in the sidebar and comes after the control used |
+| AC2 | 3: sidebar click and Enter, a section tab, each from a scrolled window (400 px high) | the next page opens at `scrollY` 0 |
+| AC3 | 7: notification, Escalate (confirm), Draft SAR, SAR list row, Open case on a customer, Create case, View customer profile after onboarding | each from a scrolled window: next page at the top, the next Tab goes on from where the person was (not the sidebar) |
+| AC4 | `docs/cards/RISC-70-sbs/ac4.test.mjs` (node), outside the pipeline, after the probe | old and new agree on every field of every scenario (43, nothing masked) but `then Back to alerts | scrollY` (RISC-69's) |
+| AC5 | observed: the pull request's pipeline on the last commit, and `git diff --name-status origin/main` showing no existing test file changed | |
+
+The "seven buttons" of AC3 are the seven `goto()` calls after a click in `src`: Topbar notification, alert escalate,
+case Draft SAR, cases/new submit (Create case), customer Open case, onboarding "View customer profile", SAR list row.
+The probe (`probe.ts`) gained six scenarios for AC4: five of those buttons and the phone menu.
+
+### How step 3 was done (each test can pass)
+
+Expected outputs exist: the old app. The spec ran against the old build (`risc-lab cba2465`, served on 4771,
+`BASE_URL`): **18 of 18 pass**, and 54 of 54 with `--repeat-each=3` (`.prime/tmp/RISC-70/logs/td-old2.log`,
+`td-old-repeat.log`). One fault found and fixed this way: the escalate test scrolled before the alert had loaded on
+the new app; it now waits for the heading. Where the old app's next Tab lands after an in-page button: the breadcrumb
+link at the top of the new page ("SAR filings", "Cases"), inside the page, as the test expects.
+
+### Against the new app before the build (`aab0b83` build, 4772)
+
+15 fail, 3 pass (`logs/td-new.log`). Every failure is the missing behaviour, read one by one: AC1 and the phone test
+"expected focused, received inactive" on the link; the menu, search, page-link and all seven AC3 tests "the next Tab
+must not start again from the top of the page (it landed on Dashboard)". The three AC2 tests pass: the scroll to the
+top is kept behaviour. AC4: the side by side (`summary.txt`) differs in 60 fields over 43 scenarios, and
+`ac4.test.mjs` fails on them.
+
+### Sensitivity check Build must run (AC2, kept behaviour)
+
+With the shell rule in, remove the scroll to the top from the shell's `afterNavigate` (and from the helper for AC3):
+the three AC2 tests and the AC3 tests' "at the top" step must then fail. Record it in Build.
+
+### Pipeline
+
+Draft pull request https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/33, linked on the card. Run
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51384319077 on `a0303aa` (the test commit):
+every step before end-to-end passed; end-to-end **143 passed, 15 failed**, and the 15 are exactly the RISC-70 tests
+that failed locally (AC1 7, AC3 7, phone 1), for the same reasons; the three AC2 tests pass (kept behaviour). AC4
+runs outside the pipeline (needs the old build) and fails before the build, as above.
+
+### Exit criteria
+
+- Every criterion has an acceptance test whose name starts with its number: AC1 to AC4 yes; AC5 is observed (pipeline
+  and file list), as written above.
+- Tests committed before any build (`a0303aa`, no source change), draft pull request linked: yes.
+- The pipeline on that commit shows the new tests failing: yes, run 51384319077.
+
+## Build, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+### The change (commit `053e80f`)
+
+- `src/routes/(app)/+layout.svelte`: `data-sveltekit-reset="false"` on the shell, and `afterNavigate` calls
+  `scrollToTopAfterLink` (scrolls to the top for `link` navigations only; Back and Forward keep SvelteKit's own).
+- `src/lib/layout/keep-place.ts`: `openPage(url, from?)` calls `goto(url)` unchanged (so the existing unit tests that
+  assert `goto` was called with one argument stay as they are), then puts the place back: focus on the control if it
+  is still in the page; if it went with the page, a stand-in at the start of `main` (the old app's next Tab went on
+  from the new page's breadcrumb); if it went with a menu or dialog outside `main`, a stand-in where it was; if
+  nothing held focus (a button disabled while its request runs), the start of `main`.
+- The seven `goto()` calls after a click now call `openPage` (Topbar notification, alert Escalate, case Draft SAR,
+  cases/new Create case, customer Open case, onboarding View customer profile, SAR list row with `event.target`).
+
+### Results on `053e80f` (logs in `.prime/tmp/RISC-70/logs/`, `b-*.log`)
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 262 of 262 pass |
+| Check | 0 errors, 0 warnings, 654 files |
+| Type check e2e | pass |
+| Build, build output | pass, 2 of 2 |
+| Unit | 2990 of 2990 pass |
+| E2E main config | 156 pass, **2 fail** (both RISC-70, below); every existing test passes |
+| E2E pages, onboarding, alert detail, profile | 154, 16, 19, 15 pass, 0 fail |
+| RISC-70 spec | **16 of 18** pass (before the build: 3 of 18) |
+
+The two failures, read one by one; neither is the change's behaviour:
+
+1. **AC1 Enter on a sidebar link** (`e2e/risc-70-focus.spec.ts:76`): the test reads the sidebar's link names right
+   after `app.open`, before the new app has drawn the sidebar. A probe printed `[]` at that moment (twice), so
+   `next` is `undefined` and the locator matches all 9 links. The old app draws its sidebar before the load event,
+   which is why it passed there. The click test, which reads the names after each navigation, passes. A test fault:
+   per `stage-build.md` step 3 not edited, asked (RISC-70 question, item 1).
+2. **AC3 a row of the SAR list**: `/sar/[id]` is still the placeholder in this app (`Placeholder.svelte`, no control
+   in `main`), so after the row click there is nothing for the next Tab to land on in the page and it leaves the
+   document (`body`). Draft SAR passes only because its toast's Dismiss button follows. The filing page comes with
+   RISC-59 (pull request #30, open). Trial merge of `origin/card/RISC-59` into this branch, not committed and undone:
+   the spec gives **17 of 18** (only item 1 fails), the side by side 2 differing fields. Asked (item 2).
+
+### Sensitivity check (AC2, AC3's "at the top")
+
+Mutant, not committed and undone: `scrollToTopAfterLink` never scrolls, and `openPage` calls
+`goto(url, { reset: false })` (no scroll). Result (`logs/sens-ac2.log`): the three AC2 tests fail, and four of the
+seven AC3 tests fail (notification, Escalate, SAR row, Create case). Draft SAR, Open case and View customer profile
+still pass under the mutant: their next page is short enough at 400 px that the browser itself clamps the scroll to
+0, so their "at the top" step cannot tell. Recorded, not changed.
+
+### Side by side again (AC4)
+
+`docs/cards/RISC-70-sbs/summary.txt` on `053e80f`: 43 scenarios, **4 differing fields** (60 before the build).
+
+| Scenario | Field | Old | New | Why |
+|---|---|---|---|---|
+| tab click /screening Watchlists | nextTab | button "OFAC SDNUS Treasury…" | button "OFAC SDN US Treasury…" | same button; the probe's description is its `textContent`, and the new markup has whitespace between the child elements |
+| AC3 notification | nextTab | button[Account menu] "PSPriya SharmaL1 Analyst" | button[Account menu] "PS Priya Sharma L1 Analyst" | same button, same reason |
+| AC3 draft SAR | nextTab | a "SAR filings" | button[Dismiss] (toast) | SAR filing page is a placeholder (RISC-59) |
+| AC3 SAR row | nextTab | a "SAR filings" | body | same |
+
+With RISC-59 merged in trial, only the two whitespace rows remain. `ac4.test.mjs` fails on these (nothing masked).
+Asked (item 3).
+
+### Question to the person (RISC-70, Build), with defaults
+
+1. AC1 Enter test reads the sidebar before it is drawn. Default: add one wait (`await expect(app.nav().getByRole('link',
+   { name: 'Administration' })).toBeVisible()`) before it reads the names; no assertion changes.
+2. AC3 SAR row needs the SAR filing page. Default: this card waits on RISC-59 (`relay card link RISC-59 --blocks
+   RISC-70`); after #30 merges, the branch takes main and the test runs unchanged.
+3. AC4's two whitespace-only rows (same control, text spacing). Default: accept as known differences, and let
+   `ac4.test.mjs` compare the probe's descriptions with whitespace removed.
+
+## Checkpoint (Build, 2026-12-24)
+
+- Build is done but for the three items above; the card is parked in Build with one question.
+- Next step after the answer: apply item 1 and 3 as answered (or not), take main once RISC-59 is merged, rerun
+  the RISC-70 spec, `ac4.test.mjs` after the side by side (commands: `npx --prefix <work> playwright test -c
+  <work>/playwright.config.ts --project=desktop risc-70-focus`; side by side with
+  `docs/cards/RISC-70-sbs/playwright.config.ts`, then `compare.mjs`, then `node --test ac4.test.mjs`), full suite,
+  pipeline green, PR #33 ready, card to Ready for review.
+- Waits on: the person's answer; RISC-59 if item 2 is agreed.
+
+## Checkpoint (Test design)
+
+Written at the end of Test design, 2026-12-23, because the card lead's context passed half its budget. Card left in
+Ready to build, claim released.
+
+- Learned: SvelteKit 3's link option is `data-sveltekit-reset="false"` (values `''`, `true`, `false`; not `off`).
+  With `reset` off, Kit neither blurs, nor resets focus, nor scrolls. `afterNavigate` runs after Kit's scroll and
+  focus reset. The pages' autofocus is the `use:autofocus` action (setTimeout), not the `autofocus` attribute, so
+  turning `reset` off does not lose it.
+- **Decision for Build (design 2 changed, machinery):** existing unit tests assert `goto` was called with one argument
+  (`src/acceptance/risc-48/AC2-page-requests.svelte.spec.ts:141`, `risc-48/AC4-sar-busy.svelte.spec.ts:92`,
+  `risc-52/AC3-case-create-submit.svelte.spec.ts:119`: `toHaveBeenCalledWith('/sar/...')`), so the helper must not
+  call `goto(url, { reset: false })`: that changes existing tests' outcome. Instead the helper calls `goto(url)` (Kit
+  scrolls to the top) and then puts the place back: focus on the control if still in the page, else a stand-in
+  focused at the control's old spot and removed (Chromium keeps the Tab starting point there), else the start of
+  `main` (a button disabled while its request runs no longer holds focus). The old app's next Tab after an in-page
+  button lands on the new page's breadcrumb, at the start of `main`.
+- Unfinished work, not committed: `.prime/tmp/RISC-70/build-wip.patch` (the shell rule in `+layout.svelte` and
+  `src/lib/layout/keep-place.ts` with `scrollToTopAfterLink` and `openPage`). Not yet run. Apply with
+  `git -C <worktree> apply <patch>`.
+- Next steps: (1) apply the patch, `npm run build`, run `e2e/risc-70-focus.spec.ts` (script
+  `.prime/tmp/RISC-70/td-run.sh <base url> <label>`, serving the build with `docs/cards/RISC-53-verify/spa-serve.mjs`
+  on 4772); (2) swap the seven `goto(...)` calls for `openPage(...)` (Topbar `openNotification`, alerts/[id]
+  `confirmEscalate`, cases/[id] `draftSar`, cases/new submit, customers/[id] `openCase`, onboarding "View customer
+  profile", sar list `open(event, s)` passing `event.target`); (3) full suite (`.prime/tmp/RISC-70/baseline.sh`),
+  sensitivity check for AC2 (above), side by side and AC4 (`.prime/tmp/RISC-70/sbs-run.sh <label>`, stops any server
+  on 4771/4772 first); (4) pull request ready, card to Ready for review.
+- Waits on no card.
+
+## Build, resumed, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+This section supersedes both checkpoints above; nothing is open.
+
+### Answers acted on (RISC-Q150, answered by hardayal, all defaults)
+
+1. The AC1 Enter test waits for the sidebar before reading its names; no assertion changed.
+2. RISC-59 is Done and merged (#30). The agreed `blocks` link is recorded, main is merged into this branch, and the
+   SAR row test passes unchanged.
+3. `ac4.test.mjs` compares the next Tab's description with whitespace removed. This alone was not enough: the first run
+   still failed on the Watchlists row (`logs/sbs-final-ac4.log`), because `probe.ts` cut the text at 40 characters
+   before the test removed the spaces, so the two texts ended one letter apart. My decision: the probe now records the
+   whole text, for both apps. That compares more, and ignores nothing beyond the answer.
+
+### Changed by taking main
+
+RISC-69 brought one scroll rule in the root layout (`src/lib/layout/scroll-to-top.ts`) that goes to the top after every
+navigation, links in the shell included. This card's own `scrollToTopAfterLink` did the same a second time, so it is
+removed. The shell keeps `data-sveltekit-reset="false"`; the seven buttons keep `openPage`. This replaces the scroll
+part of design 1.
+
+### Results
+
+Full suite, run locally on `f90fc72` (logs in `.prime/tmp/RISC-70/logs/final/`):
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 285 of 285 |
+| Check, type check e2e, build, build output | pass, 0 errors, 0 warnings |
+| Unit | 3062 of 3062 |
+| E2E main, pages, onboarding, alert detail, profile | 228, 167, 16, 19, 15 pass, 0 fail |
+| RISC-70 spec (in e2e main) | 18 of 18 |
+
+Pipeline on `f90fc72`: success, https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51608455822.
+Later commits change only `docs/cards/` (the probe, its output, this file); the done comment links the last run.
+
+Side by side (AC4): 43 scenarios in each app, comparing focus, address, scroll and next Tab; `ac4.test.mjs` passes.
+Two fields differ, in the spacing of the same button's text only (accepted, above). The scroll after Back, still
+listed as a known difference in the test, now agrees as well (both 0) through RISC-69.
+
+Sensitivity, redone because the scroll now lives elsewhere: with every scroll to the top removed from
+`scroll-to-top.ts` and `openPage` calling `goto(url, { reset: false })`, 8 of 18 fail (`logs/td-sens2.log`): the three
+AC2 tests and five of the seven AC3 tests. Open case and View customer profile still pass: their "at the top" step
+cannot tell here. Mutant undone, source unchanged, rebuilt.
+
+### Exit criteria
+
+- Pipeline on the latest commit passes: see the done comment. Acceptance tests unchanged but for the one wait and the
+  whitespace comparison a person approved; no existing test file changed (`git diff --name-status origin/main` over
+  `e2e`, `tests`, `src/acceptance` lists only the new `e2e/risc-70-focus.spec.ts`).
+- Pull request ready for review: #33.

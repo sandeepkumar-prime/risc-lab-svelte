@@ -1,0 +1,43 @@
+{"name":"sidebar click Dashboard","focus":"a \"Dashboard\" /dashboard","url":"/dashboard","scrollY":0,"nextTab":"a \"Alerts\" /alerts"}
+{"name":"sidebar click Alerts","focus":"a \"Alerts\" /alerts","url":"/alerts","scrollY":0,"nextTab":"a \"Transactions\" /transactions"}
+{"name":"sidebar click Transactions","focus":"a \"Transactions\" /transactions","url":"/transactions","scrollY":0,"nextTab":"a \"Screening\" /screening"}
+{"name":"sidebar click Screening","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"sidebar click Cases","focus":"a \"Cases\" /cases","url":"/cases","scrollY":0,"nextTab":"a \"Customers\" /customers"}
+{"name":"sidebar click Customers","focus":"a \"Customers\" /customers","url":"/customers","scrollY":0,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"sidebar click SAR filings","focus":"a \"SAR filings\" /sar","url":"/sar","scrollY":0,"nextTab":"a \"Detection rules\" /rules"}
+{"name":"sidebar click Detection rules","focus":"a \"Detection rules\" /rules","url":"/rules","scrollY":0,"nextTab":"a \"Administration\" /admin"}
+{"name":"sidebar click Administration","focus":"a \"Administration\" /admin","url":"/admin","scrollY":0,"nextTab":"button[Collapse sidebar] \"Collapse\""}
+{"name":"sidebar Enter Administration","focus":"a \"Administration\" /admin","url":"/admin","scrollY":0,"nextTab":"button[Collapse sidebar] \"Collapse\""}
+{"name":"sidebar Enter Detection rules","focus":"a \"Detection rules\" /rules","url":"/rules","scrollY":0,"nextTab":"a \"Administration\" /admin"}
+{"name":"sidebar Enter SAR filings","focus":"a \"SAR filings\" /sar","url":"/sar","scrollY":0,"nextTab":"a \"Detection rules\" /rules"}
+{"name":"sidebar Enter Customers","focus":"a \"Customers\" /customers","url":"/customers","scrollY":0,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"sidebar Enter Cases","focus":"a \"Cases\" /cases","url":"/cases","scrollY":0,"nextTab":"a \"Customers\" /customers"}
+{"name":"sidebar Enter Screening","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"sidebar Enter Transactions","focus":"a \"Transactions\" /transactions","url":"/transactions","scrollY":0,"nextTab":"a \"Screening\" /screening"}
+{"name":"sidebar Enter Alerts","focus":"a \"Alerts\" /alerts","url":"/alerts","scrollY":0,"nextTab":"a \"Transactions\" /transactions"}
+{"name":"sidebar Enter Dashboard","focus":"a \"Dashboard\" /dashboard","url":"/dashboard","scrollY":0,"nextTab":"a \"Alerts\" /alerts"}
+{"name":"tab click /screening Screening history","focus":"a \"Screening history\" /screening/history","url":"/screening/history","scrollY":0,"nextTab":"a \"Watchlists\" /screening/watchlists"}
+{"name":"tab Enter again /screening Screening history","focus":"a \"Screening history\" /screening/history","url":"/screening/history","scrollY":0}
+{"name":"tab click /screening Watchlists","focus":"a \"Watchlists\" /screening/watchlists","url":"/screening/watchlists","scrollY":0,"nextTab":"button \"OFAC SDN US Treasury Specially Designated Nationals\""}
+{"name":"tab Enter again /screening Watchlists","focus":"a \"Watchlists\" /screening/watchlists","url":"/screening/watchlists","scrollY":0}
+{"name":"tab click /screening Screen a name","focus":"input \"\"","url":"/screening","scrollY":0,"nextTab":"button \"Screen\""}
+{"name":"tab Enter again /screening Screen a name","focus":"a \"Screen a name\" /screening","url":"/screening","scrollY":0}
+{"name":"tab click /admin Audit trail","focus":"a \"Audit trail\" /admin/audit","url":"/admin/audit","scrollY":0,"nextTab":"a \"System & mock API\" /admin/system"}
+{"name":"tab Enter again /admin Audit trail","focus":"a \"Audit trail\" /admin/audit","url":"/admin/audit","scrollY":0}
+{"name":"tab click /admin System & mock API","focus":"a \"System & mock API\" /admin/system","url":"/admin/system","scrollY":0,"nextTab":"input \"\""}
+{"name":"tab Enter again /admin System & mock API","focus":"a \"System & mock API\" /admin/system","url":"/admin/system","scrollY":0}
+{"name":"tab click /admin Users & roles","focus":"a \"Users & roles\" /admin","url":"/admin","scrollY":0,"nextTab":"a \"Audit trail\" /admin/audit"}
+{"name":"tab Enter again /admin Users & roles","focus":"a \"Users & roles\" /admin","url":"/admin","scrollY":0}
+{"name":"account menu My open alerts","focus":"body","url":"/alerts?assignee=me&status=open","scrollY":0,"nextTab":"button \"Refresh\""}
+{"name":"account menu My active cases","focus":"body","url":"/cases?assignee=me&status=active","scrollY":0,"nextTab":"button \"Table\""}
+{"name":"global search result","focus":"body","url":"/customers/C10051","scrollY":0,"nextTab":"button[Switch to dark theme] \"\""}
+{"name":"scrolled alerts, click Cases","before":300,"focus":"body","url":"/cases","scrollY":0}
+{"name":"then Back to alerts","focus":"body","url":"/alerts","scrollY":0}
+{"name":"then Forward to cases","focus":"body","url":"/cases","scrollY":0}
+{"name":"body link /alerts?status=open&assignee=me","focus":"body","url":"/alerts?status=open&assignee=me","scrollY":0,"nextTab":"button \"Refresh\""}
+{"name":"AC3 notification","focus":"body","url":"/cases/CS-02053","scrollY":0,"nextTab":"button[Account menu] \"PS Priya Sharma L1 Analyst\""}
+{"name":"AC3 escalate","focus":"body","url":"/cases/CS-02056","scrollY":0,"nextTab":"a \"Cases\" /cases"}
+{"name":"AC3 draft SAR","focus":"body","url":"/sar/SAR-00530","scrollY":0,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"AC3 SAR row","focus":"body","url":"/sar/SAR-00502","scrollY":0,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"AC3 open case","focus":"body","url":"/cases/new?customerId=C10063","scrollY":0,"nextTab":"a \"Cases\" /cases"}
+{"name":"phone menu Cases","focus":"a \"Cases\" /cases","url":"/cases","scrollY":0,"nextTab":"a \"Customers\" /customers"}

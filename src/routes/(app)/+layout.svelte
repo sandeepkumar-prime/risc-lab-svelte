@@ -26,7 +26,8 @@
 	});
 </script>
 
-<div class="shell" class:shell--collapsed={collapsed} class:shell--menu-open={sidebarOpen}>
+<!-- RISC-70: links in the signed-in app leave focus where the person was, as the old app did (keep-place.ts); the root layout's rule scrolls to the top. -->
+<div class="shell" class:shell--collapsed={collapsed} class:shell--menu-open={sidebarOpen} data-sveltekit-reset="false">
 	{#if loading.visible}<div class="progress"><div class="progress__bar"></div></div>{/if}
 
 	<Sidebar {collapsed} onToggleCollapsed={toggleCollapsed} />
