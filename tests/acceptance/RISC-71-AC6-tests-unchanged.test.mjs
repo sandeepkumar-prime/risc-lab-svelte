@@ -14,7 +14,7 @@ const TEST_PATHS = ['e2e', 'tests', 'src/acceptance', 'src/testing', 'src/test-h
 const CARD_TESTS = [
 	'e2e/risc-71-navigation.spec.ts',
 	'src/acceptance/risc-71/same-address.svelte.spec.ts',
-	'tests/acceptance/RISC-71-AC5-side-by-side.test.mjs',
+	'src/acceptance/risc-71/AC5-side-by-side.spec.ts',
 	'tests/acceptance/RISC-71-AC6-tests-unchanged.test.mjs'
 ];
 
