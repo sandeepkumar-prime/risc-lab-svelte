@@ -372,3 +372,55 @@ Ready to build, claim released.
   sensitivity check for AC2 (above), side by side and AC4 (`.prime/tmp/RISC-70/sbs-run.sh <label>`, stops any server
   on 4771/4772 first); (4) pull request ready, card to Ready for review.
 - Waits on no card.
+
+## Build, resumed, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+This section supersedes both checkpoints above; nothing is open.
+
+### Answers acted on (RISC-Q150, answered by hardayal, all defaults)
+
+1. The AC1 Enter test waits for the sidebar before reading its names; no assertion changed.
+2. RISC-59 is Done and merged (#30). The agreed `blocks` link is recorded, main is merged into this branch, and the
+   SAR row test passes unchanged.
+3. `ac4.test.mjs` compares the next Tab's description with whitespace removed. This alone was not enough: the first run
+   still failed on the Watchlists row (`logs/sbs-final-ac4.log`), because `probe.ts` cut the text at 40 characters
+   before the test removed the spaces, so the two texts ended one letter apart. My decision: the probe now records the
+   whole text, for both apps. That compares more, and ignores nothing beyond the answer.
+
+### Changed by taking main
+
+RISC-69 brought one scroll rule in the root layout (`src/lib/layout/scroll-to-top.ts`) that goes to the top after every
+navigation, links in the shell included. This card's own `scrollToTopAfterLink` did the same a second time, so it is
+removed. The shell keeps `data-sveltekit-reset="false"`; the seven buttons keep `openPage`. This replaces the scroll
+part of design 1.
+
+### Results
+
+Full suite, run locally on `f90fc72` (logs in `.prime/tmp/RISC-70/logs/final/`):
+
+| Step | Result |
+|---|---|
+| Acceptance checks | 285 of 285 |
+| Check, type check e2e, build, build output | pass, 0 errors, 0 warnings |
+| Unit | 3062 of 3062 |
+| E2E main, pages, onboarding, alert detail, profile | 228, 167, 16, 19, 15 pass, 0 fail |
+| RISC-70 spec (in e2e main) | 18 of 18 |
+
+Pipeline on `f90fc72`: success, https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51608455822.
+Later commits change only `docs/cards/` (the probe, its output, this file); the done comment links the last run.
+
+Side by side (AC4): 43 scenarios in each app, comparing focus, address, scroll and next Tab; `ac4.test.mjs` passes.
+Two fields differ, in the spacing of the same button's text only (accepted, above). The scroll after Back, still
+listed as a known difference in the test, now agrees as well (both 0) through RISC-69.
+
+Sensitivity, redone because the scroll now lives elsewhere: with every scroll to the top removed from
+`scroll-to-top.ts` and `openPage` calling `goto(url, { reset: false })`, 8 of 18 fail (`logs/td-sens2.log`): the three
+AC2 tests and five of the seven AC3 tests. Open case and View customer profile still pass: their "at the top" step
+cannot tell here. Mutant undone, source unchanged, rebuilt.
+
+### Exit criteria
+
+- Pipeline on the latest commit passes: see the done comment. Acceptance tests unchanged but for the one wait and the
+  whitespace comparison a person approved; no existing test file changed (`git diff --name-status origin/main` over
+  `e2e`, `tests`, `src/acceptance` lists only the new `e2e/risc-70-focus.spec.ts`).
+- Pull request ready for review: #33.

@@ -16,7 +16,7 @@ async function where(page: Page) {
 				? 'null'
 				: e === document.body
 					? 'body'
-					: `${e.tagName.toLowerCase()}${e.getAttribute('aria-label') ? `[${e.getAttribute('aria-label')}]` : ''} "${(e.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)}"${e.getAttribute('href') ? ` ${e.getAttribute('href')}` : ''}`;
+					: `${e.tagName.toLowerCase()}${e.getAttribute('aria-label') ? `[${e.getAttribute('aria-label')}]` : ''} "${(e.textContent ?? '').replace(/\s+/g, ' ').trim()}"${e.getAttribute('href') ? ` ${e.getAttribute('href')}` : ''}`;
 		return { focus: d(el), url: location.pathname + location.search, scrollY: Math.round(window.scrollY) };
 	});
 }

@@ -1,5 +1,3 @@
-DIFF tab click /screening Watchlists | nextTab | old: "button \"OFAC SDNUS Treasury Specially Designated\"" | new: "button \"OFAC SDN US Treasury Specially Designate\""
+DIFF tab click /screening Watchlists | nextTab | old: "button \"OFAC SDNUS Treasury Specially Designated Nationals\"" | new: "button \"OFAC SDN US Treasury Specially Designated Nationals\""
 DIFF AC3 notification | nextTab | old: "button[Account menu] \"PSPriya SharmaL1 Analyst\"" | new: "button[Account menu] \"PS Priya Sharma L1 Analyst\""
-DIFF AC3 draft SAR | nextTab | old: "a \"SAR filings\" /sar" | new: "button[Dismiss] \"\""
-DIFF AC3 SAR row | nextTab | old: "a \"SAR filings\" /sar" | new: "body"
-scenarios: old 43, new 43; differing fields: 4
+scenarios: old 43, new 43; differing fields: 2
