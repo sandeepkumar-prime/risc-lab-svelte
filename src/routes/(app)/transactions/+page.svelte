@@ -115,6 +115,12 @@
 	function clearFilters(): void {
 		navigate('');
 	}
+	/** The old row click: a click on the row's link is the link's own. */
+	function open(event: MouseEvent, t: Transaction): void {
+		if ((event.target as Element | null)?.closest('a')) return;
+		selected = t;
+	}
+
 
 	function retry(): void {
 		refresh++;
@@ -344,10 +350,10 @@
 					<tbody>
 						{#each result.items as t (t.id)}
 							<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-							<tr onclick={() => (selected = t)} tabindex="0" onkeydown={(e) => isPlainEnter(e) && (selected = t)}>
+							<tr onclick={(e) => open(e, t)} tabindex="0" onkeydown={(e) => isPlainEnter(e) && (selected = t)}>
 								<td><strong>{formatDate(t.date, 'MMM d')}</strong><div class="muted small">{formatDate(t.date, 'HH:mm')}</div></td>
 								<td class="mono hide-sm">{t.id}</td>
-								<td><a href="/customers/{t.customerId}" onclick={(e) => e.stopPropagation()}>{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
+								<td><a href="/customers/{t.customerId}">{t.customerName}</a><div class="muted small">{t.customerId}</div></td>
 								<td class="hide-sm"><span class="chip chip--sm">{t.channel.toUpperCase()}</span></td>
 								<td class="hide-md">
 									{t.counterparty}
