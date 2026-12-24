@@ -1,0 +1,310 @@
+# RISC-72: Visible text of the migrated pages matches the old app (no lost spaces)
+
+Origin: risk RISC-68 (raised from RISC-36's Verify finding on the counterparty country chips), option 1 agreed in
+RISC-Q131: "compare the visible text of the migrated pages with the old app and fix what differs", with tests.
+
+## Assess, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+### In one paragraph
+
+One card, one outcome: a person can trust that no migrated page shows its words or symbols run together where the old
+page had a space. Svelte 5 trims whitespace at the start and end of an element's content, where Angular (with
+`preserveWhitespaces` off) keeps it; Angular drops whitespace-only text between elements, where Svelte keeps one
+space. Earlier cards hit both (RISC-12 ` *`, RISC-27 `Structuring31`, RISC-36 chips, RISC-53 middle dot, RISC-61
+You chip) and fixed each where a test or verifier saw it. A side-by-side sweep of 324 page states on both apps today
+finds **no whitespace difference left**. So the card's work is mostly the guard: a committed test that compares the
+new app's visible text, whitespace kept, with a record from the old app, and fixes for anything it finds.
+
+### Change readiness
+
+Proceed with review (`prime:change-readiness`, intent with `playwright.config.ts` and the alerts detail page as the
+files in scope): no assessment of these areas, the CI gate and a mutation canary were not measured, and the head is not
+built yet. It notes `playwright.pages.config.ts` usually changes with `playwright.config.ts`. Nothing here blocks the
+card; the blind review and the sensitivity check answer the unmeasured parts.
+
+### Where the application sits
+
+- Target: `risc-lab-svelte`, SvelteKit 3 / Svelte 5, single-page (adapter-static), repository root, branch
+  `card/RISC-72` from main `ac90d16`.
+- Reference (read only): risc-lab `cba2465`, Angular 15 (no `preserveWhitespaces` in `angular.json` or
+  `src/main.ts`: Angular's default, off). Served for the sweep from a scratch clone, never the person's copy.
+
+### Baseline (before the change)
+
+Pipeline on main `ac90d16`, success: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51559544262
+
+- acceptance (node) 283, build output 2, unit (Vitest) 3033 in 169 files, all passing;
+- e2e 190 + 167 + 16 + 19 + 15 = 407 passing (the five Playwright configs of `npm run test:e2e`).
+
+I ran `npm ci` and `npm run build` here; I did not rerun the suites on this machine.
+
+### Commands (the new app's own)
+
+`node --test tests/acceptance/*.test.mjs`; `npm ci`; `npm run check`; `npm run typecheck:e2e`; `npm run build`;
+`node --test tests/build/*.test.mjs`; `npm run test:unit`; `npm run test:e2e`, as `.github/workflows/ci.yml` runs them.
+Reference gates are already in `.prime/facts.md`.
+
+### Change map
+
+- What runs it: the browser, nothing else. `npm run build` writes the static site; `vite preview` serves it for the
+  e2e configs (`playwright.config.ts` `webServer`, port from the config, `BASE_URL` overrides). No job, file or
+  scheduler is involved: a failed run leaves nothing behind but Playwright's `test-results/`.
+- Where a fix would land: the page or component whose markup trims or adds the space, in `src/routes/(app)/**` or
+  `src/lib/components/**`, `src/lib/layout/**`. Today none needs one.
+- Where the test lands: `e2e/risc-72-visible-text.spec.ts` (desktop project of `playwright.config.ts`, which matches
+  `**/*.spec.ts`; the mobile states need the mobile project's `testMatch` to list it) and its record
+  `e2e/fixtures/risc-72-visible-text.json`, taken from the old app by the same spec in a capture mode, as RISC-30's
+  `e2e/risc-30-profile-text.spec.ts` does with `AC5_CAPTURE=1`.
+- Other repositories: only risc-lab, the reference, read here and never changed. No shared contract is touched.
+
+### Side by side (old `cba2465` via `ng serve` on Node 18, new `ac90d16` via `vite preview`)
+
+Compared: `document.body.innerText` after each state, which keeps every rendered space (a space lost between two
+inline boxes shows as words run together). Nothing normalised. Persona Compliance Officer, Administrator and L1
+Analyst; en-US, UTC; clock fixed at 2026-12-20T10:00Z where the old app's debounce allows it.
+
+| Sweep | States | Identical | Whitespace-only differences | Other differences |
+|---|---|---|---|---|
+| Page loads, 33 routes (incl. not-found and login), every tab, account and notification menus, desktop 1440x900 | 73 | 71 | 0 | 2 |
+| The same at 412x915 (mobile) | 73 | 71 | 0 | 2 |
+| Each button, tab and summary in `main` of 21 routes, clicked once from a fresh load | 157 compared (161 old, 164 new) | 79 | 0 | 78 |
+| Login errors, global search (4 queries), screening (3 names), empty lists (5), form errors (new case, onboarding), transaction drawer, mobile menu | 19 | 18 | 0 | 1 |
+
+Every "other" difference falls in one of four groups, none a lost space:
+
+1. SvelteKit's route announcer: after a client-side navigation the new app adds a visually hidden live region
+   holding the page title (`Alerts · RiskGuard`); innerText counts it, the eye does not. 77 of the 78 click states.
+   Example: `/alerts [CUSTOMER]` sort, new text ends `Alerts · RiskGuard`.
+2. The framework line on Admin > System: old `Angular 15 · NgModules · RxJS 7`, new `SvelteKit 3 · Svelte 5`
+   (RISC-62, agreed there).
+3. A fixed clock stops the old app's RxJS debounce, so Watchlists stays at `… entries` on the old side. With the real
+   clock both are identical (2 of 2).
+4. A running countdown on the transaction drawer, one second apart between the runs (`05:00` / `04:59`).
+
+Keys present on one side only: Watchlists' sort headers and pager (the old app never left `…` under the fixed
+clock), and Transactions' channel chips and SAR's Next page (not found by name on the new side at that moment);
+covered by the page-load sweep and RISC-57/58's own tests.
+
+Sensitivity: on `/alerts/AL-00006` of the new app, trimming the edge whitespace of text nodes as Svelte does (the
+fault RISC-36 fixed) changes the innerText (`🇧🇾 BY🇩🇪 DE`), so the comparison sees that kind of fault. Removing
+whitespace-only nodes between block elements changes nothing, as it should.
+
+Scripts and output: `.prime/tmp/RISC-72/sbs/` in the programme folder (`sweep.mjs`, `sweep2.mjs`, `sweep3.mjs`,
+`compare.py`, `sens.mjs`, `ref*.json`, `new*.json`, `compare*.txt`).
+
+Not covered: states reached only by multi-step flows (a whole case or SAR workflow, the onboarding past step 1,
+which RISC-13 compared step by step), toasts after they fade, hover tooltips, error states from injected faults,
+dark theme, other locales and time zones.
+
+### Slicing
+
+One outcome (the visible text matches, and a test keeps it so): one card. The record, the test and any fix are its
+tasks. No separate card, no other repository. Budget: well inside $40.
+
+### Decisions a person will need (for Plan)
+
+1. The criteria (Plan proposes them), including what the comparison leaves out: the hidden route announcer, the
+   framework line, a running countdown. Default: leave those three out.
+2. The red run: no difference exists today, so the new test passes on its first commit. Default: the card is exempt
+   from "new tests failing", and a sensitivity check (the RISC-36 fault put back) shows the test fails when a space
+   goes.
+3. Consequence mark: contained (tests only, unless a fix is found; no data, security or money).
+
+## Plan, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+### Design
+
+- One spec, `e2e/risc-72-visible-text.spec.ts`, in the shape RISC-30's profile-text spec already uses: it drives a
+  fixed list of page states and reads the visible text of each (`document.body.innerText`, every rendered space kept,
+  no whitespace normalised). With `RISC72_CAPTURE=1` and `BASE_URL` at the old build it writes the record
+  `e2e/fixtures/risc-72-visible-text.json`; otherwise it compares the new app's text with the record, state by state
+  (`expect.soft`, so one run names every state that differs, with the line that differs).
+- The states, from Assess's sweeps: every route as each of three personas (officer, admin, analyst), each tab, the
+  account and notification menus, each dialog, panel or sort a button in `main` opens, login and form errors,
+  global search, screening, empty lists, the transaction drawer; desktop in the `desktop` project, the page loads and
+  the mobile menu again in the `mobile` project (its `testMatch` gains the file).
+- Masked, and only these: the SvelteKit route announcer (`#svelte-announcer` is removed before reading, it is
+  visually hidden), the framework line on Admin > System (RISC-62), and the countdown on the transaction drawer
+  (digits of `mm:ss` only). The clock is fixed at one instant, except for the states that need the old app's
+  debounce (Watchlists, global search), which hold no relative time.
+- Fixes: none known today. If the record, once taken in full, shows a state that differs, the fix goes in the
+  markup that draws it (`{' '}` where Svelte trims an edge space, abutting tags where Angular dropped a
+  whitespace-only node), one commit per fix, and the state stays in the test.
+- Rules for the spec (from the fresh reader):
+  - The state list is a fixed table in the spec (`STATES`: id, persona, project, route, the control clicked by its
+    accessible name, the element awaited before reading). It is written at Test design from Assess's sweeps
+    (`ref2.json` keys found on both sides) and is the list AC1 refers to. It includes `/alerts/AL-00006`. A listed
+    state that cannot be reached fails the test; a state with no entry in the record fails; nothing is skipped.
+  - Each state starts from a new browser context (empty storage), signs in, loads the route, makes at most one
+    click, then reads. Sign-out is not a state.
+  - Raw `innerText`, split on `\n` only: no trimming, no collapsing (RISC-30's `lines()` is not used). Masks are exact:
+    remove `#svelte-announcer` and the `.toasts` region, replace the framework line, replace `\d\d:\d\d` on the
+    transaction drawer only.
+  - Clock: `page.clock.install({ time: NOW })` for every state, so time starts at one instant and still runs (the old
+    app's RxJS debounce fires); checked on the old app at Test design. Reading happens after the awaited element
+    shows plus a fixed `clock.runFor`.
+  - The test passes with `retries: 0`; the pull request's run must report no flaky test.
+  - Capture runs with `--workers=1`. The record starts with metadata: risc-lab `cba2465`, served by `ng serve` on
+    Node 18 from a scratch clone (`.prime/tmp/RISC-72/ref` in the programme folder; never the person's copy), Chromium
+    version, capture command, date. The record changes only by a capture from `cba2465`, in a commit of its own;
+    fixes change only `src/`.
+  - States are chosen by `testInfo.project.name`: desktop runs all; mobile runs the page loads and the mobile menu.
+- Existing tests are not touched (SA-2): the one change to an existing test file is adding the spec to the mobile
+  project's `testMatch` in `playwright.config.ts`; the other four configs do not run it. The record is taken once from risc-lab `cba2465` and committed; how to
+  take it again is in the spec's header.
+
+### Known differences
+
+| Group | Example | Proposed category |
+|---|---|---|
+| SvelteKit's hidden route announcer reads the page title after a client-side navigation | `/alerts` sort, new text ends `Alerts · RiskGuard` | Keep today's behaviour (not visible; it helps screen readers); left out of the comparison |
+| Framework line on Admin > System | old `Angular 15 · NgModules · RxJS 7`, new `SvelteKit 3 · Svelte 5` | Intended (RISC-62) |
+| A running countdown on the transaction drawer | `05:00` / `04:59` | Outside the agreed inputs (time passes); digits masked |
+| Text outside `innerText`: input values, placeholders, `aria-label`, `title`, CSS `content`; toasts | - | Not compared, outside this card |
+| Controls only one side exposed by name in the sweep (Transactions channel chips, SAR Next page, Watchlists sort and pager) | - | In the state table, found by role and name on both; if one side lacks it, the test fails and that is a finding |
+| Not compared | multi-step case and SAR workflows, onboarding past step 1, faded toasts, hover tooltips, injected faults, dark theme, other locales and zones | Outside this card |
+
+### Criteria proposed (for the person, RISC-72 Plan question)
+
+- AC1 A committed test compares the visible text of the new app (`innerText`, every space kept) with a record taken
+  from the old app (risc-lab `cba2465`), for the states in the spec's state table: every route as the Compliance
+  Officer, Administrator and L1 Analyst at desktop and mobile size, each tab, the account and notification menus,
+  what each button in a page's main area opens, login and form errors, search, empty lists. It leaves out only the
+  hidden route announcer, toasts, the framework line on Admin > System, the digits of a running countdown, and text
+  that is not on screen as text (input values, placeholders, labels for assistive technology, tooltips). It passes
+  in the pipeline with no retry.
+- AC2 Every state where the new text differs from the record is fixed in the new app so it shows the old text; the
+  record changes only by a capture from `cba2465` in a commit of its own.
+- AC3 The test fails, naming the state and the line, when a space the old page shows is taken away (RISC-36's
+  counterparty chip fault put back) and when one is added (RISC-61's space before the You chip put back).
+- AC4 The existing tests are unchanged and pass (the spec's one line in `playwright.config.ts`'s mobile `testMatch`
+  aside), and the pipeline passes on the pull request.
+
+Reference gates (`.prime/facts.md`): type checking of the e2e tests carries over (`npm run typecheck:e2e`, the
+new spec is under `e2e/tsconfig.json`); unit runner, linting and coverage are not touched by a test-only change.
+
+Red run: no difference exists today, so the new test passes on its first commit. Proposed: exempt from "the new tests
+fail first"; AC3's sensitivity check proves the test can fail instead.
+
+Consequence (proposed, for the person): contained (tests only unless a fix is found; no data, security or money).
+
+### Roadmap
+
+1. Spec with capture mode and the state table; mobile `testMatch`; record from the old build, own commit.
+2. Run against the new app; fix each state that differs, one commit each (none expected).
+3. Sensitivity check, both faults, in a scratch copy; record state, line and command here.
+4. Pipeline green on the pull request with no flaky test; e2e job time against main's noted; ready for review.
+
+### Fresh reader (Archie, 2026-12-24)
+
+14 findings, all taken into the design, criteria or roadmap above: 1 fixed state table, unreachable or unrecorded
+state fails; 2 fresh context per state; 3 capture with one worker, missing entry fails; 4 record metadata, capture-only
+commits; 5 AC3 covers a lost and an added space; 6 `clock.install` everywhere; 7 toasts masked, read after an awaited
+element, no retries; 8 text outside `innerText` named as left out; 9 red-run exemption asked; 10 raw text, no
+normalising; 11 personas in AC1; 12 config change named, states by project; 13 roadmap steps added; 14 where the
+old app is served from, in the spec header.
+
+## Test design, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+Criteria AC1-AC4 agreed by rajat.manik in RISC-Q155 (all defaults, consequence contained, exempt from "the new tests
+fail first"). Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/35
+
+### The tests
+
+| Criterion | Test | Where |
+|---|---|---|
+| AC1 | `AC1 <state id>`, one test per state of `STATES` (265: 231 desktop, 34 mobile); `AC1 the record holds every state of the table, and no other` | `e2e/risc-72-visible-text.spec.ts` (desktop and mobile projects of `playwright.config.ts`) |
+| AC2 | `AC2 the record was taken from risc-lab cba2465`; `AC2 each commit that changes the record changes nothing else` (fixes come later in `src/`, and each AC1 state passes) | `tests/acceptance/RISC-72-AC2-record.test.mjs` |
+| AC3 | `AC3 a space lost at the edge of an element (RISC-36 counterparty chips) is named by state and line`; `AC3 a space added before an element (RISC-61 You chip) is named by state and line`. Each reaches a recorded state, checks it matches, puts the fault back in the page, and checks the comparison names the state and the line | the spec above, desktop |
+| AC4 | `AC4 no existing test is changed or removed`; `AC4 the one change to playwright.config.ts adds the spec to the mobile project`; `AC4 the card tests are present and every test in them starts with its criterion` | `tests/acceptance/RISC-72-AC4-tests-unchanged.test.mjs` |
+
+The state table: Assess's three sweeps, as the design says. Page loads of 32 routes as officer, admin and analyst (and
+signed out `/login`), desktop and mobile; each tab but the first on six detail pages; the account and notification
+menus for each persona; 147 controls in `main` (each enabled button, tab and summary of 21 routes, by aria-label or
+text, as the admin), including the four the Assess sweep found on one side only (Transactions ACH, CARD, CRYPTO;
+SAR Next page) and Watchlists' sort headers and pager; login errors, global search (4), new case and onboarding
+errors, screening (3), five empty lists, the transaction drawer, the mobile menu. Disabled controls (every Previous
+page, Rules Discard and Publish, SAR Save draft, SAR-00528's typology boxes) are not states: a click does nothing.
+
+How a state is read: a new context; the clock installed at NOW 2026-12-20T10:00Z and held at SEED (10:00:30Z),
+moved only by the test, from the login page until the user is signed in and the mock database is stored; then it runs
+(timers and the old app's RxJS debounce need a moving clock). Why: the mock database seeds itself from the clock, and
+the old app seeds at a later moment than the new one, so the pipeline's first two runs showed seed times one minute
+apart (Transactions 09:44 / 09:43; CS-02005's timeline 01:55 / 01:54). Four captures of nine sample states (old, new,
+old, new) with the clock held were identical. Then: load the route; wait until the text has not changed over four
+250 ms steps of the clock; one action; the same wait; read `innerText` with the announcer and `.toasts` hidden; mask
+the framework line and, on the drawer only, `mm:ss`. The spec's describe sets
+`retries: 0`, whatever the config says.
+
+The mobile project lists every AC1 test and skips the desktop-only states with the reason "not a mobile state"
+(Playwright knows the project only when a test runs). Those skips are not states left out: each runs in the desktop
+project.
+
+### The record
+
+Captured by the spec itself (`RISC72_CAPTURE=1`, `--workers=1`, `--retries=0`) from risc-lab `cba2465` served by
+`ng serve` on Node 18.20.8 from the scratch clone `.prime/tmp/RISC-72/ref` (programme folder), Chromium 159. Every
+state was reached on the old app: none failed to capture. Its `meta` holds the source, browser, command, clock and
+date. It was taken again after each change to how the clock is held, each time in a commit of its own.
+
+### Red run
+
+Exempt (RISC-Q155 item 2): no difference exists today, so AC1 passes on its first commit; AC3 proves the comparison
+fails on a lost and on an added space, and roadmap step 3 repeats that with the faults put back in the source.
+
+## Build, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+### Roadmap
+
+1. Spec, state table, mobile `testMatch`, record from the old build in its own commit: done (`e8fcd1c`, `fcb5cf8`,
+   `103ef95`, `6452185` the spec; records `d0fb630`, `2d6a352`, `6957327`, the last one in use).
+2. Run against the new app, fix each state that differs: no state differs. Every AC1 test passes in the pipeline on
+   `61a3d9c` (run 51635100159). No change to `src/`.
+3. Sensitivity check, faults put back in the source: done, below.
+4. Pipeline green on the pull request, no flaky test; job time noted; ready for review: below.
+
+### Sensitivity check (roadmap step 3)
+
+Each fault on its own, in a scratch worktree of `61a3d9c` (removed after), built and served by `vite preview`, the
+spec run from the card's worktree with `BASE_URL` at the copy, `--retries=0`:
+
+| Fault put back | Source change | States run | Result |
+|---|---|---|---|
+| RISC-36, space lost after each counterparty country | `alerts/[id]/+page.svelte`: `{code}{' '}</span>` back to `{code} </span>` (Svelte trims it) | the 8 `/alerts/AL-00006` states, desktop | 2 fail, the two that show the Overview: `officer /alerts/AL-00006: line 60 differs: old app "🇧🇾 BY 🇩🇪 DE", new app "🇧🇾 BY🇩🇪 DE"`, and the same for `admin /alerts/AL-00006 [Overview]`. The 6 on other tabs pass, as they should (the summary is not on them) |
+| RISC-61, space added before the You chip | `admin/+page.svelte`: the `{#if}` of the chip back on its own line after `</strong>` | `admin /admin`, desktop and mobile | both fail: `admin /admin: line 104 differs: old app "Arjun MehtaYou", new app "Arjun Mehta You"` (line 107 on mobile) |
+
+Command: `BASE_URL=http://127.0.0.1:4382 npx playwright test e2e/risc-72-visible-text.spec.ts --project=desktop
+--workers=1 --retries=0 --grep "AC1 .*/alerts/AL-00006"` (and `--grep "AC1 admin /admin$"` with both projects).
+
+AC3's two tests do the same in the page (DOM faults) on every pipeline run.
+
+### Pipeline and time
+
+Run 51635100159 on `61a3d9c`: acceptance 290, build output 2, unit 3062, e2e 479 + 167 + 16 + 19 + 15 passed, none
+failed, none flaky (the spec's describe sets `retries: 0`), 201 skipped (the mobile project's desktop-only AC1
+states and AC3). Job 14m49s against main's 11m; the first Playwright config 8.2m against 2.9m. The job's limit is
+20 minutes (`ci.yml`, not changed): about 5 minutes of room are left. A later card that adds much e2e time should
+know it.
+
+A local run on the new app (two workers, WSL) passed 264 states; 5 failed only because a parallel run in the same
+folder deleted Playwright's `test-results` artefacts under it (ENOENT on the trace), not on text.
+
+### Notes for the reviewer and verifier
+
+- The record changes only by capture (AC2 checks it). Capture needs the old app: steps in the spec's header.
+- The state ids are the record's keys; the mobile project keeps its own entries.
+
+## Checkpoint, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+Stopped at a person's request (through the coordinator), in Build, roadmap steps 1-3 done.
+
+- Learned: the mock database seeds itself from the clock, and the old app seeds later than the new one; the clock
+  is held at SEED through sign-in until the database is stored (spec `reach()`), or times differ by a minute.
+  Capture must run with `--workers=1` (each test rewrites the record). A capture or run in the same folder as another
+  run deletes the other's `test-results`.
+- Decisions: no fix to `src/` (no state differs); record `6957327` is the one in use; disabled controls are not states.
+- Open: the pipeline on `b8ed2b2` (docs only, after green run 51635100159 on `61a3d9c`) was still running when I
+  stopped: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51639559642
+- Next step (roadmap 4): when that run is green with no flaky test, `gh pr ready 35`, tick task 4, and
+  `prime-done RISC-72 --stage Build --to "Ready for review" --release`. If it fails, read the failed log first.
+- Waits on no card.

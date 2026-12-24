@@ -62,7 +62,7 @@ export default defineConfig({
 		},
 		{
 			name: 'mobile',
-			testMatch: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/styles.spec.ts', '**/risc-15-mobile.spec.ts'],
+			testMatch: ['**/mobile.spec.ts', '**/ref-mobile.spec.ts', '**/styles.spec.ts', '**/risc-15-mobile.spec.ts', '**/risc-72-visible-text.spec.ts'],
 			use: { ...devices['Pixel 7'] }
 		}
 	],
