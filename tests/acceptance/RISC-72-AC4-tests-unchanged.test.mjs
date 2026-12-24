@@ -44,7 +44,7 @@ function mainTip() {
 
 test('AC4 no existing test is changed or removed', () => {
 	const main = mainTip();
-	const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=MDRT', main, 'HEAD', '--', ...TEST_PATHS], { cwd: root })
+	const changed = execFileSync('git', ['diff', '--no-renames', '--name-only', '--diff-filter=MDT', main, 'HEAD', '--', ...TEST_PATHS], { cwd: root })
 		.toString()
 		.trim();
 	assert.equal(changed, '', `changed or removed:\n${changed}`);
