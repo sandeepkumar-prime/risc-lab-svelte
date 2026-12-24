@@ -95,3 +95,79 @@ in three to five source files, plus tests. No other repository.
 - Branch exists and is linked from the card: yes.
 - Folder and test command: above. Tests before the change: 3,671 pass.
 - One slice a person can try: yes, above.
+
+## Plan, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+**Waiting for a person: the criteria, the scope and the consequence mark below are proposals, asked on the card.**
+
+### Proposed criteria
+
+- **AC1** On Transactions, a customer link in a row (click, or Enter on the link) opens the customer without loading the
+  app again; a click on it does not open the details; one Back returns to the same filtered list.
+- **AC2** Every link in a details window (Transactions, Screening history) opens its page without loading the app again
+  and the Transactions window closes. A click inside any such window still leaves it open; a click outside closes it.
+- **AC3** On Cases, one Enter in the search box adds at most one step to the browser's history, so one Back returns to
+  the list before the search. Enter again, or Table or Board pressed while on that view, adds none and sends no request.
+- **AC4** The search box on Alerts, Transactions and Customers behaves as in AC3. (Only if item 2 is agreed.)
+- **AC5** The old and new apps give the same result on every input of `RISC-71-sbs/run.mjs`: address, reload, history
+  steps, open dialog, and address and search text after one Back. Left out: screen content, requests, scroll and focus.
+- **AC6** The existing tests are unchanged and pass, the new tests pass, and the pipeline passes with its type checks and
+  build. The reference has no linting and no coverage threshold, so none is added.
+
+If item 2 is declined, AC4 goes, and AC5 leaves out the Alerts and Customers inputs and the Transactions search inputs.
+
+### Scope
+
+The risk names Transactions (links) and Cases (search). Alerts has the Cases fault in full, and Transactions and Customers
+have its milder form. Each needs one line of the same kind. Proposed: fix them here.
+
+### Consequence
+
+Proposed mark: contained. It changes navigation inside the app, and touches no stored data, sign-in or money.
+The shared modal is used by five pages, all in this repository.
+
+### Known differences
+
+None found between old and new after the change, in the probe below. Not covered by it: what "Left out" in AC5 lists, and
+an address typed by hand with its filters in another order than the app writes them.
+
+### Design
+
+1. **Row link** (`transactions/+page.svelte`): the customer link no longer stops its click. The row's click handler
+   ignores a click that began inside a link, as the SAR list's `open` does. The row's Enter handler stays as it is.
+2. **Modal** (`lib/components/Modal.svelte`): the dialog no longer stops clicks. The backdrop closes only when the click
+   landed on the backdrop itself (`event.target === event.currentTarget`). Page-wide click listeners will now see clicks
+   inside a modal; there are two (`lib/actions.ts`, which closes open menus, and Admin system, which has no modal), and
+   neither is harmed.
+3. **Same address** (`navigate` on Cases; with item 2, on Alerts, Transactions and Customers): return early when the
+   address asked for is the one pending, else the one shown. On Cases and Alerts, which navigate shallowly, the address
+   shown is `page.state`'s search, else `page.url.search`. Customers keeps no pending address, so it compares with
+   `page.url.search` only; the probe shows the box's event and the submit still make one step there.
+
+### Probe
+
+The design was applied to a throwaway copy of the source, built, and removed again; nothing of it is committed. The patch
+is `probe.patch` in the card's scratch folder, 7 lines added and 4 removed in five files.
+
+- Side-by-side: **56 inputs, 0 differ** (37 before).
+- Existing unit tests, unchanged: 3,031 of 3,033 passed in the full run. The two failures were timeouts in
+  `acceptance/risc-52/AC3-case-create-guards.svelte.spec.ts`, a page the probe does not touch. That folder and the modal's
+  tests then passed, 118 of 118, with the probe still in. Taken as this machine under load; the pipeline decides.
+- Not run on the probe: the existing e2e tests.
+
+### Roadmap
+
+1. Tests first: page and modal tests, and an e2e spec that marks `window` and counts history steps (AC1 to AC4); add
+   Screening history's modal link to `run.mjs`; draft pull request; pipeline red.
+2. Row link and modal (AC1, AC2).
+3. Same-address rule on the agreed pages (AC3, AC4).
+4. Side-by-side at zero (AC5), sensitivity check of each guard, pipeline green (AC6), pull request ready for review.
+
+### Checkpoint
+
+- State: Plan. Waits on the person's answer to the question on the card.
+- Next: record the answer here with the `Consequence:` line; add the roadmap as tasks on the card; have the design read by
+  a fresh reader. No specialist was available to this lead and the design has **not** been read by anyone else, so that
+  exit criterion is open. Then Test design.
+- Watch: pull request 32 (RISC-69) edits comments beside `navigate` in the same pages. Update from main before the build.
+- To repeat the side-by-side: the old build is `ref/dist/riskguard` in the scratch folder; usage is at the top of `run.mjs`.
