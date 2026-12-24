@@ -1,5 +1,6 @@
 // RISC-70 AC4: old and new agree on the side by side for every scenario but the scroll after Back and Forward
-// (RISC-69's, the person's answer to RISC-Q147). Nothing is masked: every recorded field is compared.
+// (RISC-69's, the person's answer to RISC-Q147). Every recorded field is compared; the next Tab's description is
+// compared with whitespace removed (RISC-Q150: same control, only the markup's spacing differs).
 // Runs outside the pipeline, after the probe has written out/old.jsonl and out/new.jsonl:
 //   rm -rf docs/cards/RISC-70-sbs/out && npx playwright test -c docs/cards/RISC-70-sbs/playwright.config.ts
 //   node --test docs/cards/RISC-70-sbs/ac4.test.mjs
@@ -21,6 +22,9 @@ const load = (p) =>
 // The one known difference left by this card: where the window is after Back (RISC-69).
 const KNOWN = new Set(['then Back to alerts|scrollY']);
 
+// Whitespace out of the next Tab's description only.
+const norm = (k, v) => (k === 'nextTab' ? JSON.stringify(v)?.replace(/\\[nrt]|\s+/g, '') : JSON.stringify(v));
+
 test('AC4 old and new agree on focus, address, scroll and next Tab in every scenario but the scroll after Back', () => {
 	const oldR = load('old');
 	const newR = load('new');
@@ -34,7 +38,7 @@ test('AC4 old and new agree on focus, address, scroll and next Tab in every scen
 		const b = newR.get(name);
 		for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
 			if (KNOWN.has(`${name}|${k}`)) continue;
-			if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) diffs.push(`${name} | ${k} | old ${JSON.stringify(a[k])} | new ${JSON.stringify(b[k])}`);
+			if (norm(k, a[k]) !== norm(k, b[k])) diffs.push(`${name} | ${k} | old ${JSON.stringify(a[k])} | new ${JSON.stringify(b[k])}`);
 		}
 	}
 	assert.deepEqual(diffs, []);

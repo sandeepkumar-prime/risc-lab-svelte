@@ -1,14 +1,10 @@
 // RISC-70: the old app's router never moved keyboard focus and always opened the next page at the top (risc-lab
 // cba2465, app-routing.module.ts, scrollPositionRestoration 'top'). SvelteKit 3 ties both to one option, `reset`:
 // left on, it sends focus and the Tab starting point to the page itself; turned off, it also stops the scroll to the
-// top. So the signed-in shell turns it off for its links (data-sveltekit-reset="false") and puts the scroll back
-// itself, and the buttons that open another page put the person's place back after SvelteKit's own navigation.
+// top. So the signed-in shell turns it off for its links (data-sveltekit-reset="false"), the app's one scroll rule
+// (scroll-to-top.ts, RISC-69) goes to the top, and the buttons that open another page put the person's place back
+// after SvelteKit's own navigation.
 import { goto } from '$app/navigation';
-
-/** For the shell's afterNavigate: a link opens its page at the top; Back and Forward keep SvelteKit's own scroll. */
-export function scrollToTopAfterLink(navigation: { type: string }): void {
-	if (navigation.type === 'link') window.scrollTo(0, 0);
-}
 
 /** Where a control sat in the page: the control and, for each of its ancestors, the node just before it. */
 interface Place {

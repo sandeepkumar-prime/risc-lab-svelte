@@ -73,6 +73,7 @@ test.describe('RISC-70 focus after a link opens another page', () => {
 
 	test('AC1 Enter on a sidebar link leaves focus on the link, and Tab goes on to the next link', async ({ page, app }) => {
 		await app.open('admin', '/dashboard');
+		await expect(app.nav().getByRole('link', { name: 'Administration' })).toBeVisible();
 		const all = (await app.nav().getByRole('link').allTextContents()).map((t) => t.trim());
 		for (const name of [...SIDEBAR].reverse()) {
 			const link = app.nav().getByRole('link', { name, exact: true });
