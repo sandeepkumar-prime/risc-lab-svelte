@@ -293,3 +293,18 @@ folder deleted Playwright's `test-results` artefacts under it (ENOENT on the tra
 
 - The record changes only by capture (AC2 checks it). Capture needs the old app: steps in the spec's header.
 - The state ids are the record's keys; the mobile project keeps its own entries.
+
+## Checkpoint, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+Stopped at a person's request (through the coordinator), in Build, roadmap steps 1-3 done.
+
+- Learned: the mock database seeds itself from the clock, and the old app seeds later than the new one; the clock
+  is held at SEED through sign-in until the database is stored (spec `reach()`), or times differ by a minute.
+  Capture must run with `--workers=1` (each test rewrites the record). A capture or run in the same folder as another
+  run deletes the other's `test-results`.
+- Decisions: no fix to `src/` (no state differs); record `6957327` is the one in use; disabled controls are not states.
+- Open: the pipeline on `b8ed2b2` (docs only, after green run 51635100159 on `61a3d9c`) was still running when I
+  stopped: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51639559642
+- Next step (roadmap 4): when that run is green with no flaky test, `gh pr ready 35`, tick task 4, and
+  `prime-done RISC-72 --stage Build --to "Ready for review" --release`. If it fails, read the failed log first.
+- Waits on no card.
