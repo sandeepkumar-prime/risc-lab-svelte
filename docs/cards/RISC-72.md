@@ -203,3 +203,48 @@ commits; 5 AC3 covers a lost and an added space; 6 `clock.install` everywhere; 7
 element, no retries; 8 text outside `innerText` named as left out; 9 red-run exemption asked; 10 raw text, no
 normalising; 11 personas in AC1; 12 config change named, states by project; 13 roadmap steps added; 14 where the
 old app is served from, in the spec header.
+
+## Test design, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+Criteria AC1-AC4 agreed by rajat.manik in RISC-Q155 (all defaults, consequence contained, exempt from "the new tests
+fail first"). Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/35
+
+### The tests
+
+| Criterion | Test | Where |
+|---|---|---|
+| AC1 | `AC1 <state id>`, one test per state of `STATES` (265: 231 desktop, 34 mobile); `AC1 the record holds every state of the table, and no other` | `e2e/risc-72-visible-text.spec.ts` (desktop and mobile projects of `playwright.config.ts`) |
+| AC2 | `AC2 the record was taken from risc-lab cba2465`; `AC2 each commit that changes the record changes nothing else` (fixes come later in `src/`, and each AC1 state passes) | `tests/acceptance/RISC-72-AC2-record.test.mjs` |
+| AC3 | `AC3 a space lost at the edge of an element (RISC-36 counterparty chips) is named by state and line`; `AC3 a space added before an element (RISC-61 You chip) is named by state and line`. Each reaches a recorded state, checks it matches, puts the fault back in the page, and checks the comparison names the state and the line | the spec above, desktop |
+| AC4 | `AC4 no existing test is changed or removed`; `AC4 the one change to playwright.config.ts adds the spec to the mobile project`; `AC4 the card tests are present and every test in them starts with its criterion` | `tests/acceptance/RISC-72-AC4-tests-unchanged.test.mjs` |
+
+The state table: Assess's three sweeps, as the design says. Page loads of 32 routes as officer, admin and analyst (and
+signed out `/login`), desktop and mobile; each tab but the first on six detail pages; the account and notification
+menus for each persona; 147 controls in `main` (each enabled button, tab and summary of 21 routes, by aria-label or
+text, as the admin), including the four the Assess sweep found on one side only (Transactions ACH, CARD, CRYPTO;
+SAR Next page) and Watchlists' sort headers and pager; login errors, global search (4), new case and onboarding
+errors, screening (3), five empty lists, the transaction drawer, the mobile menu. Disabled controls (every Previous
+page, Rules Discard and Publish, SAR Save draft, SAR-00528's typology boxes) are not states: a click does nothing.
+
+How a state is read: a new context; the clock installed at NOW 2026-12-20T10:00Z and held at SEED (10:00:30Z) until
+the login page has loaded, because the mock database seeds itself from the clock when the app starts (found by the
+pipeline: transaction times one minute apart); sign in; wait for the database to be stored; load the route; wait until
+the text has not changed over four 250 ms steps of the clock; one action; the same wait; read `innerText` with the
+announcer and `.toasts` hidden; mask the framework line and, on the drawer only, `mm:ss`. The spec's describe sets
+`retries: 0`, whatever the config says.
+
+The mobile project lists every AC1 test and skips the desktop-only states with the reason "not a mobile state"
+(Playwright knows the project only when a test runs). Those skips are not states left out: each runs in the desktop
+project.
+
+### The record
+
+Captured by the spec itself (`RISC72_CAPTURE=1`, `--workers=1`, `--retries=0`) from risc-lab `cba2465` served by
+`ng serve` on Node 18.20.8 from the scratch clone `.prime/tmp/RISC-72/ref` (programme folder), Chromium 159. Every
+state was reached on the old app: none failed to capture. Its `meta` holds the source, browser, command, clock and
+date. It was taken again after the SEED fix, in a commit of its own.
+
+### Red run
+
+Exempt (RISC-Q155 item 2): no difference exists today, so AC1 passes on its first commit; AC3 proves the comparison
+fails on a lost and on an added space, and roadmap step 3 repeats that with the faults put back in the source.
