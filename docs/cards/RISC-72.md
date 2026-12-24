@@ -251,3 +251,45 @@ date. It was taken again after each change to how the clock is held, each time i
 
 Exempt (RISC-Q155 item 2): no difference exists today, so AC1 passes on its first commit; AC3 proves the comparison
 fails on a lost and on an added space, and roadmap step 3 repeats that with the faults put back in the source.
+
+## Build, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+### Roadmap
+
+1. Spec, state table, mobile `testMatch`, record from the old build in its own commit: done (`e8fcd1c`, `fcb5cf8`,
+   `103ef95`, `6452185` the spec; records `d0fb630`, `2d6a352`, `6957327`, the last one in use).
+2. Run against the new app, fix each state that differs: no state differs. Every AC1 test passes in the pipeline on
+   `61a3d9c` (run 51635100159). No change to `src/`.
+3. Sensitivity check, faults put back in the source: done, below.
+4. Pipeline green on the pull request, no flaky test; job time noted; ready for review: below.
+
+### Sensitivity check (roadmap step 3)
+
+Each fault on its own, in a scratch worktree of `61a3d9c` (removed after), built and served by `vite preview`, the
+spec run from the card's worktree with `BASE_URL` at the copy, `--retries=0`:
+
+| Fault put back | Source change | States run | Result |
+|---|---|---|---|
+| RISC-36, space lost after each counterparty country | `alerts/[id]/+page.svelte`: `{code}{' '}</span>` back to `{code} </span>` (Svelte trims it) | the 8 `/alerts/AL-00006` states, desktop | 2 fail, the two that show the Overview: `officer /alerts/AL-00006: line 60 differs: old app "🇧🇾 BY 🇩🇪 DE", new app "🇧🇾 BY🇩🇪 DE"`, and the same for `admin /alerts/AL-00006 [Overview]`. The 6 on other tabs pass, as they should (the summary is not on them) |
+| RISC-61, space added before the You chip | `admin/+page.svelte`: the `{#if}` of the chip back on its own line after `</strong>` | `admin /admin`, desktop and mobile | both fail: `admin /admin: line 104 differs: old app "Arjun MehtaYou", new app "Arjun Mehta You"` (line 107 on mobile) |
+
+Command: `BASE_URL=http://127.0.0.1:4382 npx playwright test e2e/risc-72-visible-text.spec.ts --project=desktop
+--workers=1 --retries=0 --grep "AC1 .*/alerts/AL-00006"` (and `--grep "AC1 admin /admin$"` with both projects).
+
+AC3's two tests do the same in the page (DOM faults) on every pipeline run.
+
+### Pipeline and time
+
+Run 51635100159 on `61a3d9c`: acceptance 290, build output 2, unit 3062, e2e 479 + 167 + 16 + 19 + 15 passed, none
+failed, none flaky (the spec's describe sets `retries: 0`), 201 skipped (the mobile project's desktop-only AC1
+states and AC3). Job 14m49s against main's 11m; the first Playwright config 8.2m against 2.9m. The job's limit is
+20 minutes (`ci.yml`, not changed): about 5 minutes of room are left. A later card that adds much e2e time should
+know it.
+
+A local run on the new app (two workers, WSL) passed 264 states; 5 failed only because a parallel run in the same
+folder deleted Playwright's `test-results` artefacts under it (ENOENT on the trace), not on text.
+
+### Notes for the reviewer and verifier
+
+- The record changes only by capture (AC2 checks it). Capture needs the old app: steps in the spec's header.
+- The state ids are the record's keys; the mobile project keeps its own entries.
