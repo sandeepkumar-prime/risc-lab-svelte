@@ -363,3 +363,48 @@ browser tests run. With nothing removed all 47 pass. **All 10 removals are notic
 
 - Only Chromium was used, as in the rest of the pipeline.
 - The Plan's design had no reader with fresh context (see "Design read again"). The blind review is the first one.
+
+## Verify, Verify (Tess), 2026-12-24
+
+Verdict: every criterion holds. Checked main `ac90d16` against head `f276a95` (this section is the only later change), in fresh clones, with the old app built from risc-lab. The change's source, this file and the builder's account were not read; the criteria were taken from the person's answers and the test names. One slip against source-blindness: one line of `src/lib/same-search.ts` (the function's signature) was read, to write mutants.
+
+| Criterion | Test | Pipeline run on `f276a95` | Result |
+|---|---|---|---|
+| AC1 the customer link in a row | `e2e/risc-71-navigation.spec.ts` (3) | [51565568765](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51565568765) | pass |
+| AC2 links in the details windows | same file (7) | same run | pass |
+| AC3 Cases: one step per search, one Back | same file (5), `src/acceptance/risc-71/same-address.svelte.spec.ts` | same run | pass |
+| AC4 Alerts, Transactions, Customers: the same | same file (5), same unit file | same run | pass |
+| AC5 old and new match | `src/acceptance/risc-71/AC5-side-by-side.spec.ts` (2; it checks a stored record, so the proof is the run below) | same run | pass |
+| AC6 existing tests unchanged and passing | `tests/acceptance/RISC-71-AC6-tests-unchanged.test.mjs` and the whole suite (3062 unit, 427 e2e, 285 file checks) | same run | pass |
+
+Red run before the build: [51553922313](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51553922313), 19 unit tests failed (AC3, AC4, AC5). It stopped before the e2e step, so the pipeline never showed the AC1 and AC2 tests failing; the mutants below did, locally.
+
+### Side by side
+
+Old app, main and head, real production builds, Chromium desktop, en-US, UTC, clock fixed for all three, public web services replaced by the repository's fixtures. 197 scenarios (923 recorded states) on Cases, Alerts, Transactions, Customers and Screening history: eight search texts with quotes, reserved signs and Japanese; Enter once, twice and empty; Back and Forward; filters, sorting, Clear, Table and Board; row links and window links by click, Enter and Ctrl/Cmd-click; clicks inside, on and outside the window; four roles; 0 and 400 ms mock latency. Compared after every step: path and query, history length, whether the app was reloaded, search box, filters, heading, row count, first three rows (white space removed), board cards, open windows, number of tabs.
+
+- Old against main: 131 scenarios differ (both faults reproduce).
+- Old against head: 8 differ, all one group, below. One scenario (the customer rating window) could not start in either app, because its tab was not opened; it was rerun with an alert's window: 2 scenarios, no difference.
+- The group: two different searches entered within about 10 ms of each other on Transactions, Customers or Screening history can leave one history step instead of two. Only a script can do it: at 10, 15, 20, 50, 100 and 200 ms there is no difference. Main does it too, and so does Screening history, whose page this card does not change, so the change did not cause it. Proposed category: outside the agreed inputs.
+
+Not compared: white space in rows, colours and layout, console output, number of data requests (the unit tests count them), Firefox, Safari, phone size.
+
+### Sensitivity check
+
+Unchanged copy: 29 unit and 20 e2e tests pass. Each mutant was run against the card's tests.
+
+| Mutant | Killed by |
+|---|---|
+| `Modal.svelte` as on main | AC2, 5 link tests |
+| `Modal.svelte` as on main, its inner click guard removed | AC2, both inside/outside tests |
+| Transactions page as on main | AC1 (2), AC4 (6) |
+| Transactions page as on main, the link's row guard removed | AC1 "does not open the details", AC4 |
+| Cases page as on main | AC3 (11) |
+| Alerts page as on main | AC4 (5) |
+| Customers page as on main | AC4 (6) |
+| `sameSearch` always false; always true | AC3 and AC4 (28; 29) |
+| `sameSearch` compares raw text | AC4 (4, the apostrophe) |
+| One stored side-by-side result altered | AC5 |
+| An existing test edited and committed | AC6 |
+
+None survived.
