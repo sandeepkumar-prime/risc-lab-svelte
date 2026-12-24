@@ -293,3 +293,41 @@ and admin audit, at 1440x400 and 1440x700; each waits 1.5 s past the top and che
 Left as it is (outside the criteria, on main too): a click on that transactions link, or on any link in a dialog, loads
 the next page as a new document instead of a client-side navigation. The window now ends at the top either way; whether
 those links should stay in the app is a separate question for a person (a card of its own, if wanted).
+
+## Build again, after the blind reviewer's send-back, the card lead (ripley, lead-rajat.manik), 2026-12-24
+
+Finding (Review, head 021afba): the `popstate` listener scrolled to the top on every popstate, also on a Back the
+pending-changes guard cancels (`src/lib/core/guards/confirm-leave.ts`): a person with unsaved edits on `/cases/new`,
+`/rules/[id]` or `/customers/onboard` was thrown to the top of the form they stayed on. The old router scrolled only on
+`NavigationEnd`, so a cancelled navigation kept the scroll.
+
+Main merged first (9a952f2: RISC-55, RISC-58; 71db104: RISC-59, which landed meanwhile), both clean.
+
+Cause: on a cancelled Back the browser has already moved, SvelteKit's guard cancels and calls `history.go` back, so two
+`popstate` events fire and the page never changes; the listener's timer went to 0,0 for each.
+
+Fix (ce38530), in the one shared helper only: the `popstate` timer goes to the top only when the page changed, its URL
+or its shallow state (`page` from `$app/state`), against what it was when the window was last put at the top. Full
+navigations are unchanged (`afterNavigate`); Back between shallow entries (alerts, cases) changes `page.state`, so it
+still goes to the top. AC3 still holds (listener added and removed, no focus call).
+
+New test (936e83b, committed before the fix): `e2e/risc-69-cancelled-back.spec.ts`, "AC2 a Back the leave guard cancels
+keeps the scroll on ..." for `/cases/new` (investigator, from `/cases`), `/rules/R001` (officer, from `/rules`) and
+`/customers/onboard` (analyst, from `/customers`): 1440x400, the form made dirty, scrolled to the foot, Back, Cancel in
+"Discard unsaved changes?", then 1 s later the window is where it was. Added to the AC4 file check's card tests.
+
+- Red before the fix (helper at 71db104): 3 of 3 failed, ended at 0 (expected 474, 314, 347).
+- Green after the fix: the new spec, the RISC-69 scroll spec and RISC-57's six specs, 61 of 61 (desktop); the pages
+  config's `cases.spec.ts` and `rules.spec.ts` 33 of 33 and the onboarding config 16 of 16 (the guard's own tests);
+  `node --test tests/acceptance/*.test.mjs` 283 of 283; `npm run check` clean.
+
+Sensitivity of the new check (RISC-69 AC2 tests, both spec files, 30 tests):
+
+| Mutant | Result |
+|---|---|
+| no check (scroll on every popstate) | the 3 new tests fail (the red run above) |
+| `popstate` timer never scrolls | 2 failed: Back to the earlier page of alerts and of cases |
+| URL only, shallow state not compared | the same 2 fail: a shallow Back does not change `page.url` |
+
+Instrument note: the AC4 file check fetches main with `--depth=1`, which leaves a full clone shallow; a later
+`git merge` then reports "unrelated histories". `git fetch --unshallow origin` fixes it. Not a criterion matter.
