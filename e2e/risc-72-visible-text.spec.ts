@@ -6,9 +6,10 @@
 // edge of an element, or one it keeps where Angular dropped a whitespace-only node, changes a line, and the test
 // names the state and the line.
 //
-// Each state is a test of its own: a new browser context (empty storage), the clock installed at NOW (it still runs,
-// so the old app's RxJS debounce fires), sign in through the form, load the route, at most one action, then read once
-// the text has stopped changing. The desktop project runs every state; the mobile project runs the page loads and the
+// Each state is a test of its own: a new browser context (empty storage); the clock installed and held at SEED until
+// the user has signed in through the form and the mock database is stored (so both apps seed the same times), then
+// running (so the old app's RxJS debounce fires); load the route, at most one action, then read once the text has
+// stopped changing. The desktop project runs every state; the mobile project runs the page loads and the
 // mobile menu (`mobile: true`).
 //
 // Left out, and only these (agreed in RISC-Q155): SvelteKit's visually hidden route announcer and the toast region
@@ -25,7 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { expect, test, type App, type Persona } from './support/fixtures';
+import { expect, PASSWORD, test, USERS, type App, type Persona } from './support/fixtures';
 
 const RECORD = join(__dirname, 'fixtures', 'risc-72-visible-text.json');
 const CAPTURE = process.env['RISC72_CAPTURE'] === '1';
@@ -364,20 +365,24 @@ async function control(page: Page, name: string, nth = 0) {
 
 /** Brings the page to the state and returns its masked text. */
 async function reach(page: Page, app: App, state: State): Promise<string[]> {
-	// The mock database is seeded from the clock when the app starts: the clock stands still at SEED (a jump forward
-	// from NOW, so exactly that instant) until the first page has loaded, so every run (old app or new) seeds the same
-	// times to the millisecond; then it runs.
+	// The clock. Times on the pages are drawn from it: the mock database seeds itself from it (the old app and the new
+	// may do so at different moments of starting and signing in). So it stands still at SEED, moved only by this
+	// test, from the first page until the user is signed in and the database is stored: every run, old app or new,
+	// seeds the same times to the millisecond. Then it runs, so timers and the old app's RxJS debounce work.
 	await page.clock.install({ time: NOW });
 	await page.clock.pauseAt(SEED);
 	await page.goto('/login');
 	await expect(page.getByLabel('Work email')).toBeVisible();
-	await page.clock.resume();
 	if (state.as) {
-		await app.login(state.as);
-		// Signing in stores the database 300 ms later; a page loaded before that would seed it again.
-		await page.clock.runFor(500);
-		await expect.poll(() => app.readStorage('riskguard.mockdb'), { message: 'the mock database is stored' }).not.toBeNull();
+		const user = USERS[state.as];
+		await page.getByLabel('Work email').fill(user.email);
+		await page.getByLabel('Password').fill(PASSWORD);
+		await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+		const signedIn = async () => /\/dashboard/.test(page.url()) && (await app.readStorage('riskguard.mockdb')) !== null;
+		for (let i = 0; i < 100 && !(await signedIn()); i++) await page.clock.runFor(100);
+		expect(await signedIn(), 'signed in, the mock database stored').toBe(true);
 	}
+	await page.clock.resume();
 	if (new URL(page.url()).pathname + new URL(page.url()).search !== state.route) await page.goto(state.route);
 	await settled(page);
 	if (state.tab) await page.getByRole('tab', { name: state.tab, exact: true }).click();
