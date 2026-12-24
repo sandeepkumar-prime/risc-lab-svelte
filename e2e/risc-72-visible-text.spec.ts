@@ -30,6 +30,7 @@ import { expect, test, type App, type Persona } from './support/fixtures';
 const RECORD = join(__dirname, 'fixtures', 'risc-72-visible-text.json');
 const CAPTURE = process.env['RISC72_CAPTURE'] === '1';
 const NOW = new Date('2026-12-20T10:00:00Z');
+const SEED = new Date('2026-12-20T10:00:30Z');
 const FRAMEWORK = '[framework line, RISC-62]';
 const FRAMEWORK_LINES = ['Angular 15 · NgModules · RxJS 7', 'SvelteKit 3 · Svelte 5'];
 const CONTROLS = 'main button:visible, main [role=tab]:visible, main summary:visible';
@@ -363,9 +364,21 @@ async function control(page: Page, name: string, nth = 0) {
 
 /** Brings the page to the state and returns its masked text. */
 async function reach(page: Page, app: App, state: State): Promise<string[]> {
+	// The mock database is seeded from the clock when the app starts: the clock stands still at SEED (a jump forward
+	// from NOW, so exactly that instant) until the first page has loaded, so every run (old app or new) seeds the same
+	// times to the millisecond; then it runs.
 	await page.clock.install({ time: NOW });
-	if (state.as) await app.login(state.as);
-	await page.goto(state.route);
+	await page.clock.pauseAt(SEED);
+	await page.goto('/login');
+	await expect(page.getByLabel('Work email')).toBeVisible();
+	await page.clock.resume();
+	if (state.as) {
+		await app.login(state.as);
+		// Signing in stores the database 300 ms later; a page loaded before that would seed it again.
+		await page.clock.runFor(500);
+		await expect.poll(() => app.readStorage('riskguard.mockdb'), { message: 'the mock database is stored' }).not.toBeNull();
+	}
+	if (new URL(page.url()).pathname + new URL(page.url()).search !== state.route) await page.goto(state.route);
 	await settled(page);
 	if (state.tab) await page.getByRole('tab', { name: state.tab, exact: true }).click();
 	if (state.click) await (await control(page, state.click, state.nth)).click();
