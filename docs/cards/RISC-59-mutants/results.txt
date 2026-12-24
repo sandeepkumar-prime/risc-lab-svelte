@@ -1,0 +1,67 @@
+baseline: 38 passed, 0 failed
+KILLED       1 sar-editor.ts 'MIN_NARRATIVE = 200' | 4 failed | AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies
+KILLED       2 sar-editor.ts 'MAX_NARRATIVE = 8000' | 3 failed | AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies
+KILLED       3 sar-editor.ts "role: s.role ?? 'Primary subject'" | 1 failed | AC3 formFromSar: dates cut to the day, typologies copied, subjects with their defaults (old load and
+KILLED       4 sar-editor.ts "idNumber: s.idNumber ?? ''" | 2 failed | AC3 formFromSar: dates cut to the day, typologies copied, subjects with their defaults (old load and
+KILLED       5 sar-editor.ts 'activityStart: sar.activityStart.slice(0, 10)' | 1 failed | AC3 formFromSar: dates cut to the day, typologies copied, subjects with their defaults (old load and
+KILLED       6 sar-editor.ts 'typologies: [...sar.typologies]' | 1 failed | AC3 formFromSar: dates cut to the day, typologies copied, subjects with their defaults (old load and
+KILLED       7 sar-editor.ts "subjectForm({ name: '', role: 'Associated party' }" | 1 failed | AC3 newSubject: an empty Associated party (old addSubject)
+KILLED       8 sar-editor.ts 'value.length < min' | 6 failed | AC3 a complete form has no errors and is not invalid
+KILLED       9 sar-editor.ts 'value.length > max' | 1 failed | AC3 narrative: required when empty, then minlength 200 and maxlength 8000 on the raw length
+KILLED       10 sar-editor.ts 'form.activityEnd < form.activityStart' | 1 failed | AC3 activity dates: each required; the group's dateRange when both are set and end is before start (
+KILLED       11 sar-editor.ts '!!form.activityStart && !!form.activityEnd && form' | 1 failed | AC3 activity dates: each required; the group's dateRange when both are set and end is before start (
+SURVIVED     12 sar-editor.ts "!isNaN(value) && value < 0.01 ? 'min'" | 0 failed | 
+KILLED       13 sar-editor.ts 'value < 0.01' | 1 failed | AC3 amount: required when empty, min 0.01 otherwise
+KILLED       14 sar-editor.ts "set('typologies', form.typologies.length ? undefin" | 1 failed | AC3 typologies: required when the list is empty
+KILLED       15 sar-editor.ts 'textError(name, 2)' | 3 failed | AC3 each subject's name: required when empty, minlength 2 on the raw value (spaces count); no subjec
+KILLED       16 sar-editor.ts 'textError(form.narrative, MIN_NARRATIVE, MAX_NARRA' | 1 failed | AC3 narrative: required when empty, then minlength 200 and maxlength 8000 on the raw length
+KILLED       17 sar-editor.ts "if (dateRange(form)) out['dateRange'] = 'dateRange" | 2 failed | AC3 activity dates: each required; the group's dateRange when both are set and end is before start (
+KILLED       18 sar-editor.ts 'return form.narrative.trim().length;' | 2 failed | AC3 narrativeLength is the trimmed length (old line 111)
+KILLED       19 sar-editor.ts 'const amountValid = !disabled && ' | 1 failed | AC3 a disabled form (a read-only SAR): amount and subjects are not valid, so those two items are nev
+KILLED       20 sar-editor.ts 'const subjectsValid = !disabled && ' | 1 failed | AC3 a disabled form (a read-only SAR): amount and subjects are not valid, so those two items are nev
+KILLED       21 sar-editor.ts ' && !dateRange(form) },' | 1 failed | AC3 checklist items fail on their own inputs
+KILLED       22 sar-editor.ts 'subjectsValid && form.subjects.length > 0' | 1 failed | AC3 checklist items fail on their own inputs
+KILLED       23 sar-editor.ts 'narrativeLength(form) >= MIN_NARRATIVE' | 3 failed | AC3 checklist labels and a complete enabled form all ticked (old lines 118-126)
+KILLED       24 sar-editor.ts 'if (set.has(t)) set.delete(t);' | 22 failed | AC3 narrative bounds, prompts, workflow, subject roles, jurisdictions and typologies
+KILLED       25 sar-editor.ts "(sar.status === 'draft' || sar.status === 'rejecte" | 1 failed | AC3 editable: a draft or returned SAR, for an investigator, compliance officer or admin (old lines 9
+KILLED       26 sar-editor.ts "hasRole('investigator', 'compliance_officer', 'adm" | 1 failed | AC3 editable: a draft or returned SAR, for an investigator, compliance officer or admin (old lines 9
+KILLED       27 sar-editor.ts "hasRole('compliance_officer', 'admin')" | 1 failed | AC3 reviewer: a compliance officer or admin (old lines 102-104)
+KILLED       28 sar-editor.ts "sar.status === 'rejected' ? 0 : FLOW.indexOf(sar.s" | 2 failed | AC3 flowIndex: rejected and no SAR are step 0, else the place in the flow (old lines 114-117)
+KILLED       29 sar-editor.ts "if (i < index || status === 'filed') return 'is-do" | 1 failed | AC3 stepper classes: done before the current step and all when filed, current only when not filed (t
+SURVIVED     30 sar-editor.ts "return i === index ? 'is-current' : '';" | 0 failed | 
+KILLED       31 sar-editor.ts 'amount: Number(form.amount)' | 1 failed | AC3 sarFromForm: the SAR with the form over it, amount a number, dates as ISO (old persist)
+KILLED       32 sar-editor.ts 'activityEnd: new Date(form.activityEnd).toISOStrin' | 2 failed | AC3 sarFromForm: the SAR with the form over it, amount a number, dates as ISO (old persist)
+KILLED       33 +page.svelte 'if (mine === run) load(answer);' | 1 failed | AC4 a new id loads again, and the older id's late answer is ignored
+SURVIVED     34 +page.svelte 'if (mine === run) error = errorMessage(err);' | 0 failed | 
+SURVIVED     35 +page.svelte "\t\tsar = null;\n\t\terror = '';\n" | 0 failed | 
+KILLED       36 +page.svelte "const id = page.params['id'] ?? '';" | 1 failed | AC4 a new id loads again, and the older id's late answer is ignored
+SURVIVED     37 +page.svelte '\t\tdirty = false;\n\t\ttouched = {};' | 0 failed | 
+SURVIVED     38 +page.svelte '\t\ttouched = {};\n\t\ttouchedNames' | 0 failed | 
+KILLED       39 +page.svelte 'disabled = !isEditable(answer, hasRole);' | 2 failed | AC4 a complete, unchanged form submits without a save, then shows the answer
+KILLED       40 +page.svelte 'if (!dirty) return sar;' | 1 failed | AC4 a complete, unchanged form submits without a save, then shows the answer
+KILLED       41 +page.svelte '\t\t\tbusy = false;\n\t\t\tsar = saved;' | 1 failed | AC4 an untouched draft has Save disabled; an edit enables it and Save sends one PUT with the old rec
+KILLED       42 +page.svelte '\t\t\tsar = saved;\n\t\t\tdirty = false;' | 2 failed | AC4 an untouched draft has Save disabled; an edit enables it and Save sends one PUT with the old rec
+KILLED       43 +page.svelte '\t\t} catch {\n\t\t\tbusy = false;\n\t\t\treturn null;' | 1 failed | AC4 a failed save re-enables the buttons and keeps the edits
+KILLED       44 +page.svelte 'if (await persist()) toast' | 1 failed | AC4 a failed save re-enables the buttons and keeps the edits
+KILLED       45 +page.svelte 'for (const name of FIELDS) touched[name] = true;' | 1 failed | AC4 an incomplete form is refused before any request, with the toast and every message shown
+KILLED       46 +page.svelte '\t\tif (invalid(form)) {\n\t\t\ttoast.error' | 1 failed | AC4 an incomplete form is refused before any request, with the toast and every message shown
+SURVIVED     47 +page.svelte '\t\tif (!saved) return;\n' | 0 failed | 
+KILLED       48 +page.svelte "answer = await sars.action(saved.id, 'submit');" | 1 failed | AC4 a complete, unchanged form submits without a save, then shows the answer
+KILLED       49 +page.svelte 'if (!r.confirmed) return;' | 2 failed | AC4 Approve: the old question; cancelled sends nothing; confirmed sends approve with the comment and
+KILLED       50 +page.svelte 'answer = await sars.action(sar!.id, action, r.comm' | 3 failed | AC4 Approve: the old question; cancelled sends nothing; confirmed sends approve with the comment and
+KILLED       51 +page.svelte ' commentRequired: true ' | 1 failed | AC4 Return to preparer: the old question, a reason required; confirmed sends reject with it and toas
+KILLED       52 +page.svelte 'disabled={busy || !dirty}' | 1 failed | AC4 an untouched draft has Save disabled; an edit enables it and Save sends one PUT with the old rec
+KILLED       53 +page.svelte '<button class="btn btn--primary" disabled={busy} o' | 1 failed | AC4 an untouched draft has Save disabled; an edit enables it and Save sends one PUT with the old rec
+KILLED       54 +page.svelte 'disabled={preparer}' | 1 failed | AC4 Approve is disabled, with the four-eyes title, for the officer who prepared the SAR
+KILLED       55 +page.svelte "title={preparer ? 'Four-eyes principle: you prepar" | 1 failed | AC4 Approve is disabled, with the four-eyes title, for the officer who prepared the SAR
+SURVIVED     56 +page.svelte "{#if sar.status === 'in_review' || sar.status === " | 0 failed | 
+KILLED       57 +page.svelte '{#if editable}\n\t\t\t<button class="btn btn--secondar' | 2 failed | AC4 a complete, unchanged form submits without a save, then shows the answer
+KILLED       58 +page.svelte "{#if sar.status === 'in_review' && !reviewer}" | 1 failed | AC4 an investigator on a SAR in review: every field disabled, no Save, Submit or reviewer buttons
+KILLED       59 +page.svelte "{#if sar.status === 'in_review' && reviewer && pre" | 1 failed | AC4 Approve is disabled, with the four-eyes title, for the officer who prepared the SAR
+KILLED       60 +page.svelte 'confirmLeave(() => editable && dirty);' | 1 failed | AC4 an edit holds the navigation and asks; after a save it does not
+KILLED       61 +page.svelte '<textarea class="input narrative" rows="12" bind:v' | 2 failed | AC4 a complete, unchanged form submits without a save, then shows the answer
+KILLED       62 +page.svelte 'disabled={!editable} onclick={() => onToggle(t)}' | 1 failed | AC4 an investigator on a SAR in review: every field disabled, no Save, Submit or reviewer buttons
+KILLED       63 +page.svelte "{#if err('typologies')}" | 1 failed | AC4 an incomplete form is refused before any request, with the toast and every message shown
+SURVIVED     64 +page.svelte 'const err = (name: string) => !disabled && !!touch' | 0 failed | 
+KILLED       65 +page.svelte 'bind:value={form.amount} {disabled} oninput={edite' | 1 failed | AC4 a failed save re-enables the buttons and keeps the edits
+SURVIVED     66 +page.svelte '<ErrorState title="Could not load SAR"' | 0 failed | 
