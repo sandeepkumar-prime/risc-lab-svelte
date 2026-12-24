@@ -171,3 +171,57 @@ is `probe.patch` in the card's scratch folder, 7 lines added and 4 removed in fi
   exit criterion is open. Then Test design.
 - Watch: pull request 32 (RISC-69) edits comments beside `navigate` in the same pages. Update from main before the build.
 - To repeat the side-by-side: the old build is `ref/dist/riskguard` in the scratch folder; usage is at the top of `run.mjs`.
+
+## Plan, answered, the card lead (ripley, lead-sandeep.kumar), 2026-12-24
+
+sandeep.kumar answered RISC-Q152 on 2026-12-24 with all three defaults. That answer is the record of the criteria:
+
+- **Criteria:** AC1 to AC6 as written under "Proposed criteria" above, AC4 included.
+- **Scope:** Alerts, Transactions and Customers are fixed here too.
+
+Consequence: contained (in-app navigation only, no stored data, sign-in or money)
+
+### Design read again
+
+No fresh reader was available: this lead's brief lists no specialists. The lead that resumed the card read the design
+again against the criteria and the source, without having written it. That is weaker than a separate reader, so the
+exit criterion "a helper with fresh context read the design" is **not met as written**. Findings:
+
+1. **An apostrophe defeats the same-address rule.** The app writes `?q=o'brien`; the browser stores `?q=o%27brien`.
+   Transactions and Customers compare with the browser's form, so a repeated search for O'Brien would still add a step,
+   against AC4. The probe did not see it: no input had an apostrophe. *Resolved:* compare the two query strings decoded,
+   in order, in one small shared function used by the four pages.
+2. **Customers with no pending address.** While a change to B is on its way, asking for the address still shown (A) would
+   be ignored, and the page would end on B. Today it ends on A. *Resolved:* Customers keeps a pending address for the
+   comparison, as the other three do.
+3. **Clicks now leave the modal.** No modal sits inside a clickable row, a label or a form on any of its five pages, so
+   nothing new reacts to them. *No change.*
+4. **Enter on a row's customer link** still runs the row's Enter handler, so the details open as the page leaves. The old
+   app does the same, and AC1 speaks only of a click. *No change.*
+5. **Links whose filters are at their defaults or in another order** (such as "My open alerts") add one step on the first
+   Enter. Read from the old code, it compares the address as text, order included, so it does the same. *To be shown* by a
+   new side-by-side input.
+
+The SAR list has the rule without finding 1's decoding. It compares with the text it wrote itself, so it is affected at
+most after opening such an address directly. Not in this card's criteria; left as it is.
+
+### Design, as it will be built
+
+Points 1 and 2 of the design stand. Point 3 becomes: `navigate` on Cases, Alerts, Transactions and Customers returns early
+when the address asked for equals, decoded and in order, the one pending, else the one shown.
+
+Inputs added to `run.mjs` for AC5: the customer link in Screening history's details; a search with an apostrophe, once and
+twice, on the four pages; Enter in the empty box after "My open alerts" and "Cases awaiting SAR decision" addresses.
+
+### Roadmap (also the card's tasks)
+
+1. Tests first: page, modal and browser tests for AC1 to AC4, new side-by-side inputs, draft pull request, pipeline red.
+2. Row link and modal (AC1, AC2).
+3. Same-address rule on the four pages (AC3, AC4).
+4. Side-by-side at zero (AC5), sensitivity check of each guard, pipeline green (AC6), pull request ready for review.
+
+### Exit criteria
+
+- Numbered criteria from a person: yes, RISC-Q152.
+- Design and roadmap committed on the branch: yes.
+- Read by a helper with fresh context: no, see above; every finding of the second reading is resolved or answered.
