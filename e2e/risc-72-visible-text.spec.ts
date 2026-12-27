@@ -14,8 +14,10 @@
 //
 // Left out, and only these (agreed in RISC-Q155): SvelteKit's visually hidden route announcer and the toast region
 // (hidden before reading), the framework line on Admin > System (RISC-62: replaced by a marker on both sides), the
-// digits of the running countdown on the transaction drawer (that state only), and text that is not on screen as
-// text (input values, placeholders, labels for assistive technology, tooltips), which innerText does not hold.
+// digits of a running countdown, and text that is not on screen as text (input values, placeholders, labels for
+// assistive technology, tooltips), which innerText does not hold. No listed state shows a running countdown (the
+// "05:00 / 04:59" Assess saw on the transaction drawer was its Date & time, seeded a moment apart before the clock was
+// held through sign-in), so nothing is masked for it: every time on the pages, hh:mm included, is compared.
 //
 // Taking the record again (only from risc-lab cba2465, in a commit of its own):
 //   1. Clone risc-lab into a scratch folder (never a person's copy), `git checkout cba2465`, Node 18, `npm ci`,
@@ -51,8 +53,6 @@ interface State {
 	menu?: 'Account menu' | 'Notifications';
 	/** Any other one action. */
 	act?: (page: Page) => Promise<void>;
-	/** Mask the digits of a running mm:ss countdown. */
-	countdown?: true;
 	/** Run in the mobile project too (`mobileOnly`: there only). */
 	mobile?: true;
 	mobileOnly?: true;
@@ -314,7 +314,7 @@ const STATES: State[] = [
 	{ id: 'admin /cases?q=zzzz', as: 'admin', route: '/cases?q=zzzz' },
 	{ id: 'admin /transactions?q=zzzz', as: 'admin', route: '/transactions?q=zzzz' },
 	{ id: 'admin /sar?status=returned', as: 'admin', route: '/sar?status=returned' },
-	{ id: 'admin /transactions first row opened', as: 'admin', route: '/transactions', act: (p) => p.locator('table tbody tr').first().click(), countdown: true },
+	{ id: 'admin /transactions first row opened', as: 'admin', route: '/transactions', act: (p) => p.locator('table tbody tr').first().click() },
 	{ id: 'officer /dashboard mobile menu opened', as: 'officer', route: '/dashboard', act: (p) => p.getByRole('button', { name: /menu/i }).first().click(), mobileOnly: true }
 ];
 
@@ -333,7 +333,6 @@ async function visibleText(page: Page): Promise<string> {
 function masked(text: string, state: State): string[] {
 	let out = text;
 	for (const line of FRAMEWORK_LINES) out = out.split(line).join(FRAMEWORK);
-	if (state.countdown) out = out.replace(/\b\d\d:\d\d\b/g, 'mm:ss');
 	return out.split('\n');
 }
 
@@ -446,6 +445,45 @@ test.describe('AC1 visible text of each state matches the old app', () => {
 		const record = readRecord();
 		expect(record.meta.source).toMatch(/^risc-lab cba2465 /);
 		expect(Object.keys(record[project]).sort()).toEqual(statesFor(project).map((s) => s.id).sort());
+	});
+});
+
+test.describe('AC1 times are compared, not masked', () => {
+	test.describe.configure({ retries: 0 });
+	test.skip(CAPTURE, 'the record is being taken');
+	test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'desktop', 'desktop states'));
+
+	// The drawer's Date & time drawn as mm:HH instead of HH:mm (09:44 shown as 44:09): the comparison names the state
+	// and the line. A mask over hh:mm times would hide this; only a running countdown's digits may be left out.
+	test("AC1 a changed time format in the transaction drawer's Date & time is named by state and line", async ({ page, app }) => {
+		const state = STATES.find((s) => s.id === 'admin /transactions first row opened')!;
+		const actual = await reach(page, app, state);
+		const expected = readRecord().desktop[state.id];
+		expect(difference(state.id, expected, actual)).toBeNull();
+		const when = page.locator('dt', { hasText: /^Date & time$/ }).locator('xpath=following-sibling::dd[1]');
+		await expect(when).toBeVisible();
+		const swapped = await when.evaluate((dd) => {
+			const before = dd.textContent ?? '';
+			dd.textContent = before.replace(/(\d\d):(\d\d)$/, '$2:$1');
+			return dd.textContent !== before;
+		});
+		expect(swapped).toBe(true);
+		const broken = masked(await settled(page), state);
+		const found = difference(state.id, expected, broken);
+		expect(found).toMatch(/^admin \/transactions first row opened: line \d+ differs: old app ".*, \d\d:\d\d"/);
+	});
+
+	test('AC1 a changed time format in the transactions table is named by state and line', async ({ page, app }) => {
+		const state = STATES.find((s) => s.id === 'admin /transactions first row opened')!;
+		const actual = await reach(page, app, state);
+		const expected = readRecord().desktop[state.id];
+		expect(difference(state.id, expected, actual)).toBeNull();
+		const time = page.locator('table tbody tr td .muted.small').first();
+		await expect(time).toHaveText(/^\d\d:\d\d$/);
+		await time.evaluate((el) => (el.textContent = (el.textContent ?? '').replace(/^(\d\d):(\d\d)$/, '$2:$1')));
+		const broken = masked(await settled(page), state);
+		const found = difference(state.id, expected, broken);
+		expect(found).toMatch(/^admin \/transactions first row opened: line \d+ differs: /);
 	});
 });
 
