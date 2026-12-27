@@ -353,3 +353,9 @@ times and the drawer's Date & time), and neither app shows a countdown there; a 
   first row opened` fails: `line 244 differs: old app "Sunday, Dec 20, 2026, 09:44", new app "Sunday, Dec 20, 2026,
   44:09"`. KILLED (it survived before).
 - Main `a28be36` has not moved since it was merged in; no merge needed.
+- Local, new app built from `1857497` and served by `vite preview`, whole spec, desktop and mobile, `--retries=0`:
+  271 passed, 0 failed, 203 skipped (desktop-only states and checks in the mobile project).
+- Pipeline run 52146223452 on `4cd11cd` (merged with main `a28be36`), job ci, success: acceptance 290, build output 2,
+  unit 3062, e2e 481 + 167 + 16 + 19 + 15 passed, 0 failed, 0 flaky, 203 skipped. Job 18m44s against the 20-minute
+  limit (`ci.yml`, not changed); the first Playwright config took 10.6m (8.2m on the last run, two tests added here,
+  about 20 s). Little room is left: a later card that adds e2e time, or a slow runner, can hit the limit.
