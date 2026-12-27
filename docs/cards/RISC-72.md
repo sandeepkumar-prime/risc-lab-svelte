@@ -332,3 +332,24 @@ Sensitivity (mutants in a scratch clone, built and served, spec run with BASE_UR
 - Drawer "Date & time" format HH:mm changed to mm:HH (09:44 shows 44:09): `AC1 admin /transactions first row opened` passes. SURVIVED. No other state opens the drawer, so its time is compared nowhere.
 
 For the builder: mask only the countdown's own element or text on that state (or drop the mask if there is none), so table times and the drawer's date are compared; the mutant above must then fail.
+
+## Build again, after Verify's send-back, the card lead (ripley, lead-rajat.manik), 2026-12-27
+
+Verify's finding (AC1): the mask on `admin /transactions first row opened` replaced every `\d\d:\d\d` (the 25 table
+times and the drawer's Date & time), and neither app shows a countdown there; a drawer time drawn as `44:09` for
+`09:44` passed. Agreed: hide only a countdown's digits (RISC-Q155). Taken:
+
+- No listed state shows a running countdown. The `05:00 / 04:59` Assess saw on the drawer was its Date & time, seeded a
+  moment apart on the two sides before the clock was held through sign-in. So the mask and the state's `countdown`
+  flag are removed (`6a618a4`): every time on every state is compared. The spec's header says why.
+- The record for that one state taken again from risc-lab `cba2465` (`ng serve`, Node 18.20.8, scratch clone,
+  `RISC72_CAPTURE=1 ... --project=desktop --workers=1 --retries=0 --grep "AC1 admin /transactions first row opened"`),
+  in a commit of its own (`1857497`): only that state's 26 time lines and `meta.taken` change.
+- Two checks added, desktop, in the spec: `AC1 a changed time format in the transaction drawer's Date & time is named
+  by state and line` and `AC1 a changed time format in the transactions table is named by state and line` (each swaps
+  `HH:mm` to `mm:HH` in the page and checks the comparison names the state and the line).
+- Sensitivity, Verify's mutant in the source: in a scratch worktree, `transactions/+page.svelte` drawer format
+  `'EEEE, MMM d, y, HH:mm'` to `'EEEE, MMM d, y, mm:HH'`, built and served by `vite preview`; `AC1 admin /transactions
+  first row opened` fails: `line 244 differs: old app "Sunday, Dec 20, 2026, 09:44", new app "Sunday, Dec 20, 2026,
+  44:09"`. KILLED (it survived before).
+- Main `a28be36` has not moved since it was merged in; no merge needed.
