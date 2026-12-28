@@ -415,3 +415,38 @@ in a commit of its own. My run below found no difference on any of them today, s
 - Local full run of the spec on head (WSL, 4 workers, loaded machine): 270 passed, 1 failed on the login page not
   loading within 5 s (`officer /cases/CS-02005 tab Evidence 1`); it passed alone on rerun. Environmental, not a text
   difference; the pipeline run is the proof.
+
+## Build again, after Verify's second send-back, the card lead (ripley, lead-rajat.manik), 2026-12-28
+
+Verify's finding (AC1): the state table loaded 4 of 27 routes as the Administrator and 4 as the L1 Analyst, and none
+of the 3 Admin routes as the Compliance Officer; AC1 asks for every route as each of the three, desktop and mobile.
+The operator's note: add them, record from `cba2465` in its own commit, keep the CI job under 20 minutes by reusing
+one signed-in browser per role and size, and report the CI time. Taken:
+
+- `WALKS` in the spec (`c5ae417`): all 27 routes (25 pages, the unknown customer `C99999`, `/nowhere`) as the officer,
+  admin and analyst. One test per role and size signs in once, the clock held through sign-in as before, then loads
+  each route in a fixed order; before each the clock moves on to a minute of its own (SEED + n minutes) and runs while
+  the page loads and settles. Each route is a step named by its state id; a difference fails softly, so one run names
+  every state and line that differs. The per-state page loads moved into the walks under the same ids, except
+  `signed out /login`, `officer /alerts/AL-00006` and `admin /admin`, which stay a test each because AC3 puts its
+  faults into them. Page loads per size: 82 (27 x 3 and the login page), 49 more than before, as Verify counted.
+- An L1 Analyst sent to the dashboard from a route it may not open (`/admin`, `/rules`, `/sar` ...) is recorded as
+  the old app shows it, so a change in where the new app sends it fails too.
+- The record (`f3eb967`, the fixture alone): taken from risc-lab `cba2465`, `ng serve` on Node 18.20.8 from the scratch
+  clone `.prime/tmp/RISC-72/ref`, Chromium 159, `RISC72_CAPTURE=1 BASE_URL=http://localhost:4390 npx playwright test
+  e2e/risc-72-visible-text.spec.ts --project=desktop --project=mobile --workers=1 --retries=0 --grep "route as the"`;
+  all 6 walks reached every route. 49 states added per size (record now 280 desktop, 83 mobile); the three dashboards
+  change only by the clock, `just now` to `1m ago` in the activity list (the walk moves the clock a minute first). No
+  other entry changes.
+- Time: the trace was the cost, not sign-in. The config's `retain-on-failure` records every test; with it a walk took
+  207 s locally against 24 s without, a per-state test about 13 s against 4.5 s. The spec now sets `test.use({ trace:
+  'off' })` for itself only (`e545c46`); a failure already names the state and line. `playwright.config.ts` unchanged.
+- New app (local, `vite preview` of this branch): the 6 walks and the record check pass, desktop and mobile; no state
+  differs. AC2 and AC4 checks pass; `typecheck:e2e` passes.
+- Sensitivity, a walk state: RISC-36's fault put back in a scratch worktree (`alerts/[id]/+page.svelte` line 242,
+  `{code}{' '}</span>` to `{code} </span>`), built and served; the admin and analyst walks fail on both sizes, naming
+  only that state: `admin /alerts/AL-00006: line 60 differs: old app "🇧🇾 BY 🇩🇪 DE", new app "🇧🇾 BY🇩🇪 DE"` (57 on
+  mobile), and `analyst /alerts/AL-00006` line 56 (53 on mobile). Scratch copy removed.
+- Pipeline run 52279818846 on `e545c46`, job ci, success: acceptance 290, build output 2, unit 3062, e2e 427 + 167 +
+  16 + 19 + 15 passed, 0 failed, 0 flaky, 203 skipped. **Job 12m31s** against the 20-minute limit (13m37s on 4a6a855,
+  18m44s at worst before); the first Playwright config 6.4m (was 8.2 to 10.6m); each walk 8.5 to 9.3 s.
