@@ -1,0 +1,7 @@
+('desktop officer /admin/system', 72, 'FX rates', 'Session')
+('mobile officer /admin/system', 69, 'FX rates', 'Session')
+('mobile admin /admin/system', 69, 'FX rates', 'Session')
+states 216 same 213 differ 3
+errors old 0 new 0
+states 8 same 8 differ 0
+errors old 0 new 0

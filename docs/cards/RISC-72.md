@@ -359,3 +359,59 @@ times and the drawer's Date & time), and neither app shows a countdown there; a 
   unit 3062, e2e 481 + 167 + 16 + 19 + 15 passed, 0 failed, 0 flaky, 203 skipped. Job 18m44s against the 20-minute
   limit (`ci.yml`, not changed); the first Playwright config took 10.6m (8.2m on the last run, two tests added here,
   about 20 s). Little room is left: a later card that adds e2e time, or a slow runner, can hit the limit.
+
+## Verify, Verify (Tess), 2026-12-28
+
+Verdict: SEND BACK to Ready to build. Checked main `a28be36` against head `4a6a855`.
+Summary: no text differs from the old app and the test catches lost and added spaces, but AC1's committed state table
+visits only 4 of 27 routes as the Administrator and 4 as the L1 Analyst (and none of the 3 Admin routes as the Compliance Officer).
+
+Worked source-blind from the card's description, the person's answer RISC-Q155 (AC1-AC4 as worded in the Plan section
+the question cites, read at `ed11df0` only), `.prime/facts.md`, the build files and the tests. One verifier (the person
+marked the card contained). The brief carried no Note line. Commit subjects in `git log` named an earlier Verify
+send-back; I did not read it.
+
+| AC | Test | Run | Result |
+|---|---|---|---|
+| AC1 | `e2e/risc-72-visible-text.spec.ts` "AC1 ..." (236 desktop, 35 mobile, record check, 2 time checks) | [pipeline on 4a6a855](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52148600612), attempt 1, no retry, 0 flaky | Passes, but **the table misses states AC1 names** (below) |
+| AC2 | `tests/acceptance/RISC-72-AC2-record.test.mjs`; record in commits of its own (`d0fb630`, `2d6a352`, `6957327`, `1857497`, each the fixture alone) | same run | Holds: no difference to fix; my own capture of the old app matches the record (below) |
+| AC3 | "AC3 a space lost ..." and "AC3 a space added ..." | same run | Holds, and my own source mutants are caught (below) |
+| AC4 | `tests/acceptance/RISC-72-AC4-tests-unchanged.test.mjs`; diff against main changes no existing file but the one `testMatch` line | same run, whole pipeline green | Holds |
+
+Red run: exempt by the person's answer (RISC-Q155 item 2); AC3 and my mutants stand in.
+
+### The gap (AC1)
+AC1 says the table holds "every route as the Compliance Officer, Administrator and L1 Analyst at desktop and mobile size".
+The app has 27 routes in the table's set (25 pages, the unknown customer and the not-found page). The table loads
+24 of them as the Compliance Officer (not `/admin`, `/admin/audit`, `/admin/system`, which that role may open),
+4 as the Administrator (`/admin`, `/admin/audit`, `/admin/system`, `/dashboard`) and 4 as the L1 Analyst
+(`/dashboard`, `/alerts`, `/alerts/AL-00051`, `/cases`). About 49 route-and-role page loads per size are missing.
+The Administrator's button clicks reach more routes on desktop, but not as page loads and not on mobile.
+Builder: add the missing route-and-role page loads (desktop and mobile) to the table and the record, captured from `cba2465`
+in a commit of its own. My run below found no difference on any of them today, so this should be a test-only change.
+
+### Side by side (my own path, `docs/cards/RISC-72-verify/probe.mjs`)
+- Main against head: the app is the same. No file under `src`, `static` or the build config changes; the two production
+  builds are identical byte for byte except SvelteKit's build-time version stamp (`_app/version.json`, `index.html`).
+- Old (`cba2465`, `ng serve`, Node 18 in Docker) against new (head, `vite preview`): 27 routes x 4 roles (Compliance
+  Officer, Administrator, L1 Analyst, Investigator) x desktop and Pixel 7 = 216 states, live network on (the test harness
+  blocks the two public data URLs; my probe did not). Compared `document.body.innerText` as raw text, with the route
+  announcer and toasts hidden and the framework line replaced on both sides (the exclusions AC1 agreed). 213 identical;
+  3 differed on Admin > System only by the FX rates row arriving late in my probe; rerun with an 8 s wait: 8 of 8 identical.
+  `sbs-summary.txt`.
+- Instrument: my old-app capture against the committed record, the 64 page-load states both hold, as raw joined text:
+  58 identical; 6 differ only where the record holds the offline fallback (47 countries, list starting Australia) because
+  the existing harness (`e2e/support/fixtures.ts`, RISC-11) aborts the country URL, and my probe ran online (250 countries).
+  Not a mask this card added. `record-check.txt`.
+
+### Sensitivity (my own mutants, `mutants.diff`)
+- M1, RISC-36's fault in the app source (the space after each counterparty country dropped): AC1 fails on
+  `officer /alerts/AL-00006`, desktop line 60 and mobile line 57, old `"🇧🇾 BY 🇩🇪 DE"`, new `"🇧🇾 BY🇩🇪 DE"`.
+- M2, RISC-61's fault (a space before the You chip): AC1 fails on `admin /admin`, desktop line 107 and mobile line 104.
+- Both killed on both sizes, naming state and line. A mutant only an L1 Analyst or Administrator sees on a route the
+  table leaves out would survive: that is the gap above.
+
+### Other
+- Local full run of the spec on head (WSL, 4 workers, loaded machine): 270 passed, 1 failed on the login page not
+  loading within 5 s (`officer /cases/CS-02005 tab Evidence 1`); it passed alone on rerun. Environmental, not a text
+  difference; the pipeline run is the proof.
