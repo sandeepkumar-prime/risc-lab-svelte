@@ -424,3 +424,50 @@ cannot tell here. Mutant undone, source unchanged, rebuilt.
   whitespace comparison a person approved; no existing test file changed (`git diff --name-status origin/main` over
   `e2e`, `tests`, `src/acceptance` lists only the new `e2e/risc-70-focus.spec.ts`).
 - Pull request ready for review: #33.
+
+## Build, after the blind review, the card lead (ripley, lead-sandeep.kumar), 2026-12-28
+
+Finding (sent back on `4217ec9`): on a page with unsaved edits, a sidebar link or a notification followed by "Discard
+changes" sends the next Tab to Dashboard. **Confirmed**: `confirm-leave.ts` repeats the navigation with a plain `goto`.
+
+### What the old app does there (measured, not known before)
+
+`probe.ts` gained eight scenarios (sidebar link, link in the page, account menu link, notification; Discard by click
+and by Enter). In all eight, in each app:
+
+| App | Focus after Discard | First Tab | Second Tab |
+|---|---|---|---|
+| Old | `body` | `body` (past the end of the page) | Dashboard |
+| New, as on this branch | `body` | Dashboard | Alerts |
+| New, with the trial fix, sidebar link | the link used, Customers | the next link, SAR filings | Collapse sidebar |
+| New, with the trial fix, the other three | `body` | a control in the new page | the control after it |
+
+So the old app loses the person's place here too: its dialog sits at the end of the document and takes the place with
+it. The criteria pull apart: AC1 says "where the old app leaves it" and also "on the link while the link is still on
+the page"; AC4 says old and new agree. The reviewer's fix meets the second half of AC1 and breaks AC4 in these
+scenarios. What the program does here is the person's to decide, so it is asked and not built on the branch.
+
+### Trial of the reviewer's fix (not committed)
+
+Patch: `.prime/tmp/RISC-70/discard-fix.patch` (`confirm-leave.ts` takes the place before the question opens and
+`keep-place.ts` puts it back; new spec `e2e/risc-70-discard-focus.spec.ts`, 6 tests). On `4217ec9`:
+
+- The 6 new tests fail without the fix (`logs/discard-before.log`) and pass with it; the 18 existing RISC-70 tests pass
+  both ways (`logs/trial-spec.log`).
+- Check and type check e2e pass; unit 3062 of 3062. The full end-to-end suite was not run on the trial.
+
+### State of the branch
+
+Source and tests are unchanged since `4217ec9`. The side by side now has 51 scenarios and 18 differing fields: the two
+accepted spacing rows and 16 from the new scenarios, so **`ac4.test.mjs` fails until the question is answered** (it
+runs outside the pipeline). Back or Forward followed by Discard was not measured.
+
+## Checkpoint (Build, 2026-12-28)
+
+- Waits on: the person's answer on Discard.
+- If "keep the place": `git -C <worktree> apply .prime/tmp/RISC-70/discard-fix.patch` (path from the programme folder),
+  list the eight `discard ...` scenarios as known differences in `ac4.test.mjs`, citing the answer.
+- If "as the old app": place the Tab start at the end of the document after Discard, with tests for that.
+- If "leave as is": list the scenarios as known differences; no source change.
+- Then: full suite (`final.sh`), side by side (`sbs-run.sh`), pipeline green, reply to the reviewer, card to Ready for
+  review with `--release`.

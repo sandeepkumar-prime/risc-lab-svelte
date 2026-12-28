@@ -41,3 +41,11 @@
 {"name":"AC3 SAR row","focus":"body","url":"/sar/SAR-00502","scrollY":0,"nextTab":"a \"SAR filings\" /sar"}
 {"name":"AC3 open case","focus":"body","url":"/cases/new?customerId=C10063","scrollY":0,"nextTab":"a \"Cases\" /cases"}
 {"name":"phone menu Cases","focus":"a \"Cases\" /cases","url":"/cases","scrollY":0,"nextTab":"a \"Customers\" /customers"}
+{"name":"discard click, sidebar link","focus":"body","url":"/customers","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard click, link in the page","focus":"body","url":"/cases","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard click, account menu link","focus":"body","url":"/cases?assignee=me&status=active","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard click, notification","focus":"body","url":"/cases/CS-02053","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard Enter, sidebar link","focus":"body","url":"/customers","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard Enter, link in the page","focus":"body","url":"/cases","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard Enter, account menu link","focus":"body","url":"/cases?assignee=me&status=active","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"discard Enter, notification","focus":"body","url":"/cases/CS-02053","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}

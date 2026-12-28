@@ -193,4 +193,59 @@ test.describe('focus after a button opens another page (AC3)', () => {
 	});
 });
 
+// Added after the blind review: leaving a page with unsaved edits and choosing Discard, which repeats the navigation.
+test.describe('focus after Discard on a page with unsaved edits', () => {
+	const how = { click: 'click', Enter: 'Enter' } as const;
+	for (const by of Object.values(how)) {
+		const discard = async (page: Page) => {
+			const button = page.getByRole('alertdialog').getByRole('button', { name: 'Discard changes' });
+			if (by === 'click') return button.click();
+			await button.focus();
+			await page.keyboard.press('Enter');
+		};
+		const state = async (page: Page) => {
+			await settle(page);
+			return { ...(await where(page)), nextTab: await afterTab(page), secondTab: await afterTab(page) };
+		};
+
+		test(`sidebar link from new case, ${by}`, async ({ page, app }, info) => {
+			await app.open('investigator', '/cases/new');
+			await settle(page);
+			await page.getByLabel('Title *').fill('Something worth keeping');
+			await app.nav().getByRole('link', { name: 'Customers', exact: true }).click();
+			await discard(page);
+			record(info.project.name, `discard ${by}, sidebar link`, await state(page));
+		});
+
+		test(`link in the page from new case, ${by}`, async ({ page, app }, info) => {
+			await app.open('investigator', '/cases/new');
+			await settle(page);
+			await page.getByLabel('Title *').fill('Something worth keeping');
+			await page.locator('main').getByRole('link', { name: 'Cases', exact: true }).click();
+			await discard(page);
+			record(info.project.name, `discard ${by}, link in the page`, await state(page));
+		});
+
+		test(`account menu link from new case, ${by}`, async ({ page, app }, info) => {
+			await app.open('investigator', '/cases/new');
+			await settle(page);
+			await page.getByLabel('Title *').fill('Something worth keeping');
+			await page.getByRole('button', { name: 'Account menu' }).click();
+			await page.getByRole('link', { name: 'My active cases' }).click();
+			await discard(page);
+			record(info.project.name, `discard ${by}, account menu link`, await state(page));
+		});
+
+		test(`notification from onboarding, ${by}`, async ({ page, app }, info) => {
+			await app.open('analyst', '/customers/onboard');
+			await settle(page);
+			await page.getByLabel('Full legal name *').fill('Hannah Whitcombe');
+			await page.getByRole('button', { name: 'Notifications' }).click();
+			await page.getByRole('button', { name: /Case awaiting review/ }).first().click();
+			await discard(page);
+			record(info.project.name, `discard ${by}, notification`, await state(page));
+		});
+	}
+});
+
 void SIDEBAR;
