@@ -8,6 +8,20 @@ import { type App, expect, test } from './support/fixtures';
 
 const nothingFocused = (page: Page) => page.evaluate(() => document.activeElement === document.body);
 
+test('AC2 a link from a scrolled form, then Discard, opens the next page at the top', async ({ page, app }) => {
+	await page.setViewportSize({ width: 1440, height: 400 });
+	await app.open('investigator', '/cases/new');
+	await page.getByLabel('Title *').fill('Something worth keeping');
+	await page.evaluate(() => window.scrollTo(0, 200));
+	expect(await page.evaluate(() => window.scrollY), 'the form is scrolled').toBeGreaterThan(0);
+	// Without the scroll into view that a mouse click would bring.
+	await app.nav().getByRole('link', { name: 'Customers', exact: true }).evaluate((a: HTMLElement) => a.click());
+	await app.confirmDialog('Discard unsaved changes?').getByRole('button', { name: 'Discard changes' }).click();
+	await expect(page).toHaveURL(/\/customers$/);
+	await expect(app.rangeLabel()).toBeVisible();
+	await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 for (const by of ['click', 'Enter'] as const) {
 	const discard = async (page: Page, app: App) => {
 		const button = app.confirmDialog('Discard unsaved changes?').getByRole('button', { name: 'Discard changes' });
