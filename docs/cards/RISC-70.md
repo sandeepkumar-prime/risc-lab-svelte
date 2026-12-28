@@ -471,3 +471,35 @@ runs outside the pipeline). Back or Forward followed by Discard was not measured
 - If "leave as is": list the scenarios as known differences; no source change.
 - Then: full suite (`final.sh`), side by side (`sbs-run.sh`), pipeline green, reply to the reviewer, card to Ready for
   review with `--release`.
+
+## Build, Discard as the old app, the card lead (ripley, lead-sandeep.kumar), 2026-12-28
+
+This section supersedes the checkpoint above; nothing is open.
+
+**Answer acted on** (RISC-Q158, sandeep.kumar): (b), copy the old app exactly; after Discard the place is lost. So the
+blind reviewer's finding is answered by the person's decision, and the trial fix was not used.
+
+**Change** (commit `1dda18b`): `confirm-leave.ts` repeats the navigation with `goto(to.url, { reset: false })`.
+SvelteKit then leaves focus alone, so the Tab starting point stays at the end of the document, where the question was,
+as in the old app. Scroll to the top comes from RISC-69's rule. Back followed by Discard, not measured before, already
+agreed with the old app.
+
+**Tests** (new file `e2e/risc-70-discard-focus.spec.ts`; no earlier test changed since `e2b1b48`):
+
+| Run | Result |
+|---|---|
+| AC4 tests on the old app | 8 of 8 pass |
+| Pipeline on the tests alone, `1491354` | 6 fail (the two Back tests pass), as intended: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52261663332 |
+| With the change, AC2 test for a scrolled form added after it (`8755f3e`) | 9 of 9 pass on both apps; the 18 earlier RISC-70 tests pass |
+| Mutant: no scroll to the top after a navigation (undone) | the new AC2 test and the three earlier AC2 tests fail |
+
+**Full suite**, local, on `8755f3e` (`logs/final/`): acceptance 285, check and type check clean, build output 2, unit
+3062, end-to-end 237, 167, 16, 19 and 15; 0 fail. The pipeline on the last commit is linked in the done comment.
+
+**Side by side**: 57 scenarios per app (six more: Back then Discard, and the question open or cancelled), comparing
+focus, address, scroll and next Tab (second Tab too in the Discard and Cancel ones). `ac4.test.mjs`, unchanged, passes.
+Three fields differ, all only in the accepted spacing of the Tab target's text; the third is the account menu button
+again, in a new scenario. Run on `1dda18b`'s source; `8755f3e` adds only a test.
+
+**Known limit, chosen**: on a page with unsaved edits, a link then Discard still loses the keyboard user's place, as
+in the old app.
