@@ -34,6 +34,11 @@ import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { expect, PASSWORD, test, USERS, type App, type Persona } from './support/fixtures';
 
+// No trace for this spec: recording one (the config's `retain-on-failure` records every test, then drops it on a pass)
+// took about two thirds of each state's time and nine tenths of a route walk's, through the clock steps and page
+// loads it snapshots. A failure here already names the state and the line that differs.
+test.use({ trace: 'off' });
+
 const RECORD = join(__dirname, 'fixtures', 'risc-72-visible-text.json');
 const CAPTURE = process.env['RISC72_CAPTURE'] === '1';
 const NOW = new Date('2026-12-20T10:00:00Z');
@@ -457,7 +462,7 @@ test.describe('AC1 every route as each role, one browser signed in per role and 
 		test(`AC1 every route as the ${walk.as}, signed in once (${walk.states.length} routes)`, async ({ page, app }, testInfo) => {
 			test.setTimeout(600_000);
 			const project = testInfo.project.name as 'desktop' | 'mobile';
-			await signInHeld(page, app, walk.as);
+			await test.step(`${walk.as} signs in, the clock held`, () => signInHeld(page, app, walk.as));
 			const record = CAPTURE ? null : readRecord();
 			for (const [n, state] of walk.states.entries()) {
 				await test.step(state.id, async () => {
