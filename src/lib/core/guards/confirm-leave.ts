@@ -17,7 +17,9 @@ export function confirmLeave(hasUnsavedChanges: () => boolean): void {
 			if (!ok) return;
 			discarded = true;
 			if (delta) history.go(delta);
-			else void goto(to.url);
+			// RISC-70: focus is left alone, as the old router left it (and as Back does): the question sat at the end of
+			// the document and took the place with it. The scroll to the top is scroll-to-top.ts's.
+			else void goto(to.url, { reset: false });
 		});
 	});
 }

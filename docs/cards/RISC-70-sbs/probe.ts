@@ -257,6 +257,25 @@ test.describe('focus after Discard on a page with unsaved edits', () => {
 			record(info.project.name, `discard ${by}, Back`, await state(page));
 		});
 	}
+
+	// While the question is open, and after staying on the page.
+	test('question open and Cancel, sidebar link and notification', async ({ page, app }, info) => {
+		await app.open('analyst', '/customers/onboard');
+		await settle(page);
+		await page.getByLabel('Full legal name *').fill('Hannah Whitcombe');
+		for (const from of ['sidebar link', 'notification']) {
+			if (from === 'sidebar link') await app.nav().getByRole('link', { name: 'Customers', exact: true }).click();
+			else {
+				await page.getByRole('button', { name: 'Notifications' }).click();
+				await page.getByRole('button', { name: /Case awaiting review/ }).first().click();
+			}
+			await settle(page);
+			record(info.project.name, `question open, ${from}`, { ...(await where(page)), nextTab: await afterTab(page) });
+			await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
+			await settle(page);
+			record(info.project.name, `question cancelled, ${from}`, { ...(await where(page)), nextTab: await afterTab(page), secondTab: await afterTab(page) });
+		}
+	});
 });
 
 void SIDEBAR;
