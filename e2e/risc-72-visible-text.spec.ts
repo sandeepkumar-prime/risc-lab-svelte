@@ -6,11 +6,15 @@
 // edge of an element, or one it keeps where Angular dropped a whitespace-only node, changes a line, and the test
 // names the state and the line.
 //
-// Each state is a test of its own: a new browser context (empty storage); the clock installed and held at SEED until
-// the user has signed in through the form and the mock database is stored (so both apps seed the same times), then
-// running (so the old app's RxJS debounce fires); load the route, at most one action, then read once the text has
-// stopped changing. The desktop project runs every state; the mobile project runs the page loads and the
+// Each state of STATES is a test of its own: a new browser context (empty storage); the clock installed and held at
+// SEED until the user has signed in through the form and the mock database is stored (so both apps seed the same
+// times), then running (so the old app's RxJS debounce fires); load the route, at most one action, then read once the
+// text has stopped changing. The desktop project runs every state; the mobile project runs the page loads and the
 // mobile menu (`mobile: true`).
+//
+// Every route as each of the three roles is in WALKS: one test per role and size signs in once the same way, then
+// loads each route in a fixed order, the clock moved on to a minute of its own before each (SEED + n minutes), and
+// reads it as above. Signing in costs far more than loading a page, so this keeps the pipeline inside its limit.
 //
 // Left out, and only these (agreed in RISC-Q155): SvelteKit's visually hidden route announcer and the toast region
 // (hidden before reading), the framework line on Admin > System (RISC-62: replaced by a marker on both sides), the
@@ -77,42 +81,13 @@ const screen = (name: string) => async (page: Page) => {
 	await page.locator('main button[type=submit], main button:has-text("Screen")').first().click();
 };
 
-/** The fixed list of states (from RISC-72 Assess's sweeps of both apps). AC1 refers to this list. */
+/** The fixed list of states (from RISC-72 Assess's sweeps of both apps). AC1 refers to this list and to WALKS. */
 const STATES: State[] = [
-	// Page loads, desktop and mobile (Assess sweep 1).
+	// Page loads, desktop and mobile (Assess sweep 1): the signed-out login page, and two signed-in pages kept here as a
+	// test each because AC3 puts its faults into them. Every other route as each role is in WALKS below.
 	{ id: 'signed out /login', route: '/login', mobile: true },
-	{ id: 'officer /dashboard', as: 'officer', route: '/dashboard', mobile: true },
-	{ id: 'officer /alerts', as: 'officer', route: '/alerts', mobile: true },
-	{ id: 'officer /alerts/AL-00051', as: 'officer', route: '/alerts/AL-00051', mobile: true },
 	{ id: 'officer /alerts/AL-00006', as: 'officer', route: '/alerts/AL-00006', mobile: true },
-	{ id: 'officer /cases', as: 'officer', route: '/cases', mobile: true },
-	{ id: 'officer /cases/CS-02051', as: 'officer', route: '/cases/CS-02051', mobile: true },
-	{ id: 'officer /cases/CS-02005', as: 'officer', route: '/cases/CS-02005', mobile: true },
-	{ id: 'officer /cases/new', as: 'officer', route: '/cases/new', mobile: true },
-	{ id: 'officer /customers', as: 'officer', route: '/customers', mobile: true },
-	{ id: 'officer /customers/C10001', as: 'officer', route: '/customers/C10001', mobile: true },
-	{ id: 'officer /customers/C10020', as: 'officer', route: '/customers/C10020', mobile: true },
-	{ id: 'officer /customers/onboard', as: 'officer', route: '/customers/onboard', mobile: true },
-	{ id: 'officer /transactions', as: 'officer', route: '/transactions', mobile: true },
-	{ id: 'officer /screening', as: 'officer', route: '/screening', mobile: true },
-	{ id: 'officer /screening/history', as: 'officer', route: '/screening/history', mobile: true },
-	{ id: 'officer /screening/watchlists', as: 'officer', route: '/screening/watchlists', mobile: true },
-	{ id: 'officer /rules', as: 'officer', route: '/rules', mobile: true },
-	{ id: 'officer /rules/R001', as: 'officer', route: '/rules/R001', mobile: true },
-	{ id: 'officer /rules/R002', as: 'officer', route: '/rules/R002', mobile: true },
-	{ id: 'officer /sar', as: 'officer', route: '/sar', mobile: true },
-	{ id: 'officer /sar/SAR-00501', as: 'officer', route: '/sar/SAR-00501', mobile: true },
-	{ id: 'officer /sar/SAR-00528', as: 'officer', route: '/sar/SAR-00528', mobile: true },
-	{ id: 'officer /customers/C99999', as: 'officer', route: '/customers/C99999', mobile: true },
-	{ id: 'officer /nowhere', as: 'officer', route: '/nowhere', mobile: true },
 	{ id: 'admin /admin', as: 'admin', route: '/admin', mobile: true },
-	{ id: 'admin /admin/audit', as: 'admin', route: '/admin/audit', mobile: true },
-	{ id: 'admin /admin/system', as: 'admin', route: '/admin/system', mobile: true },
-	{ id: 'admin /dashboard', as: 'admin', route: '/dashboard', mobile: true },
-	{ id: 'analyst /dashboard', as: 'analyst', route: '/dashboard', mobile: true },
-	{ id: 'analyst /alerts', as: 'analyst', route: '/alerts', mobile: true },
-	{ id: 'analyst /alerts/AL-00051', as: 'analyst', route: '/alerts/AL-00051', mobile: true },
-	{ id: 'analyst /cases', as: 'analyst', route: '/cases', mobile: true },
 	// Each tab but the first (Assess sweep 1), desktop.
 	{ id: 'officer /alerts/AL-00051 tab Transactions 1', as: 'officer', route: '/alerts/AL-00051', tab: 'Transactions 1' },
 	{ id: 'officer /alerts/AL-00051 tab Notes 0', as: 'officer', route: '/alerts/AL-00051', tab: 'Notes 0' },
@@ -318,6 +293,26 @@ const STATES: State[] = [
 	{ id: 'officer /dashboard mobile menu opened', as: 'officer', route: '/dashboard', act: (p) => p.getByRole('button', { name: /menu/i }).first().click(), mobileOnly: true }
 ];
 
+/** Every route of the app (25 pages, an unknown customer, a path that does not exist). */
+const ROUTES = [
+	'/dashboard', '/alerts', '/alerts/AL-00051', '/alerts/AL-00006', '/cases', '/cases/CS-02051', '/cases/CS-02005',
+	'/cases/new', '/customers', '/customers/C10001', '/customers/C10020', '/customers/onboard', '/transactions',
+	'/screening', '/screening/history', '/screening/watchlists', '/rules', '/rules/R001', '/rules/R002', '/sar',
+	'/sar/SAR-00501', '/sar/SAR-00528', '/admin', '/admin/audit', '/admin/system', '/customers/C99999', '/nowhere'
+];
+const WALK_PERSONAS = ['officer', 'admin', 'analyst'] as const;
+
+/**
+ * The route walks (RISC-72 Verify, 2026-12-28): every route as each of the three roles, at desktop and mobile size,
+ * that STATES does not load on its own. One browser per role and size signs in once and loads each route in turn, in
+ * this order (signing in per state would take the pipeline past its limit). Before each route the clock moves on to
+ * a minute of its own (SEED + n minutes), the same on the old app and the new, then runs while the page loads.
+ */
+const WALKS = WALK_PERSONAS.map((as) => {
+	const loaded = new Set(STATES.filter((s) => s.as === as && s.mobile && !s.tab && !s.click && !s.menu && !s.act).map((s) => s.route));
+	return { as, states: ROUTES.filter((r) => !loaded.has(r)).map((route) => ({ id: `${as} ${route}`, route })) };
+});
+
 /** The page's visible text, the announcer and the toast region hidden, as lines (split on line breaks only). */
 async function visibleText(page: Page): Promise<string> {
 	return page.evaluate(() => {
@@ -362,18 +357,14 @@ async function control(page: Page, name: string, nth = 0) {
 	throw new Error(`no control named "${name}" (#${nth}) in main`);
 }
 
-/** Brings the page to the state and returns its masked text. */
-async function reach(page: Page, app: App, state: State): Promise<string[]> {
-	// The clock. Times on the pages are drawn from it: the mock database seeds itself from it (the old app and the new
-	// may do so at different moments of starting and signing in). So it stands still at SEED, moved only by this
-	// test, from the first page until the user is signed in and the database is stored: every run, old app or new,
-	// seeds the same times to the millisecond. Then it runs, so timers and the old app's RxJS debounce work.
+/** The clock installed and held at SEED from the login page until `as` is signed in and the mock database stored. */
+async function signInHeld(page: Page, app: App, as?: Persona): Promise<void> {
 	await page.clock.install({ time: NOW });
 	await page.clock.pauseAt(SEED);
 	await page.goto('/login');
 	await expect(page.getByLabel('Work email')).toBeVisible();
-	if (state.as) {
-		const user = USERS[state.as];
+	if (as) {
+		const user = USERS[as];
 		await page.getByLabel('Work email').fill(user.email);
 		await page.getByLabel('Password').fill(PASSWORD);
 		await page.getByRole('button', { name: 'Sign in', exact: true }).click();
@@ -381,6 +372,15 @@ async function reach(page: Page, app: App, state: State): Promise<string[]> {
 		for (let i = 0; i < 100 && !(await signedIn()); i++) await page.clock.runFor(100);
 		expect(await signedIn(), 'signed in, the mock database stored').toBe(true);
 	}
+}
+
+/** Brings the page to the state and returns its masked text. */
+async function reach(page: Page, app: App, state: State): Promise<string[]> {
+	// The clock. Times on the pages are drawn from it: the mock database seeds itself from it (the old app and the new
+	// may do so at different moments of starting and signing in). So it stands still at SEED, moved only by this
+	// test, from the first page until the user is signed in and the database is stored: every run, old app or new,
+	// seeds the same times to the millisecond. Then it runs, so timers and the old app's RxJS debounce work.
+	await signInHeld(page, app, state.as);
 	await page.clock.resume();
 	if (new URL(page.url()).pathname + new URL(page.url()).search !== state.route) await page.goto(state.route);
 	await settled(page);
@@ -407,6 +407,21 @@ function readRecord(): Record {
 	return JSON.parse(readFileSync(RECORD, 'utf8')) as Record;
 }
 
+/** Capture mode: writes the state's text into the record, with where it came from. */
+function capture(page: Page, project: 'desktop' | 'mobile', id: string, actual: string[]): void {
+	const record: Record = existsSync(RECORD) ? readRecord() : { meta: {}, desktop: {}, mobile: {} };
+	record.meta = {
+		source: 'risc-lab cba2465 (Angular 15), ng serve on Node 18, from a scratch clone',
+		baseURL: process.env['BASE_URL'] ?? '',
+		browser: `${page.context().browser()?.browserType().name()} ${page.context().browser()?.version()}`,
+		command: 'RISC72_CAPTURE=1 BASE_URL=<old app> npx playwright test e2e/risc-72-visible-text.spec.ts --project=desktop --project=mobile --workers=1 --retries=0',
+		clock: NOW.toISOString(),
+		taken: new Date().toISOString().slice(0, 10)
+	};
+	record[project][id] = actual;
+	writeFileSync(RECORD, JSON.stringify(record, null, 1) + '\n');
+}
+
 function statesFor(project: string): State[] {
 	return STATES.filter((s) => (project === 'mobile' ? s.mobile || s.mobileOnly : !s.mobileOnly));
 }
@@ -418,20 +433,7 @@ test.describe('AC1 visible text of each state matches the old app', () => {
 			const project = testInfo.project.name as 'desktop' | 'mobile';
 			test.skip(!statesFor(project).includes(state), `not a ${project} state`);
 			const actual = await reach(page, app, state);
-			if (CAPTURE) {
-				const record: Record = existsSync(RECORD) ? readRecord() : { meta: {}, desktop: {}, mobile: {} };
-				record.meta = {
-					source: 'risc-lab cba2465 (Angular 15), ng serve on Node 18, from a scratch clone',
-					baseURL: process.env['BASE_URL'] ?? '',
-					browser: `${page.context().browser()?.browserType().name()} ${page.context().browser()?.version()}`,
-					command: 'RISC72_CAPTURE=1 BASE_URL=<old app> npx playwright test e2e/risc-72-visible-text.spec.ts --project=desktop --project=mobile --workers=1 --retries=0',
-					clock: NOW.toISOString(),
-					taken: new Date().toISOString().slice(0, 10)
-				};
-				record[project][state.id] = actual;
-				writeFileSync(RECORD, JSON.stringify(record, null, 1) + '\n');
-				return;
-			}
+			if (CAPTURE) return capture(page, project, state.id, actual);
 			const expected = readRecord()[project][state.id];
 			expect(expected, `${state.id}: the record has this state`).toBeDefined();
 			expect(difference(state.id, expected, actual), 'the first line that differs').toBeNull();
@@ -444,8 +446,36 @@ test.describe('AC1 visible text of each state matches the old app', () => {
 		const project = testInfo.project.name as 'desktop' | 'mobile';
 		const record = readRecord();
 		expect(record.meta.source).toMatch(/^risc-lab cba2465 /);
-		expect(Object.keys(record[project]).sort()).toEqual(statesFor(project).map((s) => s.id).sort());
+		const ids = [...statesFor(project).map((s) => s.id), ...WALKS.flatMap((w) => w.states.map((s) => s.id))];
+		expect(Object.keys(record[project]).sort()).toEqual(ids.sort());
 	});
+});
+
+test.describe('AC1 every route as each role, one browser signed in per role and size', () => {
+	test.describe.configure({ retries: 0 });
+	for (const walk of WALKS) {
+		test(`AC1 every route as the ${walk.as}, signed in once (${walk.states.length} routes)`, async ({ page, app }, testInfo) => {
+			test.setTimeout(600_000);
+			const project = testInfo.project.name as 'desktop' | 'mobile';
+			await signInHeld(page, app, walk.as);
+			const record = CAPTURE ? null : readRecord();
+			for (const [n, state] of walk.states.entries()) {
+				await test.step(state.id, async () => {
+					const minute = new Date(SEED.getTime() + (n + 1) * 60_000);
+					const now = await page.evaluate(() => Date.now());
+					expect(now, `${state.id}: the page clock is still before its minute`).toBeLessThan(minute.getTime());
+					await page.clock.pauseAt(minute);
+					await page.clock.resume();
+					await page.goto(state.route);
+					const actual = masked(await settled(page), { id: state.id, route: state.route });
+					if (CAPTURE) return capture(page, project, state.id, actual);
+					const expected = record![project][state.id];
+					expect.soft(expected, `${state.id}: the record has this state`).toBeDefined();
+					expect.soft(difference(state.id, expected ?? [], actual), 'the first line that differs').toBeNull();
+				});
+			}
+		});
+	}
 });
 
 test.describe('AC1 times are compared, not masked', () => {
