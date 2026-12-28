@@ -503,3 +503,58 @@ again, in a new scenario. Run on `1dda18b`'s source; `8755f3e` adds only a test.
 
 **Known limit, chosen**: on a page with unsaved edits, a link then Discard still loses the keyboard user's place, as
 in the old app.
+
+## Verify, Verify (Tess), 2026-12-28
+
+**Verdict: SEND BACK.** The app does what was asked on every path tried. Two parts of it, for the buttons that open another page, can break with every test green. One old/new scroll difference, which `main` also has, still needs the person's category.
+
+Checked: main `a28be36`, head `51d59ab`, old app risc-lab `cba2465`. AC1 to AC5 were taken from the person's answers on the card, because the card file is closed to a verifier.
+
+### Criteria
+
+| Criterion | Test | Pipeline on `51d59ab` ([run 52264643809](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52264643809)) | Red run | Result |
+|---|---|---|---|---|
+| AC1 focus stays on the link, or Tab goes on from there | `e2e/risc-70-focus.spec.ts`, 8 tests | pass | [51384319077](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51384319077) | holds |
+| AC2 the window still goes to the top | 3 tests there, 1 in `risc-70-discard-focus.spec.ts` | pass | none: `main` already does this | holds |
+| AC3 the same for the buttons that open another page | 7 tests there | pass | 51384319077 | behaviour holds; **tests miss two breaks (below)** |
+| AC4 old and new agree, Discard loses the place as in the old app | 8 tests in `risc-70-discard-focus.spec.ts`, and my side by side | pass | [52261663332](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52261663332) (6 of the 8; the two Back tests passed there already) | Discard agrees; **one scroll difference needs a category (below)** |
+| AC5 existing tests unchanged, pipeline green | whole pipeline: 3062 unit tests; 237 + 167 + 16 + 19 + 15 browser tests | pass | - | holds; no existing test file changed. Since its red run the focus spec gained only the one wait the person agreed |
+
+### What to fix: two breaks no test notices
+
+Each fault was made in a throwaway clone, built, and run against both of the card's specs (27 tests, all passed). My side by side shows the difference in the browser.
+
+1. **A notification that opens an alert.** In the old app and at the head, the next Tab lands on "Account menu". With any of these faults it lands inside the page, on the "Alerts" link, skipping "Account menu":
+   - `src/lib/layout/keep-place.ts:38`, `if (` to `if (true || `
+   - line 38, `&&` to `||`
+   - line 58, `if (` to `if (false && `
+
+   The only notification test uses "Case awaiting review", and checks only that Tab lands somewhere after the bell, which a control inside the page satisfies. A test is needed that opens an alert from a notification and expects "Account menu" focused after one Tab.
+2. **Nothing holds focus after such a button.** In the old app and at the head nothing is focused once the new page is open. With line 44 or line 71 of the same file removed, focus stays on an unnamed `span`. Line 44 shows it for alert notifications; line 71 for Escalate, Draft SAR, Open case and a SAR list row. The tests look only at where the next Tab goes. A check that nothing holds focus is needed for both kinds.
+
+### For the person, through the card lead: one difference with no category
+
+Clicking the link of the page you are already on (sidebar or section tab), from a scrolled position: the old app leaves the scroll where it is, the new app goes to the top. 24 of 669 inputs, for example Alerts in the sidebar while on Alerts. `main` does the same, so this card did not cause it, but no answer accepts it and AC4 says old and new agree. Proposed: intended, keep the new behaviour.
+
+### Side by side
+
+Fresh clones and builds of `main`, the head and the old app, in Chromium, window 1440 x 500. For each input: address, page title, scroll position, what holds focus, and where the first and second Tab land.
+
+- **Every control that changes the page.** 504 kinds of control on 21 pages were pressed in the old app, as admin, investigator, analyst and officer. The links, and the buttons and rows that changed the address, gave 669 inputs (click, and Enter where it applies). Head differs from old in 24, all the difference above; `main` differs in 445.
+- **142 scripted paths.** Notifications, account menu, global search, transaction panel, Escalate, unsaved edits on four forms (Discard, Stay, Escape; by sidebar, page link and Forward), Back and Forward, two quick links, phone menu, typing in list searches, sign-out. Focus and scroll agree in all 134 that could be compared. In 8 the address differs: after refusing to leave on Forward, the old app's address bar shows the page not opened, the new app's shows the page you are on. `main` does the same; outside this card. The other 8 (refuse, then Forward again) cannot be repeated in the old app for the same reason.
+- **Slow responses (350 ms).** 291 in-page and top-bar inputs and 134 of the paths: the same two groups and nothing else that repeats. Six customer-page inputs failed in the old app because my probe was too early, and agreed on a rerun of that page with a longer wait. One unsaved-SAR path once showed no question at the head; 40 repeats on each app all showed it.
+- **Not compared:** white space inside names (the person accepted this). Transaction rows that show a time relative to now differ between runs made at different times.
+
+### Sensitivity
+
+43 faults: the whole change undone, each of the 9 changed existing files put back, and 33 one-line faults made by script in the added TypeScript.
+
+- Undoing the whole change fails 23 of 27 tests; each file put back fails at least one.
+- Of the 33, tests noticed 14 and missed 19. I put the 19 through 280 of my side-by-side inputs: 5 change what a user gets (the two breaks above) and 14 showed no repeatable effect there.
+
+### Limits
+
+- Chromium only. Firefox and Safari were not installed here and are not in the pipeline, and Safari treats focus on a clicked link differently.
+- The old app was built with Node 24, not its usual Node 18, which my session could not start.
+- I did not open the change's source. The fault script printed line numbers and the kind of edit only.
+- The repository's own side-by-side test under `docs/cards/` was not read or run, because that folder is closed to a verifier.
