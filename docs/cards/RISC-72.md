@@ -450,3 +450,51 @@ one signed-in browser per role and size, and report the CI time. Taken:
 - Pipeline run 52279818846 on `e545c46`, job ci, success: acceptance 290, build output 2, unit 3062, e2e 427 + 167 +
   16 + 19 + 15 passed, 0 failed, 0 flaky, 203 skipped. **Job 12m31s** against the 20-minute limit (13m37s on 4a6a855,
   18m44s at worst before); the first Playwright config 6.4m (was 8.2 to 10.6m); each walk 8.5 to 9.3 s.
+
+## Verify, Verify, 2026-12-28
+
+Verdict: SEND BACK to Ready to build. Main a28be36, head 3790e6b (pull request #35). Checked blind: criteria from the
+card's Plan question RISC-Q155 and the person's answer (defaults taken) and the "Criteria proposed" section as it stood
+when the person answered (ed11df0); no other part of this file, no builder comment, no commit body, no pull request text.
+No `Note:` line was in the brief. Evidence: `docs/cards/RISC-72-verify-tess-1228/`.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 | `e2e/risc-72-visible-text.spec.ts` "AC1 ..." (217 tests, desktop and mobile) | [run 52282201797](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52282201797) on 3790e6b, no retry, none flaky; local rerun 217 passed, retries 0 | **Fails: states are missing.** See below |
+| AC2 | `tests/acceptance/RISC-72-AC2-record.test.mjs` | same run, "Acceptance checks" | Holds: the record changed in 5 commits, each touching only the record; my own capture from risc-lab cba2465 matches it (below) |
+| AC3 | spec "AC3 a space lost ..." and "AC3 a space added ..." | same run | Holds: both pass; my mutants below |
+| AC4 | `tests/acceptance/RISC-72-AC4-tests-unchanged.test.mjs`; the pipeline | same run, all steps green | Holds: only new files and the one `testMatch` line in `playwright.config.ts` changed against main |
+
+**The AC1 gap.** AC1 lists "what each button in a page's main area opens". `/cases/CS-02005` is a page in the table
+(its tabs are states, and it is in the route walks), but two buttons in its main area are clicked by no state:
+**Close without SAR** and **Mark SAR filed** (they show only for a case in that status; the table clicks the case
+page's buttons on CS-02051 only). The same holds for **Close case** on a case in CS-02010's status. I compared what the
+three open, old app against new, with my own script (`clicks.mjs`): the text matches today, spaces included. So
+nothing is broken; the committed test cannot see a regression there. Other unclicked buttons I found are the same
+button on another record of a page type already covered (Edit, Open case, Complete KYC review, Run backtest), or
+onboarding's step buttons, which open nothing (the page stays on step 1 in both apps).
+
+**Side by side.** App code main against head: identical (`git diff --quiet` over `src`, `static`, `svelte.config.js`,
+`vite.config.ts`, `package.json`, `package-lock.json`), so main and head behave alike by construction. Old app
+(risc-lab cba2465, ng serve, Node 18) against new (head build, vite preview): my own probe (`probe.mjs`, its own clock
+of 2026-11-03, a two-minute step per route, 32 routes including five records the table does not use) over 3 roles x
+desktop and mobile = 192 route loads, raw `innerText` compared with nothing masked: equal everywhere except the
+framework line on Admin > System (agreed) and one probe artefact (onboarding's country list not yet filled for admin
+on mobile after a 200 ms real wait; with longer waits both apps show all 251 options).
+
+**Instrument.** I took the record again from cba2465 with the spec's capture mode in a scratch worktree, record
+deleted first: 363 of 363 states equal, meta equal; the raw bytes differ only by the order of keys (the same size,
+1,050,376 bytes; sorted, byte-identical). No mask beyond the agreed ones: `masked()` replaces only the two framework
+lines, and the hidden `.toasts` container holds only toasts in both apps.
+
+**Sensitivity** (`app-mutants.diff`, `test-mutant.diff`):
+- Space lost at the counterparty flags (`{' '}` removed, alert detail): killed, "BY 🇩🇪 DE" named by state and line,
+  desktop and mobile, in the table states and the analyst and admin route walks.
+- Space added before the You chip (`{' '}` added, Admin): killed, "Arjun Mehta You" named, desktop and mobile. (A
+  first try with a bare space inside `{#if}` compiled to nothing: an equivalent mutant, not counted.)
+- Space lost on the rules list, a page only the route walks load: killed in the officer and admin walks, both sizes.
+- The comparison loosened to ignore all whitespace: both AC3 tests fail.
+
+Builder: add states that click Close without SAR and Mark SAR filed on CS-02005 and Close case on a case in
+CS-02010's status (and any other button that shows only in a status the table does not load), take the record again
+from cba2465 in a commit of its own, keep the job inside its limit.

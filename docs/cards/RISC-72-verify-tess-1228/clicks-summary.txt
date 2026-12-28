@@ -1,0 +1,7 @@
+admin /cases/CS-02005 Close without SAR	same
+admin /cases/CS-02005 Mark SAR filed	same
+admin /cases/CS-02010 Close case	same
+officer /cases/CS-02005 Close without SAR	same
+officer /cases/CS-02005 Mark SAR filed	same
+admin /customers/onboard 2 Business profile	same
+admin /customers/onboard 4 Review	same
