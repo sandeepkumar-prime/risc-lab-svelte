@@ -245,6 +245,17 @@ test.describe('focus after Discard on a page with unsaved edits', () => {
 			await discard(page);
 			record(info.project.name, `discard ${by}, notification`, await state(page));
 		});
+
+		test(`Back from new case, ${by}`, async ({ page, app }, info) => {
+			await app.open('investigator', '/cases');
+			await settle(page);
+			await page.getByRole('link', { name: 'New case' }).click();
+			await settle(page);
+			await page.getByLabel('Title *').fill('Something worth keeping');
+			await page.goBack();
+			await discard(page);
+			record(info.project.name, `discard ${by}, Back`, await state(page));
+		});
 	}
 });
 
