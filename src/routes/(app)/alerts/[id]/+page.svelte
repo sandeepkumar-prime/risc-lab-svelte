@@ -3,7 +3,6 @@
 	// RISC-36. The rules live in alert-detail.ts; the markup is the old template's, on the shared components.
 	// A change of id loads the alert again; "Try again" and each successful write reload it only when one has
 	// loaded, as the old reload() did. A newer load wins over an older one, as the old switchMap did.
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import Badge from '../../../../lib/components/Badge.svelte';
@@ -17,6 +16,7 @@
 	import Tabs from '../../../../lib/components/Tabs.svelte';
 	import Timeline from '../../../../lib/components/Timeline.svelte';
 	import { errorMessage } from '../../../../lib/core/http/api';
+	import { openPage } from '../../../../lib/layout/keep-place';
 	import type { AlertDetail, Case, User } from '../../../../lib/core/models';
 	import { referenceData } from '../../../../lib/core/reference';
 	import { alerts } from '../../../../lib/core/services/alerts';
@@ -161,7 +161,7 @@
 			const c = await alerts.escalate(alert.id, escalatePayload(esc));
 			escalateOpen = false;
 			toast.success('Alert escalated', `Linked to case ${c.id}`);
-			void goto(`/cases/${c.id}`);
+			void openPage(`/cases/${c.id}`);
 		} catch {
 			busy = false;
 		}

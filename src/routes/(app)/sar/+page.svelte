@@ -8,6 +8,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
+	import { openPage } from '../../../lib/layout/keep-place';
 	import Badge from '../../../lib/components/Badge.svelte';
 	import EmptyState from '../../../lib/components/EmptyState.svelte';
 	import ErrorState from '../../../lib/components/ErrorState.svelte';
@@ -108,7 +109,7 @@
 	// document, so it must not be stopped there: a stopped click makes the browser load the whole app again).
 	function open(event: MouseEvent, s: Sar): void {
 		if ((event.target as Element | null)?.closest('a')) return;
-		void goto(`/sar/${s.id}`);
+		void openPage(`/sar/${s.id}`, event.target);
 	}
 
 	// The old (search) binding: the search box's own "search" event (Enter, or its clear button).

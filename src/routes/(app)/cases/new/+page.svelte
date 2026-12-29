@@ -4,9 +4,9 @@
 	// field shows its message once it lost focus (touched) or the person changed it (dirty); "Create case" touches
 	// every field. The leave guard asks while the person has edited anything and the case is not created yet: the
 	// page's own patches (a chosen customer, "Change", the ?customerId= preset, the title prefill) are not edits.
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onDestroy } from 'svelte';
+	import { openPage } from '../../../../lib/layout/keep-place';
 	import Badge from '../../../../lib/components/Badge.svelte';
 	import Icon from '../../../../lib/components/Icon.svelte';
 	import PageHeader from '../../../../lib/components/PageHeader.svelte';
@@ -167,7 +167,7 @@
 			const created = await cases.create(toRequest(form));
 			saved = true;
 			toast.success('Case created', `${created.id} has been opened.`);
-			void goto(`/cases/${created.id}`);
+			void openPage(`/cases/${created.id}`);
 		} catch {
 			submitting = false;
 		}

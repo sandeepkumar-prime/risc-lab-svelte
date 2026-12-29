@@ -4,9 +4,9 @@
 	// ported the writes: transitions, summary, notes, evidence, investigator, priority and Draft SAR, each as the
 	// old handler does it, quirks included (only Draft SAR sets `busy`; a failed write changes nothing on the page,
 	// the request layer's "Action failed" toast aside). The markup and class names are the old template's.
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
+	import { openPage } from '../../../../lib/layout/keep-place';
 	import Badge from '../../../../lib/components/Badge.svelte';
 	import EmptyState from '../../../../lib/components/EmptyState.svelte';
 	import ErrorState from '../../../../lib/components/ErrorState.svelte';
@@ -205,7 +205,7 @@
 		sars.createFromCase(data.id).then(
 			(s) => {
 				toast.success('SAR draft created', s.id);
-				void goto(`/sar/${s.id}`);
+				void openPage(`/sar/${s.id}`);
 			},
 			() => (busy = false)
 		);
