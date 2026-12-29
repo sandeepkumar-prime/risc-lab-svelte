@@ -58,6 +58,9 @@ interface State {
 	/** A control in main clicked by its name (its aria-label, else its text), the nth of that name. */
 	click?: string;
 	nth?: number;
+	/** A second control in main, clicked by its name once the first click (or tab) has settled, the nth of that name. */
+	then?: string;
+	thenNth?: number;
 	/** A top-bar menu opened. */
 	menu?: 'Account menu' | 'Notifications';
 	/** Any other one action. */
@@ -318,6 +321,80 @@ const WALKS = WALK_PERSONAS.map((as) => {
 	return { as, states: ROUTES.filter((r) => !loaded.has(r)).map((route) => ({ id: `${as} ${route}`, route })) };
 });
 
+/**
+ * The click walks (RISC-72 Verify, 2026-12-28, and the operator's note): every other button in a page's main area,
+ * found by listing the buttons, tabs and summaries in main on every page and every record (all 249 alerts, 55 cases,
+ * 29 SARs, 140 customers, 10 rules) as each of the three roles, on the old app and the new (the same list on both).
+ * Here are the ones STATES does not click: the buttons a record shows only in some statuses, each clicked on a record
+ * in that status, onboarding's step buttons, and the buttons in main that a first click or tab brings up (a dialog in
+ * main, a pager's Previous page, a filter's Clear, a result's decision), each clicked second. Disabled buttons are not
+ * states: a click does nothing. Desktop, as the Administrator (every one of them is shown to the Administrator).
+ *
+ * One browser per walk signs in once, the clock held, as the route walks do; the local storage it has then (the mock
+ * database just seeded) is put back before each state, so a click that changes a record leaves the next state as it
+ * found it. Before each state the clock moves on to a minute of its own (SEED + n minutes).
+ */
+const admin = (route: string, click: string, more: Partial<State> = {}): State => {
+	const second = more.then ? ` [${more.then}]` : '';
+	const first = more.tab ? ` tab ${more.tab}` : ` [${click}]`;
+	return { id: `admin ${route}${first}${second}`, as: 'admin', route, click: more.tab ? undefined : click, ...more };
+};
+const CLICK_WALKS: { name: string; states: State[] }[] = [
+	{
+		name: 'buttons a case or SAR shows only in some statuses, and onboarding steps',
+		states: [
+			admin('/cases/CS-02053', 'Approve closure'), // pending review
+			admin('/cases/CS-02053', 'Escalate for SAR'),
+			admin('/cases/CS-02053', 'Return to investigator'),
+			admin('/cases/CS-02010', 'Close case'), // SAR filed
+			admin('/cases/CS-02005', 'Close without SAR'), // escalated
+			admin('/cases/CS-02005', 'Mark SAR filed'),
+			admin('/cases/CS-02007', 'Reopen case'), // closed
+			admin('/sar/SAR-00503', 'File with regulator'), // approved
+			admin('/customers/onboard', '1 Identity'),
+			admin('/customers/onboard', '2 Business profile'),
+			admin('/customers/onboard', '3 Documents & account'),
+			admin('/customers/onboard', '4 Review'),
+			admin('/cases/CS-02051', 'Edit', { then: 'Save summary' }),
+			admin('/cases/CS-02051', 'Edit', { then: 'Cancel' }),
+			admin('/cases/CS-02005', '', { tab: 'Evidence 1', then: 'Remove source_of_funds_letter.pdf' }),
+			admin('/sar/SAR-00501', 'Add subject', { then: 'Remove subject' }),
+			admin('/sar/SAR-00501', 'Structuring / smurfing', { then: 'Save draft' }),
+			admin('/customers/C10001', 'Open case', { then: 'Change' })
+		]
+	},
+	{
+		name: 'buttons a dialog, a tab or a result in main brings up',
+		states: [
+			admin('/alerts/AL-00051', 'Close as false positive', { then: 'Close alert' }),
+			admin('/alerts/AL-00051', 'Close as false positive', { then: 'Cancel' }),
+			admin('/alerts/AL-00051', 'Close as false positive', { then: 'Close' }),
+			admin('/alerts/AL-00051', 'Close as true positive', { then: 'Close alert' }),
+			admin('/alerts/AL-00051', 'Escalate to case', { then: 'Create new case' }),
+			admin('/alerts/AL-00051', 'Escalate to case', { then: 'Escalate' }),
+			admin('/alerts/AL-00051', 'Escalate to case', { then: 'Cancel' }),
+			admin('/alerts/AL-00051', 'Escalate to case', { then: 'Close' }),
+			admin('/customers/C10001', '', { tab: 'Risk assessment', then: 'Override rating' }),
+			admin('/customers/C10001', '', { tab: 'Accounts 3', then: 'Freeze' }),
+			admin('/screening', 'Silva Yusuf', { then: 'No match' }),
+			admin('/screening', 'Silva Yusuf', { then: 'Escalate' }),
+			admin('/screening', 'Silva Yusuf', { then: 'Confirm true match' })
+		]
+	},
+	{
+		name: "a pager's Previous page and a filter's Clear",
+		states: [
+			...['/alerts', '/cases', '/customers', '/transactions', '/sar', '/screening/history', '/screening/watchlists', '/admin/audit'].map((r) =>
+				admin(r, 'Next page', { then: 'Previous page' })
+			),
+			admin('/customers', 'Critical', { then: 'Clear (1)' }),
+			admin('/transactions', 'WIRE', { then: 'Clear (1)' }),
+			admin('/transactions', 'Flagged by monitoring 522 Click to show only flagged', { then: 'Flagged by monitoring 522 Showing flagged only · click to clear' }),
+			admin('/sar', 'Draft 4', { then: 'Clear' })
+		]
+	}
+];
+
 /** The page's visible text, the announcer and the toast region hidden, as lines (split on line breaks only). */
 async function visibleText(page: Page): Promise<string> {
 	return page.evaluate(() => {
@@ -388,11 +465,20 @@ async function reach(page: Page, app: App, state: State): Promise<string[]> {
 	await signInHeld(page, app, state.as);
 	await page.clock.resume();
 	if (new URL(page.url()).pathname + new URL(page.url()).search !== state.route) await page.goto(state.route);
+	return actOn(page, state);
+}
+
+/** From the loaded route: waits for it to settle, makes the state's action (and its second click), returns the text. */
+async function actOn(page: Page, state: State): Promise<string[]> {
 	await settled(page);
 	if (state.tab) await page.getByRole('tab', { name: state.tab, exact: true }).click();
 	if (state.click) await (await control(page, state.click, state.nth)).click();
 	if (state.menu) await page.getByRole('button', { name: state.menu }).first().click();
 	if (state.act) await state.act(page);
+	if (state.then) {
+		await settled(page);
+		await (await control(page, state.then, state.thenNth)).click();
+	}
 	return masked(await settled(page), state);
 }
 
@@ -451,7 +537,8 @@ test.describe('AC1 visible text of each state matches the old app', () => {
 		const project = testInfo.project.name as 'desktop' | 'mobile';
 		const record = readRecord();
 		expect(record.meta.source).toMatch(/^risc-lab cba2465 /);
-		const ids = [...statesFor(project).map((s) => s.id), ...WALKS.flatMap((w) => w.states.map((s) => s.id))];
+		const clicks = project === 'desktop' ? CLICK_WALKS.flatMap((w) => w.states.map((s) => s.id)) : [];
+		const ids = [...statesFor(project).map((s) => s.id), ...WALKS.flatMap((w) => w.states.map((s) => s.id)), ...clicks];
 		expect(Object.keys(record[project]).sort()).toEqual(ids.sort());
 	});
 });
@@ -475,6 +562,39 @@ test.describe('AC1 every route as each role, one browser signed in per role and 
 					const actual = masked(await settled(page), { id: state.id, route: state.route });
 					if (CAPTURE) return capture(page, project, state.id, actual);
 					const expected = record![project][state.id];
+					expect.soft(expected, `${state.id}: the record has this state`).toBeDefined();
+					expect.soft(difference(state.id, expected ?? [], actual), 'the first line that differs').toBeNull();
+				});
+			}
+		});
+	}
+});
+
+test.describe('AC1 each other button in main, one browser signed in per walk, its storage put back before each', () => {
+	test.describe.configure({ retries: 0 });
+	test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'desktop', 'desktop states'));
+	for (const walk of CLICK_WALKS) {
+		test(`AC1 ${walk.name} (${walk.states.length} states)`, async ({ page, app }) => {
+			test.setTimeout(600_000);
+			await test.step('admin signs in, the clock held', () => signInHeld(page, app, 'admin'));
+			const stored = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+			expect(Object.keys(stored), 'the mock database is stored').toContain('riskguard.mockdb');
+			const record = CAPTURE ? null : readRecord();
+			for (const [n, state] of walk.states.entries()) {
+				await test.step(state.id, async () => {
+					const minute = new Date(SEED.getTime() + (n + 1) * 60_000);
+					const now = await page.evaluate(() => Date.now());
+					expect(now, `${state.id}: the page clock is still before its minute`).toBeLessThan(minute.getTime());
+					await page.evaluate((items) => {
+						localStorage.clear();
+						for (const [k, v] of Object.entries(items)) localStorage.setItem(k, v);
+					}, stored);
+					await page.clock.pauseAt(minute);
+					await page.clock.resume();
+					await page.goto(state.route);
+					const actual = await actOn(page, state);
+					if (CAPTURE) return capture(page, 'desktop', state.id, actual);
+					const expected = record!.desktop[state.id];
 					expect.soft(expected, `${state.id}: the record has this state`).toBeDefined();
 					expect.soft(difference(state.id, expected ?? [], actual), 'the first line that differs').toBeNull();
 				});
