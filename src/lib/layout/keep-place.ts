@@ -49,12 +49,14 @@ function restore({ control, chain }: Place): void {
  * goes back to where the person was. `from` is the control used; by default the focused one (a mouse click on
  * something that takes no focus, such as a table row, passes the event's target). When nothing holds focus any more
  * (a button disabled while its request runs), the place is the start of the page's content, where the old app's
- * next Tab went on from.
+ * next Tab went on from. For the page already open the window stays where it is (scroll-to-top.ts), so SvelteKit's own
+ * scroll to the top is turned off.
  */
 export function openPage(url: string, from: EventTarget | null = document.activeElement): Promise<void> {
 	const control = from instanceof Element && from !== document.body ? from : null;
 	const place = control ? placeOf(control) : null;
-	return Promise.resolve(goto(url)).then(() => {
+	const samePage = new URL(url, location.href).href === location.href;
+	return Promise.resolve(samePage ? goto(url, { reset: false }) : goto(url)).then(() => {
 		if (place) restore(place);
 		else startOfContent();
 	});

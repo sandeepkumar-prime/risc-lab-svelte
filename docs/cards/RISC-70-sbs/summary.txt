@@ -1,4 +1,5 @@
 DIFF tab click /screening Watchlists | nextTab | old: "button \"OFAC SDNUS Treasury Specially Designated Nationals\"" | new: "button \"OFAC SDN US Treasury Specially Designated Nationals\""
 DIFF AC3 notification | nextTab | old: "button[Account menu] \"PSPriya SharmaL1 Analyst\"" | new: "button[Account menu] \"PS Priya Sharma L1 Analyst\""
 DIFF question open, notification | nextTab | old: "button[Account menu] \"PSPriya SharmaL1 Analyst\"" | new: "button[Account menu] \"PS Priya Sharma L1 Analyst\""
-scenarios: old 57, new 57; differing fields: 3
+DIFF same page, notification | nextTab | old: "button[Account menu] \"PSPriya SharmaL1 Analyst\"" | new: "button[Account menu] \"PS Priya Sharma L1 Analyst\""
+scenarios: old 76, new 76; differing fields: 4

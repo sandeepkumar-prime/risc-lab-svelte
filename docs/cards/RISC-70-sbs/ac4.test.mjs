@@ -29,8 +29,8 @@ test('AC4 old and new agree on focus, address, scroll and next Tab in every scen
 	const oldR = load('old');
 	const newR = load('new');
 	assert.deepEqual([...newR.keys()].sort(), [...oldR.keys()].sort(), 'both apps ran the same scenarios');
-	assert.ok(oldR.size >= 43, `all scenarios ran (${oldR.size})`);
-	for (const s of ['AC3 notification', 'AC3 escalate', 'AC3 draft SAR', 'AC3 SAR row', 'AC3 open case', 'phone menu Cases']) {
+	assert.ok(oldR.size >= 76, `all scenarios ran (${oldR.size})`);
+	for (const s of ['AC3 notification', 'AC3 escalate', 'AC3 draft SAR', 'AC3 SAR row', 'AC3 open case', 'phone menu Cases', 'same page /alerts, click', 'same page, notification']) {
 		assert.ok(oldR.has(s), `scenario "${s}" is in the side by side`);
 	}
 	const diffs = [];

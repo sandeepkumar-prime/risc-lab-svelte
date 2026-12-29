@@ -5,6 +5,7 @@
 	// appClickOutside did.
 	import { onDestroy, onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
+	import { samePageCheck } from './same-page';
 	import Avatar from '../components/Avatar.svelte';
 	import { openPage } from './keep-place';
 	import Icon from '../components/Icon.svelte';
@@ -95,7 +96,9 @@
 		);
 	});
 
-	afterNavigate(() => {
+	const samePage = samePageCheck();
+	afterNavigate((navigation) => {
+		if (samePage(navigation)) return;
 		searchOpen = false;
 		userMenuOpen = false;
 		notificationsOpen = false;

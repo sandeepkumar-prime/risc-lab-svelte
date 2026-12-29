@@ -55,3 +55,22 @@
 {"name":"question cancelled, sidebar link","focus":"body","url":"/customers/onboard","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
 {"name":"question open, notification","focus":"body","url":"/customers/onboard","scrollY":0,"nextTab":"button[Account menu] \"PS Priya Sharma L1 Analyst\""}
 {"name":"question cancelled, notification","focus":"body","url":"/customers/onboard","scrollY":0,"nextTab":"body","secondTab":"a \"Dashboard\" /dashboard"}
+{"name":"same page /alerts, click","before":150,"focus":"a \"Alerts\" /alerts","url":"/alerts","scrollY":150,"nextTab":"a \"Transactions\" /transactions"}
+{"name":"same page /alerts, Enter","before":150,"focus":"a \"Alerts\" /alerts","url":"/alerts","scrollY":150,"nextTab":"a \"Transactions\" /transactions"}
+{"name":"same page /customers, click","before":150,"focus":"a \"Customers\" /customers","url":"/customers","scrollY":150,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"same page /customers, Enter","before":150,"focus":"a \"Customers\" /customers","url":"/customers","scrollY":150,"nextTab":"a \"SAR filings\" /sar"}
+{"name":"same page /admin, click","before":150,"focus":"a \"Users & roles\" /admin","url":"/admin","scrollY":150,"nextTab":"a \"Audit trail\" /admin/audit"}
+{"name":"same page /admin, Enter","before":150,"focus":"a \"Users & roles\" /admin","url":"/admin","scrollY":150,"nextTab":"a \"Audit trail\" /admin/audit"}
+{"name":"same page /admin/audit, click","before":150,"focus":"a \"Audit trail\" /admin/audit","url":"/admin/audit","scrollY":150,"nextTab":"a \"System & mock API\" /admin/system"}
+{"name":"same page /admin/audit, Enter","before":150,"focus":"a \"Audit trail\" /admin/audit","url":"/admin/audit","scrollY":150,"nextTab":"a \"System & mock API\" /admin/system"}
+{"name":"same page /screening, click","before":150,"focus":"a \"Screen a name\" /screening","url":"/screening","scrollY":150,"nextTab":"a \"Screening history\" /screening/history"}
+{"name":"same page /screening, Enter","before":150,"focus":"a \"Screen a name\" /screening","url":"/screening","scrollY":150,"nextTab":"a \"Screening history\" /screening/history"}
+{"name":"same page /screening/history, click","before":150,"focus":"a \"Screening history\" /screening/history","url":"/screening/history","scrollY":150,"nextTab":"a \"Watchlists\" /screening/watchlists"}
+{"name":"same page /screening/history, Enter","before":150,"focus":"a \"Screening history\" /screening/history","url":"/screening/history","scrollY":150,"nextTab":"a \"Watchlists\" /screening/watchlists"}
+{"name":"same page, account menu My open alerts, first","menuOpen":false,"focus":"body","url":"/alerts?assignee=me&status=open","scrollY":0,"nextTab":"button \"Refresh\""}
+{"name":"same page, account menu My open alerts, second","menuOpen":true,"focus":"a \"My open alerts\" /alerts?assignee=me&status=open","url":"/alerts?assignee=me&status=open","scrollY":118,"nextTab":"a \"My active cases\" /cases?assignee=me&status=active"}
+{"name":"same page, account menu My active cases, first","menuOpen":false,"focus":"body","url":"/cases?assignee=me&status=active","scrollY":0,"nextTab":"button \"Table\""}
+{"name":"same page, account menu My active cases, second","menuOpen":true,"focus":"a \"My active cases\" /cases?assignee=me&status=active","url":"/cases?assignee=me&status=active","scrollY":118,"nextTab":"button \"Sign out\""}
+{"name":"same page, phone menu, then Alerts","menuOpen":1,"focus":"a \"Alerts\" /alerts","url":"/alerts","scrollY":0,"nextTab":"a \"Transactions\" /transactions"}
+{"name":"same page, phone menu, then Cases","menuOpen":0,"focus":"a \"Cases\" /cases","url":"/cases","scrollY":0,"nextTab":"a \"Customers\" /customers"}
+{"name":"same page, notification","before":150,"focus":"body","url":"/alerts/AL-00084","scrollY":150,"nextTab":"button[Account menu] \"PS Priya Sharma L1 Analyst\""}

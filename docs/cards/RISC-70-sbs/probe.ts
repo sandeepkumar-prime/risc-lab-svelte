@@ -346,8 +346,13 @@ test.describe('scroll and focus after the link of the page already open', () => 
 		await settle(page);
 		await page.evaluate(() => window.scrollTo(0, 150));
 		const before = (await where(page)).scrollY;
-		await page.getByRole('button', { name: 'Notifications' }).evaluate((b: HTMLElement) => b.click());
-		await item.evaluate((b: HTMLElement) => b.click());
+		// By script, so that Playwright does not scroll; focused first, as a person's click does.
+		for (const control of [page.getByRole('button', { name: 'Notifications' }), item]) {
+			await control.evaluate((b: HTMLElement) => {
+				b.focus({ preventScroll: true });
+				b.click();
+			});
+		}
 		await settle(page);
 		record(info.project.name, 'same page, notification', { before, ...(await where(page)), nextTab: await afterTab(page) });
 	});

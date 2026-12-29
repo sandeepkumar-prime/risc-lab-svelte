@@ -4,6 +4,7 @@
 	// components; this frame holds the collapse and phone-menu state, the progress bar and the page.
 	import { afterNavigate } from '$app/navigation';
 	import { createLoadingIndicator } from '../../lib/core/services/loading.svelte';
+	import { samePageCheck } from '../../lib/layout/same-page';
 	import Sidebar from '../../lib/layout/Sidebar.svelte';
 	import Topbar from '../../lib/layout/Topbar.svelte';
 	import type { LayoutProps } from './$types';
@@ -21,7 +22,9 @@
 		localStorage.setItem(SIDEBAR_KEY, collapsed ? 'collapsed' : 'expanded');
 	}
 
-	afterNavigate(() => {
+	const samePage = samePageCheck();
+	afterNavigate((navigation) => {
+		if (samePage(navigation)) return;
 		sidebarOpen = false;
 	});
 </script>
