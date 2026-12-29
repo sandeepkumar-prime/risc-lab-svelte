@@ -305,6 +305,37 @@ test.describe('scroll and focus after the link of the page already open', () => 
 		});
 	}
 
+	test('same page, account menu link', async ({ page, app }, info) => {
+		await page.setViewportSize({ width: 1440, height: 400 });
+		await app.open('admin', '/dashboard');
+		await settle(page);
+		for (const name of ['My open alerts', 'My active cases']) {
+			for (const time of ['first', 'second']) {
+				await page.evaluate(() => window.scrollTo(0, 150));
+				const link = page.getByRole('link', { name });
+				if (!(await link.isVisible())) await page.getByRole('button', { name: 'Account menu' }).evaluate((b: HTMLElement) => b.click());
+				await link.evaluate((a: HTMLElement) => a.focus({ preventScroll: true }));
+				await page.keyboard.press('Enter');
+				await settle(page);
+				const menuOpen = await link.isVisible();
+				record(info.project.name, `same page, account menu ${name}, ${time}`, { menuOpen, ...(await where(page)), nextTab: await afterTab(page) });
+			}
+		}
+	});
+
+	test('same page, phone menu', async ({ page, app }, info) => {
+		await page.setViewportSize({ width: 412, height: 839 });
+		await app.open('admin', '/alerts');
+		await settle(page);
+		await page.getByRole('button', { name: 'Open menu' }).click();
+		for (const name of ['Alerts', 'Cases']) {
+			await app.nav().getByRole('link', { name, exact: name === 'Cases' }).click();
+			await settle(page);
+			const menuOpen = await page.locator('.shell--menu-open').count();
+			record(info.project.name, `same page, phone menu, then ${name}`, { menuOpen, ...(await where(page)), nextTab: await afterTab(page) });
+		}
+	});
+
 	test('same page, notification', async ({ page, app }, info) => {
 		await page.setViewportSize({ width: 1440, height: 400 });
 		await app.open('analyst', '/customers');

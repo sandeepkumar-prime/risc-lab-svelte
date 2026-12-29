@@ -103,3 +103,42 @@ test('AC2 another link after a click on the page already open still goes to the 
 	await expect(page).toHaveURL(/\/customers$/);
 	await expect.poll(() => scrollY(page), 'after the other link').toBe(0);
 });
+
+// The old shell closed its menus when a navigation ended, and an ignored one does not end: the menu stays open, with
+// focus on the link used (AC1: on the link while the link is still on the page).
+test('AC4 an account menu link to the page already open keeps the scroll, the menu and focus on the link', async ({ page, app }) => {
+	await app.open('analyst', '/alerts?assignee=me&status=open');
+	await expect(app.rows().first()).toBeVisible();
+	const y = await scrollDown(page);
+	await use(page, page.getByRole('button', { name: 'Account menu' }), 'click');
+	const link = page.getByRole('link', { name: 'My open alerts' });
+	await use(page, link, 'Enter');
+	await expectScrollKept(page, y);
+	await expect(link).toBeFocused();
+});
+
+test('AC4 a search result for the page already open keeps the results and focus on the link', async ({ page, app }) => {
+	await app.open('admin', '/customers/C10063');
+	await expect(page.getByRole('link', { name: 'Transactions' }).last()).toBeVisible();
+	await page.getByLabel('Global search').fill('C10063');
+	const link = page.locator('.dropdown--search a[href="/customers/C10063"]');
+	await expect(link).toBeVisible();
+	const y = await scrollDown(page);
+	await use(page, link, 'Enter');
+	await expectScrollKept(page, y);
+	await expect(link).toBeFocused();
+});
+
+test('AC4 phone: the menu link of the page already open leaves the menu open, another link closes it', async ({ page, app }) => {
+	await page.setViewportSize({ width: 412, height: 839 });
+	await app.open('admin', '/alerts');
+	await page.getByRole('button', { name: 'Open menu' }).click();
+	const shell = page.locator('.shell');
+	await expect(shell).toHaveClass(/shell--menu-open/);
+	await app.nav().getByRole('link', { name: 'Alerts' }).click();
+	await page.waitForTimeout(600);
+	await expect(shell).toHaveClass(/shell--menu-open/);
+	await app.nav().getByRole('link', { name: 'Cases', exact: true }).click();
+	await expect(page).toHaveURL(/\/cases$/);
+	await expect(shell).not.toHaveClass(/shell--menu-open/);
+});
