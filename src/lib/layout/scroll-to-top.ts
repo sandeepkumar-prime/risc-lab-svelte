@@ -1,6 +1,7 @@
 import { afterNavigate } from '$app/navigation';
 import { page } from '$app/state';
 import { onDestroy } from 'svelte';
+import { samePageCheck } from './same-page';
 
 /**
  * Every navigation ends at the top of the page, as the old router's `scrollPositionRestoration: 'top'` did
@@ -17,6 +18,8 @@ import { onDestroy } from 'svelte';
  * - A navigation that loads the document (Back to a page left by a full page load, a reload) is an `enter`: after it,
  *   SvelteKit puts back the scroll it kept for that history entry, after `afterNavigate` has run. The top again one
  *   timer tick later, after that restore, as the old router did on its first navigation.
+ * - A link, or a button's `goto`, to the address already open leaves the window where it is: the old router ignored such
+ *   a navigation (same-page.ts).
  *
  * Call once, from the root layout, during component initialisation.
  */
@@ -27,7 +30,7 @@ export function scrollToTopOnNavigation(): void {
 		timer = setTimeout(() => window.scrollTo(0, 0));
 	};
 
-	// The page as last seen at the top: a popstate that leaves it unchanged was no navigation.
+	// The page as last seen: a popstate that leaves it unchanged was no navigation.
 	let seenUrl = '';
 	let seenState: unknown;
 	const seen = (): void => {
@@ -35,8 +38,9 @@ export function scrollToTopOnNavigation(): void {
 		seenState = page.state;
 	};
 
+	const samePage = samePageCheck();
 	afterNavigate((navigation) => {
-		window.scrollTo(0, 0);
+		if (!samePage(navigation)) window.scrollTo(0, 0);
 		seen();
 		if (navigation.type === 'enter') toTopNextTick();
 	});

@@ -4,8 +4,10 @@
 	// menu closes on navigation and on a click outside it, as the old NavigationEnd handler and
 	// appClickOutside did.
 	import { onDestroy, onMount } from 'svelte';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate } from '$app/navigation';
+	import { samePageCheck } from './same-page';
 	import Avatar from '../components/Avatar.svelte';
+	import { openPage } from './keep-place';
 	import Icon from '../components/Icon.svelte';
 	import { clickOutside } from '../actions';
 	import { relativeTime } from '../format';
@@ -76,7 +78,7 @@
 
 	function openNotification(n: AppNotification): void {
 		notificationsOpen = false;
-		void goto(n.link);
+		void openPage(n.link);
 	}
 
 	function markAllRead(): void {
@@ -94,7 +96,9 @@
 		);
 	});
 
-	afterNavigate(() => {
+	const samePage = samePageCheck();
+	afterNavigate((navigation) => {
+		if (samePage(navigation)) return;
 		searchOpen = false;
 		userMenuOpen = false;
 		notificationsOpen = false;
