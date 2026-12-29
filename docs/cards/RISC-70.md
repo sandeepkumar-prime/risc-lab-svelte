@@ -657,3 +657,54 @@ counted: one probe step clicked without focusing the control, which a person's c
 overlapped a rebuild of the app.
 
 Limits: Chromium only. An ignored click in the old app also does not reload the page's data; that is not compared here.
+
+## Verify, Verify (Tess), 2026-12-29
+
+Verdict: every criterion holds. Checked main `a28be36` against head `5640556`, and both against the old app (`risc-lab` main, built with Node 18). The only commit after `5640556` is this section.
+
+Sources: the criteria as summarised in the person's answered question (this file was not read), the four answers, the pipeline, and my own runs. The side-by-side was judged first; the changed lines were read only afterwards, to place the mutants.
+
+### Criteria
+
+Pipeline on `5640556`: [run 52476792194](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52476792194), success, no retries: 3062 unit tests; 260, 167, 16, 19 and 15 e2e tests. All 50 tests of this card passed there. The same 50 also pass against the old app, so they state its behaviour.
+
+| Criterion | Tests (`e2e/`) | Red run | Result |
+|---|---|---|---|
+| AC1 focus stays on the link, or Tab goes on from there | `risc-70-focus` AC1 (8) | [51384319077](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51384319077), 15 failed | Holds |
+| AC2 the window goes to the top | `risc-70-focus` AC2 (3), `risc-70-discard-focus` AC2 (1), `risc-70-same-page` AC2 (3) | kept behaviour; my mutant "never scrolls to the top" fails it | Holds |
+| AC3 the same for the seven buttons | `risc-70-focus` AC3 (7), `risc-70-place` AC3 (8) | 51384319077 (the first seven); my mutant "bell loses the place" fails four of the later eight | Holds |
+| AC4 old and new agree | `risc-70-discard-focus` AC4 (8), `risc-70-same-page` AC4 (12); my side by side | same page: [52473662301](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52473662301), 13 failed; Discard: my mutant "Discard as main did" fails 6 | Holds, see below |
+| AC5 existing tests unchanged, pipeline green | no existing test, config or workflow file in the diff | | Holds |
+
+The pipeline does not run the old app, so the comparison itself (AC4) rests on side-by-side runs outside it.
+
+### Side by side
+
+Own probe, Chromium, 835 records per app: 829 usable, 6 unusable in every app (they ask for a second search result that does not exist). Each case records address, scroll, open menus, focused control, the next two Tab stops, the stop before, and page errors.
+Inputs: every sidebar link from 20 pages, all section tabs, one link of each address shape inside each page, account menu, search, notifications, the seven buttons, Discard / Keep / Escape on an edited form, Back and Forward, paging and filters, odd addresses, modified clicks, quick double clicks, a phone. By mouse, by Enter and by script; from a scrolled page.
+Not compared: white space inside control names (the accepted spacing difference), names past 40 characters, and the page-title announcement (kept by the person's answer).
+
+| Comparison | Differ |
+|---|---|
+| old against main | 440 |
+| old against head | 8 |
+| old against head, 250 ms data latency | 7 |
+
+In the latency run one job on head (54 tab cases) stopped on a page-load timeout while this computer's disk was full; rerun alone, all 54 equal the old app.
+
+The differences left:
+1. Seven (six with latency): notifications, Draft SAR, Open case and a SAR row, activated by a script with no focus or pointer. The next Tab goes on in the new page; in the old app it starts at the top. With a mouse or a key, which is what a person does, old and new agree. A limit of the probe's input, not a finding.
+2. One: from a scrolled page, a link to another page, then the current page's own link before the other page has opened. The new app keeps the scroll; the old app ends at the top, because it had opened the other page already. This follows the person's answer (the scroll stays on the link of the page already open), and is named in the accept question. It depends on timing.
+
+Extra: Discard from a rule and from onboarding, and Keep editing / Escape after a notification: old and head agree in all.
+
+### Sensitivity
+
+20 mutants of my own on a clone of head, run against the 100 tests of RISC-70 and RISC-69 (baseline: 100 pass). 18 were caught:
+- undoing the link rule (21 tests fail); each of the seven buttons back to a plain navigation (each caught); Discard as main did; same page scrolls; never scrolls; menus close on the same page (top bar, phone); same-page check loosened to ignore the query, or narrowed to links or to buttons; the place put first in its parent; a button to the same page resets.
+- Two in `keep-place.ts` were not: skipping the "control still in the page" branch, and skipping the "place was in the page's content" branch. The full probe on each gave head's results in all 829 usable cases but the timing-dependent one above. Set aside as equivalent: no input I found reaches a difference.
+
+### Gaps outside the criteria
+
+- Only Chromium was run, here and in the pipeline. Safari and Firefox place focus differently after a mouse click on a button.
+- No screen reader was run.
