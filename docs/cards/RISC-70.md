@@ -558,3 +558,43 @@ Fresh clones and builds of `main`, the head and the old app, in Chromium, window
 - The old app was built with Node 24, not its usual Node 18, which my session could not start.
 - I did not open the change's source. The fault script printed line numbers and the kind of edit only.
 - The repository's own side-by-side test under `docs/cards/` was not read or run, because that folder is closed to a verifier.
+
+## Build, after Verify, the card lead (ripley, lead-sandeep.kumar), 2026-12-29
+
+Source unchanged since `51d59ab`. Verify's two test gaps are closed; its one uncategorised difference is asked.
+
+**Tests** (new file `e2e/risc-70-place.spec.ts`, 8 tests, all AC3; no earlier test changed):
+
+- A notification that opens an alert, and one that opens a case, by click and by Enter: nothing holds focus on the new
+  page, and one Tab lands on "Account menu" (4 tests).
+- Escalate, Draft SAR, a SAR list row and Open case: nothing holds focus on the new page (4 tests).
+
+| Run (Chromium, local; logs in `.prime/tmp/RISC-70/logs/place-*.log`) | Result |
+|---|---|
+| New spec on the old app | 8 of 8 pass |
+| All RISC-70 specs on the head | 35 of 35 pass |
+| Fault: line 38 of `keep-place.ts`, `if (true \|\| ` | the 4 notification tests fail |
+| Fault: line 38, `&&` to `\|\|` | the 4 notification tests fail |
+| Fault: line 58, `if (false && ` | the 4 notification tests fail |
+| Fault: line 44 removed | the 4 notification tests fail |
+| Fault: line 71 removed | the 4 other tests fail |
+
+Each fault was built and run on its own, then undone. These tests cover behaviour that already worked, so there is no
+red pipeline run for them; the faults stand in for it.
+
+**Side by side**, rerun: 57 scenarios per app, `ac4.test.mjs` passes, output identical to the committed one. It has no
+scenario for a click on the current page's own link.
+
+**The open difference.** From a scrolled page, a click on the link of the page already open (sidebar or section tab):
+the old app leaves the scroll where it is, the new app goes to the top (Verify: 24 of 669 inputs). It comes from
+RISC-69's shared rule in `src/lib/layout/scroll-to-top.ts` and is on `main`. No answer on RISC-69 or RISC-70 covers it,
+so it is asked.
+
+## Checkpoint (Build, 2026-12-29)
+
+- Waits on: the person's answer on the click on the current page's own link.
+- If "keep": add the scenario to `probe.ts`, list its `scrollY` as known in `ac4.test.mjs` citing the answer, and add a
+  row to the pull request's known differences. No source change.
+- If "copy the old app": in `scroll-to-top.ts` skip the scroll for a `link` navigation to the address already open;
+  tests first; rerun RISC-69's scroll specs.
+- Then: full suite, side by side (`sbs-run.sh`), pipeline green, card to Ready for review with `--release`.
