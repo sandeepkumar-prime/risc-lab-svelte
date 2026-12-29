@@ -598,3 +598,62 @@ so it is asked.
 - If "copy the old app": in `scroll-to-top.ts` skip the scroll for a `link` navigation to the address already open;
   tests first; rerun RISC-69's scroll specs.
 - Then: full suite, side by side (`sbs-run.sh`), pipeline green, card to Ready for review with `--release`.
+
+## Build, the page already open, the card lead (ripley, lead-sandeep.kumar), 2026-12-29
+
+The person answered RISC-Q159 with (b): copy the old app, so the scroll stays on a click on the link or tab of the page
+already open. This replaces the Checkpoint above.
+
+**The change** (commit `fd16119`). The old router ignored a navigation to the address already open.
+`src/lib/layout/same-page.ts` recognises one: a link or a button's `goto` that ends on the address the address bar showed
+before it. SvelteKit's own `from.url` cannot be used, because on lists whose filters are shallow navigations it keeps the
+list's first address. Three places use it:
+
+- `scroll-to-top.ts` (RISC-69's rule) does not scroll.
+- `Topbar.svelte` and the shell's `+layout.svelte` do not close their menus.
+- `keep-place.ts`: `openPage` turns SvelteKit's own scroll off for that address (a notification for the open alert).
+
+**Decision I took: the menus.** The answer names the scroll only. The side by side showed that the old shell closes the
+account menu, search results and phone menu when a navigation ends, so after an ignored one they stay open with focus on
+the link. The new app closed them and lost the focus. AC1 (focus where the old app leaves it, on the link while it is
+still on the page) and AC4 (old and new agree) decide this, so the old app is copied. On a phone this means that tapping
+the current page's link leaves the menu open over the page. To undo only this, remove the `samePage` line in
+`Topbar.svelte` and in the shell's `+layout.svelte`, with the three menu tests.
+
+**Tests**: new file `e2e/risc-70-same-page.spec.ts`, 15 tests (AC4 12, AC2 3). No existing test file on `main` is
+changed, and no earlier test of this card.
+
+| Run | Result |
+|---|---|
+| Old app | 15 of 15 pass |
+| Pipeline before the fix, [52471981723](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52471981723) on `6a587d4` (first 12 tests) | 10 fail, all in the new file; 247 pass |
+| Pipeline before the fix, [52473662301](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52473662301) on `5af6f75` (all 15) | 13 fail, all in the new file; 247 pass |
+| After the fix, local: the RISC-70, 69, 57 and 15 specs | 135 of 135 pass |
+| After the fix, local: acceptance, check, e2e type check, build, build output, unit (3062) | pass |
+
+The two that pass before the fix are the AC2 guards: a list's own link after paging still goes to the top. The first
+version of the fix broke the alerts one, which is why the address bar is read.
+
+The full end-to-end suite did not run locally: port 4317 was held by a process outside this card, which I left alone.
+The pipeline on the last commit is its proof; the run is linked in the done comment.
+
+**Sensitivity**: eight one-line faults, each built and run alone against the new file, then undone.
+
+| Fault | Tests that fail |
+|---|---|
+| scroll rule always scrolls | 12 |
+| nothing counts as the same page | 13 |
+| every link counts as the same page | 4 |
+| links only, not buttons | 1 (notification) |
+| SvelteKit's `from.url` instead of the address bar | 1 (alerts after paging) |
+| `openPage` keeps SvelteKit's scroll | 1 (notification) |
+| top bar menus close | 2 |
+| phone menu closes | 1 |
+
+**Side by side**: 76 scenarios per app (19 new: sidebar links, section tabs, account menu, phone menu, notification).
+`ac4.test.mjs` passes, comparing focus, address, scroll and next Tab. It leaves out the spacing inside the next Tab's
+text (4 fields, accepted in RISC-Q150) and the scroll after Back (RISC-Q147). Two earlier runs failed and are not
+counted: one probe step clicked without focusing the control, which a person's click does in Chromium, and one run
+overlapped a rebuild of the app.
+
+Limits: Chromium only. An ignored click in the old app also does not reload the page's data; that is not compared here.
