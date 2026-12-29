@@ -278,4 +278,48 @@ test.describe('focus after Discard on a page with unsaved edits', () => {
 	});
 });
 
+// Added after the answer to RISC-Q159: the link, tab or notification of the page already open, from a scrolled page.
+test.describe('scroll and focus after the link of the page already open', () => {
+	for (const [name, path, area] of [
+		['Alerts', '/alerts', '.sidebar, nav'],
+		['Customers', '/customers', '.sidebar, nav'],
+		['Users & roles', '/admin', '.tabs'],
+		['Audit trail', '/admin/audit', '.tabs'],
+		['Screen a name', '/screening', '.tabs'],
+		['Screening history', '/screening/history', '.tabs']
+	] as const) {
+		test(`same page ${path}`, async ({ page, app }, info) => {
+			await page.setViewportSize({ width: 1440, height: 400 });
+			await app.open('admin', path);
+			await settle(page);
+			const link = page.locator(area).getByRole('link', { name }).first();
+			for (const by of ['click', 'Enter']) {
+				await page.evaluate(() => window.scrollTo(0, 150));
+				const before = (await where(page)).scrollY;
+				await link.evaluate((a: HTMLElement) => a.focus({ preventScroll: true }));
+				if (by === 'click') await link.evaluate((a: HTMLElement) => a.click());
+				else await page.keyboard.press('Enter');
+				await settle(page);
+				record(info.project.name, `same page ${path}, ${by}`, { before, ...(await where(page)), nextTab: await afterTab(page) });
+			}
+		});
+	}
+
+	test('same page, notification', async ({ page, app }, info) => {
+		await page.setViewportSize({ width: 1440, height: 400 });
+		await app.open('analyst', '/customers');
+		await settle(page);
+		const item = page.getByRole('button', { name: /Critical alert/ }).first();
+		await page.getByRole('button', { name: 'Notifications' }).click();
+		await item.click();
+		await settle(page);
+		await page.evaluate(() => window.scrollTo(0, 150));
+		const before = (await where(page)).scrollY;
+		await page.getByRole('button', { name: 'Notifications' }).evaluate((b: HTMLElement) => b.click());
+		await item.evaluate((b: HTMLElement) => b.click());
+		await settle(page);
+		record(info.project.name, 'same page, notification', { before, ...(await where(page)), nextTab: await afterTab(page) });
+	});
+});
+
 void SIDEBAR;
