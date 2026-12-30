@@ -340,6 +340,12 @@ const admin = (route: string, click: string, more: Partial<State> = {}): State =
 	const first = more.tab ? ` tab ${more.tab}` : ` [${click}]`;
 	return { id: `admin ${route}${first}${second}`, as: 'admin', route, click: more.tab ? undefined : click, ...more };
 };
+/** The rule's first numeric threshold moved one step, down unless it is at its minimum (a change Discard and Publish need). */
+const nudge = async (page: Page) => {
+	const input = page.locator('main input[type=number]').first();
+	const [value, min] = await input.evaluate((el: HTMLInputElement) => [Number(el.value), Number(el.min)]);
+	await input.fill(String(value > min ? value - 1 : value + 1));
+};
 const CLICK_WALKS: { name: string; states: State[] }[] = [
 	{
 		name: 'buttons a case or SAR shows only in some statuses, and onboarding steps',
@@ -361,7 +367,10 @@ const CLICK_WALKS: { name: string; states: State[] }[] = [
 			admin('/cases/CS-02005', '', { tab: 'Evidence 1', then: 'Remove source_of_funds_letter.pdf' }),
 			admin('/sar/SAR-00501', 'Add subject', { then: 'Remove subject' }),
 			admin('/sar/SAR-00501', 'Structuring / smurfing', { then: 'Save draft' }),
-			admin('/customers/C10001', 'Open case', { then: 'Change' })
+			admin('/customers/C10001', 'Open case', { then: 'Change' }),
+			// Discard and Publish are disabled until the rule is changed: a threshold moved one step first.
+			{ id: 'admin /rules/R001 threshold changed [Discard]', as: 'admin', route: '/rules/R001', act: nudge, then: 'Discard' },
+			{ id: 'admin /rules/R001 threshold changed [Publish v2]', as: 'admin', route: '/rules/R001', act: nudge, then: 'Publish v2' }
 		]
 	},
 	{
