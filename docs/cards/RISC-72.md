@@ -498,3 +498,47 @@ lines, and the hidden `.toasts` container holds only toasts in both apps.
 Builder: add states that click Close without SAR and Mark SAR filed on CS-02005 and Close case on a case in
 CS-02010's status (and any other button that shows only in a status the table does not load), take the record again
 from cba2465 in a commit of its own, keep the job inside its limit.
+
+## Build again, after Verify's third send-back, the card lead (ripley, lead-rajat.manik), 2026-12-30
+
+Verify's finding (AC1): no state clicked Close without SAR or Mark SAR filed (CS-02005) or Close case (CS-02010's
+status). The operator's note: first list every button in the main area of every page in AC1, status-only ones
+included, add a state that clicks each, record from `cba2465` in its own commit, keep CI under 20 minutes, and post
+the full list with the state that covers each before review. Taken:
+
+- **The list** (`RISC-72-buttons/`): `sweep.mjs` loaded every page and every record (249 alerts, 55 cases, 29 SARs,
+  140 customers, 10 rules, and the 17 other routes) as the officer, admin and analyst, and listed each button, tab and
+  summary in `main` (the spec's `CONTROLS`); `tabs.mjs` then opened every tab of every alert, case and customer as
+  the admin. Mock latency set to 0 for the sweep, so no page was read while loading (a first run with the default
+  latency missed tabs on about 45 customers). Old app (`cba2465`) and new gave the same list, roles included. A
+  first click's buttons in main were listed too (dialogs in main, pagers, filters, results, edit forms).
+  Result, by page type and name: 170 found on load, of which 143 were already clicked, 14 disabled on load, 13 not
+  clicked; more shown only in a tab or after a click; all now have a state or are disabled (a click does nothing).
+  The full list with the state for each: `RISC-72-buttons/buttons.txt`.
+- **The states** (`5dea319`, `145da68`, `59fb52c`): `CLICK_WALKS`, 46 desktop states as the Administrator in three
+  walks. Status-only: Approve closure, Escalate for SAR, Return to investigator (CS-02053, pending review); Close case
+  (CS-02010, SAR filed); Close without SAR, Mark SAR filed (CS-02005, escalated); Reopen case (CS-02007, closed);
+  File with regulator (SAR-00503, approved). Onboarding's four step buttons. Second clicks: the alert dialogs' Close
+  alert, Cancel, Close, Create new case, Escalate; the case summary's Save and Cancel; Remove an evidence file;
+  Override rating; Freeze; Unfreeze (C10024, a frozen account); Remove subject and Save draft on a SAR; Change on a
+  new case from a customer; No match, Escalate, Confirm true match on a screening result; Previous page on the eight
+  paged lists; Clear on three filters and the flagged toggle; Discard and Publish on a rule once a threshold moved.
+  Each walk signs in once (the clock held, as the route walks), and puts the local storage back before each state, so
+  a click that changes a record does not reach the next state; each state has a minute of its own.
+- **The record** (`f4df8b9`, `a739b84`, `0851d99`, each the fixture alone): taken from risc-lab `cba2465`, `ng serve`
+  on Node 18.20.8 from `.prime/tmp/RISC-72/ref`, `RISC72_CAPTURE=1 BASE_URL=http://localhost:4390 npx playwright test
+  e2e/risc-72-visible-text.spec.ts --project=desktop --workers=1 --retries=0 --grep "each other button"`. No earlier
+  entry changed, except the three screening states, a minute later after Unfreeze went in before them.
+- **New app** (local, `vite preview` of this branch with main `64143d8` merged): the whole spec passes, desktop and
+  mobile, 220 passed, 0 failed, retries 0; AC2 and AC4 checks pass; `typecheck:e2e` passes. No state differs.
+- **Sensitivity**: the confirm dialog's required mark put back without its space (`<em>*</em>`, scratch worktree,
+  built and served): the first walk fails, naming each case state whose dialog has a required comment, e.g.
+  `admin /cases/CS-02005 [Close without SAR]: line 104 differs: old app "Comment *", new app "Comment*"`; the two
+  with an optional comment pass. Scratch copy removed.
+- **Not states**, and why: buttons disabled wherever they show (Add note until text is typed; Freeze on a closed
+  account; Previous page on a first page, Save draft before a change, Discard and Publish before a change: each of
+  these is clicked once enabled); buttons in dialogs outside `main` (the case and SAR confirm dialogs' own Cancel and
+  confirm), as AC1 names the main area; a third click (what a second click's dialog opens).
+- **Time**: the three walks take 16 to 19 s each in the pipeline (2 workers). Run 52590410429 on `f4df8b9`: job ci
+  17m43s against the 20-minute limit; most of the growth since 3790e6b's 17m16s is main's RISC-70 specs and a slow
+  unit step (3m27s), not these walks.
