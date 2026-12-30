@@ -542,3 +542,25 @@ the full list with the state that covers each before review. Taken:
 - **Time**: the three walks take 16 to 19 s each in the pipeline (2 workers). Run 52590410429 on `f4df8b9`: job ci
   17m43s against the 20-minute limit; most of the growth since 3790e6b's 17m16s is main's RISC-70 specs and a slow
   unit step (3m27s), not these walks.
+
+## Build again, after the blind reviewer's send-back, the card lead (ripley, lead-rajat.manik), 2026-12-30
+
+Finding: `admin /alerts/AL-00051 [Escalate to case] [Close]` failed once in a full run under load (`line 89 differs:
+old app (no line), new app "Escalate to investigation"`): the text was read while the closed dialog was still in the
+page. Cause: both apps animate dialogs on the browser's own clock (Angular's `@fade`, Svelte's `in:`/`out:`
+transitions, both Web Animations), which the test's installed clock does not move, and a closing dialog keeps its
+text in `innerText` until its animation ends. `settled()` saw the text unchanged over four steps during the fade.
+The operator's note: wait until the dialog is gone before reading, the same for every click state that opens or
+closes a dialog or drawer, three full runs desktop and mobile with no retries, CI under 20 minutes.
+
+- **Fix** (`f859d74`, spec only, record unchanged): `settled()` counts a reading as settled only when no finite
+  animation runs in the page (`atRest()`, endless spinners not counted), so every state, each click that opens or
+  closes a dialog or the transaction drawer (a dialog too) included, is read with no dialog moving. A click on a
+  control inside a dialog (`clickAndWait()`) also waits on the real clock, up to 2 s, until that control has left
+  the page with its dialog. No record entry changed: the old app's record already showed each dialog gone.
+- **Three full runs in a row** (local, `vite preview` of `f859d74`, the whole spec, `--project=desktop
+  --project=mobile --retries=0`, 4 workers, as the reviewer ran it): run 1, 220 passed, 0 failed, 206 skipped (14.1m);
+  run 2, 220 passed, 0 failed (12.4m); run 3, 220 passed, 0 failed (10.6m). Skipped are the mobile project's
+  desktop-only states, as before. Logs were kept in the session's scratch folder only.
+- **Pipeline**: run 52740744766 on `f859d74`, job ci green in 13m32s (limit 20 minutes): acceptance and unit pass;
+  e2e 480 + 167 + 16 + 19 + 15 passed, none failed, none flaky.
