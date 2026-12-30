@@ -31,7 +31,7 @@
 //   The capture writes each state's text into the record; the record's `meta` says where it came from.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, PASSWORD, test, USERS, type App, type Persona } from './support/fixtures';
 
 // No trace for this spec: recording one (the config's `retain-on-failure` records every test, then drops it on a pass)
@@ -424,7 +424,25 @@ function masked(text: string, state: State): string[] {
 	return out.split('\n');
 }
 
-/** Waits until the text has not changed over four steps of the clock (a second of page time), then returns it. */
+// A dialog or drawer in either app (the transaction drawer is a dialog too).
+const OVERLAYS = '[role=dialog], [role=alertdialog], .modal-backdrop';
+
+/**
+ * True when no dialog or drawer is opening or closing: no finite animation runs in the page. Both apps animate their
+ * dialogs on the browser's own clock (Angular's @fade, Svelte's in:/out: transitions, both Web Animations), not on the
+ * test's, and a closing dialog stays in the page, its text in innerText, until its animation ends. Endless animations
+ * (a spinner) are not counted.
+ */
+async function atRest(page: Page): Promise<boolean> {
+	return page.evaluate(() =>
+		document.getAnimations().every((a) => a.playState !== 'running' || !Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
+	);
+}
+
+/**
+ * Waits until the text has not changed over four steps of the clock (a second of page time), with no dialog or drawer
+ * opening or closing at any of them, then returns it.
+ */
 async function settled(page: Page): Promise<string> {
 	let last = '';
 	let same = 0;
@@ -432,7 +450,7 @@ async function settled(page: Page): Promise<string> {
 		await page.clock.runFor(250);
 		await page.waitForTimeout(40);
 		const text = await visibleText(page);
-		if (text === last && text.trim() !== '') {
+		if (text === last && text.trim() !== '' && (await atRest(page))) {
 			if (++same >= 4) return text;
 		} else same = 0;
 		last = text;
@@ -483,14 +501,25 @@ async function reach(page: Page, app: App, state: State): Promise<string[]> {
 async function actOn(page: Page, state: State): Promise<string[]> {
 	await settled(page);
 	if (state.tab) await page.getByRole('tab', { name: state.tab, exact: true }).click();
-	if (state.click) await (await control(page, state.click, state.nth)).click();
+	if (state.click) await clickAndWait(page, await control(page, state.click, state.nth));
 	if (state.menu) await page.getByRole('button', { name: state.menu }).first().click();
 	if (state.act) await state.act(page);
 	if (state.then) {
 		await settled(page);
-		await (await control(page, state.then, state.thenNth)).click();
+		await clickAndWait(page, await control(page, state.then, state.thenNth));
 	}
 	return masked(await settled(page), state);
+}
+
+/**
+ * Clicks a control. A control inside a dialog or drawer (Close, Cancel, a confirm) closes it: wait on the real clock
+ * until the control is gone from the page with its dialog, up to 2 s (a dialog that stays open, a required comment
+ * missing, is then read as it is). settled() afterwards waits until no dialog or drawer is still opening or closing.
+ */
+async function clickAndWait(page: Page, el: Locator): Promise<void> {
+	const inOverlay = await el.evaluate((e, sel) => e.closest(sel) !== null, OVERLAYS);
+	await el.click();
+	if (inOverlay) await el.waitFor({ state: 'detached', timeout: 2_000 }).catch(() => undefined);
 }
 
 /** The first line that differs, said the way a person reads it; null when the texts match. */
