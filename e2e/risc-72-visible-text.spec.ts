@@ -325,9 +325,10 @@ const WALKS = WALK_PERSONAS.map((as) => {
  * The click walks (RISC-72 Verify, 2026-12-28, and the operator's note): every other button in a page's main area,
  * found by listing the buttons, tabs and summaries in main on every page and every record (all 249 alerts, 55 cases,
  * 29 SARs, 140 customers, 10 rules) as each of the three roles, on the old app and the new (the same list on both).
- * Here are the ones STATES does not click: the buttons a record shows only in some statuses, each clicked on a record
- * in that status, onboarding's step buttons, and the buttons in main that a first click or tab brings up (a dialog in
- * main, a pager's Previous page, a filter's Clear, a result's decision), each clicked second. Disabled buttons are not
+ * Each tab of every alert, case and customer was listed too, as the Administrator. Here are the ones STATES does not
+ * click: the buttons a record shows only in some statuses, each clicked on a record in that status, onboarding's step
+ * buttons, and the buttons in main that a first click or tab brings up (a dialog in main, a pager's Previous page, a
+ * filter's Clear, a result's decision, an account's Freeze or Unfreeze), each clicked second. Disabled buttons are not
  * states: a click does nothing. Desktop, as the Administrator (every one of them is shown to the Administrator).
  *
  * One browser per walk signs in once, the clock held, as the route walks do; the local storage it has then (the mock
@@ -376,6 +377,7 @@ const CLICK_WALKS: { name: string; states: State[] }[] = [
 			admin('/alerts/AL-00051', 'Escalate to case', { then: 'Close' }),
 			admin('/customers/C10001', '', { tab: 'Risk assessment', then: 'Override rating' }),
 			admin('/customers/C10001', '', { tab: 'Accounts 3', then: 'Freeze' }),
+			admin('/customers/C10024', '', { tab: 'Accounts 3', then: 'Unfreeze' }), // a customer with a frozen account
 			admin('/screening', 'Silva Yusuf', { then: 'No match' }),
 			admin('/screening', 'Silva Yusuf', { then: 'Escalate' }),
 			admin('/screening', 'Silva Yusuf', { then: 'Confirm true match' })
