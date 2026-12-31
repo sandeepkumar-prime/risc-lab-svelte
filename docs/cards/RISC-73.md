@@ -187,3 +187,40 @@ Red, before the repair:
   the local failure seen in Assess.
 
 Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/36
+
+## Build, the card lead (Ripley), 2026-12-31
+
+Two commits, one per check, as designed: the record check ("the record check reads the whole history") and the
+config check (`8fdc73a`). Main has not moved since the branch started (`f5079ce`), so there was nothing to merge in.
+
+| Criterion | What was run on `8fdc73a` | Result |
+|---|---|---|
+| AC1 | state tests: pull request, main after the merge, later branch, main after that | pass |
+| AC2 | state tests: seven faults (one on the pull request, five on main after the merge, one in the end points) | each fails its own check; after the merge, no other |
+| AC3 | the diff; the whole acceptance step on scratch main after the merge | only the two checks change; 290 of 290 pass |
+| AC3 | main's real pipeline after the merge | open until the merge: read in Release |
+
+**Pipeline on the pull request: red, as agreed (RISC-Q163, item 2).**
+https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52958740058: 268 of 290 pass, 22 fail. All 22 are "no
+existing test is changed or removed", in RISC-13, 16, 29, 30, 36, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61,
+62, 69, 71 and 72: the list measured in Assess. The two repaired checks pass there.
+
+**The later pipeline steps, which that failure skips**, run separately in the worktree on `8fdc73a` (macOS, Node
+24.22.3, after `npm ci`; a stand-in for the pipeline, not a clean container):
+
+| Step | Result |
+|---|---|
+| `npm run check` | 0 errors, 0 warnings |
+| `npm run typecheck:e2e` | pass |
+| `npm run build` | pass |
+| `node --test tests/build/*.test.mjs` | 2 of 2 |
+| `npm run test:unit` | 3062 of 3062, 171 files |
+| `npm run test:e2e` | 480, 167, 16, 19 and 15 passed, 206 skipped; the same counts as RISC-72's green pipeline (run 52941533782) |
+
+RISC-27's check, which clashed over `FETCH_HEAD` before, passed in the whole-step run after the repair. That is one run,
+so it is consistent with the cause named in Assess and does not prove it.
+
+After this section's commit the state tests and the pipeline run again on the final commit; the done comment on the card
+links that run. The later steps are not repeated for it, since only this file differs.
+
+Exit criterion "the pipeline on the latest commit passes" is not met, by the person's agreement above.
