@@ -224,3 +224,34 @@ After this section's commit the state tests and the pipeline run again on the fi
 links that run. The later steps are not repeated for it, since only this file differs.
 
 Exit criterion "the pipeline on the latest commit passes" is not met, by the person's agreement above.
+
+## Verify, Verify (Tess), 2026-12-31
+
+Checked main f5079ce and head e9c34da (the head holds main), without reading the change or the builder's account.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 both checks pass on a branch, on main after the merge, on a later branch | "AC2 each commit that changes the record changes nothing else" and "AC4 the one change to playwright.config.ts adds the spec to the mobile project" | Branch: pipeline 52960244546 on e9c34da. Other states: depth-1 clones as CI makes them, from a local origin | Both pass on the branch (pipeline), and locally on main after the merge, a later branch, a later branch with main moved, main after that, a later card adding its own mobile spec (before and after merge), a later recapture in its own commit, and RISC-72's branch before its merge |
+| AC2 each still fails when what it guards is broken | the same two | mutants below | Every mutant of what the checks guard is killed by the named check |
+| AC3 only those two checks change; main's full pipeline passes after the merge | test blocks compared as text, f5079ce against e9c34da | every step of ci.yml on a depth-1 clone of the merge commit | The other three tests in the two files are identical text. No application file differs. The local run is green; the real run on main can only follow the merge (Release) |
+
+Red run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52949514489 (main f5079ce, 288 of 290, exactly these two checks failing).
+Head run: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52960244546 (268 of 290). Its 22 failures are all "no existing test is changed or removed", one in each of 22 files, and each names only the two edited files: the 22 the person allowed. The job stops there, so its later steps were skipped.
+
+Main against head, local: with main's versions of the two files both checks fail in S1 to S3e (this branch, after the merge, later branches) and pass on RISC-72's branch before its merge. With the head's versions both pass in all of these. I stopped the run of the old versions near its end, during the rebuilt-history cases; every state named here had finished.
+
+Stand-in for main's pipeline after the merge (macOS, Node 24.22.3, not the CI runner): acceptance 290 of 290, npm ci, check 0 errors, typecheck:e2e, build, build output 2 of 2, unit 3062 of 3062, e2e 480, 167, 16, 19 and 15 passed with 206 skipped, the same e2e counts as pipeline 52941533782 on RISC-72.
+
+Mutants, record check:
+- record and src changed in one commit, on a later branch and merged: killed
+- RISC-72's history rebuilt with the record committed together with everything else, on the branch, merged and on a later branch: killed (the same rebuild with the record in its own commit passes)
+
+Mutants, config check:
+- RISC-72's last commit swapped with `git replace` for one whose config adds a second spec, adds an extra line, drops another spec, or never adds the spec: killed, 4 of 4 (control with the same tree passes)
+- in today's config, the spec dropped, named only in a comment, moved to the other project, or the mobile testMatch commented out: killed, 4 of 4
+
+The three unchanged tests also still fail for a changed record source, a removed record and a removed spec.
+
+Set aside: the config check reads RISC-72's commits by their ids, so in my rebuilt histories it failed for a missing commit, control included. Those runs are not counted for it; the `git replace` runs are.
+
+Outside the criteria: a later card that drops a different spec from the mobile project, or changes another config line, is not noticed by these two checks. They guard RISC-72's own change.
