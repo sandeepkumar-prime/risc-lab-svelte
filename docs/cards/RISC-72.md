@@ -564,3 +564,41 @@ closes a dialog or drawer, three full runs desktop and mobile with no retries, C
   desktop-only states, as before. Logs were kept in the session's scratch folder only.
 - **Pipeline**: run 52740744766 on `f859d74`, job ci green in 13m32s (limit 20 minutes): acceptance and unit pass;
   e2e 480 + 167 + 16 + 19 + 15 passed, none failed, none flaky.
+
+## Verify, Verify (Tess), 2026-12-31
+
+Verdict: every criterion holds. Checked main `64143d8` against head `9894cdb` (head holds main), without reading this file, the builder's comments or the pull request text.
+
+| Criterion | Test | Run | Result |
+|---|---|---|---|
+| AC1 each listed state's visible text matches the old app, spaces kept | `e2e/risc-72-visible-text.spec.ts`, AC1 tests, desktop and mobile | [pipeline 52745031702](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52745031702) on `9894cdb` | pass |
+| AC2 fixes for differences; the record comes from the old app | `tests/acceptance/RISC-72-AC2-record.test.mjs` | same run | pass; no fix was needed, `src/` is the same as main |
+| AC3 fails on a lost and on an added space | the two AC3 tests of the spec | same run | pass |
+| AC4 existing tests pass, unchanged | `tests/acceptance/RISC-72-AC4-tests-unchanged.test.mjs`, and the whole pipeline | same run | pass |
+
+Red run: the person exempted this card from "tests fail first". The earlier failed runs [51593165240](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51593165240) and [51605663393](https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/51605663393) stay on record: the differences I read in their logs were clock times one minute apart, not spaces.
+
+**Side by side**
+- Main and head build to the same files, except `_app/version.json` and `index.html`; `src/` does not differ.
+- The record, taken again by me with the spec's own capture mode from a fresh clone of risc-lab `cba2465` (its production build, Node 18): all 409 states (326 desktop, 83 mobile) equal the committed record. Only the order of the keys and the date in `meta` differ.
+- My own sweep (`RISC-72-verify-tess-1231/sweep.mjs`), old app against head, another date than the spec's, storage seeded once by the old app and given to both, raw `innerText`: 2150 states (each of 249 alerts, 55 cases, 29 SARs, 140 customers, 10 rules, and every tab but the first), 0 differ.
+- Environment: 26 routes, as Administrator and L1 Analyst, in de-DE with Asia/Kolkata, ar-EG with America/St_Johns, and at 390 and 820 pixels wide: 208 page loads, 4 differ, all the accepted framework line on Admin > System.
+- Eight states outside the list (a changed or out-of-range rule threshold, filters, searches, a ticked row; `extra.mjs`): 0 differ. In two of them (customer search, audit search) the text did not change after the action, so those two show little. A ninth, a note being typed, could not be driven by my script on either app and is not evidence.
+- Left out of my comparisons: the hidden route announcer and the toasts. My first environment sweep held the clock fixed and showed 9 more differences: "… entries" on the old Watchlists page (8) and one sign-in time (1). With a running clock the old page shows "180 entries", as the new one does; with a running clock and separate storage for each page, none of the 9 came back.
+
+**Sensitivity** (mine, in copies)
+
+| Mutant | Test that failed |
+|---|---|
+| Space after the country code on an alert removed | AC1 officer /alerts/AL-00006 (mobile) |
+| Space added before the You chip | AC1 admin /admin (mobile) |
+| Space lost in the Freeze account dialog's message | AC1 buttons a dialog, a tab or a result in main brings up |
+| The spec ignores spaces | AC3 a space added |
+| The spec masks hh:mm times | AC1 a changed time format |
+| A state dropped from the spec's list | AC1 the record holds every state |
+| The record changed together with another file | AC2 each commit that changes the record changes nothing else |
+| The record's source changed | AC2 the record was taken from risc-lab cba2465 |
+| An existing spec edited | AC4 no existing test is changed or removed |
+| Space between a tab's label and its count removed | none: equivalent. The tab is an inline-flex box, so that space is never drawn |
+
+**Gap outside the criteria:** the pipeline job took about 18.5 of its 20 minutes on `9894cdb` (the last run on main: under 10). A slower runner could stop it at the limit.
