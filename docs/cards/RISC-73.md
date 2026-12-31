@@ -145,3 +145,20 @@ would be green because the checks no longer run.
 
 Waits on the person's answer. Next: record the answer and the `Consequence:` line here, add the roadmap as tasks on the
 card, move to Ready for test design. Scratch clone: `.prime/tmp/RISC-73/probe` (branch `probe-edit` is a throwaway).
+
+### The person's answer (RISC-Q163, sandeep.kumar, 2026-12-31)
+
+All three items were answered with the proposals: AC1 to AC3 as worded above are now the criteria; the pull request may
+be merged with exactly the 22 older checks failing, with the remaining tests run separately first; one verifier.
+
+Consequence: contained (only two test files change; no application code, data or pipeline file)
+
+### Second read, in a later turn (my own; the brief lists no specialists)
+
+| Finding | Resolution |
+|---|---|
+| A parallel check's `fetch --depth=1` could cut the history again between the unshallow and the read, and the read would then see a cut commit as adding every file | After reading, look again whether the clone is shallow; if it is, fetch and read again. Both checks still wait for main's tip first, as today |
+| Two checks now fetch the full history at the same time | The existing retry covers it: the second meets a lock, or finds the clone already complete, and the loop ends |
+| Where do this card's own tests live? A new file in `tests/acceptance` would add a check, against AC3 | `docs/cards/RISC-73-states.test.mjs`, outside the pipeline: it builds the three states and the faults in scratch clones. The pipeline's own proof is the two repaired checks |
+
+The checkpoint above is closed: the answer is in and the roadmap is on the card.
