@@ -1,6 +1,8 @@
 // RISC-72 AC2, the parts a file check can prove: the record of the old app's visible text was taken from risc-lab
-// cba2465, and every commit of this card that changes the record changes nothing else (a capture in a commit of its
-// own; a fix to the new app changes src/, never the record). That each state matches the record is AC1's spec.
+// cba2465, and every commit that changes the record changes nothing else (a capture in a commit of its own; a fix to
+// the new app changes src/, never the record). That each state matches the record is AC1's spec.
+// The commits are read from the whole history, not compared with main, so the check says the same before and after a
+// merge (RISC-73).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
@@ -35,6 +37,30 @@ function mainTip() {
 	return main;
 }
 
+/** Reads from the full history: the pipeline's checkout holds one commit, so the rest is fetched first. */
+function fromFullHistory(read) {
+	mainTip(); // wait for a parallel check's fetch of main's tip, so that ours does not disturb it
+	const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+	const shallow = () => git('rev-parse', '--is-shallow-repository') === 'true';
+	for (let attempt = 1; ; attempt++) {
+		if (shallow()) {
+			try {
+				// FETCH_HEAD is left alone: RISC-27's check reads it.
+				execFileSync('git', ['fetch', '--unshallow', '--no-tags', '--no-write-fetch-head', 'origin'], { cwd: root, stdio: 'pipe' });
+			} catch (err) {
+				// Another check's fetch holds the lock, or has just completed the history: wait and try again.
+				if (attempt >= 20 || !/\.lock|shallow/.test(String(err.stderr ?? ''))) throw err;
+				pause(500);
+				continue;
+			}
+		}
+		const result = read();
+		// A parallel check's fetch of depth 1 can cut the history again while it is read: then read again.
+		if (!shallow()) return result;
+		assert.ok(attempt < 20, 'the full history stays available while it is read');
+	}
+}
+
 test('AC2 the record was taken from risc-lab cba2465', () => {
 	const record = JSON.parse(text(RECORD));
 	assert.match(record.meta.source, /^risc-lab cba2465 \(Angular 15\)/);
@@ -42,20 +68,11 @@ test('AC2 the record was taken from risc-lab cba2465', () => {
 });
 
 test('AC2 each commit that changes the record changes nothing else', () => {
-	const main = mainTip();
-	// The card's commits are needed, not only the checked-out one.
-	const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-	for (let attempt = 1; git('rev-parse', '--is-shallow-repository') === 'true'; attempt++) {
-		try {
-			execFileSync('git', ['fetch', '--unshallow', '--no-tags', 'origin'], { cwd: root, stdio: 'pipe' });
-		} catch (err) {
-			// Another check's fetch holds the lock: wait and try again.
-			if (attempt >= 20 || !/\.lock|shallow/.test(String(err.stderr ?? ''))) throw err;
-			pause(500);
-		}
-	}
-	const commits = git('log', '--no-merges', '--format=%H', `${main}..HEAD`, '--', RECORD).split('\n').filter(Boolean);
-	assert.ok(commits.length > 0, 'the record is committed on this branch');
+	// --full-history: git otherwise leaves out commits of merged side branches.
+	const commits = fromFullHistory(() => git('log', '--full-history', '--no-merges', '--format=%H', 'HEAD', '--', RECORD))
+		.split('\n')
+		.filter(Boolean);
+	assert.ok(commits.length > 0, 'the record is committed in this history');
 	for (const commit of commits) {
 		const files = git('show', '--name-only', '--format=', commit).split('\n').filter(Boolean);
 		assert.deepEqual(files, [RECORD], `${commit.slice(0, 7)} changes ${files.join(', ')}`);
