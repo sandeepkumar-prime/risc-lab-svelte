@@ -162,3 +162,28 @@ Consequence: contained (only two test files change; no application code, data or
 | Where do this card's own tests live? A new file in `tests/acceptance` would add a check, against AC3 | `docs/cards/RISC-73-states.test.mjs`, outside the pipeline: it builds the three states and the faults in scratch clones. The pipeline's own proof is the two repaired checks |
 
 The checkpoint above is closed: the answer is in and the roadmap is on the card.
+
+## Test design, the card lead (Ripley), 2026-12-31
+
+Tests: `docs/cards/RISC-73-states.test.mjs`, committed in `d56bb14` before any repair. Run from the repository root:
+`node docs/cards/RISC-73-states.test.mjs <scratch folder>` (about 3 minutes). It makes a scratch origin and depth-1
+clones, as the pipeline's checkout is, and never touches the real origin.
+
+| Criterion | Tests |
+|---|---|
+| AC1 | pull request; main after the merge; later branch, and main after that one |
+| AC2 | on the pull request: the record changed with another file. After the merge: the same; another source in the record; the spec out of the mobile project, only in a comment, or in the desktop project; a second config line between the two end points |
+| AC3 | the diff against main; the whole acceptance step on main after the merge. Main's real pipeline after the merge is read in Release |
+
+The planted faults are the sensitivity check: each must fail its own check and no other.
+
+Red, before the repair:
+
+- Pipeline on `d56bb14`: https://github.com/sandeepkumar-prime/risc-lab-svelte/actions/runs/52958211902, 288 of 290 pass;
+  the two that fail are the two this card repairs.
+- State tests on this machine: 1 of 12 passes. The one is the record fault on the pull request, which the old form
+  already caught while a branch was open.
+- The whole step on scratch main also failed RISC-27's "the existing tests are unchanged, byte for byte" (287 of 290),
+  the local failure seen in Assess.
+
+Draft pull request: https://github.com/sandeepkumar-prime/risc-lab-svelte/pull/36
