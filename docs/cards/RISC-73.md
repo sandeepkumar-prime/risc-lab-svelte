@@ -72,3 +72,76 @@ and with planted faults. No separate card proposed.
    (an exception to SA-2) and merges over the red check once the review shows nothing else fails, with main's run after
    the merge as the proof.
 3. The criteria.
+
+## Plan, the card lead (Ripley), 2026-12-31
+
+### Proposed criteria (waiting for the person's agreement; not criteria until then)
+
+- AC1 Both failing checks pass on a branch, on main after the merge, and on a later branch.
+- AC2 Each still fails when what it guards is broken.
+- AC3 Only those two checks change, and main's full pipeline passes after the merge.
+
+How each would be shown:
+
+- AC1: three states built in a scratch clone with a local `origin`: this branch, main after merging it, and a new branch
+  from that main with an unrelated commit. Then the real main run.
+- AC2: planted faults in scratch copies: a commit that changes the record with another file; the spec taken out of the
+  mobile project; a second line in the card's config range (tried with other end points); the record's source changed.
+- AC3: the diff against main; the full pipeline steps run separately before the merge, since `ci` stops at the first
+  step; main's run after the merge, read in Release.
+
+Reference gates: type checks, bundle and style budgets stay as the pipeline has them; this card changes no code they
+measure. Linting and coverage: none in the reference.
+
+### Design
+
+Stop comparing with main's moving tip; read RISC-72's own history, which a merge does not alter.
+
+1. **Record check (AC2 of RISC-72).** List the commits that change the record in all of HEAD's history
+   (`git log --full-history --no-merges HEAD -- <record>`) instead of `main..HEAD`. Still at least one, and each changes
+   the record alone. The record was created on RISC-72, so on that branch this is the same set. It is stricter
+   afterwards: a later card that changes the record with something else fails too, which is RISC-72's rule ("the record
+   changes only by a capture in a commit of its own").
+2. **Config check (AC4 of RISC-72).** Compare RISC-72's fixed end points, main before it (`64143d8`) and its last commit
+   (`e2bed08`), with the same assertions as today: one line removed, one added, the added one being the old line plus the
+   spec. A diff between two fixed commits can never fail again, so also assert that the config in the checkout still
+   lists the spec in the mobile project's `testMatch`. A later card may change other config lines.
+3. **Fetching.** Keep the wait-and-retry on locks. Fetch with `--no-write-fetch-head`, so RISC-27's use of `FETCH_HEAD`
+   is not disturbed. The config check needs the same history as the record check, so it gets the same step.
+4. The other tests in both files stay as they are.
+
+Tried on main `f5079ce` in the scratch clone: the first read gives the 8 commits, the second the one-line change.
+
+Limit: a squash or rebase of this history would lose the commits. Main takes merge commits and refuses force pushes.
+
+### Roadmap
+
+1. Reproduce the three states in scratch and record the two failures (red: run 52949514489).
+2. Repair the record check; planted fault fails.
+3. Repair the config check; planted faults fail.
+4. Three states pass; only the 22 older checks fail on the pull request.
+5. The rest of the pipeline's steps run separately on the last commit; pull request ready.
+
+### Second read
+
+My own, against the criteria, since this brief lists no specialists. Findings, all resolved above: the fixed-range diff
+could never fail again (assertion on the current file added); the config check lacked the history it now needs (point 3);
+`--full-history` added so that git does not leave out commits on merged side branches.
+
+### Known differences
+
+None in the application: nothing it delivers changes.
+
+### Asked of the person
+
+The criteria; whether the pull request may be merged with exactly the 22 older checks failing (an exception to SA-2,
+which keeps existing tests unchanged); and whether one verifier is enough. My proposal: contained, because only two test
+files change and no application code, data or pipeline file does.
+
+The alternative for the 22 is to leave the two checks out of the pipeline's command. I do not propose it: the pipeline
+would be green because the checks no longer run.
+
+### Checkpoint
+
+Waits on the person's answer. Next: record the answer and the `Consequence:` line here, add the roadmap as tasks on the
+card, move to Ready for test design. Scratch clone: `.prime/tmp/RISC-73/probe` (branch `probe-edit` is a throwaway).
