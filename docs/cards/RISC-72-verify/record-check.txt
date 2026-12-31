@@ -1,0 +1,7 @@
+desktop officer /customers/onboard line 43 '🇦🇺 Australia' |mine '🇦🇱 Albania'
+desktop officer /screening line 41 '🇦🇺 Australia' |mine '🇦🇱 Albania'
+desktop admin /admin/system line 71 '47 countries' |mine '250 countries'
+mobile officer /customers/onboard line 40 '🇦🇺 Australia' |mine '🇦🇱 Albania'
+mobile officer /screening line 38 '🇦🇺 Australia' |mine '🇦🇱 Albania'
+mobile admin /admin/system line 68 '47 countries' |mine '250 countries'
+same 58 diff 6
